@@ -10,6 +10,10 @@ COPY . .
 # Vite never sees it inside the build stage.
 ARG VITE_UMAMI_WEBSITE_ID
 ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
+# CARTO basemap keys are domain-scoped browser credentials. Vite must receive
+# the value during this build stage so the vector style URL can include it.
+ARG VITE_CARTO_BASEMAP_KEY
+ENV VITE_CARTO_BASEMAP_KEY=$VITE_CARTO_BASEMAP_KEY
 RUN npm run build
 
 # Stage 2: Build the admin frontend

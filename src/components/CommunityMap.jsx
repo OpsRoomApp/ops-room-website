@@ -1,28 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
-// CSS import is a no-op during Vite SSR and gets bundled into the client
-// build, so it can stay static. Only the Leaflet JS module is lazy.
-import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { useCommunityLive } from '../hooks/useCommunity.js';
 
-// Leaflet touches `window` at module load, which crashes Node SSR
-// (scripts/prerender.mjs). Load it lazily on the client only; every use of L
-// below happens inside effects (client-only), so by the time any effect runs
-// the promise has resolved.
-let _L = null;
-// `window` is undefined during Node SSR, so never even start the Leaflet import
-// there (the module crashes at load without a DOM). Effects only run on the
-// client, and they no-op until the promise resolves.
-const leafletPromise =
+// MapLibre touches browser globals at module load. Keep the import client-only
+// so Vite's Node prerender can render the homepage without a DOM or WebGL.
+const maplibrePromise =
   typeof window !== 'undefined'
-    ? import('leaflet').then((m) => {
-        _L = m.default;
-        return _L;
-      })
+    ? import('maplibre-gl').then((module) => module.default || module)
     : Promise.resolve(null);
 
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">CARTO</a>';
+const CARTO_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+const ROUTE_SOURCE_ID = 'opsroom-selected-flight-route';
+const ROUTE_LAYER_ID = 'opsroom-selected-flight-route-line';
+const EMPTY_ROUTE = { type: 'FeatureCollection', features: [] };
+
+function cartoStyleUrl() {
+  const key = String(import.meta.env.VITE_CARTO_BASEMAP_KEY || '').trim();
+  return key ? `${CARTO_STYLE}?key=${encodeURIComponent(key)}` : CARTO_STYLE;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
 function altitudeStr(alt) {
   if (!alt || alt <= 0) return '----';
@@ -30,202 +34,258 @@ function altitudeStr(alt) {
   return `${Math.round(alt)} FT`;
 }
 
-function popupHtml(f) {
-  const route = f.origin && f.destination ? `${f.origin} → ${f.destination}` : '----';
-  const phase = (f.phase || 'AIRBORNE').toUpperCase().slice(0, 12);
-  const gs = f.ground_speed_kts ? `${Math.round(f.ground_speed_kts)} KT` : '----';
+function popupHtml(flight) {
+  const route = flight.origin && flight.destination ? `${flight.origin} → ${flight.destination}` : '----';
+  const phase = (flight.phase || 'AIRBORNE').toUpperCase().slice(0, 12);
+  const speed = flight.ground_speed_kts ? `${Math.round(flight.ground_speed_kts)} KT` : '----';
   return (
-    `<div class="community-map-popup">` +
-    `<b>${f.callsign || '----'}</b>` +
-    `<span>${route}</span>` +
-    `<span>${phase} · ${altitudeStr(f.altitude_ft)} · ${gs}</span>` +
-    `</div>`
+    '<div class="community-map-popup">' +
+    `<b>${escapeHtml(flight.callsign || '----')}</b>` +
+    `<span>${escapeHtml(route)}</span>` +
+    `<span>${escapeHtml(phase)} · ${escapeHtml(altitudeStr(flight.altitude_ft))} · ${escapeHtml(speed)}</span>` +
+    '</div>'
   );
 }
 
-function tooltipHtml(f) {
-  // #103: hover shows the route + live details without needing a click.
-  const route = f.origin && f.destination ? `${f.origin} → ${f.destination}` : '----';
-  const ac = f.aircraft || '----';
-  const phase = (f.phase || 'AIRBORNE').toUpperCase().slice(0, 12);
-  const gs = f.ground_speed_kts ? `${Math.round(f.ground_speed_kts)} KT` : '----';
+function tooltipHtml(flight) {
+  const route = flight.origin && flight.destination ? `${flight.origin} → ${flight.destination}` : '----';
+  const aircraft = flight.aircraft || '----';
+  const phase = (flight.phase || 'AIRBORNE').toUpperCase().slice(0, 12);
+  const speed = flight.ground_speed_kts ? `${Math.round(flight.ground_speed_kts)} KT` : '----';
   return (
-    `<div class="community-map-tooltip">` +
-    `<b>${f.callsign || '----'}</b>` +
-    `<span>${route}</span>` +
-    `<span>${ac} · ${phase}</span>` +
-    `<span>${altitudeStr(f.altitude_ft)} · ${gs}</span>` +
-    `</div>`
+    '<div class="community-map-tooltip">' +
+    `<b>${escapeHtml(flight.callsign || '----')}</b>` +
+    `<span>${escapeHtml(route)}</span>` +
+    `<span>${escapeHtml(aircraft)} · ${escapeHtml(phase)}</span>` +
+    `<span>${escapeHtml(altitudeStr(flight.altitude_ft))} · ${escapeHtml(speed)}</span>` +
+    '</div>'
   );
 }
 
-// #103: aircraft marker - a plane glyph rotated by live heading. Heading is
-// degrees true from the telemetry feed; the icon's inner SVG is rotated via
-// CSS so Leaflet's divIcon can update it cheaply on every feed tick.
-// #111: dotted FMS-style route line between SimBrief navlog waypoints. The
-// route line is only drawn for the flight the user selects on the map, so a
-// busy network stays clean (fix: routes no longer render for every aircraft).
-const ROUTE_STYLE = { color: '#4dc3ff', weight: 2, opacity: 0.85, dashArray: '5 9', lineJoin: 'round' };
-function routePoints(f) {
-  const r = f.route;
-  if (!Array.isArray(r) || r.length < 2) return null;
-  const pts = [];
-  for (const p of r) {
-    if (Array.isArray(p) && p.length >= 2) {
-      const lat = Number(p[0]); const lon = Number(p[1]);
-      if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push([lat, lon]);
-    }
+function routeCoordinates(flight) {
+  if (!Array.isArray(flight?.route) || flight.route.length < 2) return null;
+  const coordinates = [];
+  for (const point of flight.route) {
+    if (!Array.isArray(point) || point.length < 2) continue;
+    const lat = Number(point[0]);
+    const lon = Number(point[1]);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) coordinates.push([lon, lat]);
   }
-  return pts.length >= 2 ? pts : null;
+  return coordinates.length >= 2 ? coordinates : null;
 }
 
-// Aircraft marker glyph: the Material "send" paper plane, which reads as an
-// aircraft at icon size. Its nose points straight up (0° = North), matching
-// the live heading rotation directly.
-const PLANE_SVG =
-  '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+function routeData(flight) {
+  const coordinates = routeCoordinates(flight);
+  if (!coordinates) return EMPTY_ROUTE;
+  return {
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      properties: {},
+      geometry: { type: 'LineString', coordinates },
+    }],
+  };
+}
 
-function flightIcon(f, selected) {
-  if (!_L) return null;
-  const heading = Number(f.heading);
-  // #117: omit rotation when heading is unknown instead of rendering a
-  // misleading fixed orientation (fall back to the map track when present).
-  const track = Number(f.track_deg);
-  const deg = Number.isFinite(heading) ? heading : Number.isFinite(track) ? track : null;
-  const rotate = deg === null ? '' : `rotate(${deg}deg)`;
-  // Selected aircraft gets a larger, amber icon so its identity is obvious
-  // while its route line is shown (inline styles - no extra CSS required).
-  const color = selected ? '#ffd166' : 'currentColor';
-  const svg = selected ? PLANE_SVG.replace('stroke="currentColor"', `stroke="${color}"`) : PLANE_SVG;
-  return L.divIcon({
-    className: selected ? 'community-flight-plane community-flight-plane--selected' : 'community-flight-plane',
-    html: `<span class="plane-wrap" style="transform:${rotate}">${svg}</span>`,
-    iconSize: selected ? [34, 34] : [26, 26],
-    iconAnchor: selected ? [17, 17] : [13, 13],
+const PLANE_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+
+function headingFor(flight) {
+  const heading = Number(flight.heading);
+  if (Number.isFinite(heading)) return heading;
+  const track = Number(flight.track_deg);
+  return Number.isFinite(track) ? track : null;
+}
+
+function updateMarkerElement(element, flight, selected) {
+  element.className = selected
+    ? 'community-flight-plane community-flight-plane--selected'
+    : 'community-flight-plane';
+  element.setAttribute('aria-label', `${flight.callsign || 'Aircraft'}${selected ? ', selected' : ''}`);
+  const plane = element.querySelector('.plane-wrap');
+  if (!plane) return;
+  const heading = headingFor(flight);
+  plane.style.transform = heading == null ? '' : `rotate(${heading}deg)`;
+}
+
+function createMarkerElement(flight, selected) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.innerHTML = `<span class="plane-wrap">${PLANE_SVG}</span>`;
+  updateMarkerElement(element, flight, selected);
+  return element;
+}
+
+function installRouteLayer(map, initialData) {
+  if (map.getSource(ROUTE_SOURCE_ID)) return;
+  map.addSource(ROUTE_SOURCE_ID, { type: 'geojson', data: initialData || EMPTY_ROUTE });
+  map.addLayer({
+    id: ROUTE_LAYER_ID,
+    type: 'line',
+    source: ROUTE_SOURCE_ID,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#4dc3ff',
+      'line-width': 2,
+      'line-opacity': 0.85,
+      'line-dasharray': [2.5, 4.5],
+    },
   });
 }
 
 /**
- * Live community map: public-visibility OPS ROOM flights rendered as markers
- * on a dark CARTO basemap. The map is initialised once and markers are
- * reconciled on each feed poll so positions move without recreating the map.
- *
- * Route polylines are drawn only for the flight selected by the user (marker
- * click); clicking empty map space clears the selection.
+ * Live community map. CARTO supplies the Dark Matter vector style while
+ * MapLibre renders it and owns the live aircraft overlays. Marker positions
+ * are reconciled in place on each feed poll; only the selected flight's route
+ * is drawn so a busy network remains readable.
  */
 export default function CommunityMap() {
   const { flights, loading } = useCommunityLive();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
+  const maplibreRef = useRef(null);
   const markersRef = useRef({});
-  const routesRef = useRef({});   // #111: dashed SimBrief route polylines (selected flight only)
   const fittedRef = useRef(false);
+  const selectedIdRef = useRef(null);
+  const routeDataRef = useRef(EMPTY_ROUTE);
   const [selectedId, setSelectedId] = useState(null);
+  const [mapReady, setMapReady] = useState(false);
+  const [mapError, setMapError] = useState('');
 
-  // Initialise the Leaflet map once.
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    selectedIdRef.current = selectedId;
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return undefined;
     let disposed = false;
     let map = null;
-    leafletPromise.then((L) => {
-      if (disposed || !containerRef.current || mapRef.current) return;
-      map = L.map(containerRef.current, {
-      center: [45, 8],
-      zoom: 3,
-      minZoom: 2,
-      maxZoom: 12,
-      zoomControl: true,
-      attributionControl: true,
-      worldCopyJump: true,
-    });
-    L.tileLayer(TILE_URL, {
-      attribution: TILE_ATTRIBUTION,
-      subdomains: 'abcd',
-      maxZoom: 19,
-    }).addTo(map);
-    // Clicking empty map space deselects the flight and hides its route.
-      map.on('click', () => setSelectedId(null));
-      mapRef.current = map;
-    });
+    let styleLoaded = false;
+
+    maplibrePromise
+      .then((maplibregl) => {
+        if (disposed || !containerRef.current || mapRef.current || !maplibregl) return;
+        if (typeof maplibregl.supported === 'function' && !maplibregl.supported()) {
+          setMapError('This browser cannot start the vector map because WebGL is unavailable.');
+          return;
+        }
+
+        map = new maplibregl.Map({
+          container: containerRef.current,
+          style: cartoStyleUrl(),
+          center: [8, 45],
+          zoom: 3,
+          minZoom: 2,
+          maxZoom: 12,
+          attributionControl: false,
+          renderWorldCopies: true,
+        });
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+        // CARTO's TileJSON supplies both required CARTO and OpenStreetMap
+        // credits. Let MapLibre render that source attribution once.
+        map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right');
+        map.on('load', () => {
+          if (disposed) return;
+          styleLoaded = true;
+          setMapError('');
+          installRouteLayer(map, routeDataRef.current);
+          setMapReady(true);
+        });
+        map.on('click', () => setSelectedId(null));
+        map.on('error', () => {
+          if (!styleLoaded) {
+            setMapError('The vector basemap could not be loaded. Refresh the page or try again shortly.');
+          }
+        });
+        maplibreRef.current = maplibregl;
+        mapRef.current = map;
+      })
+      .catch((error) => {
+        if (!disposed) setMapError(error?.message || 'The vector map could not be started.');
+      });
+
     return () => {
       disposed = true;
+      setMapReady(false);
       if (map) {
-        try {
-          map.remove();
-        } catch (_) {
-          /* noop */
-        }
+        try { map.remove(); } catch { /* noop */ }
       }
       mapRef.current = null;
+      maplibreRef.current = null;
       markersRef.current = {};
-      routesRef.current = {};
       fittedRef.current = false;
     };
   }, []);
 
-  // Reconcile markers against the latest feed.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    const maplibregl = maplibreRef.current;
+    if (!map || !maplibregl || !mapReady) return;
     const live = new Set();
-    for (const f of flights) {
-      if (f.latitude == null || f.longitude == null) continue;
-      const id = String(f.discord_id);
+
+    for (const flight of flights) {
+      const lat = Number(flight.latitude);
+      const lon = Number(flight.longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      const id = String(flight.discord_id);
+      const selected = id === selectedId;
       live.add(id);
-      const isSelected = id === selectedId;
-      const pos = [Number(f.latitude), Number(f.longitude)];
+
       const existing = markersRef.current[id];
       if (existing) {
-        existing.setLatLng(pos);
-        existing.setPopupContent(popupHtml(f));
-        existing.setTooltipContent(tooltipHtml(f));
-        // #103: keep the plane rotated toward the live heading.
-        existing.setIcon(flightIcon(f, isSelected));
+        existing.marker.setLngLat([lon, lat]);
+        existing.popup.setHTML(popupHtml(flight));
+        existing.tooltip.setHTML(tooltipHtml(flight));
+        updateMarkerElement(existing.element, flight, selected);
       } else {
-        const marker = L.marker(pos, { icon: flightIcon(f, isSelected) })
-          .addTo(map)
-          .bindPopup(popupHtml(f))
-          .bindTooltip(tooltipHtml(f), { direction: 'top', offset: [0, -14], opacity: 0.95 })
-          .on('click', () => setSelectedId(id));
-        markersRef.current[id] = marker;
-      }
-      // #111: dotted SimBrief route line - only for the selected flight.
-      const pts = isSelected ? routePoints(f) : null;
-      const routeLayer = routesRef.current[id];
-      if (pts) {
-        if (routeLayer) {
-          routeLayer.setLatLngs(pts);
-        } else {
-          routesRef.current[id] = L.polyline(pts, ROUTE_STYLE).addTo(map);
-        }
-      } else if (routeLayer) {
-        map.removeLayer(routeLayer);
-        delete routesRef.current[id];
+        const element = createMarkerElement(flight, selected);
+        const popup = new maplibregl.Popup({ offset: 18, closeButton: true }).setHTML(popupHtml(flight));
+        const tooltip = new maplibregl.Popup({
+          offset: 18,
+          closeButton: false,
+          closeOnClick: false,
+          className: 'community-map-tooltip-shell',
+        }).setHTML(tooltipHtml(flight));
+        const marker = new maplibregl.Marker({ element, anchor: 'center' })
+          .setLngLat([lon, lat])
+          .setPopup(popup)
+          .addTo(map);
+
+        element.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setSelectedId(id);
+        });
+        element.addEventListener('mouseenter', () => {
+          if (!popup.isOpen()) tooltip.setLngLat(marker.getLngLat()).addTo(map);
+        });
+        element.addEventListener('mouseleave', () => tooltip.remove());
+        popup.on('open', () => tooltip.remove());
+        markersRef.current[id] = { marker, popup, tooltip, element };
       }
     }
+
     for (const id of Object.keys(markersRef.current)) {
-      if (!live.has(id)) {
-        map.removeLayer(markersRef.current[id]);
-        delete markersRef.current[id];
-        if (id === selectedId) setSelectedId(null);
-      }
+      if (live.has(id)) continue;
+      markersRef.current[id].tooltip.remove();
+      markersRef.current[id].marker.remove();
+      delete markersRef.current[id];
+      if (id === selectedIdRef.current) setSelectedId(null);
     }
-    for (const id of Object.keys(routesRef.current)) {
-      if (!live.has(id)) {
-        map.removeLayer(routesRef.current[id]);
-        delete routesRef.current[id];
-      }
-    }
+
+    const selectedFlight = flights.find((flight) => String(flight.discord_id) === selectedId);
+    routeDataRef.current = selectedFlight ? routeData(selectedFlight) : EMPTY_ROUTE;
+    const source = map.getSource(ROUTE_SOURCE_ID);
+    if (source) source.setData(routeDataRef.current);
+
     if (!fittedRef.current && live.size > 0) {
-      const group = L.featureGroup(Object.values(markersRef.current));
-      try {
-        map.fitBounds(group.getBounds().pad(0.35), { maxZoom: 8 });
+      const bounds = new maplibregl.LngLatBounds();
+      for (const entry of Object.values(markersRef.current)) bounds.extend(entry.marker.getLngLat());
+      if (!bounds.isEmpty()) {
+        map.fitBounds(bounds, { padding: 70, maxZoom: 8, duration: 700 });
         fittedRef.current = true;
-      } catch (_) {
-        /* single marker or invalid bounds */
       }
     }
-  }, [flights, selectedId]);
+  }, [flights, selectedId, mapReady]);
 
   return (
     <div className="community-live community-map-panel">
@@ -239,7 +299,15 @@ export default function CommunityMap() {
           </span>
         </div>
       </div>
-      <div ref={containerRef} className="community-map" aria-label="Live community flights map" />
+      <div className="community-map-stage">
+        <div ref={containerRef} className="community-map" aria-label="Live community flights map" />
+        {mapError ? (
+          <div className="community-map-error" role="status">
+            <b>LIVE MAP UNAVAILABLE</b>
+            <span>{mapError}</span>
+          </div>
+        ) : null}
+      </div>
       <div className="fids-footer">
         <span><span className="tag-dot" /> OPT-IN COMMUNITY FEED</span>
         <span className="muted">SOURCE · OPS ROOM</span>

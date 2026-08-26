@@ -8,6 +8,7 @@ services:
       # once the Umami website exists; empty = no tracker in the build.
       args:
         - VITE_UMAMI_WEBSITE_ID=${VITE_UMAMI_WEBSITE_ID:-}
+        - VITE_CARTO_BASEMAP_KEY=${VITE_CARTO_BASEMAP_KEY:-}
     container_name: opsroom-website
     restart: unless-stopped
     ports:
