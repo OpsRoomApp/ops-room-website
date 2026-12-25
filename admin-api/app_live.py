@@ -145,7 +145,7 @@ class _Limiter:
             return True
 
 
-_token_limiter = _Limiter(90)     # public reads per token per minute
+_token_limiter = _Limiter(1800)    # public reads per token per minute (a shared link: 150 viewers polling every 5 s = 12/min each)
 _public_ip_limiter = _Limiter(240)  # public reads per hashed client key per minute
 _write_limiter = _Limiter(60)     # create/update/stop per licence per minute
 
@@ -509,6 +509,8 @@ def _live_gone(rate_limited: bool = False) -> HTMLResponse:
             "font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif\">"
             "<p style=\"padding:24px;text-align:center\">This live page is not available.</p></body></html>"
         )
+    if rate_limited:
+        return HTMLResponse(content=body, status_code=429, headers={**_PAGE_HEADERS, "Retry-After": "60"})
     return HTMLResponse(content=body, status_code=404, headers=_PAGE_HEADERS)
 
 
@@ -725,7 +727,7 @@ _LIVE_PAGE_HTML = r"""<!doctype html>
     el("plane").style.left = (4 + p * 92) + "%";
 
     set("alt", isNum(live.altitude_ft) ? fmtInt(live.altitude_ft) + " ft" : "—");
-    var spd = isNum(live.ground_speed_kt) ? live.ground_speed_kt : (isNum(live.speed_kt) ? live.speed_kt : null);
+    var spd = isNum(live.speed_kt) ? live.speed_kt : (isNum(live.ground_speed_kt) ? live.ground_speed_kt : null);
     set("spd", spd !== null ? fmtInt(spd) + " kt" : "—");
     set("phase", typeof live.phase === "string" && live.phase ? live.phase : "—");
     set("eta", etaText(live.eta_utc));
