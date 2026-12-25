@@ -1,0 +1,134 @@
+/* Round 0.46.0: hidden Pro page (draft). Uses the site tokens from index.css:
+   flat panels, 1px dividers, sharp edges, mono labels, restrained accents. */
+
+.pro-page { padding-top: 2.5rem; }
+
+.pro-draftbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1.75rem;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-inset);
+}
+.pro-draftbar-text {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.pro-tag-draft { border-color: rgba(255, 179, 0, 0.45); color: var(--caution); }
+
+.pro-callout { margin-bottom: 1.75rem; max-width: 860px; }
+
+.pro-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pro-col { min-width: 0; }
+.pro-col-free { border-top: 2px solid var(--nominal); }
+.pro-col-pro { border-top: 2px solid var(--acc); }
+
+.pro-col-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+  margin-bottom: 0.4rem;
+}
+.pro-col-head-gap { margin-top: 1.35rem; }
+.pro-col-lead { font-size: 0.9rem; color: var(--fg-muted); margin-bottom: 0.9rem; max-width: 60ch; }
+.pro-col-note {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+}
+
+.pro-list { list-style: none; display: flex; flex-direction: column; }
+.pro-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line-inset);
+}
+.pro-item:last-child { border-bottom: 0; }
+.pro-code {
+  flex: 0 0 auto;
+  min-width: 3.2rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--acc);
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 0.18rem 0.3rem;
+  margin-top: 0.1rem;
+}
+.pro-col-free .pro-code { color: var(--nominal); }
+.pro-item-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.pro-item-text b { font-weight: 500; font-size: 0.93rem; color: var(--fg); }
+.pro-item-text span { font-size: 0.85rem; color: var(--fg-muted); }
+
+.pro-price { margin-top: 1.25rem; }
+.pro-price-body { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: stretch; }
+.pro-price-slot {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-inset);
+}
+.pro-price-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--caution);
+}
+.pro-price-text { font-size: 0.95rem; color: var(--fg-soft); }
+.pro-notes {
+  flex: 1 1 320px;
+  min-width: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+.pro-notes b { color: var(--fg-soft); font-weight: 500; }
+
+.pro-foot {
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-faint);
+  max-width: 90ch;
+}
+
+@media (max-width: 860px) {
+  .pro-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .pro-draftbar { padding: 0.6rem 0.7rem; }
+  .pro-item { gap: 0.55rem; }
+  .pro-code { min-width: 2.9rem; }
+  .pro-price-body { gap: 0.9rem; }
+  .pro-item-text b { font-size: 0.9rem; }
+  .pro-item-text span { font-size: 0.82rem; }
+}
