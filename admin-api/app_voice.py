@@ -9,8 +9,10 @@ short phrase and gets audio back; it never holds the key.
 
 Auth: header ``X-Licence-Key``.  A key is accepted only while its row in the
 ``licences`` table is active, not expired, and its flags include
-``pro.first_officer`` or ``pro.voice.cloud``.  A revoked key gets HTTP 403 and
-no audio.
+``pro.first_officer`` or ``pro.voice.cloud``.  ``/voices`` and voice synthesis
+accept either flag; cabin crew pack synthesis (``pack``) needs
+``pro.voice.cloud`` itself, so a ``pro.first_officer``-only licence cannot
+synthesize packs.  A revoked key gets HTTP 403 and no audio.
 
 Providers: two adapters behind one seam (``_post``), switched on by their
 environment variables:
@@ -38,6 +40,7 @@ Endpoints (mounted under /api/voice):
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import io
 import json
@@ -512,6 +515,8 @@ async def voice_tts(request: Request):
     pack_id = raw_pack.strip() if isinstance(raw_pack, str) else ""
     if bool(voice_id) == bool(pack_id):
         return _fail(400, "bad_request")
+    if pack_id and "pro.voice.cloud" not in _flags_of(lic["flags"]):
+        return _fail(403, "flag_off")
 
     providers = _providers()
     if pack_id:
@@ -556,7 +561,9 @@ async def voice_tts(request: Request):
         conn.close()
 
     try:
-        audio = _synthesize(provider, voice, text)
+        # Provider HTTP has a 15 s timeout; run it off the event loop so one cache miss
+        # never stalls the rest of the admin API (licence check, sync, live pages).
+        audio = await asyncio.to_thread(_synthesize, provider, voice, text)
     except ProviderError:
         return _fail(502, "provider_error")
     if not _is_wav(audio):
