@@ -33,6 +33,9 @@ import analytics_umami  # v0.25.x: Umami website analytics bridge (admin panel)
 import public_releases  # v0.25.x: public release history (website changelog + Discord bot)
 import roadmap         # v0.26: admin-managed roadmap (public endpoint + Discord publish)
 import feedback        # v0.26: public feedback/feature-request ingest + admin review
+import app_licences  # v0.45: app licence activation, device binding, signed tokens
+import app_sync  # round 0.48.0: cloud pilot logbook sync API
+import app_live  # round 0.48.0: hidden live flight pages + public /live/<token>
 
 app = FastAPI(title="OPS ROOM Admin API")
 
@@ -129,6 +132,9 @@ app.include_router(public_releases.router)
 app.include_router(roadmap.router)
 app.include_router(roadmap.public_router)
 app.include_router(feedback.router)
+app.include_router(app_licences.router)
+app.include_router(app_sync.router)
+app.include_router(app_live.router)
 
 
 @app.get("/api/ping")

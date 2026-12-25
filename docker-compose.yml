@@ -110,6 +110,9 @@ services:
       # admin endpoints read live bot data. Optional -- the API starts
       # without it and reports the bot database as unavailable.
       - OPS_CONTROL_DB=/ops-control-data/ops-control.db
+      # App licence service (round 0.45.0): SQLite DB + Ed25519 signing key.
+      - LICENCE_DB_PATH=/opt/opsroom-licences/licences.sqlite3
+      - LICENCE_SIGNING_KEY=/opt/opsroom-licences/keys/signing.key
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log
@@ -129,6 +132,8 @@ services:
       # Roadmap + feedback storage (v0.26).
       - /opt/opsroom-roadmap:/opt/opsroom-roadmap
       - /opt/opsroom-feedback:/opt/opsroom-feedback
+      # App licences (round 0.45.0): DB + signing key, host /home/opc/opsroom-licences.
+      - /home/opc/opsroom-licences:/opt/opsroom-licences
     networks:
       - opsroom-net
     healthcheck:

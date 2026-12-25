@@ -29,3 +29,9 @@ dist-ssr
 
 # Freebuff local agent database (never commit)
 .freebuff/
+
+# Host secrets and local backups (round 0.48.0): stay on the host, never in git
+.env
+.env.bak*
+*.bak
+*.pre_*.bak
