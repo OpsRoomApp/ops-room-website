@@ -113,6 +113,13 @@ services:
       # App licence service (round 0.45.0): SQLite DB + Ed25519 signing key.
       - LICENCE_DB_PATH=/opt/opsroom-licences/licences.sqlite3
       - LICENCE_SIGNING_KEY=/opt/opsroom-licences/keys/signing.key
+      # Cloud voice (round 0.52.0). Optional env passthrough; the hot key file
+      # /opt/opsroom-releases/voice.env is re-read every 20 s (no rebuild/restart).
+      - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY:-}
+      - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION:-westeurope}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}
+      - VOICE_PROVIDER=${VOICE_PROVIDER:-}
+      - VOICE_FAIR_USE_DAILY_CHARS=${VOICE_FAIR_USE_DAILY_CHARS:-20000}
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log

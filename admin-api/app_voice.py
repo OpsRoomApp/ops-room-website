@@ -1,11 +1,21 @@
-"""OPS ROOM cloud neural voice API (round 0.49.0).
+"""OPS ROOM cloud neural voice API (round 0.52.0).
 
 Serves neural text-to-speech audio for two Pro features:
   * the first officer voice (flag ``pro.first_officer``)
   * cabin crew voice packs (flag ``pro.voice.cloud``)
 
-The provider API key stays on this host (environment only).  The app sends a
-short phrase and gets audio back; it never holds the key.
+The provider API key stays on this host and never reaches the client, the app
+logs or the evidence files.  Keys are read from the process environment,
+falling back to the hot key file ``/opt/opsroom-releases/voice.env`` (path
+overridable with ``VOICE_ENV_FILE``).  The key file is re-read at most every
+20 seconds, so adding or removing ``AZURE_SPEECH_KEY`` (line 1) switches Azure
+on or off within 60 s with no rebuild and no restart.  File format: one
+``KEY=VALUE`` per line, ``#`` starts a comment.  Keys: ``AZURE_SPEECH_KEY``,
+``AZURE_SPEECH_REGION`` (default ``westeurope``), ``ELEVENLABS_API_KEY``,
+``VOICE_PROVIDER`` (``azure`` | ``elevenlabs``), optional test hooks
+``AZURE_SPEECH_ENDPOINT``, ``VOICE_CACHE_MAX_ENTRIES``, ``VOICE_CACHE_MAX_BYTES``
+and ``VOICE_FAIR_USE_DAILY_CHARS``.  A process environment value that is set
+wins over the key file.
 
 Auth: header ``X-Licence-Key``.  A key is accepted only while its row in the
 ``licences`` table is active, not expired, and its flags include
@@ -14,8 +24,7 @@ accept either flag; cabin crew pack synthesis (``pack``) needs
 ``pro.voice.cloud`` itself, so a ``pro.first_officer``-only licence cannot
 synthesize packs.  A revoked key gets HTTP 403 and no audio.
 
-Providers: two adapters behind one seam (``_post``), switched on by their
-environment variables:
+Providers: two adapters behind one seam (``_post``), switched on by their keys:
   * Azure AI Speech (first slot): ``AZURE_SPEECH_KEY`` + ``AZURE_SPEECH_REGION``
     (default ``westeurope``)
   * ElevenLabs (second slot): ``ELEVENLABS_API_KEY``
@@ -24,30 +33,48 @@ both are configured; the first configured provider is the primary.  With no
 provider configured ``/voices`` answers 200 with empty lists and ``/tts``
 answers 503 ``no_provider`` (the app then falls back to its local voice).
 
-Cache: repeated phrases are synthesized once.  The cache lives in the licence
-SQLite file (env LICENCE_DB_PATH), table ``voice_cache``; the text itself is
-never stored there, only its SHA-256 key (sha256 of provider|voice|fmt|text),
-the provider, the voice, the format, byte count, character count, the audio
-BLOB, the creation time and a hit counter.  No text history is kept anywhere.
+Naturalness, not theatre: plain neural voices only.  No dramatic styles and no
+emotion.  The Azure SSML is limited to sentence pauses (``<break time="250ms"/>``
+between sentences) and a small rate tune (``<prosody rate="-4%">``); there is no
+``mstts:express-as`` and no pitch change.  The ElevenLabs request keeps
+``style`` at 0.0.
 
-Rate limit: in-memory sliding window, 90 synthesis requests per licence per
-minute (429 + Retry-After: 60).  Nothing is keyed on or logged with an IP.
+Cache: repeated phrases are synthesized once for all users.  The cache lives
+in the licence SQLite file (env LICENCE_DB_PATH), table ``voice_cache``.  The
+key is ``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)`` with
+style ``neutral``, rate ``-4%``, pitch ``+0Hz`` and normalised text (NFC,
+straight quotes and dashes, collapsed whitespace).  The text itself is never
+stored there.  Rows carry ``created_at``, ``last_used_at``, ``size_bytes`` and
+``hits``; an insert prunes rows older than 30 days and then evicts the least
+recently used rows until the cache is within VOICE_CACHE_MAX_ENTRIES (500) and
+VOICE_CACHE_MAX_BYTES (64 MiB).  The cache survives restarts.
+
+Gates: per-licence rate limit (in-memory sliding window, 90 requests per
+minute, 429 + Retry-After: 60) and per-licence fair-use cap (synthesized
+characters per UTC day, VOICE_FAIR_USE_DAILY_CHARS, default 20000; cache hits
+are free; over the cap answers 429 ``fair_use_cap``).  HTTPS only: the API is
+bound to loopback behind the TLS reverse proxy and no route bypasses it.
+Nothing is keyed on or logged with an IP.
 
 Endpoints (mounted under /api/voice):
-  GET  /voices   -> {ok, providers, primary, voices, packs}
+  GET  /voices   -> {ok, providers, primary, voices, packs, profile}
   POST /tts      -> {text, voice? | pack?} -> audio/wav bytes
+  GET  /stats    -> counters and latency (header X-Admin-Token = ADMIN_API_TOKEN)
 """
 
 from __future__ import annotations
 
 import asyncio
 import hashlib
+import hmac
 import io
 import json
 import os
+import re
 import sqlite3
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import wave
@@ -73,6 +100,23 @@ AZURE_FORMAT = "riff-24khz-16bit-mono-pcm"
 AZURE_USER_AGENT = "OPSROOM-Voice/1.0"
 ELEVEN_MODEL = "eleven_multilingual_v2"
 ELEVEN_SAMPLE_RATE = 24000
+
+# Voice profile shared by both providers.  Kept in the cache key so a future
+# change to the tune can never serve stale audio.
+PROFILE_STYLE = "neutral"
+PROFILE_RATE = "-4%"
+PROFILE_PITCH = "+0Hz"
+SENTENCE_BREAK_MS = 250
+VOICE_ENV_DEFAULT = "/opt/opsroom-releases/voice.env"
+VOICE_ENV_TTL = 20.0
+CACHE_MAX_ENTRIES_DEFAULT = 500
+CACHE_MAX_BYTES_DEFAULT = 64 * 1024 * 1024
+FAIR_USE_DAILY_DEFAULT = 20000
+_ENV_KEYS = (
+    "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "VOICE_PROVIDER",
+    "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES", "VOICE_CACHE_MAX_BYTES",
+    "VOICE_FAIR_USE_DAILY_CHARS",
+)
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
 
@@ -218,11 +262,195 @@ def _ensure_db() -> Path:
             )
             """
         )
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(voice_cache)")}
+        for name, ddl in (
+            ("style", "TEXT NOT NULL DEFAULT 'neutral'"),
+            ("rate", "TEXT NOT NULL DEFAULT '-4%'"),
+            ("pitch", "TEXT NOT NULL DEFAULT '+0Hz'"),
+            ("last_used_at", "REAL"),
+            ("size_bytes", "INTEGER"),
+        ):
+            if name not in columns:
+                conn.execute("ALTER TABLE voice_cache ADD COLUMN %s %s" % (name, ddl))
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS voice_usage (
+                licence_id TEXT NOT NULL,
+                day        TEXT NOT NULL,
+                chars      INTEGER NOT NULL DEFAULT 0,
+                requests   INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (licence_id, day)
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS voice_metrics (
+                name  TEXT PRIMARY KEY,
+                value REAL NOT NULL DEFAULT 0
+            )
+            """
+        )
         conn.commit()
     finally:
         conn.close()
     _ready.add(key)
     return path
+
+
+# --------------------------------------------------------------------------- hot key file
+
+_env_lock = threading.Lock()
+_env_cache: dict[str, Any] = {"at": -1e9, "values": {}}
+
+
+def _parse_env_file(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError:
+        return values
+    for line in raw.splitlines():
+        text = line.strip()
+        if not text or text.startswith("#") or "=" not in text:
+            continue
+        name, _, value = text.partition("=")
+        name = name.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if name in _ENV_KEYS:
+            values[name] = value
+    return values
+
+
+def _reset_env_cache() -> None:
+    """Test helper: force the next call to re-read the key file."""
+    with _env_lock:
+        _env_cache["at"] = -1e9
+        _env_cache["values"] = {}
+
+
+def _voice_cfg() -> dict[str, str]:
+    """Provider config: hot key file (re-read at most every 20 s); process env wins when set."""
+    now = time.monotonic()
+    with _env_lock:
+        if now - float(_env_cache["at"]) >= VOICE_ENV_TTL:
+            path = Path(os.environ.get("VOICE_ENV_FILE") or VOICE_ENV_DEFAULT)
+            _env_cache["values"] = _parse_env_file(path)
+            _env_cache["at"] = now
+        values = dict(_env_cache["values"])
+    for name in _ENV_KEYS:
+        env = (os.environ.get(name) or "").strip()
+        if env:
+            values[name] = env
+    return {k: str(v).strip() for k, v in values.items() if str(v).strip()}
+
+
+def _cfg_int(cfg: dict[str, str], name: str, default: int) -> int:
+    try:
+        value = int(str(cfg.get(name, "")).strip())
+        return value if value > 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
+_PUNCT_MAP = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'",
+    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"',
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
+    "\u2026": "...", "\u00a0": " ",
+})
+
+
+def _normalise_text(text: str) -> str:
+    """Cache and synthesis normalisation: NFC, straight quotes and dashes, single spaces."""
+    value = unicodedata.normalize("NFC", text).translate(_PUNCT_MAP)
+    return " ".join(value.split())
+
+
+def _ssml_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
+    return parts or [text]
+
+
+def _build_ssml(language: str, voice: str, text: str) -> str:
+    """Plain neural SSML: sentence pauses and a small rate tune only (no styles, no emotion)."""
+    joiner = '<break time="%dms"/>' % SENTENCE_BREAK_MS
+    inner = joiner.join(xml_escape(sentence) for sentence in _ssml_sentences(text))
+    return (
+        "<speak version='1.0' xml:lang='%s'><voice name='%s'><prosody rate='%s'>%s</prosody></voice></speak>"
+        % (language, voice, PROFILE_RATE, inner)
+    )
+
+
+def _utc_day() -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _seconds_to_utc_midnight() -> int:
+    now = time.time()
+    midnight = (int(now // 86400) + 1) * 86400
+    return max(1, int(midnight - now))
+
+
+def _metric_add(conn: sqlite3.Connection, name: str, delta: float) -> None:
+    conn.execute(
+        "INSERT INTO voice_metrics(name, value) VALUES(?, ?) "
+        "ON CONFLICT(name) DO UPDATE SET value = value + excluded.value",
+        (name, float(delta)),
+    )
+
+
+def _metric_max(conn: sqlite3.Connection, name: str, value: float) -> None:
+    conn.execute(
+        "INSERT INTO voice_metrics(name, value) VALUES(?, ?) "
+        "ON CONFLICT(name) DO UPDATE SET value = MAX(value, excluded.value)",
+        (name, float(value)),
+    )
+
+
+def _record_latency(conn: sqlite3.Connection, kind: str, ms: float) -> None:
+    _metric_add(conn, kind + "_latency_ms_sum", ms)
+    conn.execute(
+        "INSERT INTO voice_metrics(name, value) VALUES(?, ?) "
+        "ON CONFLICT(name) DO UPDATE SET value = excluded.value",
+        (kind + "_latency_ms_last", float(ms)),
+    )
+    _metric_max(conn, kind + "_latency_ms_max", ms)
+
+
+def _usage_for(conn: sqlite3.Connection, licence_id: str, day: str) -> tuple[int, int]:
+    row = conn.execute(
+        "SELECT chars, requests FROM voice_usage WHERE licence_id=? AND day=?", (licence_id, day)
+    ).fetchone()
+    return (int(row["chars"] or 0), int(row["requests"] or 0)) if row is not None else (0, 0)
+
+
+def _enforce_cache_bounds(conn: sqlite3.Connection, cfg: dict[str, str]) -> int:
+    """LRU eviction: drop least recently used rows until within entry and byte limits."""
+    max_entries = _cfg_int(cfg, "VOICE_CACHE_MAX_ENTRIES", CACHE_MAX_ENTRIES_DEFAULT)
+    max_bytes = _cfg_int(cfg, "VOICE_CACHE_MAX_BYTES", CACHE_MAX_BYTES_DEFAULT)
+    row = conn.execute(
+        "SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(size_bytes, bytes)), 0) AS b FROM voice_cache"
+    ).fetchone()
+    count, total = int(row["n"] or 0), int(row["b"] or 0)
+    if count <= max_entries and total <= max_bytes:
+        return 0
+    rows = conn.execute(
+        "SELECT cache_key, COALESCE(size_bytes, bytes) AS size FROM voice_cache "
+        "ORDER BY COALESCE(last_used_at, created_at) ASC, created_at ASC, cache_key ASC"
+    ).fetchall()
+    keys: list[str] = []
+    for item in rows:
+        if count <= max_entries and total <= max_bytes:
+            break
+        keys.append(str(item["cache_key"]))
+        count -= 1
+        total -= int(item["size"] or 0)
+    for cache_key in keys:
+        conn.execute("DELETE FROM voice_cache WHERE cache_key=?", (cache_key,))
+    return len(keys)
 
 
 class _Limiter:
@@ -320,22 +548,24 @@ def _clean_text(raw: Any) -> Optional[str]:
 
 # --------------------------------------------------------------------------- providers
 
-def _configured(provider: str) -> bool:
+def _configured(provider: str, cfg: Optional[dict[str, str]] = None) -> bool:
+    cfg = cfg if cfg is not None else _voice_cfg()
     if provider == "azure":
-        return bool((os.environ.get("AZURE_SPEECH_KEY") or "").strip())
+        return bool((cfg.get("AZURE_SPEECH_KEY") or "").strip())
     if provider == "elevenlabs":
-        return bool((os.environ.get("ELEVENLABS_API_KEY") or "").strip())
+        return bool((cfg.get("ELEVENLABS_API_KEY") or "").strip())
     return False
 
 
-def _providers() -> list[str]:
+def _providers(cfg: Optional[dict[str, str]] = None) -> list[str]:
     """Configured provider ids, primary first (VOICE_PROVIDER picks the primary)."""
+    cfg = cfg if cfg is not None else _voice_cfg()
     order = ["azure", "elevenlabs"]
-    pref = (os.environ.get("VOICE_PROVIDER") or "").strip().lower()
+    pref = (cfg.get("VOICE_PROVIDER") or "").strip().lower()
     if pref in order:
         order.remove(pref)
         order.insert(0, pref)
-    return [p for p in order if _configured(p)]
+    return [p for p in order if _configured(p, cfg)]
 
 
 def _voices_view(providers: list[str]) -> tuple[list[dict], list[dict], Optional[str]]:
@@ -395,15 +625,15 @@ class ProviderError(Exception):
 
 
 def _azure_synthesize(text: str, voice: str) -> bytes:
-    key = (os.environ.get("AZURE_SPEECH_KEY") or "").strip()
-    region = (os.environ.get("AZURE_SPEECH_REGION") or "westeurope").strip() or "westeurope"
+    cfg = _voice_cfg()
+    key = (cfg.get("AZURE_SPEECH_KEY") or "").strip()
+    region = (cfg.get("AZURE_SPEECH_REGION") or "westeurope").strip() or "westeurope"
     entry = _voice_index().get("azure:" + voice)
     if entry is None:
         raise ProviderError("unknown_voice")
-    ssml = "<speak version='1.0' xml:lang='%s'><voice name='%s'>%s</voice></speak>" % (
-        entry["language"], voice, xml_escape(text),
-    )
-    url = "https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % region
+    ssml = _build_ssml(entry["language"], voice, text)
+    endpoint = (cfg.get("AZURE_SPEECH_ENDPOINT") or "").strip()
+    url = endpoint or ("https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % region)
     headers = {
         "Ocp-Apim-Subscription-Key": key,
         "Content-Type": "application/ssml+xml",
@@ -420,7 +650,7 @@ def _azure_synthesize(text: str, voice: str) -> bytes:
 
 
 def _eleven_synthesize(text: str, voice: str) -> bytes:
-    key = (os.environ.get("ELEVENLABS_API_KEY") or "").strip()
+    key = (_voice_cfg().get("ELEVENLABS_API_KEY") or "").strip()
     url = "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=pcm_24000" % voice
     headers = {
         "xi-api-key": key,
@@ -470,7 +700,9 @@ def _is_wav(data: bytes) -> bool:
 
 
 def _cache_key(provider: str, voice: str, text: str) -> str:
-    return hashlib.sha256(("%s|%s|%s|%s" % (provider, voice, FMT, text)).encode("utf-8")).hexdigest()
+    """sha256(provider|voice|style|rate|pitch|fmt|normalised_text); the text is never stored."""
+    material = "|".join((provider, voice, PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH, FMT, _normalise_text(text)))
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
 # --------------------------------------------------------------------------- endpoints
@@ -481,7 +713,8 @@ async def voice_list(request: Request):
     if err is not None:
         return err
     assert lic is not None
-    providers = _providers()
+    cfg = _voice_cfg()
+    providers = _providers(cfg)
     voices, packs, primary = _voices_view(providers)
     return JSONResponse(
         content={
@@ -490,6 +723,7 @@ async def voice_list(request: Request):
             "primary": primary,
             "voices": voices,
             "packs": packs,
+            "profile": {"style": PROFILE_STYLE, "rate": PROFILE_RATE, "pitch": PROFILE_PITCH},
         },
         headers={"Cache-Control": "no-store"},
     )
@@ -501,13 +735,17 @@ async def voice_tts(request: Request):
     if err is not None:
         return err
     assert lic is not None
-    if not _licence_limiter.allow("lic:" + str(lic["licence_id"])):
+    licence_id = str(lic["licence_id"])
+    if not _licence_limiter.allow("lic:" + licence_id):
         return _fail(429, "rate_limited", {"Retry-After": "60"})
     body = await _json_body(request)
     if body is None:
         return _fail(400, "bad_request")
     text = _clean_text(body.get("text"))
     if text is None:
+        return _fail(400, "bad_text")
+    text = _normalise_text(text)
+    if not text or len(text) > MAX_TEXT:
         return _fail(400, "bad_text")
     raw_voice = body.get("voice")
     raw_pack = body.get("pack")
@@ -518,7 +756,8 @@ async def voice_tts(request: Request):
     if pack_id and "pro.voice.cloud" not in _flags_of(lic["flags"]):
         return _fail(403, "flag_off")
 
-    providers = _providers()
+    cfg = _voice_cfg()
+    providers = _providers(cfg)
     if pack_id:
         pack = _pack_index().get(pack_id)
         if pack is None:
@@ -536,48 +775,140 @@ async def voice_tts(request: Request):
         if not providers or provider not in providers:
             return _fail(503, "no_provider")
 
+    started = time.perf_counter()
     cache_key = _cache_key(provider, voice, text)
     path = _ensure_db()
+    cap = _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT)
+    day = _utc_day()
+
+    # -- cache lookup (hits are free: no fair-use charge, no provider call) ------
     conn = _connect(path)
     try:
         row = conn.execute(
-            "SELECT audio, bytes, provider, voice FROM voice_cache WHERE cache_key=?", (cache_key,)
+            "SELECT audio, bytes, provider, voice, created_at FROM voice_cache WHERE cache_key=?", (cache_key,)
         ).fetchone()
-        if row is not None:
-            conn.execute("UPDATE voice_cache SET hits=hits+1 WHERE cache_key=?", (cache_key,))
-            conn.commit()
-            return Response(
-                content=bytes(row["audio"]),
-                media_type="audio/wav",
-                headers={
-                    "X-Voice-Cache": "hit",
-                    "X-Voice-Provider": str(row["provider"]),
-                    "X-Voice-Voice": str(row["voice"]),
-                    "X-Voice-Format": FMT,
-                    "Cache-Control": "no-store",
-                },
-            )
+        used, _requests = _usage_for(conn, licence_id, day)
     finally:
         conn.close()
 
+    if row is not None:
+        latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
+        age = max(0, _now() - int(row["created_at"] or 0))
+        try:
+            with _db_lock:
+                wconn = _connect(path)
+                try:
+                    wconn.execute(
+                        "UPDATE voice_cache SET hits=hits+1, last_used_at=? WHERE cache_key=?",
+                        (time.time(), cache_key),
+                    )
+                    _metric_add(wconn, "tts_requests", 1)
+                    _metric_add(wconn, "tts_hits", 1)
+                    _record_latency(wconn, "hit", latency_ms)
+                    wconn.commit()
+                except sqlite3.Error:
+                    wconn.rollback()
+                finally:
+                    wconn.close()
+        except sqlite3.Error:
+            pass
+        return Response(
+            content=bytes(row["audio"]),
+            media_type="audio/wav",
+            headers={
+                "X-Voice-Cache": "hit",
+                "X-Voice-Cache-Age": str(age),
+                "X-Voice-Latency-Ms": "%.3f" % latency_ms,
+                "X-Voice-Provider": str(row["provider"]),
+                "X-Voice-Voice": str(row["voice"]),
+                "X-Voice-Format": FMT,
+                "X-Voice-Fair-Use-Limit": str(cap),
+                "X-Voice-Fair-Use-Remaining": str(max(0, cap - used)),
+                "Cache-Control": "no-store",
+            },
+        )
+
+    # -- fair-use check and reservation for the characters about to be synthesized
+    charged = len(text)
+    with _db_lock:
+        wconn = _connect(path)
+        try:
+            used, _requests = _usage_for(wconn, licence_id, day)
+            if used + charged > cap:
+                _metric_add(wconn, "fair_use_rejected", 1)
+                wconn.commit()
+                over_cap = True
+            else:
+                wconn.execute(
+                    "INSERT INTO voice_usage(licence_id, day, chars, requests) VALUES(?,?,?,0) "
+                    "ON CONFLICT(licence_id, day) DO UPDATE SET chars = chars + excluded.chars",
+                    (licence_id, day, charged),
+                )
+                wconn.commit()
+                over_cap = False
+        except sqlite3.Error:
+            wconn.rollback()
+            return _fail(503, "unavailable")
+        finally:
+            wconn.close()
+    if over_cap:
+        return _fail(429, "fair_use_cap", {
+            "Retry-After": str(_seconds_to_utc_midnight()),
+            "X-Voice-Fair-Use-Limit": str(cap),
+            "X-Voice-Fair-Use-Remaining": str(max(0, cap - used)),
+        })
+
+    # -- synthesis (off the event loop) -----------------------------------------
     try:
         # Provider HTTP has a 15 s timeout; run it off the event loop so one cache miss
         # never stalls the rest of the admin API (licence check, sync, live pages).
         audio = await asyncio.to_thread(_synthesize, provider, voice, text)
     except ProviderError:
-        return _fail(502, "provider_error")
-    if not _is_wav(audio):
+        audio = b""
+    ok = bool(audio) and _is_wav(audio)
+    latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
+
+    if not ok:
+        with _db_lock:
+            wconn = _connect(path)
+            try:
+                wconn.execute(
+                    "UPDATE voice_usage SET chars = MAX(0, chars - ?) WHERE licence_id=? AND day=?",
+                    (charged, licence_id, day),
+                )
+                _metric_add(wconn, "tts_requests", 1)
+                _metric_add(wconn, "tts_misses", 1)
+                _metric_add(wconn, "synth_fail", 1)
+                _record_latency(wconn, "miss", latency_ms)
+                wconn.commit()
+            except sqlite3.Error:
+                wconn.rollback()
+            finally:
+                wconn.close()
         return _fail(502, "provider_error")
 
     with _db_lock:
         conn = _connect(path)
         try:
             conn.execute(
-                "INSERT OR REPLACE INTO voice_cache(cache_key, provider, voice, fmt, bytes, chars, audio, created_at, hits) "
-                "VALUES (?,?,?,?,?,?,?,?,0)",
-                (cache_key, provider, voice, FMT, len(audio), len(text), sqlite3.Binary(audio), _now()),
+                "INSERT OR REPLACE INTO voice_cache(cache_key, provider, voice, fmt, bytes, chars, audio, created_at, hits, style, rate, pitch, last_used_at, size_bytes) "
+                "VALUES (?,?,?,?,?,?,?,?,0,?,?,?,?,?)",
+                (cache_key, provider, voice, FMT, len(audio), len(text), sqlite3.Binary(audio), _now(),
+                 PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH, time.time(), len(audio)),
+            )
+            conn.execute(
+                "UPDATE voice_usage SET requests = requests + 1 WHERE licence_id=? AND day=?",
+                (licence_id, day),
             )
             conn.execute("DELETE FROM voice_cache WHERE created_at < ?", (_now() - CACHE_DAYS * 86400,))
+            evicted = _enforce_cache_bounds(conn, cfg)
+            _metric_add(conn, "tts_requests", 1)
+            _metric_add(conn, "tts_misses", 1)
+            _metric_add(conn, "synth_ok", 1)
+            if evicted:
+                _metric_add(conn, "cache_evictions", evicted)
+            _record_latency(conn, "miss", latency_ms)
+            used_after, _requests = _usage_for(conn, licence_id, day)
             conn.commit()
         except sqlite3.Error:
             conn.rollback()
@@ -590,9 +921,67 @@ async def voice_tts(request: Request):
         media_type="audio/wav",
         headers={
             "X-Voice-Cache": "miss",
+            "X-Voice-Latency-Ms": "%.3f" % latency_ms,
             "X-Voice-Provider": provider,
             "X-Voice-Voice": voice,
             "X-Voice-Format": FMT,
+            "X-Voice-Fair-Use-Limit": str(cap),
+            "X-Voice-Fair-Use-Remaining": str(max(0, cap - used_after)),
             "Cache-Control": "no-store",
         },
+    )
+
+
+@router.get("/stats")
+async def voice_stats(request: Request):
+    token = (os.environ.get("ADMIN_API_TOKEN") or "").strip()
+    if not token:
+        return _fail(404, "not_found")
+    given = (request.headers.get("x-admin-token") or "").strip()
+    if not given or not hmac.compare_digest(given, token):
+        return _fail(401, "unauthorized")
+    cfg = _voice_cfg()
+    providers = _providers(cfg)
+    path = _ensure_db()
+    conn = _connect(path)
+    try:
+        metrics = {str(r["name"]): float(r["value"]) for r in conn.execute("SELECT name, value FROM voice_metrics")}
+        row = conn.execute(
+            "SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(size_bytes, bytes)), 0) AS b FROM voice_cache"
+        ).fetchone()
+        entries, total_bytes = int(row["n"] or 0), int(row["b"] or 0)
+    finally:
+        conn.close()
+
+    hits = metrics.get("tts_hits", 0.0)
+    misses = metrics.get("tts_misses", 0.0)
+    latency = {
+        "hit_avg": round(metrics.get("hit_latency_ms_sum", 0.0) / hits, 3) if hits > 0 else 0.0,
+        "miss_avg": round(metrics.get("miss_latency_ms_sum", 0.0) / misses, 3) if misses > 0 else 0.0,
+        "hit_last": round(metrics.get("hit_latency_ms_last", 0.0), 3),
+        "miss_last": round(metrics.get("miss_latency_ms_last", 0.0), 3),
+        "hit_max": round(metrics.get("hit_latency_ms_max", 0.0), 3),
+        "miss_max": round(metrics.get("miss_latency_ms_max", 0.0), 3),
+    }
+    counts = {
+        name: int(round(metrics.get(name, 0.0)))
+        for name in ("tts_requests", "tts_hits", "tts_misses", "synth_ok", "synth_fail", "cache_evictions", "fair_use_rejected")
+    }
+    return JSONResponse(
+        content={
+            "ok": True,
+            "providers_configured": providers,
+            "primary": providers[0] if providers else None,
+            "profile": {"style": PROFILE_STYLE, "rate": PROFILE_RATE, "pitch": PROFILE_PITCH},
+            "cache": {
+                "entries": entries,
+                "bytes": total_bytes,
+                "max_entries": _cfg_int(cfg, "VOICE_CACHE_MAX_ENTRIES", CACHE_MAX_ENTRIES_DEFAULT),
+                "max_bytes": _cfg_int(cfg, "VOICE_CACHE_MAX_BYTES", CACHE_MAX_BYTES_DEFAULT),
+            },
+            "counts": counts,
+            "latency_ms": latency,
+            "fair_use_daily_chars": _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT),
+        },
+        headers={"Cache-Control": "no-store"},
     )
