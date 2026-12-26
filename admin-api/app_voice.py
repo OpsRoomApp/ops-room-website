@@ -60,27 +60,47 @@ checked against the live voices/list of the germanywestcentral region (Free F0)
 on 2026-12-26.
 
 Cache: repeated phrases are synthesized once for all users.  The cache lives
-in the licence SQLite file (env LICENCE_DB_PATH), table ``voice_cache``.  The
-key is ``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)`` with
-style ``neutral``, rate ``-4%``, pitch ``+0Hz`` when the request leaves them
-out (the default key is unchanged from round 0.52.0), the resolved values
-when it sets them, and normalised text (NFC, straight quotes and dashes,
-collapsed whitespace).  The text itself is never
-stored there.  Rows carry ``created_at``, ``last_used_at``, ``size_bytes`` and
-``hits``; an insert prunes rows older than 30 days and then evicts the least
-recently used rows until the cache is within VOICE_CACHE_MAX_ENTRIES (500) and
-VOICE_CACHE_MAX_BYTES (64 MiB).  The cache survives restarts.
+in the licence SQLite file (env LICENCE_DB_PATH, persistent volume on OCI),
+table ``voice_cache``.  The key is
+``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)`` with style
+``neutral``, rate ``-4%``, pitch ``+0Hz`` when the request leaves them out
+(the default key is unchanged from round 0.52.0), the resolved values when it
+sets them, and normalised text (NFC, straight quotes and dashes, collapsed
+whitespace).  The text itself is never stored there.  Rows carry
+``created_at``, ``last_used_at``, ``size_bytes``, ``hits`` and ``pinned``.
+Round 0.55.0 addendum 3 raised the limits so the whole sound bank fits:
+VOICE_CACHE_MAX_ENTRIES default 50000 and VOICE_CACHE_MAX_BYTES default 4 GiB
+(env or hot key file override).  Each insert prunes unpinned rows older than
+30 days and then evicts the least recently used rows (unpinned first) until
+the cache is within both limits.  The cache survives restarts.
+
+Prewarm: POST /prewarm (header X-Admin-Token = ADMIN_API_TOKEN, same gate as
+/stats) is the internal prewarm path.  It needs no licence, is not counted
+against any per-licence rate limit or fair-use cap, and stores the phrase in
+the same cache with the same key as /tts, so a later /tts lookup is a cache
+hit.  Real provider calls are paced by VOICE_PREWARM_MIN_INTERVAL_MS (default
+3200 ms, about 18.75 requests per minute, below the Free F0 limit of 20
+transactions per 60 s) and retried with backoff on 429/5xx
+(VOICE_PREWARM_RETRIES default 2, VOICE_PREWARM_RETRY_BASE_MS default 10000).
+Rows are pinned by default (``pin`` false opts out) so the 30-day prune and
+LRU eviction keep the prewarmed bank; pinned rows are evicted only after all
+unpinned rows.  ``/stats`` reports pinned entries and prewarm counters.
+The gate is shared with /tts: a /tts cache miss is never delayed, but it books
+the next gate slot so a concurrent prewarm waits after it.
 
 Gates: per-licence rate limit (in-memory sliding window, 90 requests per
 minute, 429 + Retry-After: 60) and per-licence fair-use cap (synthesized
 characters per UTC day, VOICE_FAIR_USE_DAILY_CHARS, default 20000; cache hits
-are free; over the cap answers 429 ``fair_use_cap``).  HTTPS only: the API is
-bound to loopback behind the TLS reverse proxy and no route bypasses it.
-Nothing is keyed on or logged with an IP.
+are free; over the cap answers 429 ``fair_use_cap``).  /prewarm bypasses both
+by design (admin token only).  HTTPS only: the API is bound to loopback behind
+the TLS reverse proxy and no route bypasses it.  Nothing is keyed on or
+logged with an IP.
 
 Endpoints (mounted under /api/voice):
   GET  /voices   -> {ok, providers, primary, voices, packs, profile, options}
   POST /tts      -> {text, voice? | pack?, style?, rate?, pitch?} -> audio/wav bytes
+  POST /prewarm  -> {text, voice? | pack?, style?, rate?, pitch?, pin?} -> audio/wav bytes
+                    (header X-Admin-Token = ADMIN_API_TOKEN; no licence)
   GET  /stats    -> counters and latency (header X-Admin-Token = ADMIN_API_TOKEN)
 """
 
@@ -131,9 +151,12 @@ PROFILE_PITCH = "+0Hz"
 SENTENCE_BREAK_MS = 250
 VOICE_ENV_DEFAULT = "/opt/opsroom-releases/voice.env"
 VOICE_ENV_TTL = 20.0
-CACHE_MAX_ENTRIES_DEFAULT = 500
-CACHE_MAX_BYTES_DEFAULT = 64 * 1024 * 1024
+CACHE_MAX_ENTRIES_DEFAULT = 50000
+CACHE_MAX_BYTES_DEFAULT = 4 * 1024 * 1024 * 1024
 FAIR_USE_DAILY_DEFAULT = 20000
+PREWARM_MIN_INTERVAL_MS_DEFAULT = 3200
+PREWARM_RETRIES_DEFAULT = 2
+PREWARM_RETRY_BASE_MS_DEFAULT = 10000
 RATE_PERCENT_MIN = -20
 RATE_PERCENT_MAX = 20
 PITCH_HZ_MIN = -20
@@ -143,7 +166,8 @@ _PITCH_RE = re.compile(r"^([+-]?)([0-9]{1,2})Hz$")
 _ENV_KEYS = (
     "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "VOICE_PROVIDER",
     "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES", "VOICE_CACHE_MAX_BYTES",
-    "VOICE_FAIR_USE_DAILY_CHARS",
+    "VOICE_FAIR_USE_DAILY_CHARS", "VOICE_PREWARM_MIN_INTERVAL_MS", "VOICE_PREWARM_RETRIES",
+    "VOICE_PREWARM_RETRY_BASE_MS",
 )
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
@@ -323,7 +347,8 @@ def _ensure_db() -> Path:
                 chars      INTEGER NOT NULL,
                 audio      BLOB NOT NULL,
                 created_at INTEGER NOT NULL,
-                hits       INTEGER NOT NULL DEFAULT 0
+                hits       INTEGER NOT NULL DEFAULT 0,
+                pinned     INTEGER NOT NULL DEFAULT 0
             )
             """
         )
@@ -334,9 +359,11 @@ def _ensure_db() -> Path:
             ("pitch", "TEXT NOT NULL DEFAULT '+0Hz'"),
             ("last_used_at", "REAL"),
             ("size_bytes", "INTEGER"),
+            ("pinned", "INTEGER NOT NULL DEFAULT 0"),
         ):
             if name not in columns:
                 conn.execute("ALTER TABLE voice_cache ADD COLUMN %s %s" % (name, ddl))
+        conn.execute("CREATE INDEX IF NOT EXISTS voice_cache_created ON voice_cache(created_at)")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS voice_usage (
@@ -417,6 +444,18 @@ def _cfg_int(cfg: dict[str, str], name: str, default: int) -> int:
         value = int(str(cfg.get(name, "")).strip())
         return value if value > 0 else default
     except (TypeError, ValueError):
+        return default
+
+
+def _cfg_nonneg(cfg: dict[str, str], name: str, default: int) -> int:
+    """Non-negative integer setting (0 is valid, e.g. no pacing in tests)."""
+    raw = str(cfg.get(name, "")).strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+        return value if value >= 0 else default
+    except ValueError:
         return default
 
 
@@ -522,7 +561,7 @@ def _enforce_cache_bounds(conn: sqlite3.Connection, cfg: dict[str, str]) -> int:
         return 0
     rows = conn.execute(
         "SELECT cache_key, COALESCE(size_bytes, bytes) AS size FROM voice_cache "
-        "ORDER BY COALESCE(last_used_at, created_at) ASC, created_at ASC, cache_key ASC"
+        "ORDER BY pinned ASC, COALESCE(last_used_at, created_at) ASC, created_at ASC, cache_key ASC"
     ).fetchall()
     keys: list[str] = []
     for item in rows:
@@ -563,6 +602,105 @@ class _Limiter:
 
 
 _licence_limiter = _Limiter(90)   # synthesis requests per licence per minute
+
+
+# --------------------------------------------------------------------------- provider call gate
+
+_provider_gate_lock = threading.Lock()
+_provider_gate = {"next_call": 0.0}
+
+
+def _reset_prewarm_gate() -> None:
+    """Test helper: forget the next allowed provider call slot."""
+    with _provider_gate_lock:
+        _provider_gate["next_call"] = 0.0
+
+
+def _note_provider_call(cfg: dict[str, str]) -> None:
+    """/tts synthesis is never delayed, but it books the next gate slot.
+
+    A prewarm call then waits at least the interval after any /tts synth, so the
+    two paths together stay near the prewarm pace instead of adding up.
+    """
+    interval = _cfg_nonneg(cfg, "VOICE_PREWARM_MIN_INTERVAL_MS", PREWARM_MIN_INTERVAL_MS_DEFAULT) / 1000.0
+    now = time.monotonic()
+    with _provider_gate_lock:
+        _provider_gate["next_call"] = max(_provider_gate["next_call"], now + interval)
+
+
+def _prewarm_pace(cfg: dict[str, str]) -> float:
+    """Reserve the next provider call slot, spaced by VOICE_PREWARM_MIN_INTERVAL_MS.
+
+    The slot is reserved under the lock and slept outside it, so concurrent
+    prewarm workers queue up in time instead of calling the provider together.
+    /tts misses book a slot through _note_provider_call, so prewarm yields to
+    them.  Returns the seconds slept.  Default 3200 ms keeps Azure Free F0
+    below its 20 requests / 60 s cap.
+    """
+    interval = _cfg_nonneg(cfg, "VOICE_PREWARM_MIN_INTERVAL_MS", PREWARM_MIN_INTERVAL_MS_DEFAULT) / 1000.0
+    now = time.monotonic()
+    with _provider_gate_lock:
+        slot = max(now, _provider_gate["next_call"])
+        _provider_gate["next_call"] = slot + interval
+    wait = slot - now
+    if wait > 0:
+        time.sleep(wait)
+    return max(0.0, wait)
+
+
+class _PrewarmFailure(Exception):
+    """Prewarm synthesis failed after pacing/retries; carries only short error codes."""
+
+    def __init__(self, error: str, attempts: int, retries: int, waited_ms: float) -> None:
+        super().__init__(error)
+        self.error = error
+        self.attempts = attempts
+        self.retries = retries
+        self.waited_ms = waited_ms
+
+
+_STATUS_ERR_RE = re.compile(r"_status_(\d{3})$")
+
+
+def _retryable(detail: str) -> bool:
+    """429, any 5xx and unreachable provider errors are worth another attempt."""
+    if detail.endswith("_unreachable"):
+        return True
+    match = _STATUS_ERR_RE.search(detail)
+    return match is not None and (int(match.group(1)) == 429 or 500 <= int(match.group(1)) <= 599)
+
+
+def _prewarm_synthesize(provider: str, voice: str, text: str, style: Optional[str], rate: Optional[str],
+                        pitch: Optional[str], cfg: dict[str, str]) -> tuple[bytes, int, int, float]:
+    """Synthesize one phrase for the prewarm path with pacing and retries on 429/5xx.
+
+    Every real provider request, including a retry, passes the pacing gate, so
+    the F0 transactions-per-minute limit is not tripped.  Returns
+    (audio, attempts, retries, waited_ms); raises _PrewarmFailure with the last
+    short error code (never the text or the key).
+    """
+    max_retries = _cfg_nonneg(cfg, "VOICE_PREWARM_RETRIES", PREWARM_RETRIES_DEFAULT)
+    base = _cfg_nonneg(cfg, "VOICE_PREWARM_RETRY_BASE_MS", PREWARM_RETRY_BASE_MS_DEFAULT) / 1000.0
+    waited = 0.0
+    attempts = 0
+    last_error = "provider_error"
+    for attempt in range(max_retries + 1):
+        waited += _prewarm_pace(cfg)
+        attempts += 1
+        try:
+            audio = _synthesize(provider, voice, text, style, rate, pitch)
+            if not audio or not _is_wav(audio):
+                raise ProviderError("bad_audio")
+            return audio, attempts, attempts - 1, waited * 1000.0
+        except ProviderError as exc:
+            last_error = str(exc) or "provider_error"
+            if attempt >= max_retries or not _retryable(last_error):
+                break
+            backoff = base * (attempt + 1)
+            if backoff > 0:
+                time.sleep(backoff)
+                waited += backoff
+    raise _PrewarmFailure(last_error, attempts, max(0, attempts - 1), waited * 1000.0)
 
 
 def _fail(status: int, detail: str, headers: Optional[dict[str, str]] = None) -> JSONResponse:
@@ -847,6 +985,94 @@ def _resolve_voice_options(provider: str, voice: str, pack_id: str, body: dict) 
     return style, rate, pitch, None
 
 
+class _RequestError(Exception):
+    """Request validation failure: carries the HTTP status and short error detail."""
+
+    def __init__(self, status: int, detail: str) -> None:
+        super().__init__(detail)
+        self.status = status
+        self.detail = detail
+
+
+def _voice_pack_fields(body: dict) -> tuple[str, str, bool]:
+    """Return (voice_id, pack_id, fields_ok) from a /tts or /prewarm request body."""
+    raw_voice = body.get("voice")
+    raw_pack = body.get("pack")
+    voice_id = raw_voice.strip() if isinstance(raw_voice, str) else ""
+    pack_id = raw_pack.strip() if isinstance(raw_pack, str) else ""
+    return voice_id, pack_id, bool(voice_id) != bool(pack_id)
+
+
+def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, str, str, str]:
+    """Validate text, voice|pack and voice options for /tts and /prewarm.
+
+    Returns (text, provider, voice, style, rate, pitch) or raises _RequestError
+    with the same status and short detail both endpoints returned before.
+    """
+    text = _clean_text(body.get("text"))
+    if text is None:
+        raise _RequestError(400, "bad_text")
+    text = _normalise_text(text)
+    if not text or len(text) > MAX_TEXT:
+        raise _RequestError(400, "bad_text")
+    voice_id, pack_id, fields_ok = _voice_pack_fields(body)
+    if not fields_ok:
+        raise _RequestError(400, "bad_request")
+    providers = _providers(cfg)
+    if pack_id:
+        pack = _pack_index().get(pack_id)
+        if pack is None:
+            raise _RequestError(400, "unknown_pack")
+        if not providers:
+            raise _RequestError(503, "no_provider")
+        provider = providers[0]
+        voice = pack["voices"][provider]
+    else:
+        entry = _voice_index().get(voice_id)
+        if entry is None:
+            raise _RequestError(400, "unknown_voice")
+        provider = entry["provider"]
+        voice = entry["voice"]
+        if not providers or provider not in providers:
+            raise _RequestError(503, "no_provider")
+    # Round 0.55.0: optional Azure-only voice options; left out, the round 0.52.0
+    # profile (neutral, -4%, +0Hz) applies, so the SSML and the cache key of a
+    # plain {text, voice} request are unchanged.
+    style, rate, pitch, option_error = _resolve_voice_options(provider, voice, pack_id, body)
+    if option_error is not None:
+        raise _RequestError(400, option_error)
+    return text, provider, voice, style, rate, pitch
+
+
+def _store_cache_row(conn: sqlite3.Connection, cache_key: str, provider: str, voice: str, audio: bytes,
+                     chars: int, style: str, rate: str, pitch: str, pinned: int, cfg: dict[str, str],
+                     preserve_pin: bool) -> tuple[int, int]:
+    """Upsert one cache row, prune old unpinned rows and enforce the cache bounds.
+
+    /tts passes pinned=0, preserve_pin=True so a later insert never clears a pin
+    an earlier prewarm set (hits stay as they are).  /prewarm passes
+    preserve_pin=False so its pin flag and an existing pin combine with MAX.
+    Returns (pruned, evicted) row counts.
+    """
+    pin_clause = ("pinned=voice_cache.pinned" if preserve_pin
+                  else "pinned=MAX(voice_cache.pinned, excluded.pinned)")
+    conn.execute(
+        "INSERT INTO voice_cache(cache_key, provider, voice, fmt, bytes, chars, audio, created_at, hits, "
+        "style, rate, pitch, last_used_at, size_bytes, pinned) VALUES (?,?,?,?,?,?,?,?,0,?,?,?,?,?,?) "
+        "ON CONFLICT(cache_key) DO UPDATE SET provider=excluded.provider, voice=excluded.voice, "
+        "fmt=excluded.fmt, bytes=excluded.bytes, chars=excluded.chars, audio=excluded.audio, "
+        "created_at=excluded.created_at, style=excluded.style, rate=excluded.rate, pitch=excluded.pitch, "
+        "last_used_at=excluded.last_used_at, size_bytes=excluded.size_bytes, " + pin_clause,
+        (cache_key, provider, voice, FMT, len(audio), chars, sqlite3.Binary(audio), _now(),
+         style, rate, pitch, time.time(), len(audio), pinned),
+    )
+    pruned = conn.execute(
+        "DELETE FROM voice_cache WHERE created_at < ? AND pinned = 0", (_now() - CACHE_DAYS * 86400,)
+    ).rowcount or 0
+    evicted = _enforce_cache_bounds(conn, cfg)
+    return pruned, evicted
+
+
 def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
                pitch: Optional[str] = None) -> str:
     """sha256(provider|voice|style|rate|pitch|fmt|normalised_text); the text is never stored."""
@@ -895,46 +1121,14 @@ async def voice_tts(request: Request):
     body = await _json_body(request)
     if body is None:
         return _fail(400, "bad_request")
-    text = _clean_text(body.get("text"))
-    if text is None:
-        return _fail(400, "bad_text")
-    text = _normalise_text(text)
-    if not text or len(text) > MAX_TEXT:
-        return _fail(400, "bad_text")
-    raw_voice = body.get("voice")
-    raw_pack = body.get("pack")
-    voice_id = raw_voice.strip() if isinstance(raw_voice, str) else ""
-    pack_id = raw_pack.strip() if isinstance(raw_pack, str) else ""
-    if bool(voice_id) == bool(pack_id):
-        return _fail(400, "bad_request")
+    _voice_id, pack_id, _fields_ok = _voice_pack_fields(body)
     if pack_id and "pro.voice.cloud" not in _flags_of(lic["flags"]):
         return _fail(403, "flag_off")
-
     cfg = _voice_cfg()
-    providers = _providers(cfg)
-    if pack_id:
-        pack = _pack_index().get(pack_id)
-        if pack is None:
-            return _fail(400, "unknown_pack")
-        if not providers:
-            return _fail(503, "no_provider")
-        provider = providers[0]
-        voice = pack["voices"][provider]
-    else:
-        entry = _voice_index().get(voice_id)
-        if entry is None:
-            return _fail(400, "unknown_voice")
-        provider = entry["provider"]
-        voice = entry["voice"]
-        if not providers or provider not in providers:
-            return _fail(503, "no_provider")
-
-    # Round 0.55.0: optional Azure-only voice options; left out, the round 0.52.0
-    # profile (neutral, -4%, +0Hz) applies, so the SSML and the cache key of a
-    # plain {text, voice} request are unchanged.
-    style, rate, pitch, option_error = _resolve_voice_options(provider, voice, pack_id, body)
-    if option_error is not None:
-        return _fail(400, option_error)
+    try:
+        text, provider, voice, style, rate, pitch = _resolve_request(body, cfg)
+    except _RequestError as exc:
+        return _fail(exc.status, exc.detail)
 
     started = time.perf_counter()
     cache_key = _cache_key(provider, voice, text, style, rate, pitch)
@@ -1027,6 +1221,8 @@ async def voice_tts(request: Request):
     try:
         # Provider HTTP has a 15 s timeout; run it off the event loop so one cache miss
         # never stalls the rest of the admin API (licence check, sync, live pages).
+        # The call books a slot in the shared gate; prewarm waits after it.
+        _note_provider_call(cfg)
         audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch)
     except ProviderError:
         audio = b""
@@ -1055,21 +1251,18 @@ async def voice_tts(request: Request):
     with _db_lock:
         conn = _connect(path)
         try:
-            conn.execute(
-                "INSERT OR REPLACE INTO voice_cache(cache_key, provider, voice, fmt, bytes, chars, audio, created_at, hits, style, rate, pitch, last_used_at, size_bytes) "
-                "VALUES (?,?,?,?,?,?,?,?,0,?,?,?,?,?)",
-                (cache_key, provider, voice, FMT, len(audio), len(text), sqlite3.Binary(audio), _now(),
-                 style, rate, pitch, time.time(), len(audio)),
+            pruned, evicted = _store_cache_row(
+                conn, cache_key, provider, voice, audio, len(text), style, rate, pitch, 0, cfg, preserve_pin=True
             )
             conn.execute(
                 "UPDATE voice_usage SET requests = requests + 1 WHERE licence_id=? AND day=?",
                 (licence_id, day),
             )
-            conn.execute("DELETE FROM voice_cache WHERE created_at < ?", (_now() - CACHE_DAYS * 86400,))
-            evicted = _enforce_cache_bounds(conn, cfg)
             _metric_add(conn, "tts_requests", 1)
             _metric_add(conn, "tts_misses", 1)
             _metric_add(conn, "synth_ok", 1)
+            if pruned:
+                _metric_add(conn, "cache_pruned", pruned)
             if evicted:
                 _metric_add(conn, "cache_evictions", evicted)
             _record_latency(conn, "miss", latency_ms)
@@ -1100,6 +1293,152 @@ async def voice_tts(request: Request):
     )
 
 
+@router.post("/prewarm")
+async def voice_prewarm(request: Request):
+    """Internal prewarm path (X-Admin-Token = ADMIN_API_TOKEN), no licence needed.
+
+    Synthesizes one phrase into the shared cache with the same key /tts uses.
+    Not bound by the per-licence rate limit or fair-use cap.  Provider calls
+    are paced and retried; rows are pinned by default (``pin`` false opts out).
+    """
+    token = (os.environ.get("ADMIN_API_TOKEN") or "").strip()
+    if not token:
+        return _fail(404, "not_found")
+    given = (request.headers.get("x-admin-token") or "").strip()
+    if not given or not hmac.compare_digest(given, token):
+        return _fail(401, "unauthorized")
+    body = await _json_body(request)
+    if body is None:
+        return _fail(400, "bad_request")
+    pin = body.get("pin", True)
+    if not isinstance(pin, bool):
+        return _fail(400, "bad_request")
+    cfg = _voice_cfg()
+    try:
+        text, provider, voice, style, rate, pitch = _resolve_request(body, cfg)
+    except _RequestError as exc:
+        return _fail(exc.status, exc.detail)
+
+    started = time.perf_counter()
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch)
+    path = _ensure_db()
+    conn = _connect(path)
+    try:
+        row = conn.execute(
+            "SELECT audio, bytes, provider, voice, created_at, pinned FROM voice_cache WHERE cache_key=?", (cache_key,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    base_headers = {
+        "X-Voice-Provider": provider,
+        "X-Voice-Voice": voice,
+        "X-Voice-Style": style,
+        "X-Voice-Rate": rate,
+        "X-Voice-Pitch": pitch,
+        "X-Voice-Format": FMT,
+        "Cache-Control": "no-store",
+    }
+
+    # -- already cached: no provider call, just touch (and pin when asked) ------------
+    if row is not None:
+        latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
+        age = max(0, _now() - int(row["created_at"] or 0))
+        pinned = 1 if (int(row["pinned"] or 0) or pin) else 0
+        try:
+            with _db_lock:
+                wconn = _connect(path)
+                try:
+                    wconn.execute(
+                        "UPDATE voice_cache SET hits=hits+1, last_used_at=?, pinned=MAX(pinned, ?) WHERE cache_key=?",
+                        (time.time(), 1 if pin else 0, cache_key),
+                    )
+                    _metric_add(wconn, "prewarm_requests", 1)
+                    _metric_add(wconn, "prewarm_hits", 1)
+                    _record_latency(wconn, "prewarm_hit", latency_ms)
+                    wconn.commit()
+                except sqlite3.Error:
+                    wconn.rollback()
+                finally:
+                    wconn.close()
+        except sqlite3.Error:
+            pass
+        headers = dict(base_headers)
+        headers.update({
+            "X-Voice-Cache": "hit",
+            "X-Voice-Prewarm": "hit",
+            "X-Voice-Pinned": str(pinned),
+            "X-Voice-Cache-Age": str(age),
+            "X-Voice-Latency-Ms": "%.3f" % latency_ms,
+        })
+        return Response(content=bytes(row["audio"]), media_type="audio/wav", headers=headers)
+
+    # -- cache miss: paced synthesis with retries (no licence, no fair-use charge) ----
+    synth_started = time.perf_counter()
+    try:
+        audio, attempts, retries, waited_ms = await asyncio.to_thread(
+            _prewarm_synthesize, provider, voice, text, style, rate, pitch, cfg
+        )
+    except _PrewarmFailure as exc:
+        latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
+        with _db_lock:
+            wconn = _connect(path)
+            try:
+                _metric_add(wconn, "prewarm_requests", 1)
+                _metric_add(wconn, "prewarm_misses", 1)
+                _metric_add(wconn, "prewarm_synth_fail", 1)
+                _metric_add(wconn, "prewarm_retries", exc.retries)
+                _metric_add(wconn, "prewarm_wait_ms_sum", exc.waited_ms)
+                _record_latency(wconn, "prewarm_miss", latency_ms)
+                wconn.commit()
+            except sqlite3.Error:
+                wconn.rollback()
+            finally:
+                wconn.close()
+        return JSONResponse(
+            status_code=502,
+            content={"ok": False, "detail": "provider_error", "error": exc.error,
+                     "attempts": exc.attempts, "retries": exc.retries},
+            headers={"X-Voice-Prewarm": "fail", "Cache-Control": "no-store"},
+        )
+    synth_ms = round((time.perf_counter() - synth_started) * 1000.0, 3)
+    latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
+    pinned = 1 if pin else 0
+    with _db_lock:
+        conn = _connect(path)
+        try:
+            pruned, evicted = _store_cache_row(
+                conn, cache_key, provider, voice, audio, len(text), style, rate, pitch, pinned, cfg, preserve_pin=False
+            )
+            _metric_add(conn, "prewarm_requests", 1)
+            _metric_add(conn, "prewarm_misses", 1)
+            _metric_add(conn, "prewarm_synth_ok", 1)
+            _metric_add(conn, "prewarm_retries", retries)
+            _metric_add(conn, "prewarm_wait_ms_sum", waited_ms)
+            if pruned:
+                _metric_add(conn, "cache_pruned", pruned)
+            if evicted:
+                _metric_add(conn, "cache_evictions", evicted)
+            _record_latency(conn, "prewarm_miss", latency_ms)
+            conn.commit()
+        except sqlite3.Error:
+            conn.rollback()
+            return _fail(503, "unavailable")
+        finally:
+            conn.close()
+    headers = dict(base_headers)
+    headers.update({
+        "X-Voice-Cache": "miss",
+        "X-Voice-Prewarm": "synth",
+        "X-Voice-Pinned": str(pinned),
+        "X-Voice-Latency-Ms": "%.3f" % latency_ms,
+        "X-Voice-Synth-Ms": "%.3f" % synth_ms,
+        "X-Voice-Prewarm-Wait-Ms": "%.0f" % waited_ms,
+        "X-Voice-Prewarm-Attempts": str(attempts),
+    })
+    return Response(content=audio, media_type="audio/wav", headers=headers)
+
+
 @router.get("/stats")
 async def voice_stats(request: Request):
     token = (os.environ.get("ADMIN_API_TOKEN") or "").strip()
@@ -1115,9 +1454,10 @@ async def voice_stats(request: Request):
     try:
         metrics = {str(r["name"]): float(r["value"]) for r in conn.execute("SELECT name, value FROM voice_metrics")}
         row = conn.execute(
-            "SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(size_bytes, bytes)), 0) AS b FROM voice_cache"
+            "SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(size_bytes, bytes)), 0) AS b, "
+            "COALESCE(SUM(CASE WHEN pinned = 1 THEN 1 ELSE 0 END), 0) AS p FROM voice_cache"
         ).fetchone()
-        entries, total_bytes = int(row["n"] or 0), int(row["b"] or 0)
+        entries, total_bytes, pinned_entries = int(row["n"] or 0), int(row["b"] or 0), int(row["p"] or 0)
     finally:
         conn.close()
 
@@ -1133,7 +1473,20 @@ async def voice_stats(request: Request):
     }
     counts = {
         name: int(round(metrics.get(name, 0.0)))
-        for name in ("tts_requests", "tts_hits", "tts_misses", "synth_ok", "synth_fail", "cache_evictions", "fair_use_rejected")
+        for name in ("tts_requests", "tts_hits", "tts_misses", "synth_ok", "synth_fail", "cache_evictions",
+                     "cache_pruned", "fair_use_rejected")
+    }
+    prewarm_counts = {
+        name: int(round(metrics.get(name, 0.0)))
+        for name in ("prewarm_requests", "prewarm_hits", "prewarm_misses", "prewarm_synth_ok", "prewarm_synth_fail",
+                     "prewarm_retries")
+    }
+    prewarm_latency = {
+        "hit_avg": round(metrics.get("prewarm_hit_latency_ms_sum", 0.0) / prewarm_counts["prewarm_hits"], 3)
+        if prewarm_counts["prewarm_hits"] > 0 else 0.0,
+        "synth_avg": round(metrics.get("prewarm_miss_latency_ms_sum", 0.0) / prewarm_counts["prewarm_misses"], 3)
+        if prewarm_counts["prewarm_misses"] > 0 else 0.0,
+        "synth_max": round(metrics.get("prewarm_miss_latency_ms_max", 0.0), 3),
     }
     return JSONResponse(
         content={
@@ -1144,11 +1497,22 @@ async def voice_stats(request: Request):
             "cache": {
                 "entries": entries,
                 "bytes": total_bytes,
+                "pinned_entries": pinned_entries,
                 "max_entries": _cfg_int(cfg, "VOICE_CACHE_MAX_ENTRIES", CACHE_MAX_ENTRIES_DEFAULT),
                 "max_bytes": _cfg_int(cfg, "VOICE_CACHE_MAX_BYTES", CACHE_MAX_BYTES_DEFAULT),
+                "prune_days": CACHE_DAYS,
             },
             "counts": counts,
             "latency_ms": latency,
+            "prewarm": {
+                "counts": prewarm_counts,
+                "latency_ms": prewarm_latency,
+                "wait_ms_total": int(round(metrics.get("prewarm_wait_ms_sum", 0.0))),
+                "min_interval_ms": _cfg_nonneg(cfg, "VOICE_PREWARM_MIN_INTERVAL_MS", PREWARM_MIN_INTERVAL_MS_DEFAULT),
+                "retries": _cfg_nonneg(cfg, "VOICE_PREWARM_RETRIES", PREWARM_RETRIES_DEFAULT),
+                "retry_base_ms": _cfg_nonneg(cfg, "VOICE_PREWARM_RETRY_BASE_MS", PREWARM_RETRY_BASE_MS_DEFAULT),
+                "pinned_default": True,
+            },
             "fair_use_daily_chars": _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT),
         },
         headers={"Cache-Control": "no-store"},
