@@ -40,6 +40,8 @@ from typing import Any, Optional
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
+import licence_guard
+
 LIVE_FLAG = "pro.streamer_kit"
 PUBLIC_BASE = "https://opsroom.live"
 TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{20,64}$")
@@ -189,29 +191,20 @@ def _flags_of(raw: Any) -> list[str]:
     return [str(item) for item in raw]
 
 
-def _licence_for(request: Request) -> tuple[Optional[sqlite3.Row], Optional[JSONResponse]]:
-    key = (request.headers.get("x-licence-key") or "").strip().upper()
-    if not key:
-        return None, _deny(403, "invalid_key")
-    path = _ensure_db()
-    conn = _connect(path)
-    try:
-        row = conn.execute(
-            "SELECT licence_id, plan, flags, status, expires_at FROM licences WHERE UPPER(licence_key)=?",
-            (key,),
-        ).fetchone()
-    except sqlite3.Error:
-        return None, _deny(503, "unavailable")
-    finally:
-        conn.close()
-    if row is None:
-        return None, _deny(403, "invalid_key")
-    if str(row["status"] or "").lower() != "active":
-        return None, _deny(403, "revoked")
-    if int(row["expires_at"] or 0) <= _now():
-        return None, _deny(403, "expired")
-    if LIVE_FLAG not in _flags_of(row["flags"]):
-        return None, _deny(403, "flag_off")
+def _require_https(request: Request) -> Optional[JSONResponse]:
+    """Reject a plain-HTTP request when nginx forwards the client scheme."""
+    proto = request.headers.get("x-forwarded-proto")
+    if proto and proto.lower() != "https":
+        return _deny(403, "https_required")
+    return None
+
+
+def _licence_for(request: Request):
+    """Check X-Licence-Key through the shared guard, or return the 403/401/429 to send back."""
+    row, failure = licence_guard.verify(request, flags=(LIVE_FLAG,))
+    if failure is not None:
+        status, code, headers = failure
+        return None, _deny(status, code, headers)
     return row, None
 
 
@@ -300,6 +293,9 @@ def _public_gate(request: Request, token_hash: str) -> Optional[JSONResponse]:
 
 @router.post("/api/live/pages")
 async def create_live_page(request: Request):
+    https = _require_https(request)
+    if https is not None:
+        return https
     lic, err = _licence_for(request)
     if err is not None:
         return err
@@ -353,6 +349,9 @@ async def create_live_page(request: Request):
 
 @router.post("/api/live/pages/update")
 async def update_live_page(request: Request):
+    https = _require_https(request)
+    if https is not None:
+        return https
     lic, err = _licence_for(request)
     if err is not None:
         return err
@@ -395,6 +394,9 @@ async def update_live_page(request: Request):
 
 @router.post("/api/live/pages/stop")
 async def stop_live_page(request: Request):
+    https = _require_https(request)
+    if https is not None:
+        return https
     lic, err = _licence_for(request)
     if err is not None:
         return err

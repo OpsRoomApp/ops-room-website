@@ -30,6 +30,15 @@ committed:
 | `/opt/opsroom-releases/pro-page.json` | Pro page settings served at runtime |
 | `/opt/opsroom-releases/pricing.json` | Pricing settings served at runtime |
 | `/opt/opsroom-website/.env` | Admin API / website secrets (OAuth, JWT, tokens) |
+| `/home/opc/opsroom-licences/licences.sqlite3` | Licence, activation and vote SQLite DB (mounted at `/opt/opsroom-licences`) |
+| `/home/opc/opsroom-licences/keys/signing.key` | Ed25519 licence signing private key (host only, never in git) |
+
+Licence service env settings on OCI: `LICENCE_OLD_VERIFY_KEYS` (old public
+verify keys, optional `@<unix or date>` expiry), `LICENCE_OLD_VERIFY_DAYS`
+(default 30), `LICENCE_NONCE_TTL_MINUTES` (default 30), `LICENCE_DEVICE_PROOF`
+(`optional` for old app clients, `required` after the app update ships).
+The licence admin CLI is tracked in this repo at `tools/licence_admin.py`; keep
+it in sync with `/home/opc/opsroom-licences/admin/licence_admin.py` on OCI.
 
 `.gitignore` excludes `.env`, `.env.bak*`, `*.bak`, `*.pre_*.bak`,
 `__pycache__/`, `*.pyc` and `.freebuff/`.

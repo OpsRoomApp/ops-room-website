@@ -26,6 +26,8 @@ try:
 except ImportError:  # local repo copy is named app_voice_052.py
     import app_voice_052 as av  # type: ignore # noqa: E402
 
+import licence_guard  # noqa: E402
+
 from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -72,6 +74,7 @@ class VoiceApiTests(unittest.TestCase):
         av._reset_env_cache()
         av._ready.clear()
         av._licence_limiter._hits.clear()
+        licence_guard.reset_for_tests()
         av._reset_prewarm_gate()
         self.calls: list[dict] = []
         self._orig_post = av._post
@@ -88,6 +91,13 @@ class VoiceApiTests(unittest.TestCase):
             "CREATE TABLE IF NOT EXISTS licences (licence_key TEXT PRIMARY KEY, licence_id TEXT NOT NULL UNIQUE, "
             "plan TEXT NOT NULL DEFAULT 'pro', flags TEXT NOT NULL DEFAULT '[]', seats INTEGER NOT NULL DEFAULT 2, "
             "status TEXT NOT NULL DEFAULT 'active', created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, note TEXT)"
+        )
+        # Round 0.57.0: the licence guard requires at least one active device seat.
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS activations (licence_key TEXT NOT NULL, seat_index INTEGER NOT NULL, "
+            "device_salt TEXT NOT NULL, device_hash TEXT NOT NULL, activated_at INTEGER NOT NULL, "
+            "last_check_at INTEGER, nonce TEXT, nonce_issued_at INTEGER, revoked_at INTEGER, "
+            "PRIMARY KEY (licence_key, seat_index))"
         )
         conn.commit()
         conn.close()
@@ -115,6 +125,12 @@ class VoiceApiTests(unittest.TestCase):
             "INSERT INTO licences(licence_key, licence_id, plan, flags, seats, status, created_at, expires_at) "
             "VALUES(?,?,?,?,?,?,?,?)",
             (key, "lic_%s" % key.lower().replace("-", "_"), "pro", _json.dumps(list(flags)), 2, status, now, now + expires_in),
+        )
+        salt = "00" * 16
+        conn.execute(
+            "INSERT OR REPLACE INTO activations(licence_key, seat_index, device_salt, device_hash, activated_at, "
+            "last_check_at, nonce, nonce_issued_at, revoked_at) VALUES (?,?,?,?,?,?,?,?,NULL)",
+            (key, 1, salt, hashlib.sha256(bytes.fromhex(salt)).hexdigest(), now, now, None, None),
         )
         conn.commit()
         conn.close()

@@ -35,6 +35,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 import app_licences as lic
+import licence_guard
 
 DB_PATH = Path(os.environ.get("LICENCE_DB_PATH", "/opt/opsroom-licences/licences.sqlite3"))
 router = APIRouter(prefix="/api/pro/roadmap", tags=["pro-roadmap"])
@@ -139,37 +140,28 @@ def licence_hash(licence_id: str) -> str:
     return hashlib.sha256(licence_id.encode("utf-8")).hexdigest()
 
 
-def _licence_for(request: Request) -> tuple[Optional[sqlite3.Row], Optional[JSONResponse], str]:
+def _licence_for(request: Request) -> tuple[Optional[dict], Optional[JSONResponse], str]:
     """Check the licence headers of a vote request.
 
-    Returns (licence_row, error_reply, licence_id_hash). A valid active licence
-    that is activated on the presented device is required; revoked and expired
-    licences are refused with the same codes as /api/licence/flags.
+    Returns (licence, error_reply, licence_id_hash). A valid active Pro licence
+    activated on the presented device is required; revoked, expired, non-Pro
+    and unactivated licences are refused. The shared licence_guard does the
+    server-side entitlement, seat and device-proof checks.
     """
     https = lic._require_https(request)
     if https:
         return None, https, ""
-    key = lic.normalize_key(request.headers.get("x-licence-key"))
-    der = lic._device_pubkey(request.headers.get("x-device-public-key"))
+    key = licence_guard.normalize_key(request.headers.get("x-licence-key"))
     limited = _limit(request, key)
     if limited:
         return None, limited, ""
-    if not key or der is None:
-        return None, _err(400, "bad_request"), ""
-    conn = _connect()
-    try:
-        row = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
-        if row is None:
-            return None, _err(404, "invalid_key"), ""
-        state = lic._licence_state_error(row)
-        if state:
-            return None, state, ""
-        activation = lic._find_activation(conn, key, der)
-        if activation is None:
-            return None, _err(403, "not_activated"), ""
-        return row, None, licence_hash(str(row["licence_id"]))
-    finally:
-        conn.close()
+    row, failure = licence_guard.verify(request, require_pro=True, require_device_key=True)
+    if failure is not None:
+        status, code, headers = failure
+        reply = _err(status, code) if not headers else JSONResponse(status_code=status, content={"ok": False, "error": code}, headers=headers)
+        return None, reply, ""
+    assert row is not None
+    return row, None, licence_hash(str(row["licence_id"]))
 
 
 def _item_id(body: Optional[dict]) -> str:
