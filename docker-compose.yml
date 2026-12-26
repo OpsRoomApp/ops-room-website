@@ -125,11 +125,11 @@ services:
       - LICENCE_OLD_VERIFY_DAYS=${LICENCE_OLD_VERIFY_DAYS:-30}
       - LICENCE_NONCE_TTL_MINUTES=${LICENCE_NONCE_TTL_MINUTES:-30}
       - LICENCE_DEVICE_PROOF=${LICENCE_DEVICE_PROOF:-optional}
-      # Pro checkout (round 0.58.0): Stripe Checkout 19.99 EUR one-time + key mail.
+      # Pro checkout (round 0.58.0): Stripe Checkout 24.99 EUR one-time + key mail.
       # Empty keys = checkout stays closed (503 stripe_not_configured).
       - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
-      - STRIPE_PRICE_CENTS=${STRIPE_PRICE_CENTS:-1999}
+      - STRIPE_PRICE_CENTS=${STRIPE_PRICE_CENTS:-2499}
       - STRIPE_CURRENCY=${STRIPE_CURRENCY:-eur}
       - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-https://opsroom.live}
       - LICENCE_PRO_DAYS=${LICENCE_PRO_DAYS:-3650}

@@ -5,7 +5,7 @@ import './pro.css';
 
 /*
  * Round 0.46.0: hidden Pro page (draft for the owner).
- * Round 0.51.0: owner set the price: Pro is 19.99 EUR one-time.
+ * Round 0.51.0: owner set the price: Pro is 24.99 EUR one-time.
  * Round 0.58.0: real Buy button with Stripe Checkout (server creates the session).
  *
  * Nothing links here: no header, footer, sitemap or prerender entry.
@@ -137,11 +137,11 @@ function ProPage() {
 
           <div className="section-head">
             <span className="section-eyebrow">/ FREE AND PRO</span>
-            <h1 className="section-title">Free stays free. Pro is 19.99 EUR one-time.</h1>
+            <h1 className="section-title">Free stays free. Pro is 24.99 EUR one-time.</h1>
             <p className="section-subtitle">
               OPS ROOM is a free cockpit ops suite for MSFS 2020 and 2024. Everything it does today stays
               free, with no account and no server. Pro is an optional one-time licence for a short list
-              of extras: 19.99 EUR, paid once.
+              of extras: 24.99 EUR, paid once.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ function ProPage() {
             <article className="panel pro-col pro-col-pro">
               <div className="panel-head">
                 <span className="panel-title">PRO · OPTIONAL ONE-TIME LICENCE</span>
-                <span className="tag"><span className="tag-dot" /> 19.99 EUR · ONE-TIME</span>
+                <span className="tag"><span className="tag-dot" /> 24.99 EUR · ONE-TIME</span>
               </div>
               <div className="panel-body">
                 <h2 className="pro-col-head">What Pro adds</h2>
@@ -198,10 +198,10 @@ function ProPage() {
               <span className="tag"><span className="tag-dot" /> ONE-TIME</span>
             </div>
             <div className="panel-body pro-price-body">
-              <div className="pro-price-slot" aria-label="Pro price: 19.99 EUR one-time">
+              <div className="pro-price-slot" aria-label="Pro price: 24.99 EUR one-time">
                 <span className="pro-price-label">PRO LICENCE · ONE-TIME</span>
-                <span className="pro-price-value">&euro;19.99</span>
-                <span className="pro-price-text">19.99 EUR, one-time payment. Pay once, keep the licence. No subscription.</span>
+                <span className="pro-price-value">&euro;24.99</span>
+                <span className="pro-price-text">24.99 EUR, one-time payment. Pay once, keep the licence. No subscription.</span>
 
                 <div className="pro-buy-row">
                   <button
@@ -211,7 +211,7 @@ function ProPage() {
                     disabled={buyDisabled}
                     aria-busy={buyState === 'opening'}
                   >
-                    {buyState === 'opening' ? 'Opening secure checkout…' : 'Buy Pro — €19.99'}
+                    {buyState === 'opening' ? 'Opening secure checkout…' : 'Buy Pro — €24.99'}
                   </button>
                   {status.loaded && !status.enabled && (
                     <span className="pro-buy-hint">Checkout opens soon.</span>
@@ -226,7 +226,7 @@ function ProPage() {
                 </p>
               </div>
               <ul className="pro-notes">
-                <li><b>Price:</b> 19.99 EUR one-time per licence.</li>
+                <li><b>Price:</b> 24.99 EUR one-time per licence.</li>
                 <li><b>Six seats:</b> one key works on up to 6 PCs.</li>
                 <li><b>After payment:</b> the key is on the thank-you page and in your email.</li>
                 <li><b>No account:</b> no sign-up, no password. A licence key is all you need.</li>
@@ -248,7 +248,7 @@ function ProPage() {
           </div>
 
           <p className="pro-foot">
-            Pro is 19.99 EUR one-time. When the page is approved it can be linked from the site. Until
+            Pro is 24.99 EUR one-time. When the page is approved it can be linked from the site. Until
             then it stays unlinked and asks search engines not to index it.
           </p>
         </div>
