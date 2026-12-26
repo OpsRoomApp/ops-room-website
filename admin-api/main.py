@@ -37,6 +37,7 @@ import app_licences  # v0.45: app licence activation, device binding, signed tok
 import app_sync  # round 0.48.0: cloud pilot logbook sync API
 import app_live  # round 0.48.0: hidden live flight pages + public /live/<token>
 import app_voice  # round 0.49.0: cloud neural voice for the first officer and cabin packs
+import app_provotes  # round 0.55.0: Pro roadmap vote (one vote per licence, revocable)
 
 app = FastAPI(title="OPS ROOM Admin API")
 
@@ -137,6 +138,7 @@ app.include_router(app_licences.router)
 app.include_router(app_sync.router)
 app.include_router(app_live.router)
 app.include_router(app_voice.router)
+app.include_router(app_provotes.router)
 
 
 @app.get("/api/ping")
