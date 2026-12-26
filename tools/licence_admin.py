@@ -9,7 +9,7 @@ tracked here so the tool never drifts. Run it on OCI against the live DB:
 Issue, revoke, list and map store serials for OPS ROOM app licences.
 
     python3 /opt/opsroom-licences/admin/licence_admin.py issue --plan pro \
-        --flags pro.career,pro.cabin_simulation --seats 2 --days 365 --note "beta tester"
+        --flags pro.career,pro.cabin_simulation --seats 6 --days 365 --note "beta tester"
     python3 /opt/opsroom-licences/admin/licence_admin.py revoke --key OR-XXXX-XXXX-XXXX-XXXX
     python3 /opt/opsroom-licences/admin/licence_admin.py reinstate --key OR-...
     python3 /opt/opsroom-licences/admin/licence_admin.py list
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS licences (
     licence_id  TEXT NOT NULL UNIQUE,
     plan        TEXT NOT NULL DEFAULT 'pro',
     flags       TEXT NOT NULL DEFAULT '[]',
-    seats       INTEGER NOT NULL DEFAULT 2,
+    seats       INTEGER NOT NULL DEFAULT 6,
     status      TEXT NOT NULL DEFAULT 'active',
     created_at  INTEGER NOT NULL,
     expires_at  INTEGER NOT NULL,
@@ -112,8 +112,8 @@ def cmd_issue(args):
         print("refusing: a pro licence with no flags (pass --flags or --allow-empty-flags)", file=sys.stderr)
         return 2
     seats = int(args.seats)
-    if seats < 1 or seats > 2:
-        print("refusing: seats must be 1 or 2 (one licence key = 2 seats)", file=sys.stderr)
+    if seats < 1 or seats > 6:
+        print("refusing: seats must be 1 to 6 (one licence key has up to 6 seats)", file=sys.stderr)
         return 2
     now = int(time.time())
     if args.days is not None:
@@ -339,7 +339,7 @@ def main():
     p = sub.add_parser("issue")
     p.add_argument("--plan", default="pro", choices=["pro", "free"])
     p.add_argument("--flags", default="")
-    p.add_argument("--seats", type=int, default=2)
+    p.add_argument("--seats", type=int, default=6)
     p.add_argument("--days", type=int, default=None)
     p.add_argument("--expires", default=None, help="YYYY-MM-DD")
     p.add_argument("--note", default=None)

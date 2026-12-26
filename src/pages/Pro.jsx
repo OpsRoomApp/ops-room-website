@@ -47,7 +47,7 @@ const PRO_ITEMS = [
   { code: 'VOX', title: 'Cloud neural voices and cabin crew packs', brief: 'Cloud neural voices and cabin crew voice packs. The local Phonon voices stay free.' },
   { code: 'THM', title: 'Theme and airline packs', brief: 'Extra theme and airline packs for the tablet.' },
   { code: 'EA', title: 'Early access', brief: 'Unfinished features first.' },
-  { code: 'SEAT', title: 'Two seats', brief: 'The same licence on a second PC.' },
+  { code: 'SEAT', title: 'Six seats', brief: 'The same licence on up to 6 PCs.' },
   { code: 'VOTE', title: 'Roadmap vote', brief: 'A say on what gets built next.' },
 ];
 
@@ -55,7 +55,7 @@ const ACTIVATION_STEPS = [
   'Buy Pro. Stripe handles the payment in a secure checkout page.',
   'Your licence key appears on the thank-you page and we email it to you as well.',
   'Open OPS ROOM, go to Licence and paste the key. Pro unlocks at once.',
-  'The same key works on 2 PCs. To move to another PC, deactivate the old one first.',
+  'The same key works on 6 PCs. To move to another PC, deactivate the old one first.',
 ];
 
 function FeatureList({ items }) {
@@ -227,7 +227,7 @@ function ProPage() {
               </div>
               <ul className="pro-notes">
                 <li><b>Price:</b> 19.99 EUR one-time per licence.</li>
-                <li><b>Two seats:</b> one key works on 2 PCs.</li>
+                <li><b>Six seats:</b> one key works on up to 6 PCs.</li>
                 <li><b>After payment:</b> the key is on the thank-you page and in your email.</li>
                 <li><b>No account:</b> no sign-up, no password. A licence key is all you need.</li>
               </ul>

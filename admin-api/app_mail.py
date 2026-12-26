@@ -51,27 +51,63 @@ def _from_address() -> str:
     return _env("MAIL_FROM", DEFAULT_FROM) or DEFAULT_FROM
 
 
-def build_key_email(licence_key: str, session_id: str, base_url: str | None = None) -> tuple[str, str, str]:
+def _first_name(customer_name: str | None) -> str:
+    """First name from the Stripe customer name, or '' when there is none."""
+    text = (customer_name or "").strip()
+    if not text:
+        return ""
+    first = text.split()[0]
+    first = "".join(ch for ch in first if ch.isalpha() or ch in "-'")
+    return first[:40]
+
+
+# Round 0.62.0: Pro highlights in the licence mail. Every line is a feature a Pro
+# licence unlocks today (TierCatalog.cs Pro flags):
+#   pro.voice.cloud + pro.first_officer + pro.cabin_simulation -> cloud voices
+#   content packs (Pro tier) + pro.theme_packs                 -> airline packs
+#   pro.career                                                 -> pilot career
+#   pro.cloud_logbook + pro.streamer_kit                       -> cloud logbook + live page
+PRO_HIGHLIGHTS: tuple[str, ...] = (
+    "Cloud first officer and cabin voices (Azure)",
+    "All airline announcement and background packs",
+    "Pilot career with real schedules, pay and rank",
+    "Cloud pilot logbook and live page",
+)
+
+
+def build_key_email(
+    licence_key: str, session_id: str, base_url: str | None = None, customer_name: str | None = ""
+) -> tuple[str, str, str]:
     """Return (subject, plain text, HTML) for the licence key mail.
 
-    Round 0.61.0: one branded, table-based HTML mail that renders in Gmail, Outlook
-    and Apple Mail (inline CSS, no external fonts, no tracking pixel, one small logo
-    from the site). Colours are the public site tokens. The plain text part carries
-    the same key, the 2 PC rule and the same link.
+    Round 0.62.0: personal greeting (first name when Stripe gives one, else "Hi,"),
+    short Pro highlight list under the key, 6 PC rule. One branded, table-based HTML
+    mail that renders in Gmail, Outlook and Apple Mail (inline CSS, no external fonts,
+    no tracking pixel, one small logo from the site). Colours are the public site
+    tokens. The plain text part carries the same content.
     """
     base = _base(base_url)
     thanks_url = f"{base}/pro/thanks?session_id={session_id}"
     logo_url = f"{base}/opsroom-mark-128.png"
     subject = "Your OPS ROOM Pro licence key"
+    first = _first_name(customer_name)
+    greeting = f"Hi {first}," if first else "Hi,"
+    intro = "Thanks for supporting OPS ROOM. Your Pro key is below."
+    seats_line = "You can activate this key on 6 PCs."
     text = "\n".join(
         [
-            "OPS ROOM Pro licence key",
+            greeting,
             "",
-            "Thank you for buying OPS ROOM Pro. Here is your key:",
+            intro,
+            "",
+            "Your licence key:",
             "",
             "    " + licence_key,
             "",
-            "You can activate this key on 2 PCs.",
+            seats_line,
+            "",
+            "Pro includes:",
+            *["  - " + item for item in PRO_HIGHLIGHTS],
             "",
             "Open your Pro page to see the key and the activation steps:",
             thanks_url,
@@ -87,6 +123,14 @@ def build_key_email(licence_key: str, session_id: str, base_url: str | None = No
     safe_thanks = html.escape(thanks_url, quote=True)
     safe_logo = html.escape(logo_url, quote=True)
     safe_support = html.escape(SUPPORT_ADDRESS, quote=True)
+    safe_greeting = html.escape(greeting)
+    highlight_rows = "\n".join(
+        '                  <tr><td valign="top" width="14" style="width:14px;padding:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#7a8290;">&bull;</td>'
+        '<td valign="top" style="padding:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#b8c0cc;">'
+        + html.escape(item)
+        + "</td></tr>"
+        for item in PRO_HIGHLIGHTS
+    )
     body_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -117,8 +161,9 @@ def build_key_email(licence_key: str, session_id: str, base_url: str | None = No
           </tr>
           <tr>
             <td style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;">
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#b8c0cc;">{safe_greeting}</p>
               <h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:bold;color:#e2e8f0;">Your Pro licence key</h1>
-              <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#b8c0cc;">Thank you for buying OPS ROOM Pro. Here is your key.</p>
+              <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#b8c0cc;">{intro}</p>
             </td>
           </tr>
           <tr>
@@ -131,10 +176,26 @@ def build_key_email(licence_key: str, session_id: str, base_url: str | None = No
             </td>
           </tr>
           <tr>
-            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#b8c0cc;">You can activate this key on 2 PCs.</td>
+            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#b8c0cc;">{seats_line}</td>
           </tr>
           <tr>
-            <td align="left" style="padding:20px 32px 0 32px;">
+            <td style="padding:18px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding:0 0 8px 0;font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:1.5px;color:#7a8290;">PRO INCLUDES</td>
+                </tr>
+                <tr>
+                  <td>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+{highlight_rows}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="left" style="padding:16px 32px 0 32px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td align="center" bgcolor="#00e5ff" style="background-color:#00e5ff;border-radius:8px;">
@@ -201,12 +262,14 @@ def _smtp_send(
             server.send_message(msg)
 
 
-def send_key_email(to_email: str, licence_key: str, session_id: str, base_url: str | None = None) -> dict[str, Any]:
+def send_key_email(
+    to_email: str, licence_key: str, session_id: str, base_url: str | None = None, customer_name: str | None = ""
+) -> dict[str, Any]:
     """Send the licence key mail. Never raises; returns {sent, provider, detail}."""
     to_address = (to_email or "").strip()
     if not to_address or "@" not in to_address:
         return {"sent": False, "provider": "none", "detail": "no recipient email"}
-    subject, text, body_html = build_key_email(licence_key, session_id, base_url)
+    subject, text, body_html = build_key_email(licence_key, session_id, base_url, customer_name)
     sender = _from_address()
     resend_key = _env("RESEND_API_KEY")
     brevo_key = _env("BREVO_API_KEY")

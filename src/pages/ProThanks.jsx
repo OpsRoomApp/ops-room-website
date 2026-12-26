@@ -146,7 +146,7 @@ function ThanksPage() {
             <div className="panel pro-thanks-card">
               <div className="panel-head">
                 <span className="panel-title">YOUR LICENCE KEY</span>
-                <span className="tag"><span className="tag-dot" /> 2 PCs</span>
+                <span className="tag"><span className="tag-dot" /> 6 PCs</span>
               </div>
               <div className="panel-body">
                 <div className="pro-key-box">
@@ -157,7 +157,7 @@ function ThanksPage() {
                 </div>
 
                 <p className="pro-thanks-text">
-                  <b>Two PCs:</b> the same key works on 2 PCs. To move Pro to a new PC, deactivate the
+                  <b>Six PCs:</b> the same key works on up to 6 PCs. To move Pro to a new PC, deactivate the
                   key on the old PC first, then activate it on the new one.
                 </p>
 

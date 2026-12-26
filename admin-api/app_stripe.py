@@ -9,7 +9,7 @@ Buy flow
    ``checkout.session.completed`` to /api/stripe/webhook.
 3. The webhook verifies the Stripe-Signature (HMAC-SHA256, 300 s tolerance),
    then fulfils the order in ONE sqlite transaction: it creates an OR- licence
-   key (same key format, Pro flags, 2 seats and active status as the CLI
+   key (same key format, Pro flags, 6 seats and active status as the CLI
    tools/licence_admin.py), links it to the order and marks it fulfilled.
    Idempotent: one payment = one key; Stripe retries never make a second key.
 4. After commit the key is mailed from support@opsroom.live (app_mail.py).
@@ -85,13 +85,17 @@ PRO_FLAGS: tuple[str, ...] = (
     "pro.early_access",
 )
 
+# Round 0.62.0: every new licence key gets 6 seats (was 2). Existing licence rows keep
+# their own seats value; the seat check reads the licence's own limit.
+DEFAULT_SEATS = 6
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS licences (
     licence_key TEXT PRIMARY KEY,
     licence_id  TEXT NOT NULL UNIQUE,
     plan        TEXT NOT NULL DEFAULT 'pro',
     flags       TEXT NOT NULL DEFAULT '[]',
-    seats       INTEGER NOT NULL DEFAULT 2,
+    seats       INTEGER NOT NULL DEFAULT 6,
     status      TEXT NOT NULL DEFAULT 'active',
     created_at  INTEGER NOT NULL,
     expires_at  INTEGER NOT NULL,
@@ -121,6 +125,7 @@ CREATE TABLE IF NOT EXISTS stripe_orders (
     session_id      TEXT PRIMARY KEY,
     claim_token     TEXT,
     email           TEXT NOT NULL DEFAULT '',
+    customer_name   TEXT NOT NULL DEFAULT '',
     amount_cents    INTEGER NOT NULL DEFAULT 0,
     currency        TEXT NOT NULL DEFAULT 'eur',
     status          TEXT NOT NULL DEFAULT 'pending',
@@ -201,6 +206,13 @@ def _connect() -> sqlite3.Connection:
     except sqlite3.Error:
         pass
     conn.executescript(SCHEMA)
+    # Round 0.62.0: older databases have no customer_name column on stripe_orders.
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(stripe_orders)").fetchall()}
+        if "customer_name" not in cols:
+            conn.execute("ALTER TABLE stripe_orders ADD COLUMN customer_name TEXT NOT NULL DEFAULT ''")
+    except sqlite3.Error:
+        pass
     return conn
 
 
@@ -364,7 +376,7 @@ async def checkout(request: Request):
         "line_items[0][price_data][currency]": currency,
         "line_items[0][price_data][unit_amount]": str(cents),
         "line_items[0][price_data][product_data][name]": "OPS ROOM Pro licence",
-        "line_items[0][price_data][product_data][description]": "One-time licence key, up to 2 PCs",
+        "line_items[0][price_data][product_data][description]": "One-time licence key, up to 6 PCs",
     }
     if email:
         form["customer_email"] = email
@@ -422,8 +434,11 @@ def _verify_signature(header: str, raw_body: bytes, secret: str, now: Optional[i
     return any(hmac.compare_digest(expected, sig) for sig in signatures)
 
 
-def _fulfil_order(session_id: str, email: str, claim_token: str, amount: int, currency: str, now: int) -> dict[str, Any]:
+def _fulfil_order(
+    session_id: str, email: str, claim_token: str, amount: int, currency: str, now: int, customer_name: str = ""
+) -> dict[str, Any]:
     """Create the licence once for this session (idempotent). Returns the order row as a dict."""
+    customer_name = str(customer_name or "").strip()[:120]
     with _db_lock:
         conn = _connect()
         try:
@@ -431,9 +446,9 @@ def _fulfil_order(session_id: str, email: str, claim_token: str, amount: int, cu
             row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
             if row is None:
                 conn.execute(
-                    "INSERT INTO stripe_orders(session_id, claim_token, email, amount_cents, currency, status, created_at) "
-                    "VALUES (?,?,?,?,?,'pending',?)",
-                    (session_id, claim_token or None, email, amount, currency, now),
+                    "INSERT INTO stripe_orders(session_id, claim_token, email, customer_name, amount_cents, currency, status, created_at) "
+                    "VALUES (?,?,?,?,?,?, 'pending',?)",
+                    (session_id, claim_token or None, email, customer_name, amount, currency, now),
                 )
                 row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
             if row["status"] == "fulfilled" and row["licence_key"]:
@@ -460,7 +475,7 @@ def _fulfil_order(session_id: str, email: str, claim_token: str, amount: int, cu
                     licence_id,
                     "pro",
                     json.dumps(list(PRO_FLAGS)),
-                    2,
+                    DEFAULT_SEATS,
                     "active",
                     now,
                     expires_at,
@@ -469,9 +484,10 @@ def _fulfil_order(session_id: str, email: str, claim_token: str, amount: int, cu
             )
             conn.execute(
                 "UPDATE stripe_orders SET status='fulfilled', licence_key=?, licence_id=?, paid_at=?, "
-                "email=CASE WHEN email='' THEN ? ELSE email END, claim_token=COALESCE(claim_token, ?) "
+                "email=CASE WHEN email='' THEN ? ELSE email END, claim_token=COALESCE(claim_token, ?), "
+                "customer_name=CASE WHEN customer_name='' THEN ? ELSE customer_name END "
                 "WHERE session_id=?",
-                (licence_key, licence_id, now, email, claim_token or None, session_id),
+                (licence_key, licence_id, now, email, claim_token or None, customer_name, session_id),
             )
             conn.commit()
             row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
@@ -535,6 +551,8 @@ async def webhook(request: Request):
         return _json({"received": True, "pending": True})
     details = obj.get("customer_details") if isinstance(obj.get("customer_details"), dict) else {}
     email = str(details.get("email") or obj.get("customer_email") or "").strip()[:200]
+    # Round 0.62.0: Stripe may give the customer name on customer_details or on the session.
+    customer_name = str(details.get("name") or obj.get("customer_name") or "").strip()[:120]
     meta = obj.get("metadata") if isinstance(obj.get("metadata"), dict) else {}
     claim_token = str(meta.get("claim_token") or "").strip()
     if claim_token and not CLAIM_TOKEN_RE.match(claim_token):
@@ -546,7 +564,7 @@ async def webhook(request: Request):
     currency = str(obj.get("currency") or _currency()).lower()
 
     try:
-        order = _fulfil_order(session_id, email, claim_token, amount, currency, _now())
+        order = _fulfil_order(session_id, email, claim_token, amount, currency, _now(), customer_name)
     except sqlite3.Error:
         return _err(500, "fulfil_failed")
     except Exception:  # noqa: BLE001
@@ -556,7 +574,9 @@ async def webhook(request: Request):
     to_email = str(order.get("email") or "")
     if licence_key and to_email and order.get("delivery") not in ("sent",):
         try:
-            result = app_mail.send_key_email(to_email, licence_key, session_id, _public_base())
+            result = app_mail.send_key_email(
+                to_email, licence_key, session_id, _public_base(), str(order.get("customer_name") or "")
+            )
         except Exception:  # noqa: BLE001
             result = {"sent": False, "provider": "error", "detail": "mail exception"}
         _record_delivery(session_id, result)
@@ -637,7 +657,7 @@ async def claim_lookup(request: Request, token: str = ""):
             "licence_key": row["licence_key"],
             "licence_id": row["licence_id"],
             "plan": "pro",
-            "seats": 2,
+            "seats": DEFAULT_SEATS,
             "session_id": row["session_id"],
             "claimed": row["claimed_at"] is not None,
         }
@@ -756,7 +776,9 @@ async def admin_resend_email(session_id: str, request: Request, _session: dict =
     if not row["email"]:
         return _err(409, "no_email")
     try:
-        result = app_mail.send_key_email(row["email"], row["licence_key"], sid, _public_base())
+        result = app_mail.send_key_email(
+            row["email"], row["licence_key"], sid, _public_base(), str(row["customer_name"] or "") if "customer_name" in row.keys() else ""
+        )
     except Exception:  # noqa: BLE001
         result = {"sent": False, "provider": "error", "detail": "mail exception"}
     _record_delivery(sid, result)

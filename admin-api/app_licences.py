@@ -1,6 +1,6 @@
 """OPS ROOM app licence service (round 0.45.0).
 
-Licence keys (OR-XXXX-XXXX-XXXX-XXXX), two seats per key, each seat bound to one
+Licence keys (OR-XXXX-XXXX-XXXX-XXXX), six seats per new key, each seat bound to one
 device.  The device proves possession of its P-256 private key by signing a
 one-time nonce; the server stores only a salted SHA-256 hash of the device
 public key.  A successful activate/verify returns an Ed25519-signed token
@@ -147,7 +147,7 @@ def init_db(db_path: Optional[Path] = None) -> None:
                 licence_id  TEXT NOT NULL UNIQUE,
                 plan        TEXT NOT NULL DEFAULT 'pro',
                 flags       TEXT NOT NULL DEFAULT '[]',
-                seats       INTEGER NOT NULL DEFAULT 2,
+                seats       INTEGER NOT NULL DEFAULT 6,
                 status      TEXT NOT NULL DEFAULT 'active',
                 created_at  INTEGER NOT NULL,
                 expires_at  INTEGER NOT NULL,

@@ -208,6 +208,33 @@ class TestActivateVerifyFlow(Base):
         ok = _verify(KEY, priv, pub, fresh)
         self.assertEqual(ok.status_code, 200, ok.text)
 
+    def test_six_seats_activate_and_seventh_is_refused(self):
+        _add_licence(key="OR-6666-6666-6666-6666", licence_id="lic-test-6", seats=6)
+        devices = [_device() for _ in range(7)]
+        results = [_activate("OR-6666-6666-6666-6666", pub) for _, pub in devices]
+        for i in range(6):
+            body = results[i].json()
+            self.assertTrue(body["ok"], body)
+            self.assertEqual(body["licence"]["seats"], 6)
+            self.assertEqual(body["licence"]["seat"], i + 1)
+        seventh = results[6]
+        self.assertEqual(seventh.status_code, 409)
+        self.assertEqual(seventh.json()["error"], "seats_exhausted")
+        used = _db_one("SELECT COUNT(*) AS n FROM activations WHERE licence_key=? AND revoked_at IS NULL", ("OR-6666-6666-6666-6666",))
+        self.assertEqual(used["n"], 6)
+
+    def test_existing_two_seat_licence_keeps_its_own_limit(self):
+        # Licences created before round 0.62.0 keep seats=2: seat 3 is still refused.
+        _add_licence(key="OR-2222-2222-2222-2222", licence_id="lic-test-2", seats=2)
+        p1, pub1 = _device()
+        p2, pub2 = _device()
+        p3, pub3 = _device()
+        self.assertTrue(_activate("OR-2222-2222-2222-2222", pub1).json()["ok"])
+        self.assertTrue(_activate("OR-2222-2222-2222-2222", pub2).json()["ok"])
+        third = _activate("OR-2222-2222-2222-2222", pub3)
+        self.assertEqual(third.status_code, 409)
+        self.assertEqual(third.json()["error"], "seats_exhausted")
+
     def test_two_seats_and_deactivate_releases_seat(self):
         d1, p1 = _device()
         d2, p2 = _device()

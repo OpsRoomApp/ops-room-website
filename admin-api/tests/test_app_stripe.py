@@ -44,7 +44,7 @@ def _sign(raw: bytes, secret: str = WEBHOOK_SECRET, timestamp: int | None = None
     return f"t={t},v1={digest}"
 
 
-def _event(session_id: str, *, paid: bool = True, email: str = "buyer@example.com", claim: str = "") -> bytes:
+def _event(session_id: str, *, paid: bool = True, email: str = "buyer@example.com", claim: str = "", name: str = "", session_name: str = "") -> bytes:
     payload = {
         "id": "evt_test_1",
         "type": "checkout.session.completed",
@@ -55,7 +55,8 @@ def _event(session_id: str, *, paid: bool = True, email: str = "buyer@example.co
                 "payment_status": "paid" if paid else "unpaid",
                 "amount_total": 1999,
                 "currency": "eur",
-                "customer_details": {"email": email},
+                "customer_details": ({"email": email, "name": name} if name else {"email": email}),
+                **({"customer_name": session_name} if session_name else {}),
                 "metadata": {"claim_token": claim} if claim else {},
             }
         },
@@ -197,7 +198,7 @@ class WebhookTests(StripeTestCase):
         lic = licences[0]
         self.assertRegex(lic["licence_key"], r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
         self.assertEqual(lic["plan"], "pro")
-        self.assertEqual(lic["seats"], 2)
+        self.assertEqual(lic["seats"], 6)
         self.assertEqual(lic["status"], "active")
         flags = json.loads(lic["flags"])
         self.assertIn("pro.first_officer", flags)
@@ -255,7 +256,7 @@ class WebhookTests(StripeTestCase):
         self.assertIn("support@opsroom.live", payload["from"])
         key = self._rows("SELECT licence_key FROM licences")[0]["licence_key"]
         self.assertIn(key, payload["text"])
-        self.assertIn("2 PCs", payload["text"])
+        self.assertIn("6 PCs", payload["text"])
         self.assertIn("/pro/thanks?session_id=cs_test_058", payload["text"])
         # Round 0.61.0: the HTML part is the branded table template.
         self.assertEqual(payload["subject"], "Your OPS ROOM Pro licence key")
@@ -325,7 +326,7 @@ class OrderClaimStatusTests(StripeTestCase):
         self.assertEqual(body["status"], "ready")
         self.assertEqual(body["licence_key"], key)
         self.assertEqual(body["plan"], "pro")
-        self.assertEqual(body["seats"], 2)
+        self.assertEqual(body["seats"], 6)
         r2 = self.client.post("/api/stripe/claim/ack", json={"token": token})
         self.assertTrue(r2.json()["ok"])
         order = self._rows("SELECT claimed_at FROM stripe_orders WHERE session_id='cs_test_058'")[0]
@@ -417,8 +418,8 @@ class MailTemplateTests(unittest.TestCase):
         self.assertEqual(subject, "Your OPS ROOM Pro licence key")
         self.assertIn(self.KEY, body)
         self.assertIn(self.KEY, text)
-        self.assertIn("You can activate this key on 2 PCs.", body)
-        self.assertIn("You can activate this key on 2 PCs.", text)
+        self.assertIn("You can activate this key on 6 PCs.", body)
+        self.assertIn("You can activate this key on 6 PCs.", text)
 
     def test_html_fills_button_and_support_address(self):
         _, text, body = self._build()
@@ -457,6 +458,115 @@ class MailTemplateTests(unittest.TestCase):
         # No emoji.
         self.assertTrue(all(ord(ch) < 0x2500 for ch in body))
         self.assertTrue(all(ord(ch) < 0x2500 for ch in _))  # plain text has no emoji either
+
+
+class MailPersonalAndSeatsTests(StripeTestCase):
+    """Round 0.62.0: personal greeting, Pro highlights, 6 PC rule, name from Stripe."""
+
+    def test_first_name_greeting_or_plain_hi(self):
+        subject, text, body = app_mail.build_key_email("OR-AAAA-BBBB-CCCC-DDDD", "cs_1", "https://opsroom.live", "Anna Mueller")
+        self.assertIn("Hi Anna,", body)
+        self.assertIn("Hi Anna,", text)
+        self.assertNotIn("Mueller", body)
+        self.assertNotIn("Mueller", text)
+        self.assertIn("Thanks for supporting OPS ROOM. Your Pro key is below.", body)
+        self.assertIn("Thanks for supporting OPS ROOM. Your Pro key is below.", text)
+        for name in ("", "   ", "  "):
+            _, t2, h2 = app_mail.build_key_email("OR-AAAA-BBBB-CCCC-DDDD", "cs_1", "https://opsroom.live", name)
+            self.assertIn(">Hi,</p>", h2)
+            self.assertNotIn("Hi ,", h2)
+            self.assertTrue(t2.startswith("Hi,\n"))
+            self.assertNotIn("Mueller", h2 + t2)
+
+    def test_pro_highlights_are_listed_in_html_and_text(self):
+        _, text, body = app_mail.build_key_email("OR-K", "cs_2", "https://opsroom.live")
+        expected = [
+            "Cloud first officer and cabin voices (Azure)",
+            "All airline announcement and background packs",
+            "Pilot career with real schedules, pay and rank",
+            "Cloud pilot logbook and live page",
+        ]
+        self.assertEqual(list(app_mail.PRO_HIGHLIGHTS), expected)
+        for line in expected:
+            self.assertIn(line, body)
+            self.assertIn(line, text)
+            self.assertEqual(body.count(line), 1)
+        self.assertIn("PRO INCLUDES", body)
+        self.assertIn("Pro includes:", text)
+        # Every highlighted item maps to a real Pro flag in the tier catalog.
+        self.assertIn("pro.voice.cloud", st.PRO_FLAGS)
+        self.assertIn("pro.first_officer", st.PRO_FLAGS)
+        self.assertIn("pro.cabin_simulation", st.PRO_FLAGS)
+        self.assertIn("pro.career", st.PRO_FLAGS)
+        self.assertIn("pro.cloud_logbook", st.PRO_FLAGS)
+        self.assertIn("pro.streamer_kit", st.PRO_FLAGS)
+        self.assertIn("pro.theme_packs", st.PRO_FLAGS)
+        # Nothing unproven is claimed.
+        for banned in ("GSX", "Black Box", "Streamer kit", "Early access", "Theme packs", "Roadmap"):
+            self.assertNotIn(banned, " ".join(expected))
+            self.assertNotIn(banned, body.split("PRO INCLUDES")[1].split("Open your Pro page")[0])
+
+    def test_new_key_has_6_seats_and_webhook_name_reaches_the_mail(self):
+        sent: list[dict] = []
+
+        def fake_post(url, headers, payload, timeout=10.0):
+            sent.append(payload)
+            return 200, "{}"
+
+        orig = app_mail._post_json
+        app_mail._post_json = fake_post
+        try:
+            os.environ["RESEND_API_KEY"] = "re_test_062"
+            self._checkout(email="anna@example.com")
+            raw = _event("cs_test_062", email="anna@example.com", name="Anna Mueller")
+            r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+            self.assertEqual(r.status_code, 200)
+        finally:
+            app_mail._post_json = orig
+        lic = self._rows("SELECT * FROM licences")[0]
+        self.assertEqual(lic["seats"], 6)
+        order = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_062'")[0]
+        self.assertEqual(order["customer_name"], "Anna Mueller")
+        self.assertEqual(len(sent), 1)
+        self.assertIn("Hi Anna,", sent[0]["html"])
+        self.assertIn("Hi Anna,", sent[0]["text"])
+        self.assertIn("on 6 PCs", sent[0]["html"])
+        claim = self.client.get("/api/stripe/order?session_id=cs_test_062").json()
+        self.assertEqual(claim["licence_key"], lic["licence_key"])
+
+    def test_session_customer_name_is_used_and_resend_keeps_the_name(self):
+        self._checkout(email="bob@example.com")
+        raw = _event("cs_test_063", email="bob@example.com", session_name="Bob Smith")
+        self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        order = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_063'")[0]
+        self.assertEqual(order["customer_name"], "Bob Smith")
+        # Second webhook for the same session (retry, now with a different name) keeps the first name.
+        raw2 = _event("cs_test_063", email="bob@example.com", name="Someone Else")
+        self.client.post("/api/stripe/webhook", content=raw2, headers={"Stripe-Signature": _sign(raw2)})
+        order2 = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_063'")[0]
+        self.assertEqual(order2["customer_name"], "Bob Smith")
+        self.assertEqual(len(self._rows("SELECT * FROM licences")), 1)
+
+        sent: list[dict] = []
+
+        def fake_post(url, headers, payload, timeout=10.0):
+            sent.append(payload)
+            return 200, "{}"
+
+        orig = app_mail._post_json
+        app_mail._post_json = fake_post
+        self.app.dependency_overrides[auth.verify_session] = lambda: {"sub": "github:exzonom"}
+        try:
+            os.environ["RESEND_API_KEY"] = "re_test_062"
+            r = self.client.post("/api/stripe/orders/cs_test_063/resend-email")
+            self.assertTrue(r.json()["sent"])
+        finally:
+            app_mail._post_json = orig
+            self.app.dependency_overrides.clear()
+        self.assertEqual(len(sent), 1)
+        self.assertIn("Hi Bob,", sent[0]["html"])
+        self.assertIn("on 6 PCs", sent[0]["html"])
+        self.assertIn("All airline announcement and background packs", sent[0]["html"])
 
 
 class RateLimitTests(StripeTestCase):
