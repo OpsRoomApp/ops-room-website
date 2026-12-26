@@ -631,10 +631,11 @@ async def community_profile(user: str = "", username: str = ""):
         }
         for r in rows
     ]
-    # Match the leaderboard convention: only |rate| >= 1 fpm counts as a real
-    # touchdown, and the average is signed (landings are negative fpm; the
-    # best is the least-negative value).
-    signed = [float(r["landing_rate"]) for r in rows if r["landing_rate"] is not None and abs(float(r["landing_rate"])) >= 1]
+    # Match the leaderboard convention: only strictly-negative rates count as
+    # a real touchdown (a positive value is junk: go-around / bounce / stale
+    # reading). The average is signed (landings are negative fpm; the best is
+    # the least-negative value).
+    signed = [float(r["landing_rate"]) for r in rows if r["landing_rate"] is not None and float(r["landing_rate"]) < 0]
     best = None
     for rate in signed:
         if best is None or rate > best:
@@ -665,14 +666,13 @@ async def community_leaderboard(period: str = "alltime"):
             SELECT username,
                    COUNT(*)                       AS flights,
                    COALESCE(SUM(duration_min), 0) / 60.0 AS hours,
-                   -- #119: exclude only near-zero parked v/s readings (e.g.
-                   -- 0.0 or -0.008 fpm) that would rank as the "best" landing
-                   -- and display as 0 fpm. Values with |rate| >= 1 fpm stay
-                   -- in the aggregates even when positive; the frontend
-                   -- sorts junk positives to the bottom of the table.
-                   AVG(CASE WHEN ABS(landing_rate) >= 1 THEN landing_rate END) AS avg_rate,
-                   MAX(CASE WHEN ABS(landing_rate) >= 1 THEN landing_rate END) AS best_rate,
-                   MIN(CASE WHEN ABS(landing_rate) >= 1 THEN landing_rate END) AS worst_rate
+                   -- #119: only strictly-negative rates count as landings;
+                   -- a positive value (go-around / bounce / stale reading) is
+                   -- junk and must never rank or pollute the averages. The
+                   -- best rate is the least-negative value (MAX over negatives).
+                   AVG(CASE WHEN landing_rate < 0 THEN landing_rate END) AS avg_rate,
+                   MAX(CASE WHEN landing_rate < 0 THEN landing_rate END) AS best_rate,
+                   MIN(CASE WHEN landing_rate < 0 THEN landing_rate END) AS worst_rate
             FROM flight_logs
             WHERE landing_rate IS NOT NULL AND visibility = 'public' {since}
             GROUP BY user_id
