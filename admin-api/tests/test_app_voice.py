@@ -617,7 +617,7 @@ class VoiceApiTests(unittest.TestCase):
         body = self._voices(key).json()
         by_id = {v["id"]: v for v in body["voices"]}
         self.assertEqual(by_id[AZURE]["styles"], ["cheerful", "chat"])
-        self.assertEqual(by_id["azure:en-GB-ThomasNeural"]["styles"], [])
+        self.assertEqual(by_id["azure:en-US-AndrewNeural"]["styles"], [])
         self.assertEqual(body["options"], {"rate_percent": [-20, 20], "pitch_hz": [-20, 20]})
 
     def test_options_rejected_for_elevenlabs_and_packs(self):
@@ -639,26 +639,37 @@ class VoiceApiTests(unittest.TestCase):
         self.assertEqual(r.headers["x-voice-rate"], "-4%")
         self.assertEqual(r.headers["x-voice-pitch"], "+0Hz")
 
-    def test_new_listed_voices_and_hidden_hd_voices(self):
+    def test_unlisted_candidate_and_hd_voices(self):
         key = self._licence()
         self._env(AZURE_SPEECH_KEY="test-key-azure")
         body = self._voices(key).json()
         ids = [v["id"] for v in body["voices"]]
-        for wanted in ("azure:en-GB-ThomasNeural", "azure:en-GB-OliverNeural", "azure:en-GB-OllieMultilingualNeural",
-                       "azure:en-US-AndrewMultilingualNeural", "azure:en-GB-RyanNeural"):
-            self.assertIn(wanted, ids)
-        self.assertNotIn("azure:en-GB-Ryan:DragonHDLatestNeural", ids)
-        self.assertNotIn("azure:en-GB-Ollie:DragonHDLatestNeural", ids)
+        # /voices is unchanged: the 20 voices of 0.52.0, none of the voice-pass candidates
+        self.assertEqual(len(ids), 20)
+        self.assertIn(AZURE, ids)
+        unlisted = ("azure:en-GB-ThomasNeural", "azure:en-GB-OliverNeural",
+                    "azure:en-GB-OllieMultilingualNeural", "azure:en-US-AndrewMultilingualNeural",
+                    "azure:en-GB-Ryan:DragonHDLatestNeural", "azure:en-GB-Ollie:DragonHDLatestNeural")
+        for voice_id in unlisted:
+            self.assertNotIn(voice_id, ids)
         self.assertFalse(any("DragonHD" in i for i in ids))
         self.assertTrue(all("hidden" not in v for v in body["voices"]))
         by_id = {v["id"]: v for v in body["voices"]}
-        self.assertEqual(by_id["azure:en-US-AndrewMultilingualNeural"]["styles"], ["empathetic", "relieved"])
-        self.assertEqual(by_id["azure:en-GB-OllieMultilingualNeural"]["language"], "en-GB")
-        # HD voices are accepted when named exactly, and use their own locale + voice name
-        for voice_id, lang in (("azure:en-GB-Ryan:DragonHDLatestNeural", "en-GB"),
-                               ("azure:en-GB-Ollie:DragonHDLatestNeural", "en-GB")):
-            r = self._tts(key, text="HD check.", voice=voice_id)
-            self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(by_id[AZURE]["styles"], ["cheerful", "chat"])
+        self.assertEqual(by_id["azure:en-GB-SoniaNeural"]["styles"], ["cheerful", "sad"])
+        self.assertEqual(body["options"], {"rate_percent": [-20, 20], "pitch_hz": [-20, 20]})
+        # every unlisted candidate is accepted by /tts when named exactly, with its own locale + voice name
+        cases = (
+            ("azure:en-GB-ThomasNeural", "en-GB"),
+            ("azure:en-GB-OliverNeural", "en-GB"),
+            ("azure:en-GB-OllieMultilingualNeural", "en-GB"),
+            ("azure:en-US-AndrewMultilingualNeural", "en-US"),
+            ("azure:en-GB-Ryan:DragonHDLatestNeural", "en-GB"),
+            ("azure:en-GB-Ollie:DragonHDLatestNeural", "en-GB"),
+        )
+        for voice_id, lang in cases:
+            r = self._tts(key, text="Candidate check.", voice=voice_id)
+            self.assertEqual(r.status_code, 200, "%s: %s" % (voice_id, r.text))
             self.assertEqual(r.headers["x-voice-cache"], "miss")
             name = voice_id.split(":", 1)[1]
             self.assertEqual(r.headers["x-voice-voice"], name)
@@ -666,19 +677,19 @@ class VoiceApiTests(unittest.TestCase):
             self.assertIn("name='%s'" % name, ssml)
             self.assertIn("xml:lang='%s'" % lang, ssml)
             self.assertIn("<prosody rate='-4%'>", ssml)
-            # HD voices list no styles, so a style is rejected
-            r = self._tts(key, text="HD check.", voice=voice_id, style="chat")
-            self.assertEqual(r.status_code, 400)
+        # voices with no live styles reject chat; the multilingual voice accepts its own style
+        for voice_id in ("azure:en-GB-ThomasNeural", "azure:en-GB-Ollie:DragonHDLatestNeural"):
+            r = self._tts(key, text="Candidate check.", voice=voice_id, style="chat")
+            self.assertEqual(r.status_code, 400, voice_id)
             self.assertEqual(r.json()["detail"], "unsupported_style")
-        # a rate override works on an HD voice
-        r = self._tts(key, text="HD check.", voice="azure:en-GB-Ollie:DragonHDLatestNeural", rate="0%")
-        self.assertEqual(r.status_code, 200, r.text)
-        self.assertIn("<prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
-        # a multilingual voice accepts its own style
         r = self._tts(key, text="Multi check.", voice="azure:en-US-AndrewMultilingualNeural", style="empathetic", rate="0%")
         self.assertEqual(r.status_code, 200, r.text)
         self.assertIn("<mstts:express-as style='empathetic'><prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
         self.assertIn("xml:lang='en-US'", self.calls[-1]["body"].decode("utf-8"))
+        # a rate override works on an HD voice
+        r = self._tts(key, text="HD check.", voice="azure:en-GB-Ollie:DragonHDLatestNeural", rate="0%")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertIn("<prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
 
 
 if __name__ == "__main__":

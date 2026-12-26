@@ -50,11 +50,14 @@ A request that sends style/rate/pitch with a pack or an ElevenLabs voice gets
 or out-of-range rate/pitch gets 400 bad_rate / bad_pitch.  The ElevenLabs
 request keeps ``style`` at 0.0.
 
-HD voices (DragonHDLatestNeural) are in ``AZURE_HIDDEN_VOICES``: ``/tts``
-accepts them when named exactly, but ``/voices`` does not list them until the
-owner promotes them (HD is billed higher than standard neural).  The catalogue
-and style data were checked against the live voices/list of the
-germanywestcentral region (Free F0) on 2026-12-26.
+``/voices`` stays at the 20 voices of 0.52.0.  Six candidate voices are in
+``AZURE_UNLISTED_VOICES``: ``/tts`` accepts them when named exactly, but
+``/voices`` does not list them until the owner promotes one.  The four standard
+ones (Thomas, Oliver, Ollie multilingual, Andrew multilingual) are the voice
+pass candidates; the two HD ones (DragonHDLatestNeural) answered 200 on Free F0
+but HD is billed higher than standard neural.  The catalogue and style data were
+checked against the live voices/list of the germanywestcentral region (Free F0)
+on 2026-12-26.
 
 Cache: repeated phrases are synthesized once for all users.  The cache lives
 in the licence SQLite file (env LICENCE_DB_PATH), table ``voice_cache``.  The
@@ -167,12 +170,8 @@ def _v(provider: str, voice: str, name: str, accent: str, language: str, gender:
 AZURE_VOICES = [
     _v("azure", "en-US-AvaNeural", "Ava", "American English", "en-US", "Female"),
     _v("azure", "en-US-AndrewNeural", "Andrew", "American English", "en-US", "Male"),
-    _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male"),
     _v("azure", "en-GB-SoniaNeural", "Sonia", "British English", "en-GB", "Female"),
     _v("azure", "en-GB-RyanNeural", "Ryan", "British English", "en-GB", "Male"),
-    _v("azure", "en-GB-ThomasNeural", "Thomas", "British English", "en-GB", "Male"),
-    _v("azure", "en-GB-OliverNeural", "Oliver", "British English", "en-GB", "Male"),
-    _v("azure", "en-GB-OllieMultilingualNeural", "Ollie (multilingual)", "British English", "en-GB", "Male"),
     _v("azure", "en-AU-NatashaNeural", "Natasha", "Australian English", "en-AU", "Female"),
     _v("azure", "en-AU-WilliamNeural", "William", "Australian English", "en-AU", "Male"),
     _v("azure", "en-CA-ClaraNeural", "Clara", "Canadian English", "en-CA", "Female"),
@@ -191,19 +190,26 @@ AZURE_VOICES = [
     _v("azure", "zh-CN-XiaoxiaoNeural", "Xiaoxiao", "Mandarin Chinese", "zh-CN", "Female"),
 ]
 
-# Round 0.55.0 voice pass: HD voices that the live voices/list reports for
-# germanywestcentral and that answered 200 on Free F0 in the voice pass probes.
-# Accepted by /tts when named exactly ("azure:en-GB-Ollie:DragonHDLatestNeural")
-# but not listed by /voices: HD is billed higher than standard neural, so the
-# owner promotes an entry into AZURE_VOICES once a voice is chosen.
-AZURE_HIDDEN_VOICES = [
+# Round 0.55.0 voice pass: candidate voices that /tts accepts when named
+# exactly (e.g. "azure:en-GB-OllieMultilingualNeural",
+# "azure:en-GB-Ollie:DragonHDLatestNeural") but /voices does not list, so the
+# picker stays at the 20 voices of 0.52.0.  The four standard candidates are
+# the alternatives of the owner's listening set; the two HD voices
+# (DragonHDLatestNeural) answered 200 on Free F0 in the probes, but HD is
+# billed higher than standard neural.  Promote an entry into AZURE_VOICES once
+# the owner chooses a voice.
+AZURE_UNLISTED_VOICES = [
+    _v("azure", "en-GB-ThomasNeural", "Thomas", "British English", "en-GB", "Male", hidden=True),
+    _v("azure", "en-GB-OliverNeural", "Oliver", "British English", "en-GB", "Male", hidden=True),
+    _v("azure", "en-GB-OllieMultilingualNeural", "Ollie (multilingual)", "British English", "en-GB", "Male", hidden=True),
+    _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male", hidden=True),
     _v("azure", "en-GB-Ryan:DragonHDLatestNeural", "Ryan HD", "British English", "en-GB", "Male", hidden=True),
     _v("azure", "en-GB-Ollie:DragonHDLatestNeural", "Ollie HD", "British English", "en-GB", "Male", hidden=True),
 ]
 
-# Styles each listed Azure voice supports, copied from the live voices/list
-# (StyleList) for germanywestcentral on 2026-12-26.  Voices not in this map
-# (and the HD voices, which list no styles) accept only the default "neutral".
+# Styles each Azure voice supports, copied from the live voices/list (StyleList)
+# for germanywestcentral on 2026-12-26.  Voices not in this map (the HD voices
+# and the other unlisted voices, which list no styles) accept only "neutral".
 AZURE_STYLES = {
     "en-US-AvaNeural": ("angry", "fearful", "sad"),
     "en-US-AndrewMultilingualNeural": ("empathetic", "relieved"),
@@ -228,7 +234,7 @@ ELEVEN_VOICES = [
     _v("elevenlabs", "N2lVS1w4EtoT3dr4eOWO", "Callum", "Transatlantic English", "en-GB", "Male"),
 ]
 
-VOICES = AZURE_VOICES + AZURE_HIDDEN_VOICES + ELEVEN_VOICES
+VOICES = AZURE_VOICES + AZURE_UNLISTED_VOICES + ELEVEN_VOICES
 
 # Cabin crew voice packs: one announcement line served by a different accent or
 # airline style.  Each pack names its voice per provider; the pack is offered
@@ -781,34 +787,64 @@ def _is_wav(data: bytes) -> bool:
     return len(data) >= 44 and data[:4] == b"RIFF" and data[8:12] == b"WAVE"
 
 
-def _norm_rate(raw: Any) -> Optional[str]:
-    """Normalise a client rate ("-4%", "0%", "+5%") to Azure form; None if invalid."""
+def _norm_offset(raw: Any, pattern: re.Pattern[str], unit: str, low: int, high: int, zero: str) -> Optional[str]:
+    """Normalise a signed whole-number offset ("-4%", "+5%", "+2Hz") to Azure form; None if invalid."""
     if not isinstance(raw, str):
         return None
-    match = _RATE_RE.match(raw.strip())
+    match = pattern.match(raw.strip())
     if match is None:
         return None
     sign, digits = match.groups()
     value = int(digits) * (-1 if sign == "-" else 1)
-    if value < RATE_PERCENT_MIN or value > RATE_PERCENT_MAX:
+    if value < low or value > high:
         return None
     if value == 0:
-        return "0%"
-    return ("+" if value > 0 else "-") + str(abs(value)) + "%"
+        return zero
+    return ("+" if value > 0 else "-") + str(abs(value)) + unit
+
+
+def _norm_rate(raw: Any) -> Optional[str]:
+    return _norm_offset(raw, _RATE_RE, "%", RATE_PERCENT_MIN, RATE_PERCENT_MAX, "0%")
 
 
 def _norm_pitch(raw: Any) -> Optional[str]:
-    """Normalise a client pitch ("-2Hz", "+2Hz") to Azure form; None if invalid."""
-    if not isinstance(raw, str):
-        return None
-    match = _PITCH_RE.match(raw.strip())
-    if match is None:
-        return None
-    sign, digits = match.groups()
-    value = int(digits) * (-1 if sign == "-" else 1)
-    if value < PITCH_HZ_MIN or value > PITCH_HZ_MAX:
-        return None
-    return ("+" if value >= 0 else "-") + str(abs(value)) + "Hz"
+    return _norm_offset(raw, _PITCH_RE, "Hz", PITCH_HZ_MIN, PITCH_HZ_MAX, "+0Hz")
+
+
+def _resolve_voice_options(provider: str, voice: str, pack_id: str, body: dict) -> tuple[str, str, str, Optional[str]]:
+    """Resolve the optional Azure-only style/rate/pitch fields; returns (style, rate, pitch, error_detail).
+
+    Left out (the common plain request), the round 0.52.0 profile applies, so the
+    SSML and the cache key are unchanged.  Options on a pack or an ElevenLabs
+    voice are refused before any fair-use charge or provider call.
+    """
+    style, rate, pitch = PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH
+    raw_style = body.get("style")
+    raw_rate = body.get("rate")
+    raw_pitch = body.get("pitch")
+    if raw_style is None and raw_rate is None and raw_pitch is None:
+        return style, rate, pitch, None
+    if pack_id or provider != "azure":
+        return style, rate, pitch, "bad_request"
+    if raw_style is not None:
+        if not isinstance(raw_style, str):
+            return style, rate, pitch, "unsupported_style"
+        wanted = raw_style.strip().lower()
+        if wanted and wanted != PROFILE_STYLE:
+            if wanted not in AZURE_STYLES.get(voice, ()):
+                return style, rate, pitch, "unsupported_style"
+            style = wanted
+    if raw_rate is not None:
+        norm_rate = _norm_rate(raw_rate)
+        if norm_rate is None:
+            return style, rate, pitch, "bad_rate"
+        rate = norm_rate
+    if raw_pitch is not None:
+        norm_pitch = _norm_pitch(raw_pitch)
+        if norm_pitch is None:
+            return style, rate, pitch, "bad_pitch"
+        pitch = norm_pitch
+    return style, rate, pitch, None
 
 
 def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
@@ -896,31 +932,9 @@ async def voice_tts(request: Request):
     # Round 0.55.0: optional Azure-only voice options; left out, the round 0.52.0
     # profile (neutral, -4%, +0Hz) applies, so the SSML and the cache key of a
     # plain {text, voice} request are unchanged.
-    raw_style = body.get("style")
-    raw_rate = body.get("rate")
-    raw_pitch = body.get("pitch")
-    style, rate, pitch = PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH
-    if raw_style is not None or raw_rate is not None or raw_pitch is not None:
-        if pack_id or provider != "azure":
-            return _fail(400, "bad_request")
-        if raw_style is not None:
-            if not isinstance(raw_style, str):
-                return _fail(400, "unsupported_style")
-            wanted = raw_style.strip().lower()
-            if wanted and wanted != PROFILE_STYLE:
-                if wanted not in AZURE_STYLES.get(voice, ()):
-                    return _fail(400, "unsupported_style")
-                style = wanted
-        if raw_rate is not None:
-            norm_rate = _norm_rate(raw_rate)
-            if norm_rate is None:
-                return _fail(400, "bad_rate")
-            rate = norm_rate
-        if raw_pitch is not None:
-            norm_pitch = _norm_pitch(raw_pitch)
-            if norm_pitch is None:
-                return _fail(400, "bad_pitch")
-            pitch = norm_pitch
+    style, rate, pitch, option_error = _resolve_voice_options(provider, voice, pack_id, body)
+    if option_error is not None:
+        return _fail(400, option_error)
 
     started = time.perf_counter()
     cache_key = _cache_key(provider, voice, text, style, rate, pitch)
