@@ -50,12 +50,16 @@ A request that sends style/rate/pitch with a pack or an ElevenLabs voice gets
 or out-of-range rate/pitch gets 400 bad_rate / bad_pitch.  The ElevenLabs
 request keeps ``style`` at 0.0.
 
-``/voices`` stays at the 20 voices of 0.52.0.  Six candidate voices are in
+``/voices`` stays at the 20 voices of 0.52.0.  The additional voices are in
 ``AZURE_UNLISTED_VOICES``: ``/tts`` accepts them when named exactly, but
-``/voices`` does not list them until the owner promotes one.  The four standard
-ones (Thomas, Oliver, Ollie multilingual, Andrew multilingual) are the voice
-pass candidates; the two HD ones (DragonHDLatestNeural) answered 200 on Free F0
-but HD is billed higher than standard neural.  The catalogue and style data were
+``/voices`` does not list them until the owner promotes one.  Round 0.55.0 added
+the four standard voice-pass candidates (Thomas, Oliver, Ollie multilingual,
+Andrew multilingual) and the two HD ones (DragonHDLatestNeural), which answered
+200 on Free F0 but HD is billed higher than standard neural.  Round 0.56.0 adds
+the nine standard/multilingual role voice map voices (Brian multilingual,
+William multilingual, Connor, Mitchell, Wayne, Florian multilingual, Vivienne
+multilingual, Tristan multilingual, Giuseppe multilingual): all tested on Free
+F0 on 2026-12-26 and read English cleanly.  The catalogue and style data were
 checked against the live voices/list of the germanywestcentral region (Free F0)
 on 2026-12-26.
 
@@ -229,6 +233,17 @@ AZURE_UNLISTED_VOICES = [
     _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male", hidden=True),
     _v("azure", "en-GB-Ryan:DragonHDLatestNeural", "Ryan HD", "British English", "en-GB", "Male", hidden=True),
     _v("azure", "en-GB-Ollie:DragonHDLatestNeural", "Ollie HD", "British English", "en-GB", "Male", hidden=True),
+    # Round 0.56.0 role voice map voices (data/voice_map.json): all standard/multilingual,
+    # all answered 200 on Free F0 and read English cleanly in the 2026-12-26 live test.
+    _v("azure", "en-US-BrianMultilingualNeural", "Brian (multilingual)", "American English", "en-US", "Male", hidden=True),
+    _v("azure", "en-AU-WilliamMultilingualNeural", "William (multilingual)", "Australian English", "en-AU", "Male", hidden=True),
+    _v("azure", "en-IE-ConnorNeural", "Connor", "Irish English", "en-IE", "Male", hidden=True),
+    _v("azure", "en-NZ-MitchellNeural", "Mitchell", "New Zealand English", "en-NZ", "Male", hidden=True),
+    _v("azure", "en-SG-WayneNeural", "Wayne", "Singapore English", "en-SG", "Male", hidden=True),
+    _v("azure", "de-DE-FlorianMultilingualNeural", "Florian (multilingual)", "German", "de-DE", "Male", hidden=True),
+    _v("azure", "fr-FR-VivienneMultilingualNeural", "Vivienne (multilingual)", "French", "fr-FR", "Female", hidden=True),
+    _v("azure", "es-ES-TristanMultilingualNeural", "Tristan (multilingual)", "Spanish", "es-ES", "Male", hidden=True),
+    _v("azure", "it-IT-GiuseppeMultilingualNeural", "Giuseppe (multilingual)", "Italian", "it-IT", "Male", hidden=True),
 ]
 
 # Styles each Azure voice supports, copied from the live voices/list (StyleList)

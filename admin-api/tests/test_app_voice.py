@@ -715,6 +715,63 @@ class VoiceApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertIn("<prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
 
+    # -- round 0.56.0: role voice map voices stay hidden and are served by /tts ----
+
+    def test_round_056_map_voices_are_hidden_and_accepted(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        ids = [v["id"] for v in self._voices(key).json()["voices"]]
+        # /voices is still the 20 listed voices of 0.52.0
+        self.assertEqual(len(ids), 20)
+        new_voices = (
+            ("azure:en-US-BrianMultilingualNeural", "en-US"),
+            ("azure:en-AU-WilliamMultilingualNeural", "en-AU"),
+            ("azure:en-IE-ConnorNeural", "en-IE"),
+            ("azure:en-NZ-MitchellNeural", "en-NZ"),
+            ("azure:en-SG-WayneNeural", "en-SG"),
+            ("azure:de-DE-FlorianMultilingualNeural", "de-DE"),
+            ("azure:fr-FR-VivienneMultilingualNeural", "fr-FR"),
+            ("azure:es-ES-TristanMultilingualNeural", "es-ES"),
+            ("azure:it-IT-GiuseppeMultilingualNeural", "it-IT"),
+        )
+        for voice_id, lang in new_voices:
+            self.assertNotIn(voice_id, ids)
+            r = self._tts(key, text="Role voice check.", voice=voice_id)
+            self.assertEqual(r.status_code, 200, "%s: %s" % (voice_id, r.text))
+            name = voice_id.split(":", 1)[1]
+            self.assertEqual(r.headers["x-voice-voice"], name)
+            ssml = self.calls[-1]["body"].decode("utf-8")
+            self.assertIn("name='%s'" % name, ssml)
+            self.assertIn("xml:lang='%s'" % lang, ssml)
+            # default profile, so the cache key is the unchanged 0.52.0 default key
+            self.assertIn("<prosody rate='-4%'>", ssml)
+            self.assertNotIn("express-as", ssml)
+        self.assertFalse(any("DragonHD" in i for i in ids))
+
+    def test_round_056_app_voice_map_is_served_by_the_catalogue(self):
+        # Local repo runs only (the relay container has no app data folder): every voice
+        # in data/voice_map.json must exist in the relay catalogue and be standard/multilingual.
+        root = Path(__file__).resolve().parents[2] / "src" / "OpsRoom" / "data" / "voice_map.json"
+        if not root.exists():
+            self.skipTest("app voice_map.json not present in this checkout")
+        import json as _json
+        data = _json.loads(root.read_text(encoding="utf-8"))
+        voices = list(data["first_officer"]) + list(data["cabin_crew"]) + list(data["ground"].values())
+        self.assertGreaterEqual(len(voices), 8)
+        self.assertLessEqual(len(set(voices)), 20)
+        by_id = {"%s:%s" % (v["provider"], v["voice"]): v for v in av.VOICES}
+        for voice_id in voices:
+            self.assertTrue(voice_id.startswith("azure:"), voice_id)
+            self.assertNotIn("DragonHD", voice_id)
+            self.assertIn(voice_id, by_id, voice_id)
+        # role sets are disjoint
+        fo, cabin, ground = set(data["first_officer"]), set(data["cabin_crew"]), set(data["ground"].values())
+        self.assertFalse(fo & cabin)
+        self.assertFalse(fo & ground)
+        self.assertFalse(cabin & ground)
+        for locale in data["ground"]:
+            self.assertIn(locale, set(data["airport_locale"].values()) | set(data["airline_locale"].values()) | {data["default_locale"]})
+
 
     # -- round 0.55.0 addendum 3: large persistent cache + admin prewarm ----------
 
