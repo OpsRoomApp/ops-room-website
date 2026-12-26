@@ -52,59 +52,120 @@ def _from_address() -> str:
 
 
 def build_key_email(licence_key: str, session_id: str, base_url: str | None = None) -> tuple[str, str, str]:
-    """Return (subject, plain_text, html) for the licence key mail."""
+    """Return (subject, plain text, HTML) for the licence key mail.
+
+    Round 0.61.0: one branded, table-based HTML mail that renders in Gmail, Outlook
+    and Apple Mail (inline CSS, no external fonts, no tracking pixel, one small logo
+    from the site). Colours are the public site tokens. The plain text part carries
+    the same key, the 2 PC rule and the same link.
+    """
     base = _base(base_url)
     thanks_url = f"{base}/pro/thanks?session_id={session_id}"
-    activate_url = f"{base}/pro#activate"
+    logo_url = f"{base}/opsroom-mark-128.png"
     subject = "Your OPS ROOM Pro licence key"
     text = "\n".join(
         [
-            "Thank you for buying OPS ROOM Pro.",
+            "OPS ROOM Pro licence key",
             "",
-            "Your licence key:",
+            "Thank you for buying OPS ROOM Pro. Here is your key:",
+            "",
             "    " + licence_key,
             "",
-            "You can activate the key on up to 2 PCs.",
-            "On a second PC, use the same key in the Activation screen.",
+            "You can activate this key on 2 PCs.",
             "",
-            "How to activate:",
-            "  1. Open OPS ROOM on the PC.",
-            "  2. Open the Activation screen (Pro licence).",
-            "  3. Paste the key above and select Activate.",
+            "Open your Pro page to see the key and the activation steps:",
+            thanks_url,
             "",
             "Keep this key safe. Anyone with the key can use your seats.",
-            "Your key is also shown on the thank-you page:",
-            "  " + thanks_url,
             "",
-            "Activation help: " + activate_url,
             "Questions or a lost key: " + SUPPORT_ADDRESS,
             "",
-            "OPS ROOM - free stays free. Pro is an optional one-time licence.",
+            "OPS ROOM - Free stays free. Pro is a one-time licence.",
         ]
     )
     safe_key = html.escape(licence_key)
     safe_thanks = html.escape(thanks_url, quote=True)
-    safe_activate = html.escape(activate_url, quote=True)
+    safe_logo = html.escape(logo_url, quote=True)
+    safe_support = html.escape(SUPPORT_ADDRESS, quote=True)
     body_html = f"""<!doctype html>
-<html><body style="margin:0;padding:24px;background:#0b0d11;color:#e6e9ef;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5">
-  <div style="max-width:560px;margin:0 auto;background:#12151c;border:1px solid #242a36;border-radius:14px;padding:28px">
-    <h1 style="margin:0 0 8px;font-size:20px;color:#ffffff">Your OPS ROOM Pro licence key</h1>
-    <p style="margin:0 0 18px;color:#9aa3b2;font-size:14px">Thank you for buying OPS ROOM Pro. Here is your key.</p>
-    <div style="margin:0 0 18px;padding:14px 16px;background:#0b0d11;border:1px solid #2d3544;border-radius:10px;font-family:Consolas,Menlo,monospace;font-size:22px;letter-spacing:0.04em;color:#ffffff;text-align:center">{safe_key}</div>
-    <p style="margin:0 0 12px;font-size:14px"><strong>2 PC rule:</strong> you can activate this key on up to 2 PCs. On a second PC, use the same key in the Activation screen.</p>
-    <h2 style="margin:18px 0 8px;font-size:15px;color:#ffffff">How to activate</h2>
-    <ol style="margin:0 0 16px;padding-left:20px;font-size:14px;color:#c7cdd8">
-      <li>Open OPS ROOM on the PC.</li>
-      <li>Open the Activation screen (Pro licence).</li>
-      <li>Paste the key above and select Activate.</li>
-    </ol>
-    <p style="margin:0 0 16px;font-size:14px;color:#9aa3b2">Keep this key safe. Anyone with the key can use your seats.</p>
-    <p style="margin:0 0 16px;font-size:14px"><a href="{safe_thanks}" style="color:#5fa8f5">Open your thank-you page (key shown there)</a> &nbsp;&middot;&nbsp; <a href="{safe_activate}" style="color:#5fa8f5">Activation help</a></p>
-    <p style="margin:0;font-size:12px;color:#7a8394">Questions or a lost key: <a href="mailto:{SUPPORT_ADDRESS}" style="color:#9aa3b2">{SUPPORT_ADDRESS}</a><br>OPS ROOM - free stays free. Pro is an optional one-time licence.</p>
-  </div>
-</body></html>"""
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>{subject}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#0a0b0d;color:#e2e8f0;">
+  <div style="display:none;max-height:0;height:0;overflow:hidden;opacity:0;color:#0a0b0d;font-size:1px;line-height:1px;">Your OPS ROOM Pro licence key and activation link.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0b0d" style="background-color:#0a0b0d;width:100%;">
+    <tr>
+      <td align="center" style="padding:32px 12px;">
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#111317" style="width:560px;max-width:560px;background-color:#111317;border:1px solid #232830;border-radius:12px;">
+          <tr>
+            <td style="padding:26px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="40" valign="middle" style="width:40px;">
+                    <img src="{safe_logo}" width="40" height="40" alt="OPS ROOM" style="display:block;border:0;outline:none;width:40px;height:40px;" />
+                  </td>
+                  <td valign="middle" style="padding-left:12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;color:#e2e8f0;">OPS ROOM</td>
+                  <td align="right" valign="middle" style="font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:1.5px;color:#7a8290;">PRO LICENCE</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;">
+              <h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:bold;color:#e2e8f0;">Your Pro licence key</h1>
+              <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#b8c0cc;">Thank you for buying OPS ROOM Pro. Here is your key.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#06080a" style="width:100%;background-color:#06080a;border:1px solid #2f3540;border-radius:8px;">
+                <tr>
+                  <td align="center" style="padding:16px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:18px;line-height:1.4;letter-spacing:1px;color:#e2e8f0;word-break:break-all;">{safe_key}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#b8c0cc;">You can activate this key on 2 PCs.</td>
+          </tr>
+          <tr>
+            <td align="left" style="padding:20px 32px 0 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#00e5ff" style="background-color:#00e5ff;border-radius:8px;">
+                    <a href="{safe_thanks}" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;letter-spacing:0.4px;color:#06080a;text-decoration:none;border-radius:8px;">Open your Pro page</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#7a8290;">The page shows your key and the activation steps. Keep this key safe.</td>
+          </tr>
+          <tr>
+            <td style="padding:24px 32px 26px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="border-top:1px solid #232830;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#7a8290;">
+                    Questions or a lost key: <a href="mailto:{safe_support}" style="color:#00b4c4;text-decoration:none;">{safe_support}</a><br />
+                    OPS ROOM &middot; Free stays free. Pro is a one-time licence.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>"""
     return subject, text, body_html
-
 
 def _post_json(url: str, headers: dict[str, str], payload: dict[str, Any], timeout: float = 10.0) -> tuple[int, str]:
     """HTTP seam for Resend / Brevo. Returns (status_code, response_text)."""

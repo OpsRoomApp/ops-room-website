@@ -257,6 +257,11 @@ class WebhookTests(StripeTestCase):
         self.assertIn(key, payload["text"])
         self.assertIn("2 PCs", payload["text"])
         self.assertIn("/pro/thanks?session_id=cs_test_058", payload["text"])
+        # Round 0.61.0: the HTML part is the branded table template.
+        self.assertEqual(payload["subject"], "Your OPS ROOM Pro licence key")
+        self.assertIn(key, payload["html"])
+        self.assertIn('href="https://opsroom.live/pro/thanks?session_id=cs_test_058"', payload["html"])
+        self.assertIn("support@opsroom.live", payload["html"])
         order = self._rows("SELECT delivery FROM stripe_orders")[0]
         self.assertEqual(order["delivery"], "sent")
 
@@ -385,9 +390,73 @@ class AdminTests(StripeTestCase):
             finally:
                 app_mail._post_json = orig
             self.assertEqual(len(sent), 1)
+            # Round 0.61.0: the admin resend uses the same branded template.
+            key = self._rows("SELECT licence_key FROM stripe_orders WHERE session_id='cs_test_058'")[0]["licence_key"]
+            self.assertEqual(sent[0]["subject"], "Your OPS ROOM Pro licence key")
+            self.assertIn(key, sent[0]["html"])
+            self.assertIn("Open your Pro page", sent[0]["html"])
+            self.assertIn("support@opsroom.live", sent[0]["html"])
+            self.assertIn("https://opsroom.live/pro/thanks?session_id=cs_test_058", sent[0]["html"])
+            self.assertIn(key, sent[0]["text"])
             self.assertEqual(self.client.post("/api/stripe/orders/nope/resend-email").status_code, 404)
         finally:
             self.app.dependency_overrides.clear()
+
+
+class MailTemplateTests(unittest.TestCase):
+    """Round 0.61.0: the branded licence-key mail template."""
+
+    KEY = "OR-TEST-7H2K-9Q4M"
+    SID = "cs_test_tpl_061"
+
+    def _build(self):
+        return app_mail.build_key_email(self.KEY, self.SID, "https://opsroom.live")
+
+    def test_subject_and_key_in_html_and_plain_text(self):
+        subject, text, body = self._build()
+        self.assertEqual(subject, "Your OPS ROOM Pro licence key")
+        self.assertIn(self.KEY, body)
+        self.assertIn(self.KEY, text)
+        self.assertIn("You can activate this key on 2 PCs.", body)
+        self.assertIn("You can activate this key on 2 PCs.", text)
+
+    def test_html_fills_button_and_support_address(self):
+        _, text, body = self._build()
+        button_url = "https://opsroom.live/pro/thanks?session_id=" + self.SID
+        self.assertIn('href="' + button_url + '"', body)
+        self.assertIn(">Open your Pro page</a>", body)
+        self.assertEqual(body.count("<a "), 2)  # one button, one support mailto
+        self.assertIn("mailto:support@opsroom.live", body)
+        self.assertIn(">support@opsroom.live</a>", body)
+        self.assertIn("OPS ROOM &middot; Free stays free. Pro is a one-time licence.", body)
+        self.assertIn(button_url, text)
+        self.assertIn("support@opsroom.live", text)
+
+    def test_html_is_a_table_layout_with_inline_css_and_no_external_resources(self):
+        _, _, body = self._build()
+        self.assertTrue(body.startswith("<!doctype html>"))
+        self.assertIn('<table role="presentation"', body)
+        self.assertIn('bgcolor="#111317"', body)
+        # Site tokens (public website src/index.css).
+        for token in ("#0a0b0d", "#111317", "#232830", "#2f3540", "#06080a", "#e2e8f0", "#b8c0cc", "#7a8290", "#00e5ff"):
+            self.assertIn(token, body)
+        # No external stylesheet / font / script.
+        self.assertNotIn("<link", body)
+        self.assertNotIn("@import", body)
+        self.assertNotIn("fonts.googleapis", body)
+        self.assertNotIn("font-family:Inter", body)
+        self.assertNotIn("<script", body)
+        # Key box uses a monospace stack.
+        self.assertIn("font-family:'Courier New',Courier,Consolas,monospace", body)
+        # One small logo from our own site, no tracking pixel.
+        self.assertEqual(body.count("<img "), 1)
+        self.assertIn('src="https://opsroom.live/opsroom-mark-128.png"', body)
+        self.assertIn('width="40" height="40" alt="OPS ROOM"', body)
+        self.assertNotIn('width="1"', body)
+        self.assertNotIn('height="1"', body)
+        # No emoji.
+        self.assertTrue(all(ord(ch) < 0x2500 for ch in body))
+        self.assertTrue(all(ord(ch) < 0x2500 for ch in _))  # plain text has no emoji either
 
 
 class RateLimitTests(StripeTestCase):
