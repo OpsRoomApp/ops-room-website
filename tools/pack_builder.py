@@ -15,10 +15,18 @@ Examples (run from opsroom-website/):
         --id default-announcements --name "Default announcements" \\
         --summary "Cabin PA set" --version 1.0.0 --tier free --rights owned
 
-    # Build and upload to OCI (needs ~/.ssh/oracle_oci)
-    python tools/pack_builder.py --folder ./packs_src/airline-bg \\
-        --id airline-bg --name "Airline backgrounds" --summary "bg images" \\
-        --version 1.1.0 --tier pro --rights owned --upload
+    # Airline announcements pack for BAW (auto-downloaded by the app when the
+    # SimBrief airline is BAW). Free and Pro packs both live on OCI only.
+    python tools/pack_builder.py --folder ./packs_src/baw \\
+        --id baw-announcements --name "BAW announcements" --summary "Speedbird cabin PA" \\
+        --version 1.0.0 --tier pro --rights owned \\
+        --airline BAW --kind announcements --upload
+
+    # Airline backgrounds pack for Lufthansa (ICAO code DLH)
+    python tools/pack_builder.py --folder ./packs_src/lufthansa-bg \\
+        --id lufthansa-bg --name "Lufthansa backgrounds" --summary "bg images" \\
+        --version 1.1.0 --tier free --rights owned \\
+        --airline DLH --kind background --upload
 """
 
 from __future__ import annotations
@@ -36,6 +44,9 @@ from typing import Any, Optional
 
 PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 VERSION_RE = re.compile(r"^[0-9]+(\.[0-9]+){0,3}([a-z0-9.-]*)$", re.IGNORECASE)
+AIRLINE_RE = re.compile(r"^[A-Z0-9]{2,4}$")
+PACK_KINDS = ("announcements", "background", "mixed", "raas")
+DEFAULT_KIND = "announcements"
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
 SKIP_DIRS = {"node_modules", "__pycache__", ".git", ".svn"}
 SKIP_SUFFIXES = (".bak", ".tmp", ".pyc")
@@ -118,6 +129,21 @@ def merge_entry(manifest: dict[str, Any], new_entry: dict[str, Any]) -> dict[str
     return manifest
 
 
+def clean_airline(raw: str | None) -> str:
+    """2-4 letter/digit IATA or ICAO airline code, stored UPPERCASE. Empty = general pack."""
+    airline = (raw or "").strip().upper()
+    if airline and not AIRLINE_RE.match(airline):
+        raise ValueError("bad airline: use a 2-4 letter/digit IATA or ICAO code, e.g. BAW, LH, DLH")
+    return airline
+
+
+def clean_kind(raw: str | None) -> str:
+    kind = (raw or "").strip().lower() or DEFAULT_KIND
+    if kind not in PACK_KINDS:
+        raise ValueError("kind must be one of: " + ", ".join(PACK_KINDS))
+    return kind
+
+
 def build_pack(
     folder: str | Path,
     pack_id: str,
@@ -131,6 +157,8 @@ def build_pack(
     ssh_host: str = "opc@130.162.232.27",
     ssh_key: str = "~/.ssh/oracle_oci",
     remote_dir: str = "/opt/opsroom-releases/packs",
+    airline: str = "",
+    kind: str = DEFAULT_KIND,
 ) -> dict[str, Any]:
     """Build one pack, update manifest.json, optionally upload to OCI."""
     rights = (rights or "").strip().lower()
@@ -148,6 +176,8 @@ def build_pack(
     tier = (tier or "").strip().lower()
     if tier not in ("free", "pro"):
         raise ValueError("tier must be free or pro")
+    airline = clean_airline(airline)
+    kind = clean_kind(kind)
 
     packs_dir = Path(packs_dir)
     folder = Path(folder)
@@ -185,6 +215,17 @@ def build_pack(
                 tmp_dir.rmdir()
             except OSError:
                 pass
+            # Same version and bytes: keep the existing entry, but refresh the
+            # optional airline/kind labels when the caller gave new values.
+            patched = False
+            if existing.get("kind") != kind:
+                existing["kind"] = kind
+                patched = True
+            if airline and existing.get("airline") != airline:
+                existing["airline"] = airline
+                patched = True
+            if patched:
+                save_manifest(packs_dir, manifest)
             print(f"pack {pack_id} {version} already built and unchanged")
             return existing
         tmp_zip.unlink()
@@ -219,9 +260,12 @@ def build_pack(
         "size": new_size,
         "sha256": new_sha,
         "tier": tier,
+        "kind": kind,
         "rights": "owned",
         "updated_at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
     }
+    if airline:
+        entry["airline"] = airline
     merge_entry(manifest, entry)
     save_manifest(packs_dir, manifest)
 
@@ -274,6 +318,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--version", default="", help="version, e.g. 1.0.0")
     parser.add_argument("--tier", choices=["free", "pro"], help="free or pro")
     parser.add_argument("--rights", help="owned (required) or unclear (refused)")
+    parser.add_argument("--airline", default="", help="optional 2-4 letter/digit airline code (IATA or ICAO), e.g. BAW")
+    parser.add_argument("--kind", default=DEFAULT_KIND, choices=list(PACK_KINDS), help="pack content kind")
     parser.add_argument("--packs-dir", default="./packs-out", help="local folder holding zips + manifest.json")
     parser.add_argument("--upload", action="store_true", help="copy zip + manifest to OCI")
     parser.add_argument("--remove", action="store_true", help="remove this --id from the manifest")
@@ -307,6 +353,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             ssh_host=args.ssh_host,
             ssh_key=args.ssh_key,
             remote_dir=args.remote_dir,
+            airline=args.airline,
+            kind=args.kind,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)

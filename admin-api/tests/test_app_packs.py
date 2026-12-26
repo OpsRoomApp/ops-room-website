@@ -236,6 +236,97 @@ class PacksTests(unittest.TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json()["error"], "https_required")
 
+    # ------------------------------------------------------------------ round 0.59.0: airline / kind
+
+    def test_manifest_public_view_has_airline_and_kind_defaults(self):
+        r = self.client.get("/api/packs/manifest")
+        by_id = {p["id"]: p for p in r.json()["packs"]}
+        # Old entries without the new fields still load with neutral values.
+        self.assertEqual(by_id[FREE_ID]["airline"], "")
+        self.assertEqual(by_id[FREE_ID]["kind"], "announcements")
+        self.assertEqual(by_id[PRO_ID]["airline"], "")
+        self.assertEqual(by_id[PRO_ID]["kind"], "announcements")
+
+    def test_manifest_normalizes_airline_and_validates_kind(self):
+        base = {
+            "name": "x", "summary": "", "version": "1.0.0", "file": "default-announcements-1.0.0.zip",
+            "size": 1, "sha256": "", "tier": "free", "rights": "owned", "updated_at": "",
+        }
+        self._add_manifest_entry({**base, "id": "baw-pack", "airline": " baw ", "kind": "ANNouncements"})
+        self._add_manifest_entry({**base, "id": "lh-bg", "airline": "lh", "kind": "background"})
+        self._add_manifest_entry({**base, "id": "dlh-mixed", "airline": "DLH1", "kind": "mixed"})
+        self._add_manifest_entry({**base, "id": "raas-pack", "airline": "BA", "kind": "raas"})
+        # Bad airline -> general pack (empty); bad / missing kind -> announcements.
+        self._add_manifest_entry({**base, "id": "bad-airline-long", "airline": "TOOLONG", "kind": "weird"})
+        self._add_manifest_entry({**base, "id": "bad-airline-short", "airline": "B"})
+        self._add_manifest_entry({**base, "id": "bad-airline-char", "airline": "BA!"})
+        self._add_manifest_entry({**base, "id": "bad-kind", "airline": "baw", "kind": "theme"})
+
+        r = self.client.get("/api/packs/manifest")
+        self.assertEqual(r.status_code, 200)
+        by_id = {p["id"]: p for p in r.json()["packs"]}
+        self.assertEqual(by_id["baw-pack"]["airline"], "BAW")
+        self.assertEqual(by_id["baw-pack"]["kind"], "announcements")
+        self.assertEqual(by_id["lh-bg"]["airline"], "LH")
+        self.assertEqual(by_id["lh-bg"]["kind"], "background")
+        self.assertEqual(by_id["dlh-mixed"]["airline"], "DLH1")
+        self.assertEqual(by_id["dlh-mixed"]["kind"], "mixed")
+        self.assertEqual(by_id["raas-pack"]["airline"], "BA")
+        self.assertEqual(by_id["raas-pack"]["kind"], "raas")
+        self.assertEqual(by_id["bad-airline-long"]["airline"], "")
+        self.assertEqual(by_id["bad-airline-long"]["kind"], "announcements")
+        self.assertEqual(by_id["bad-airline-short"]["airline"], "")
+        self.assertEqual(by_id["bad-airline-short"]["kind"], "announcements")
+        self.assertEqual(by_id["bad-airline-char"]["airline"], "")
+        self.assertEqual(by_id["bad-kind"]["airline"], "BAW")
+        self.assertEqual(by_id["bad-kind"]["kind"], "announcements")
+        # The bad optional fields never drop an entry or the whole manifest.
+        self.assertEqual(r.json()["count"], 10)
+
+    def test_old_manifest_entry_without_new_fields_still_loads(self):
+        path = self.packs_dir / "manifest.json"
+        data = json.loads(path.read_text())
+        data["packs"] = [p for p in data["packs"] if p["id"] == FREE_ID]
+        path.write_text(json.dumps(data))
+        r = self.client.get("/api/packs/manifest")
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["count"], 1)
+        entry = body["packs"][0]
+        self.assertEqual(entry["id"], FREE_ID)
+        self.assertEqual(entry["airline"], "")
+        self.assertEqual(entry["kind"], "announcements")
+        self.assertEqual(entry["url"], "/packs/default-announcements-1.0.0.zip")
+
+    def test_airline_pack_free_download_still_open(self):
+        entry = {
+            "id": "baw-announcements", "name": "BAW announcements", "summary": "", "version": "1.0.0",
+            "file": "default-announcements-1.0.0.zip", "size": 1, "sha256": "",
+            "tier": "free", "airline": "BAW", "kind": "announcements", "rights": "owned", "updated_at": "",
+        }
+        self._add_manifest_entry(entry)
+        r = self.client.post("/api/packs/download", json={"id": "baw-announcements"})
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertTrue(body["ok"])
+        self.assertEqual(body["tier"], "free")
+        self.assertEqual(body["url"], "/packs/default-announcements-1.0.0.zip")
+
+    def test_airline_pro_pack_still_needs_licence(self):
+        entry = {
+            "id": "baw-pro", "name": "BAW Pro", "summary": "", "version": "1.0.0",
+            "file": "airline-bg-1.2.0.zip", "size": 1, "sha256": "",
+            "tier": "pro", "airline": "BAW", "kind": "announcements", "rights": "owned", "updated_at": "",
+        }
+        self._add_manifest_entry(entry)
+        r = self.client.post("/api/packs/download", json={"id": "baw-pro"})
+        self.assertEqual(r.status_code, 403)
+        headers = self._licence()
+        r = self.client.post("/api/packs/download", json={"id": "baw-pro"}, headers=headers)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["tier"], "pro")
+        self.assertTrue(r.json()["url"].startswith("/api/packs/file/"))
+
 
 class PackBuilderTests(unittest.TestCase):
     def setUp(self):
@@ -300,6 +391,71 @@ class PackBuilderTests(unittest.TestCase):
              "--tier", "free", "--rights", "unclear", "--packs-dir", str(self.out)]
         )
         self.assertEqual(code, 2)
+
+    # ------------------------------------------------------------------ round 0.59.0: airline / kind
+
+    def test_builder_writes_airline_and_kind(self):
+        entry = pack_builder.build_pack(
+            self.src, "baw-announcements", "BAW announcements", "", "1.0.0", "pro", "owned", self.out,
+            airline=" baw ", kind="background",
+        )
+        self.assertEqual(entry["airline"], "BAW")
+        self.assertEqual(entry["kind"], "background")
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        row = manifest["packs"][0]
+        self.assertEqual(row["airline"], "BAW")
+        self.assertEqual(row["kind"], "background")
+
+    def test_builder_defaults_no_airline_and_kind_announcements(self):
+        entry = pack_builder.build_pack(
+            self.src, "general-pack", "General", "", "1.0.0", "free", "owned", self.out
+        )
+        self.assertNotIn("airline", entry)
+        self.assertEqual(entry["kind"], "announcements")
+
+    def test_builder_refuses_invalid_airline_and_kind(self):
+        for bad in ("TOOLONG", "B", "BA!", "B A", "BA-1"):
+            with self.assertRaises(ValueError):
+                pack_builder.build_pack(
+                    self.src, "demo-pack", "Demo", "", "1.0.0", "free", "owned", self.out, airline=bad
+                )
+        with self.assertRaises(ValueError):
+            pack_builder.build_pack(
+                self.src, "demo-pack", "Demo", "", "1.0.0", "free", "owned", self.out, kind="theme"
+            )
+        self.assertFalse((self.out / "manifest.json").exists())
+
+    def test_builder_cli_airline_and_kind(self):
+        code = pack_builder.main(
+            ["--folder", str(self.src), "--id", "baw-cli", "--name", "BAW", "--version", "1.0.0",
+             "--tier", "free", "--rights", "owned", "--airline", "baw", "--kind", "mixed",
+             "--packs-dir", str(self.out)]
+        )
+        self.assertEqual(code, 0)
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        row = manifest["packs"][0]
+        self.assertEqual(row["airline"], "BAW")
+        self.assertEqual(row["kind"], "mixed")
+        bad = pack_builder.main(
+            ["--folder", str(self.src), "--id", "baw-bad", "--name", "BAW", "--version", "1.0.0",
+             "--tier", "free", "--rights", "owned", "--airline", "TOOLONG",
+             "--packs-dir", str(self.out)]
+        )
+        self.assertEqual(bad, 2)
+        self.assertEqual(len(json.loads((self.out / "manifest.json").read_text())["packs"]), 1)
+
+    def test_rebuild_same_version_patches_airline_and_kind(self):
+        pack_builder.build_pack(self.src, "patch-pack", "Patch", "", "1.0.0", "free", "owned", self.out)
+        again = pack_builder.build_pack(
+            self.src, "patch-pack", "Patch", "", "1.0.0", "free", "owned", self.out,
+            airline="LH", kind="background",
+        )
+        self.assertEqual(again["airline"], "LH")
+        self.assertEqual(again["kind"], "background")
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        self.assertEqual(len(manifest["packs"]), 1)
+        self.assertEqual(manifest["packs"][0]["airline"], "LH")
+        self.assertEqual(manifest["packs"][0]["kind"], "background")
 
 
 if __name__ == "__main__":

@@ -10,11 +10,19 @@ serves the file through the internal ``/_packs/`` location (X-Accel-Redirect).
 Manifest format (``PACKS_DIR/manifest.json``)::
 
     {"packs": [
-      {"id": "default-announcements", "name": "...", "summary": "...",
-       "version": "1.0.0", "file": "default-announcements-1.0.0.zip",
-       "size": 12345, "sha256": "..64 hex..", "tier": "free",
+      {"id": "baw-announcements", "name": "...", "summary": "...",
+       "version": "1.0.0", "file": "baw-announcements-1.0.0.zip",
+       "size": 12345, "sha256": "..64 hex..", "tier": "pro",
+       "airline": "BAW", "kind": "announcements",
        "rights": "owned", "updated_at": "2026-12-26T20:00:00Z"}
     ]}
+
+Optional fields (round 0.59.0): ``airline`` is a 2-4 letter/digit IATA or ICAO
+airline code (stored UPPERCASE; empty = general pack, no airline match) and
+``kind`` is one of ``announcements`` (default), ``background``, ``mixed`` or
+``raas``. Old entries without these fields still load with ``airline: ""`` and
+``kind: "announcements"``. The app uses ``airline`` to auto-download the pack
+that matches the SimBrief airline.
 
 Endpoints (router prefix ``/api/packs``):
 
@@ -59,6 +67,9 @@ DEFAULT_TTL_SECONDS = 300
 PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 PACK_FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.zip$")
 TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$")
+AIRLINE_RE = re.compile(r"^[A-Z0-9]{2,4}$")
+PACK_KINDS = ("announcements", "background", "mixed", "raas")
+DEFAULT_KIND = "announcements"
 
 _ip_limiter = lic._Limiter(int(os.environ.get("PACKS_RATE_LIMIT_PER_MIN", "60")))
 
@@ -127,6 +138,14 @@ def _load_manifest_raw(directory: Optional[Path] = None) -> list[dict[str, Any]]
             size = int(item.get("size") or 0)
         except (TypeError, ValueError):
             size = 0
+        # Round 0.59.0 optional fields: a bad airline code is treated as "no airline"
+        # and an unknown kind falls back to "announcements"; the entry still loads.
+        airline = str(item.get("airline") or "").strip().upper()
+        if not AIRLINE_RE.match(airline):
+            airline = ""
+        kind = str(item.get("kind") or "").strip().lower()
+        if kind not in PACK_KINDS:
+            kind = DEFAULT_KIND
         entries.append(
             {
                 "id": pid,
@@ -137,6 +156,8 @@ def _load_manifest_raw(directory: Optional[Path] = None) -> list[dict[str, Any]]
                 "size": max(0, size),
                 "sha256": str(item.get("sha256") or ""),
                 "tier": tier,
+                "airline": airline,
+                "kind": kind,
                 "rights": str(item.get("rights") or ""),
                 "updated_at": str(item.get("updated_at") or ""),
             }
@@ -164,6 +185,8 @@ def _public_view(entry: dict[str, Any]) -> dict[str, Any]:
         "size": entry["size"],
         "sha256": entry["sha256"],
         "tier": entry["tier"],
+        "airline": entry.get("airline", ""),
+        "kind": entry.get("kind", DEFAULT_KIND),
         "requires_licence": not free,
         "url": ("/packs/" + entry["file"]) if free else None,
         "updated_at": entry["updated_at"],

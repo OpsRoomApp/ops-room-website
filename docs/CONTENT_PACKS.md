@@ -4,6 +4,11 @@ Content packs let OPS ROOM download announcement packs and airline background
 images on demand. Packs update without a new installer: the app reads the
 manifest, compares versions, and downloads only what changed.
 
+**Round 0.59.0 rule:** every airline announcement pack and every airline
+background image lives on the server only, free packs included. Nothing
+airline-specific ships in the installer. The installer ships only the owner's
+RAAS sound clips and the default announcements folder.
+
 ## Where packs live
 
 On OCI: `/opt/opsroom-releases/packs/` holds the zip files and `manifest.json`.
@@ -16,22 +21,60 @@ front). The app fetches `https://admin.opsroom.live/api/packs/manifest`.
 
 ```json
 {"packs": [
-  {"id": "default-announcements", "name": "Default announcements",
-   "summary": "Cabin PA set", "version": "1.0.0",
-   "file": "default-announcements-1.0.0.zip", "size": 12345,
-   "sha256": "<64 hex>", "tier": "free", "rights": "owned",
+  {"id": "baw-announcements", "name": "BAW announcements",
+   "summary": "Speedbird cabin PA", "version": "1.0.0",
+   "file": "baw-announcements-1.0.0.zip", "size": 12345,
+   "sha256": "<64 hex>", "tier": "pro",
+   "airline": "BAW", "kind": "announcements", "rights": "owned",
    "updated_at": "2026-12-26T20:00:00Z"}
 ]}
 ```
 
-`tier` is `free` or `pro`. `rights` must be `owned`.
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Pack slug: lowercase letters, digits, `-` or `_`, max 64 |
+| `name` | yes | Display name |
+| `summary` | yes | One short line |
+| `version` | yes | Version text, e.g. `1.0.0`; the app updates when this changes |
+| `file` | yes | Zip file name in the packs folder |
+| `size` | yes | Zip size in bytes (checked after download) |
+| `sha256` | yes | Zip SHA-256 (checked after download) |
+| `tier` | yes | `free` or `pro` |
+| `airline` | no | 2-4 letter/digit IATA or ICAO airline code, stored UPPERCASE (e.g. `BAW`, `LH`, `DLH`). Empty or absent = general pack, no airline match. A bad value is treated as empty |
+| `kind` | no | `announcements` (default), `background`, `mixed` or `raas`. An unknown value falls back to `announcements` |
+| `rights` | yes | Must be `owned` |
+| `updated_at` | yes | UTC time, written by the builder |
+
+The public manifest (`GET /api/packs/manifest`) includes `airline` and `kind`
+for every pack. Old manifest entries without these two fields still load with
+`airline: ""` and `kind: "announcements"`.
 
 ## Free and Pro rule
 
 - Free packs: open to everyone. No licence needed.
 - Pro packs: need a valid Pro licence (active, Pro flag, active device seat).
-- Never move something that is free today behind Pro. The bundled
-  `Announcements/Default` and `audio_wav` stay in the installer and stay free.
+- Free and Pro airline packs both live on OCI only. The installer has no
+  airline announcements and no airline backgrounds.
+- Never move something that is free today behind Pro. The default
+  announcements folder and the RAAS clips stay bundled in the installer and
+  stay free.
+
+## Auto download in the app
+
+The app knows the airline from the SimBrief callsign (`general.icao_airline`).
+It reads the manifest and finds the pack whose `airline` matches:
+
+1. Not installed: the app downloads it in the background by itself and shows a
+   small progress bar the first time. After that the pack is local and works
+   offline.
+2. Installed: the app compares `version`. A newer version downloads in the
+   background and replaces the old one.
+3. Pro pack without a valid licence: the app does not download. It shows one
+   inline line such as "BAW announcements are in Pro" next to a small lock on
+   the pack picker. That line is the only place that asks for a tap, to buy or
+   activate Pro.
+4. Server error or offline: the app falls back to the bundled default
+   announcements with one plain message. No popup repeat.
 
 ## Download flow
 
@@ -70,10 +113,17 @@ python tools/pack_builder.py --folder ./packs_src/default-announcements \
   --id default-announcements --name "Default announcements" \
   --summary "Cabin PA set" --version 1.0.0 --tier free --rights owned
 
-# Build and upload to OCI (uses ~/.ssh/oracle_oci)
-python tools/pack_builder.py --folder ./packs_src/airline-bg \
-  --id airline-bg --name "Airline backgrounds" --summary "bg images" \
-  --version 1.1.0 --tier pro --rights owned --upload
+# Airline announcements pack for BAW, Pro, uploaded to OCI
+python tools/pack_builder.py --folder ./packs_src/baw \
+  --id baw-announcements --name "BAW announcements" --summary "Speedbird cabin PA" \
+  --version 1.0.0 --tier pro --rights owned \
+  --airline BAW --kind announcements --upload
+
+# Airline backgrounds pack for Lufthansa (ICAO code DLH), free, uploaded to OCI
+python tools/pack_builder.py --folder ./packs_src/lufthansa-bg \
+  --id lufthansa-bg --name "Lufthansa backgrounds" --summary "bg images" \
+  --version 1.1.0 --tier free --rights owned \
+  --airline DLH --kind background --upload
 
 # Remove a pack
 python tools/pack_builder.py --remove --id airline-bg --packs-dir ./packs-out
@@ -84,17 +134,27 @@ manifest entry, and uploads the zip first, then the manifest. It refuses to
 overwrite an existing version with different bytes: bump `--version`.
 `--packs-dir` defaults to `./packs-out`.
 
+`--airline` is optional. Use a 2-4 letter/digit IATA or ICAO code (for example
+`BAW`, `LH`, `DLH`). The builder stores it UPPERCASE and refuses a bad value.
+`--kind` is one of `announcements` (default), `background`, `mixed` or `raas`.
+Rebuilding the same version with the same bytes is a no-op, but it updates
+`airline` and `kind` on the existing entry when you give new values.
+
 ## Rights rule
 
 Only ship files the owner has the rights to. The builder refuses to run
 unless `--rights owned` is given.
 
-Status today:
+Status today (round 0.59.0):
 
-- Owner-owned and already bundled free in the installer:
-  `Announcements/Default` (18 OGG files) and `audio_wav` (21 WAV files).
-- **Not to be shipped**: the Honeywell voice package (`raas_voice/female`,
-  36 `.opus` RAAS clips) and the `fnx-announcements` airline packs (airline
+- Bundled in the installer: the default announcements folder
+  (`Announcements/Default`, 18 OGG files) and the owner's RAAS sound clips
+  (36 `.opus` files, `data/raas/female`). The owner confirmed in round 0.59.0
+  that the RAAS clips are his own and gave permission to ship them in the app.
+  Decision note: `opsroom-app/source-dotnet/docs/evidence/round_0_59_0/raas_rights_decision.md`.
+- Server only (OCI packs folder), free and Pro: all airline announcement packs
+  and airline background images.
+- **Still not to be shipped**: the `fnx-announcements` airline packs (airline
   announcement folders and `bg.png` / `bg.jpg` backgrounds) found on the PC.
-  Both are third-party work with no licence file. Ship them only after the
-  owner confirms in writing that he holds redistribution rights.
+  They are third-party work with no licence file. The owner's permission is
+  still needed before they go on OCI.

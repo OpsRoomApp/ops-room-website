@@ -53,7 +53,7 @@ def _event(session_id: str, *, paid: bool = True, email: str = "buyer@example.co
                 "id": session_id,
                 "object": "checkout.session",
                 "payment_status": "paid" if paid else "unpaid",
-                "amount_total": 1499,
+                "amount_total": 1999,
                 "currency": "eur",
                 "customer_details": {"email": email},
                 "metadata": {"claim_token": claim} if claim else {},
@@ -139,7 +139,7 @@ class CheckoutTests(StripeTestCase):
         path, form = self.stripe_calls[0]
         self.assertEqual(path, "/checkout/sessions")
         self.assertEqual(form["mode"], "payment")
-        self.assertEqual(form["line_items[0][price_data][unit_amount]"], "1499")
+        self.assertEqual(form["line_items[0][price_data][unit_amount]"], "1999")
         self.assertEqual(form["line_items[0][price_data][currency]"], "eur")
         self.assertEqual(form["success_url"], "https://opsroom.live/pro/thanks?session_id={CHECKOUT_SESSION_ID}")
         self.assertEqual(form["cancel_url"], "https://opsroom.live/pro")
@@ -148,7 +148,7 @@ class CheckoutTests(StripeTestCase):
         orders = self._rows("SELECT * FROM stripe_orders WHERE session_id=?", ("cs_test_058",))
         self.assertEqual(len(orders), 1)
         self.assertEqual(orders[0]["status"], "pending")
-        self.assertEqual(orders[0]["amount_cents"], 1499)
+        self.assertEqual(orders[0]["amount_cents"], 1999)
 
     def test_bad_claim_token_rejected(self):
         r = self.client.post("/api/stripe/checkout", json={"claim_token": "short"})
@@ -335,7 +335,7 @@ class OrderClaimStatusTests(StripeTestCase):
         body = r.json()
         self.assertTrue(body["enabled"])
         self.assertEqual(body["mode"], "test")
-        self.assertEqual(body["price"], "14.99 EUR")
+        self.assertEqual(body["price"], "19.99 EUR")
         os.environ["STRIPE_SECRET_KEY"] = "sk_live_fake"
         self.assertEqual(self.client.get("/api/stripe/status").json()["mode"], "live")
         os.environ.pop("STRIPE_SECRET_KEY", None)

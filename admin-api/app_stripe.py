@@ -1,4 +1,4 @@
-"""Stripe checkout for OPS ROOM Pro (14.99 EUR one-time, round 0.58.0).
+"""Stripe checkout for OPS ROOM Pro (19.99 EUR one-time, round 0.58.0).
 
 Buy flow
 --------
@@ -29,7 +29,7 @@ the rate limiter only: never logged, never written to disk.
 Environment:
   STRIPE_SECRET_KEY      Stripe API key (sk_test_... / sk_live_...); empty = off
   STRIPE_WEBHOOK_SECRET  Stripe webhook signing secret (whsec_...)
-  STRIPE_PRICE_CENTS     price in cents (default 1499)
+  STRIPE_PRICE_CENTS     price in cents (default 1999)
   STRIPE_CURRENCY        ISO currency (default eur)
   LICENCE_PRO_DAYS       licence length in days (default 3650)
   PUBLIC_BASE_URL        site base for the success / cancel URLs
@@ -165,10 +165,10 @@ def _webhook_secret() -> str:
 
 def _price_cents() -> int:
     try:
-        value = int(_env("STRIPE_PRICE_CENTS", "1499") or "1499")
+        value = int(_env("STRIPE_PRICE_CENTS", "1999") or "1999")
     except ValueError:
-        value = 1499
-    return value if value > 0 else 1499
+        value = 1999
+    return value if value > 0 else 1999
 
 
 def _currency() -> str:
