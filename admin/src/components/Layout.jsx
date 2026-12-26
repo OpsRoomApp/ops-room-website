@@ -91,6 +91,7 @@ export default function Layout() {
     <div className="admin-layout">
       <aside className={`admin-sidebar${menuOpen ? ' open' : ''}`} id="admin-sidebar">
         <div className="admin-brand-row">
+          <img className="admin-brand-mark" src="/opsroom-mark-64.png" alt="" width="24" height="24" />
           <span className="admin-brand">OPS ROOM</span>
           <span className="admin-brand-tag">ADMIN</span>
         </div>

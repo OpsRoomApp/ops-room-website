@@ -7,6 +7,7 @@ import VatsimFIDS from '../components/VatsimFIDS.jsx';
 import CommunityMap from '../components/CommunityMap.jsx';
 import FlightsimBadge from '../components/FlightsimBadge.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
+import heroMark from '../assets/hero-mark-3d.png';
 
 /* Module definitions drawn from `app/static/opsroom.js` PAGE_LABELS and the
    /api/* endpoints in `app/main.py`. Codes match the source keys so support
@@ -149,7 +150,15 @@ export default function Home() {
               <FlightsimBadge compact />
             </div>
           </div>
-          <div>
+          <div className="hero-side">
+            <figure className="hero-mark">
+              <img
+                src={heroMark}
+                alt="OPS ROOM embossed emblem"
+                width="1100"
+                height="990"
+              />
+            </figure>
             <VatsimFIDS defaultAirport="EGLL" compact />
           </div>
         </div>

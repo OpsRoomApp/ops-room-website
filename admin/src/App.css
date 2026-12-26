@@ -126,6 +126,13 @@ code {
   flex-shrink: 0;
 }
 
+.admin-brand-mark {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex: none;
+}
+
 .admin-brand {
   font-family: var(--font-sans);
   font-size: 13px;
