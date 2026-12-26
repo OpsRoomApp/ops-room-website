@@ -61,18 +61,22 @@ def _first_name(customer_name: str | None) -> str:
     return first[:40]
 
 
-# Round 0.62.0: Pro highlights in the licence mail. Every line is a feature a Pro
-# licence unlocks today (TierCatalog.cs Pro flags):
-#   pro.voice.cloud + pro.first_officer + pro.cabin_simulation -> cloud voices
-#   content packs (Pro tier) + pro.theme_packs                 -> airline packs
+# Pro highlights in the licence mail (round 0.63.0 mail pass). Quiet, plain words.
+# Every line is a feature a Pro licence unlocks today (TierCatalog.cs Pro flags):
+#   pro.voice.cloud + pro.first_officer + pro.cabin_simulation -> first officer and cabin voices
+#   content packs (Pro tier) + pro.theme_packs                 -> airline announcements and backgrounds
 #   pro.career                                                 -> pilot career
-#   pro.cloud_logbook + pro.streamer_kit                       -> cloud logbook + live page
+#   pro.cloud_logbook + pro.streamer_kit                       -> cloud logbook and live page
 PRO_HIGHLIGHTS: tuple[str, ...] = (
-    "Cloud first officer and cabin voices (Azure)",
-    "All airline announcement and background packs",
+    "Realistic first officer and cabin voices",
+    "Real airline announcements and backgrounds",
     "Pilot career with real schedules, pay and rank",
-    "Cloud pilot logbook and live page",
+    "Cloud logbook and live page",
 )
+
+# Fresh filename for the hosted mail logo (round 0.63.0): the old opsroom-mark-128.png
+# URL kept showing the cached old mark in mail clients and browsers.
+MAIL_LOGO_FILE = "opsroom-mail-mark.png"
 
 
 def build_key_email(
@@ -80,43 +84,40 @@ def build_key_email(
 ) -> tuple[str, str, str]:
     """Return (subject, plain text, HTML) for the licence key mail.
 
-    Round 0.62.0: personal greeting (first name when Stripe gives one, else "Hi,"),
-    short Pro highlight list under the key, 6 PC rule. One branded, table-based HTML
-    mail that renders in Gmail, Outlook and Apple Mail (inline CSS, no external fonts,
-    no tracking pixel, one small logo from the site). Colours are the public site
-    tokens. The plain text part carries the same content.
+    Round 0.63.0 mail pass: calm receipt-like layout. Dark background, one small
+    logo, plain sans text, a compact key box with a small label, four quiet
+    highlights in a 2x2 grid with thin dividers, one restrained button, support
+    footer. No provider names, no hype, no caps labels. Table-based HTML with
+    inline CSS and a plain text fallback that carries the same content.
     """
     base = _base(base_url)
     thanks_url = f"{base}/pro/thanks?session_id={session_id}"
-    logo_url = f"{base}/opsroom-mark-128.png"
+    logo_url = f"{base}/{MAIL_LOGO_FILE}"
     subject = "Your OPS ROOM Pro licence key"
     first = _first_name(customer_name)
     greeting = f"Hi {first}," if first else "Hi,"
     intro = "Thanks for supporting OPS ROOM. Your Pro key is below."
     seats_line = "You can activate this key on 6 PCs."
+    note_line = "The page shows your key and the steps. Keep this key safe."
     text = "\n".join(
         [
             greeting,
             "",
             intro,
             "",
-            "Your licence key:",
-            "",
-            "    " + licence_key,
+            "Licence key",
+            licence_key,
             "",
             seats_line,
             "",
-            "Pro includes:",
-            *["  - " + item for item in PRO_HIGHLIGHTS],
+            *PRO_HIGHLIGHTS,
             "",
-            "Open your Pro page to see the key and the activation steps:",
+            "Open your Pro page:",
             thanks_url,
             "",
-            "Keep this key safe. Anyone with the key can use your seats.",
+            note_line,
             "",
             "Questions or a lost key: " + SUPPORT_ADDRESS,
-            "",
-            "OPS ROOM - Free stays free. Pro is a one-time licence.",
         ]
     )
     safe_key = html.escape(licence_key)
@@ -124,13 +125,20 @@ def build_key_email(
     safe_logo = html.escape(logo_url, quote=True)
     safe_support = html.escape(SUPPORT_ADDRESS, quote=True)
     safe_greeting = html.escape(greeting)
-    highlight_rows = "\n".join(
-        '                  <tr><td valign="top" width="14" style="width:14px;padding:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#7a8290;">&bull;</td>'
-        '<td valign="top" style="padding:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#b8c0cc;">'
-        + html.escape(item)
-        + "</td></tr>"
-        for item in PRO_HIGHLIGHTS
-    )
+    font = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif;"
+    cell = f'{font}padding:13px 0;font-size:13.5px;line-height:1.5;color:#cfd6df;'
+    div_line = "border-bottom:1px solid #232830;"
+    div_col = "border-left:1px solid #232830;"
+    highlights_grid = f"""                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="50%" valign="top" style="{cell}padding-right:18px;{div_line}">{html.escape(PRO_HIGHLIGHTS[0])}</td>
+                      <td width="50%" valign="top" style="{cell}padding-left:18px;{div_line}{div_col}">{html.escape(PRO_HIGHLIGHTS[1])}</td>
+                    </tr>
+                    <tr>
+                      <td width="50%" valign="top" style="{cell}padding-right:18px;">{html.escape(PRO_HIGHLIGHTS[2])}</td>
+                      <td width="50%" valign="top" style="{cell}padding-left:18px;{div_col}">{html.escape(PRO_HIGHLIGHTS[3])}</td>
+                    </tr>
+                  </table>"""
     body_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -144,77 +152,56 @@ def build_key_email(
   <div style="display:none;max-height:0;height:0;overflow:hidden;opacity:0;color:#0a0b0d;font-size:1px;line-height:1px;">Your OPS ROOM Pro licence key and activation link.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0b0d" style="background-color:#0a0b0d;width:100%;">
     <tr>
-      <td align="center" style="padding:32px 12px;">
-        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#111317" style="width:560px;max-width:560px;background-color:#111317;border:1px solid #232830;border-radius:12px;">
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" bgcolor="#111317" style="width:520px;max-width:520px;background-color:#111317;border:1px solid #232830;border-radius:10px;">
           <tr>
-            <td style="padding:26px 32px 0 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <td style="padding:36px 40px 0 40px;">
+              <img src="{safe_logo}" width="32" height="32" alt="OPS ROOM" style="display:block;border:0;outline:none;width:32px;height:32px;" />
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 40px 0 40px;{font}">
+              <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#9aa3af;">{safe_greeting}</p>
+              <h1 style="margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:600;color:#f1f5f9;">Your Pro licence key</h1>
+              <p style="margin:0;font-size:14px;line-height:1.55;color:#b8c0cc;">{intro}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 40px 0 40px;{font}">
+              <p style="margin:0 0 7px;font-size:12px;line-height:1.4;color:#7a8290;">Licence key</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d1014" style="background-color:#0d1014;border:1px solid #2a3038;border-radius:6px;">
                 <tr>
-                  <td width="40" valign="middle" style="width:40px;">
-                    <img src="{safe_logo}" width="40" height="40" alt="OPS ROOM" style="display:block;border:0;outline:none;width:40px;height:40px;" />
-                  </td>
-                  <td valign="middle" style="padding-left:12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;color:#e2e8f0;">OPS ROOM</td>
-                  <td align="right" valign="middle" style="font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:1.5px;color:#7a8290;">PRO LICENCE</td>
+                  <td style="padding:10px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:15px;line-height:1.4;letter-spacing:0.6px;color:#f1f5f9;word-break:break-all;">{safe_key}</td>
                 </tr>
               </table>
+              <p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#8b94a1;">{seats_line}</p>
             </td>
           </tr>
           <tr>
-            <td style="padding:22px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;">
-              <p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#b8c0cc;">{safe_greeting}</p>
-              <h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:bold;color:#e2e8f0;">Your Pro licence key</h1>
-              <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#b8c0cc;">{intro}</p>
+            <td style="padding:24px 40px 0 40px;">
+{highlights_grid}
             </td>
           </tr>
           <tr>
-            <td style="padding:0 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#06080a" style="width:100%;background-color:#06080a;border:1px solid #2f3540;border-radius:8px;">
-                <tr>
-                  <td align="center" style="padding:16px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:18px;line-height:1.4;letter-spacing:1px;color:#e2e8f0;word-break:break-all;">{safe_key}</td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#b8c0cc;">{seats_line}</td>
-          </tr>
-          <tr>
-            <td style="padding:18px 32px 0 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="padding:0 0 8px 0;font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:1.5px;color:#7a8290;">PRO INCLUDES</td>
-                </tr>
-                <tr>
-                  <td>
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-{highlight_rows}
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-          <tr>
-            <td align="left" style="padding:16px 32px 0 32px;">
+            <td style="padding:28px 40px 0 40px;{font}">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="center" bgcolor="#00e5ff" style="background-color:#00e5ff;border-radius:8px;">
-                    <a href="{safe_thanks}" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;letter-spacing:0.4px;color:#06080a;text-decoration:none;border-radius:8px;">Open your Pro page</a>
+                  <td align="center" bgcolor="#1a212a" style="background-color:#1a212a;border:1px solid #323c48;border-radius:6px;">
+                    <a href="{safe_thanks}" target="_blank" style="display:inline-block;padding:10px 18px;{font}font-size:13.5px;font-weight:600;color:#e6edf5;text-decoration:none;border-radius:6px;">Open your Pro page</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td style="padding:14px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#7a8290;">The page shows your key and the activation steps. Keep this key safe.</td>
+            <td style="padding:14px 40px 0 40px;{font}font-size:12.5px;line-height:1.55;color:#7a8290;">{note_line}</td>
           </tr>
           <tr>
-            <td style="padding:24px 32px 26px 32px;">
+            <td style="padding:28px 40px 34px 40px;{font}">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="border-top:1px solid #232830;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#7a8290;">
-                    Questions or a lost key: <a href="mailto:{safe_support}" style="color:#00b4c4;text-decoration:none;">{safe_support}</a><br />
-                    OPS ROOM &middot; Free stays free. Pro is a one-time licence.
+                  <td style="border-top:1px solid #232830;padding-top:16px;font-size:12.5px;line-height:1.55;color:#7a8290;">
+                    Questions or a lost key: <a href="mailto:{safe_support}" style="color:#9aa3af;text-decoration:underline;">{safe_support}</a>
                   </td>
                 </tr>
               </table>

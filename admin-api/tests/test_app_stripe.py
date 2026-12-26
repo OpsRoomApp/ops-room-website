@@ -429,17 +429,18 @@ class MailTemplateTests(unittest.TestCase):
         self.assertEqual(body.count("<a "), 2)  # one button, one support mailto
         self.assertIn("mailto:support@opsroom.live", body)
         self.assertIn(">support@opsroom.live</a>", body)
-        self.assertIn("OPS ROOM &middot; Free stays free. Pro is a one-time licence.", body)
+        self.assertNotIn("Free stays free", body)
+        self.assertNotIn("one-time licence", body)
         self.assertIn(button_url, text)
         self.assertIn("support@opsroom.live", text)
 
     def test_html_is_a_table_layout_with_inline_css_and_no_external_resources(self):
-        _, _, body = self._build()
+        _, text, body = self._build()
         self.assertTrue(body.startswith("<!doctype html>"))
         self.assertIn('<table role="presentation"', body)
         self.assertIn('bgcolor="#111317"', body)
         # Site tokens (public website src/index.css).
-        for token in ("#0a0b0d", "#111317", "#232830", "#2f3540", "#06080a", "#e2e8f0", "#b8c0cc", "#7a8290", "#00e5ff"):
+        for token in ("#0a0b0d", "#111317", "#232830", "#1a212a", "#0d1014", "#f1f5f9", "#b8c0cc", "#7a8290", "#9aa3af"):
             self.assertIn(token, body)
         # No external stylesheet / font / script.
         self.assertNotIn("<link", body)
@@ -451,8 +452,18 @@ class MailTemplateTests(unittest.TestCase):
         self.assertIn("font-family:'Courier New',Courier,Consolas,monospace", body)
         # One small logo from our own site, no tracking pixel.
         self.assertEqual(body.count("<img "), 1)
-        self.assertIn('src="https://opsroom.live/opsroom-mark-128.png"', body)
-        self.assertIn('width="40" height="40" alt="OPS ROOM"', body)
+        self.assertIn('src="https://opsroom.live/opsroom-mail-mark.png"', body)
+        self.assertIn('width="32" height="32" alt="OPS ROOM"', body)
+        self.assertNotIn("opsroom-mark-128", body)
+        self.assertNotIn("opsroom-mark-128", text)
+        # Calm layout: no caps tags, no letter-spaced labels, no bullet list, no bright fill.
+        self.assertNotIn("PRO LICENCE", body)
+        self.assertNotIn("PRO INCLUDES", body)
+        self.assertNotIn("letter-spacing:1.5px", body)
+        self.assertNotIn("letter-spacing:2px", body)
+        self.assertNotIn("&bull;", body)
+        self.assertNotIn("#00e5ff", body)
+        self.assertIn("Licence key", body)
         self.assertNotIn('width="1"', body)
         self.assertNotIn('height="1"', body)
         # No emoji.
@@ -481,18 +492,21 @@ class MailPersonalAndSeatsTests(StripeTestCase):
     def test_pro_highlights_are_listed_in_html_and_text(self):
         _, text, body = app_mail.build_key_email("OR-K", "cs_2", "https://opsroom.live")
         expected = [
-            "Cloud first officer and cabin voices (Azure)",
-            "All airline announcement and background packs",
+            "Realistic first officer and cabin voices",
+            "Real airline announcements and backgrounds",
             "Pilot career with real schedules, pay and rank",
-            "Cloud pilot logbook and live page",
+            "Cloud logbook and live page",
         ]
         self.assertEqual(list(app_mail.PRO_HIGHLIGHTS), expected)
         for line in expected:
             self.assertIn(line, body)
             self.assertIn(line, text)
             self.assertEqual(body.count(line), 1)
-        self.assertIn("PRO INCLUDES", body)
-        self.assertIn("Pro includes:", text)
+        self.assertNotIn("PRO INCLUDES", body)
+        self.assertNotIn("Pro includes:", text)
+        self.assertNotIn("Azure", body + text)
+        self.assertNotIn("&bull;", body)
+        self.assertNotIn("  - " + app_mail.PRO_HIGHLIGHTS[0], text)
         # Every highlighted item maps to a real Pro flag in the tier catalog.
         self.assertIn("pro.voice.cloud", st.PRO_FLAGS)
         self.assertIn("pro.first_officer", st.PRO_FLAGS)
@@ -502,9 +516,11 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertIn("pro.streamer_kit", st.PRO_FLAGS)
         self.assertIn("pro.theme_packs", st.PRO_FLAGS)
         # Nothing unproven is claimed.
-        for banned in ("GSX", "Black Box", "Streamer kit", "Early access", "Theme packs", "Roadmap"):
+        body_text = body.replace("<", " <")
+        for banned in ("GSX", "Black Box", "Streamer kit", "Early access", "Theme packs", "Roadmap", "Azure", "Google", "Amazon", "Microsoft"):
             self.assertNotIn(banned, " ".join(expected))
-            self.assertNotIn(banned, body.split("PRO INCLUDES")[1].split("Open your Pro page")[0])
+            self.assertNotIn(banned, body_text)
+            self.assertNotIn(banned, text)
 
     def test_new_key_has_6_seats_and_webhook_name_reaches_the_mail(self):
         sent: list[dict] = []
@@ -566,7 +582,9 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertEqual(len(sent), 1)
         self.assertIn("Hi Bob,", sent[0]["html"])
         self.assertIn("on 6 PCs", sent[0]["html"])
-        self.assertIn("All airline announcement and background packs", sent[0]["html"])
+        self.assertIn("Real airline announcements and backgrounds", sent[0]["html"])
+        self.assertNotIn("Azure", sent[0]["html"])
+        self.assertIn("opsroom-mail-mark.png", sent[0]["html"])
 
 
 class RateLimitTests(StripeTestCase):
