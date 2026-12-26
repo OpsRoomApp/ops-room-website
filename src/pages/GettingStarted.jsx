@@ -32,7 +32,7 @@ function HostConsole() {
     <div className="setup-host">
       <div className="setup-host-masthead">
         <div className="setup-host-title">
-          <img src="/opsroom-mark.svg" alt="" width="26" height="26" />
+          <img src="/opsroom-mark.svg?v=2" alt="" width="26" height="26" />
           <strong>OPS ROOM</strong>
           <strong className="setup-host-build">{version}</strong>
           <span>HOST AND INTEGRATION CONSOLE</span>

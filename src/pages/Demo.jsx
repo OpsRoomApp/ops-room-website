@@ -100,7 +100,7 @@ function Masthead({ clock, date }) {
     <header className="demo-masthead">
       <button className="demo-module-btn" type="button" aria-label="Toggle sidebar">☰ MENU</button>
       <button className="demo-wordmark" type="button" aria-label="Open module launcher">
-        <img className="demo-brand-mark" src="/opsroom-mark.svg" alt="" />
+        <img className="demo-brand-mark" src="/opsroom-mark.svg?v=2" alt="" />
         <strong>OPS ROOM</strong>
         <span>OPERATIONS CONTROL CENTRE</span>
       </button>

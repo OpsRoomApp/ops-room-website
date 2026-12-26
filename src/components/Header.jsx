@@ -66,7 +66,7 @@ export default function Header() {
       </div>
       <div className="sys-nav container">
         <Link to="/" className="sys-brand" aria-label="OPS ROOM home">
-          <img className="sys-brand-mark" src="/opsroom-mark-64.png" alt="" width="28" height="28" />
+          <img className="sys-brand-mark" src="/opsroom-mark-64.png?v=2" alt="" width="28" height="28" />
           <span>
             <span className="sys-brand-name">OPS ROOM</span>
             <span className="sys-brand-tag">/ FLIGHT OPS</span>
