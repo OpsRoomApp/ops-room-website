@@ -499,6 +499,187 @@ class VoiceApiTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertEqual(self._tts(key, text="A" * av.MAX_TEXT).status_code, 200)
 
+    # -- round 0.55.0: optional Azure style/rate/pitch, new voices, hidden HD ----
+
+    def test_rate_option_changes_ssml_cache_and_headers(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        base = self._tts(key)
+        self.assertEqual(base.status_code, 200, base.text)
+        self.assertEqual(base.headers["x-voice-rate"], "-4%")
+        self.assertEqual(base.headers["x-voice-style"], "neutral")
+        self.assertEqual(base.headers["x-voice-pitch"], "+0Hz")
+        self.assertIn("<prosody rate='-4%'>", self.calls[-1]["body"].decode("utf-8"))
+        # explicit -4% resolves to the default profile: same SSML and a cache hit
+        same = self._tts(key, rate="-4%")
+        self.assertEqual(same.status_code, 200, same.text)
+        self.assertEqual(same.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), 1)
+        # 0% is a new synthesis and a new SSML with no pitch attribute
+        zero = self._tts(key, rate="0%")
+        self.assertEqual(zero.status_code, 200, zero.text)
+        self.assertEqual(zero.headers["x-voice-cache"], "miss")
+        self.assertEqual(zero.headers["x-voice-rate"], "0%")
+        ssml = self.calls[-1]["body"].decode("utf-8")
+        self.assertIn("<prosody rate='0%'>", ssml)
+        self.assertNotIn("pitch", ssml.lower())
+        # signed zero and spacing normalise to 0%
+        self.assertEqual(self._tts(key, rate=" +0% ").headers["x-voice-rate"], "0%")
+        self.assertEqual(len(self.calls), 2)
+        # positive rate keeps its sign in the SSML
+        plus = self._tts(key, rate="+5%")
+        self.assertEqual(plus.status_code, 200, plus.text)
+        self.assertIn("<prosody rate='+5%'>", self.calls[-1]["body"].decode("utf-8"))
+        # the cached row carries the resolved profile
+        conn = sqlite3.connect(str(self.db))
+        row = conn.execute(
+            "SELECT style, rate, pitch FROM voice_cache WHERE cache_key=?",
+            (av._cache_key("azure", "en-GB-RyanNeural", av._normalise_text(TEXT), None, "0%"),),
+        ).fetchone()
+        conn.close()
+        self.assertEqual(row, ("neutral", "0%", "+0Hz"))
+        for bad in ("-21%", "+25%", "-25%", "5", "%", "fast", "-4", 5, True):
+            r = self._tts(key, text="Rate check.", rate=bad)
+            self.assertEqual(r.status_code, 400, "%r accepted" % (bad,))
+            self.assertEqual(r.json()["detail"], "bad_rate")
+        self.assertEqual(self._tts(key, text="Rate check.", rate="+20%").status_code, 200)
+        self.assertEqual(self._tts(key, text="Rate check.", rate="-20%").status_code, 200)
+
+    def test_pitch_option_changes_ssml_and_cache(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        base = self._tts(key, text="Pitch check.")
+        self.assertEqual(base.status_code, 200, base.text)
+        self.assertNotIn("pitch='", self.calls[-1]["body"].decode("utf-8").lower())
+        up = self._tts(key, text="Pitch check.", pitch="+2Hz")
+        self.assertEqual(up.status_code, 200, up.text)
+        self.assertEqual(up.headers["x-voice-cache"], "miss")
+        self.assertEqual(up.headers["x-voice-pitch"], "+2Hz")
+        ssml = self.calls[-1]["body"].decode("utf-8")
+        self.assertIn("<prosody rate='-4%' pitch='+2Hz'>", ssml)
+        self.assertNotIn("express-as", ssml.lower())
+        down = self._tts(key, text="Pitch check.", pitch="-2Hz")
+        self.assertEqual(down.status_code, 200, down.text)
+        self.assertIn("<prosody rate='-4%' pitch='-2Hz'>", self.calls[-1]["body"].decode("utf-8"))
+        # +0Hz is the default: same cache key as the plain request
+        same = self._tts(key, text="Pitch check.", pitch="+0Hz")
+        self.assertEqual(same.headers["x-voice-cache"], "hit")
+        self.assertEqual(same.headers["x-voice-pitch"], "+0Hz")
+        self.assertEqual(len(self.calls), 3)
+        for bad in ("+21Hz", "-25Hz", "2", "+2%", "2st", "high", 2):
+            r = self._tts(key, text="Pitch check.", pitch=bad)
+            self.assertEqual(r.status_code, 400, "%r accepted" % (bad,))
+            self.assertEqual(r.json()["detail"], "bad_pitch")
+
+    def test_style_option_only_for_supported_azure_voices(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        base = self._tts(key, text="Style check.")
+        self.assertEqual(base.status_code, 200, base.text)
+        self.assertNotIn("mstts", self.calls[-1]["body"].decode("utf-8").lower())
+        chat = self._tts(key, text="Style check.", style="chat")
+        self.assertEqual(chat.status_code, 200, chat.text)
+        self.assertEqual(chat.headers["x-voice-cache"], "miss")
+        self.assertEqual(chat.headers["x-voice-style"], "chat")
+        ssml = self.calls[-1]["body"].decode("utf-8")
+        self.assertIn("xmlns:mstts='http://www.w3.org/2001/mstts'", ssml)
+        self.assertIn("<mstts:express-as style='chat'><prosody rate='-4%'>", ssml)
+        self.assertIn("name='en-GB-RyanNeural'", ssml)
+        self.assertIn("xml:lang='en-GB'", ssml)
+        self.assertTrue(ssml.startswith("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis'"))
+        self.assertLess(ssml.index("express-as"), ssml.index("<prosody"))
+        # style + rate + pitch together, and a hit returns the same headers
+        combo = self._tts(key, text="Style check.", style="Chat", rate="0%", pitch="+2Hz")
+        self.assertEqual(combo.status_code, 200, combo.text)
+        self.assertEqual(combo.headers["x-voice-style"], "chat")
+        self.assertEqual(combo.headers["x-voice-rate"], "0%")
+        self.assertEqual(combo.headers["x-voice-pitch"], "+2Hz")
+        ssml = self.calls[-1]["body"].decode("utf-8")
+        self.assertIn("<mstts:express-as style='chat'><prosody rate='0%' pitch='+2Hz'>", ssml)
+        again = self._tts(key, text="Style check.", style="chat", rate="0%", pitch="+2Hz")
+        self.assertEqual(again.headers["x-voice-cache"], "hit")
+        self.assertEqual(again.headers["x-voice-style"], "chat")
+        self.assertEqual(again.headers["x-voice-rate"], "0%")
+        self.assertEqual(again.headers["x-voice-pitch"], "+2Hz")
+        # neutral is the default: same SSML and cache key as the plain request
+        neutral = self._tts(key, text="Style check.", style="neutral")
+        self.assertEqual(neutral.status_code, 200, neutral.text)
+        self.assertEqual(neutral.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), 3)
+        # a voice without that style, an unknown style and a non-string are rejected
+        for voice, style in (("azure:en-GB-ThomasNeural", "chat"), (AZURE, "newscast"), (AZURE, "bogus")):
+            r = self._tts(key, text="Style check.", voice=voice, style=style)
+            self.assertEqual(r.status_code, 400, "%s %s" % (voice, style))
+            self.assertEqual(r.json()["detail"], "unsupported_style")
+        self.assertEqual(self._tts(key, text="Style check.", style=5).status_code, 400)
+        self.assertEqual(len(self.calls), 3)
+        # styles reported on /voices come from the same map
+        body = self._voices(key).json()
+        by_id = {v["id"]: v for v in body["voices"]}
+        self.assertEqual(by_id[AZURE]["styles"], ["cheerful", "chat"])
+        self.assertEqual(by_id["azure:en-GB-ThomasNeural"]["styles"], [])
+        self.assertEqual(body["options"], {"rate_percent": [-20, 20], "pitch_hz": [-20, 20]})
+
+    def test_options_rejected_for_elevenlabs_and_packs(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        eleven = "elevenlabs:Xb7hH8MSUJpSbSDYk0k2"
+        for extra in ({"style": "chat"}, {"rate": "0%"}, {"pitch": "+2Hz"}):
+            r = self._tts(key, voice=eleven, **extra)
+            self.assertEqual(r.status_code, 400, extra)
+            self.assertEqual(r.json()["detail"], "bad_request")
+            r = self._tts(key, pack="skyline_uk", voice="", **extra)
+            self.assertEqual(r.status_code, 400, extra)
+            self.assertEqual(r.json()["detail"], "bad_request")
+        self.assertEqual(self.calls, [])
+        # the same ElevenLabs voice still works without options
+        r = self._tts(key, voice=eleven)
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.headers["x-voice-style"], "neutral")
+        self.assertEqual(r.headers["x-voice-rate"], "-4%")
+        self.assertEqual(r.headers["x-voice-pitch"], "+0Hz")
+
+    def test_new_listed_voices_and_hidden_hd_voices(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        body = self._voices(key).json()
+        ids = [v["id"] for v in body["voices"]]
+        for wanted in ("azure:en-GB-ThomasNeural", "azure:en-GB-OliverNeural", "azure:en-GB-OllieMultilingualNeural",
+                       "azure:en-US-AndrewMultilingualNeural", "azure:en-GB-RyanNeural"):
+            self.assertIn(wanted, ids)
+        self.assertNotIn("azure:en-GB-Ryan:DragonHDLatestNeural", ids)
+        self.assertNotIn("azure:en-GB-Ollie:DragonHDLatestNeural", ids)
+        self.assertFalse(any("DragonHD" in i for i in ids))
+        self.assertTrue(all("hidden" not in v for v in body["voices"]))
+        by_id = {v["id"]: v for v in body["voices"]}
+        self.assertEqual(by_id["azure:en-US-AndrewMultilingualNeural"]["styles"], ["empathetic", "relieved"])
+        self.assertEqual(by_id["azure:en-GB-OllieMultilingualNeural"]["language"], "en-GB")
+        # HD voices are accepted when named exactly, and use their own locale + voice name
+        for voice_id, lang in (("azure:en-GB-Ryan:DragonHDLatestNeural", "en-GB"),
+                               ("azure:en-GB-Ollie:DragonHDLatestNeural", "en-GB")):
+            r = self._tts(key, text="HD check.", voice=voice_id)
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(r.headers["x-voice-cache"], "miss")
+            name = voice_id.split(":", 1)[1]
+            self.assertEqual(r.headers["x-voice-voice"], name)
+            ssml = self.calls[-1]["body"].decode("utf-8")
+            self.assertIn("name='%s'" % name, ssml)
+            self.assertIn("xml:lang='%s'" % lang, ssml)
+            self.assertIn("<prosody rate='-4%'>", ssml)
+            # HD voices list no styles, so a style is rejected
+            r = self._tts(key, text="HD check.", voice=voice_id, style="chat")
+            self.assertEqual(r.status_code, 400)
+            self.assertEqual(r.json()["detail"], "unsupported_style")
+        # a rate override works on an HD voice
+        r = self._tts(key, text="HD check.", voice="azure:en-GB-Ollie:DragonHDLatestNeural", rate="0%")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertIn("<prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
+        # a multilingual voice accepts its own style
+        r = self._tts(key, text="Multi check.", voice="azure:en-US-AndrewMultilingualNeural", style="empathetic", rate="0%")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertIn("<mstts:express-as style='empathetic'><prosody rate='0%'>", self.calls[-1]["body"].decode("utf-8"))
+        self.assertIn("xml:lang='en-US'", self.calls[-1]["body"].decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

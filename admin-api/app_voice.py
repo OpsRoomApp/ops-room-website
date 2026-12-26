@@ -33,17 +33,36 @@ both are configured; the first configured provider is the primary.  With no
 provider configured ``/voices`` answers 200 with empty lists and ``/tts``
 answers 503 ``no_provider`` (the app then falls back to its local voice).
 
-Naturalness, not theatre: plain neural voices only.  No dramatic styles and no
-emotion.  The Azure SSML is limited to sentence pauses (``<break time="250ms"/>``
-between sentences) and a small rate tune (``<prosody rate="-4%">``); there is no
-``mstts:express-as`` and no pitch change.  The ElevenLabs request keeps
-``style`` at 0.0.
+Naturalness, not theatre: plain neural voices by default.  The default Azure
+SSML is unchanged from round 0.52.0: sentence pauses (``<break time="250ms"/>``
+between sentences) and the small rate tune (``<prosody rate="-4%">``); no
+``mstts:express-as`` and no pitch change.  Round 0.55.0 voice pass adds three
+optional Azure-only request fields on ``/tts``, all off by default:
+
+  * ``rate``: "-20%" .. "+20%" (whole percent), e.g. "-4%", "0%", "+5%"
+  * ``pitch``: "-20Hz" .. "+20Hz" (whole Hz), e.g. "-2Hz", "+2Hz"
+  * ``style``: "neutral" (default) or one of the voice's styles in
+    ``AZURE_STYLES`` (from the Azure voices list), e.g. "chat" on
+    ``en-GB-RyanNeural``; rendered as ``<mstts:express-as style='...'>``
+
+A request that sends style/rate/pitch with a pack or an ElevenLabs voice gets
+400 bad_request; an unsupported style gets 400 unsupported_style; a malformed
+or out-of-range rate/pitch gets 400 bad_rate / bad_pitch.  The ElevenLabs
+request keeps ``style`` at 0.0.
+
+HD voices (DragonHDLatestNeural) are in ``AZURE_HIDDEN_VOICES``: ``/tts``
+accepts them when named exactly, but ``/voices`` does not list them until the
+owner promotes them (HD is billed higher than standard neural).  The catalogue
+and style data were checked against the live voices/list of the
+germanywestcentral region (Free F0) on 2026-12-26.
 
 Cache: repeated phrases are synthesized once for all users.  The cache lives
 in the licence SQLite file (env LICENCE_DB_PATH), table ``voice_cache``.  The
 key is ``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)`` with
-style ``neutral``, rate ``-4%``, pitch ``+0Hz`` and normalised text (NFC,
-straight quotes and dashes, collapsed whitespace).  The text itself is never
+style ``neutral``, rate ``-4%``, pitch ``+0Hz`` when the request leaves them
+out (the default key is unchanged from round 0.52.0), the resolved values
+when it sets them, and normalised text (NFC, straight quotes and dashes,
+collapsed whitespace).  The text itself is never
 stored there.  Rows carry ``created_at``, ``last_used_at``, ``size_bytes`` and
 ``hits``; an insert prunes rows older than 30 days and then evicts the least
 recently used rows until the cache is within VOICE_CACHE_MAX_ENTRIES (500) and
@@ -57,8 +76,8 @@ bound to loopback behind the TLS reverse proxy and no route bypasses it.
 Nothing is keyed on or logged with an IP.
 
 Endpoints (mounted under /api/voice):
-  GET  /voices   -> {ok, providers, primary, voices, packs, profile}
-  POST /tts      -> {text, voice? | pack?} -> audio/wav bytes
+  GET  /voices   -> {ok, providers, primary, voices, packs, profile, options}
+  POST /tts      -> {text, voice? | pack?, style?, rate?, pitch?} -> audio/wav bytes
   GET  /stats    -> counters and latency (header X-Admin-Token = ADMIN_API_TOKEN)
 """
 
@@ -112,6 +131,12 @@ VOICE_ENV_TTL = 20.0
 CACHE_MAX_ENTRIES_DEFAULT = 500
 CACHE_MAX_BYTES_DEFAULT = 64 * 1024 * 1024
 FAIR_USE_DAILY_DEFAULT = 20000
+RATE_PERCENT_MIN = -20
+RATE_PERCENT_MAX = 20
+PITCH_HZ_MIN = -20
+PITCH_HZ_MAX = 20
+_RATE_RE = re.compile(r"^([+-]?)([0-9]{1,2})%$")
+_PITCH_RE = re.compile(r"^([+-]?)([0-9]{1,2})Hz$")
 _ENV_KEYS = (
     "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "VOICE_PROVIDER",
     "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES", "VOICE_CACHE_MAX_BYTES",
@@ -126,7 +151,7 @@ _ready: set[str] = set()
 
 # --------------------------------------------------------------------------- catalogue
 
-def _v(provider: str, voice: str, name: str, accent: str, language: str, gender: str) -> dict:
+def _v(provider: str, voice: str, name: str, accent: str, language: str, gender: str, hidden: bool = False) -> dict:
     return {
         "provider": provider,
         "voice": voice,
@@ -135,14 +160,19 @@ def _v(provider: str, voice: str, name: str, accent: str, language: str, gender:
         "language": language,
         "gender": gender,
         "label": "%s — %s (%s)" % (name, accent, gender.lower()),
+        "hidden": hidden,
     }
 
 
 AZURE_VOICES = [
     _v("azure", "en-US-AvaNeural", "Ava", "American English", "en-US", "Female"),
     _v("azure", "en-US-AndrewNeural", "Andrew", "American English", "en-US", "Male"),
+    _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male"),
     _v("azure", "en-GB-SoniaNeural", "Sonia", "British English", "en-GB", "Female"),
     _v("azure", "en-GB-RyanNeural", "Ryan", "British English", "en-GB", "Male"),
+    _v("azure", "en-GB-ThomasNeural", "Thomas", "British English", "en-GB", "Male"),
+    _v("azure", "en-GB-OliverNeural", "Oliver", "British English", "en-GB", "Male"),
+    _v("azure", "en-GB-OllieMultilingualNeural", "Ollie (multilingual)", "British English", "en-GB", "Male"),
     _v("azure", "en-AU-NatashaNeural", "Natasha", "Australian English", "en-AU", "Female"),
     _v("azure", "en-AU-WilliamNeural", "William", "Australian English", "en-AU", "Male"),
     _v("azure", "en-CA-ClaraNeural", "Clara", "Canadian English", "en-CA", "Female"),
@@ -161,6 +191,35 @@ AZURE_VOICES = [
     _v("azure", "zh-CN-XiaoxiaoNeural", "Xiaoxiao", "Mandarin Chinese", "zh-CN", "Female"),
 ]
 
+# Round 0.55.0 voice pass: HD voices that the live voices/list reports for
+# germanywestcentral and that answered 200 on Free F0 in the voice pass probes.
+# Accepted by /tts when named exactly ("azure:en-GB-Ollie:DragonHDLatestNeural")
+# but not listed by /voices: HD is billed higher than standard neural, so the
+# owner promotes an entry into AZURE_VOICES once a voice is chosen.
+AZURE_HIDDEN_VOICES = [
+    _v("azure", "en-GB-Ryan:DragonHDLatestNeural", "Ryan HD", "British English", "en-GB", "Male", hidden=True),
+    _v("azure", "en-GB-Ollie:DragonHDLatestNeural", "Ollie HD", "British English", "en-GB", "Male", hidden=True),
+]
+
+# Styles each listed Azure voice supports, copied from the live voices/list
+# (StyleList) for germanywestcentral on 2026-12-26.  Voices not in this map
+# (and the HD voices, which list no styles) accept only the default "neutral".
+AZURE_STYLES = {
+    "en-US-AvaNeural": ("angry", "fearful", "sad"),
+    "en-US-AndrewMultilingualNeural": ("empathetic", "relieved"),
+    "en-GB-SoniaNeural": ("cheerful", "sad"),
+    "en-GB-RyanNeural": ("cheerful", "chat"),
+    "en-IN-NeerjaNeural": ("newscast", "cheerful", "empathetic"),
+    "fr-FR-DeniseNeural": ("cheerful", "sad"),
+    "pt-BR-FranciscaNeural": ("calm",),
+    "ja-JP-NanamiNeural": ("chat", "customerservice", "cheerful"),
+    "zh-CN-XiaoxiaoNeural": (
+        "assistant", "chat", "customerservice", "newscast", "affectionate", "angry", "calm", "cheerful",
+        "disgruntled", "fearful", "gentle", "lyrical", "sad", "serious", "poetry-reading", "friendly",
+        "chat-casual", "whispering", "sorry", "excited",
+    ),
+}
+
 ELEVEN_VOICES = [
     _v("elevenlabs", "Xb7hH8MSUJpSbSDYk0k2", "Alice", "British English", "en-GB", "Female"),
     _v("elevenlabs", "9BWtsMINqrJLrRacOk9x", "Aria", "American English", "en-US", "Female"),
@@ -169,7 +228,7 @@ ELEVEN_VOICES = [
     _v("elevenlabs", "N2lVS1w4EtoT3dr4eOWO", "Callum", "Transatlantic English", "en-GB", "Male"),
 ]
 
-VOICES = AZURE_VOICES + ELEVEN_VOICES
+VOICES = AZURE_VOICES + AZURE_HIDDEN_VOICES + ELEVEN_VOICES
 
 # Cabin crew voice packs: one announcement line served by a different accent or
 # airline style.  Each pack names its voice per provider; the pack is offered
@@ -374,13 +433,31 @@ def _ssml_sentences(text: str) -> list[str]:
     return parts or [text]
 
 
-def _build_ssml(language: str, voice: str, text: str) -> str:
-    """Plain neural SSML: sentence pauses and a small rate tune only (no styles, no emotion)."""
+def _build_ssml(language: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
+                pitch: Optional[str] = None) -> str:
+    """Plain neural SSML: sentence pauses and a small rate tune; optional style/pitch/rate.
+
+    With no style/rate/pitch (the defaults) the output is byte for byte the round
+    0.52.0 string: only sentence breaks and the -4% rate tune, no mstts, no pitch.
+    """
     joiner = '<break time="%dms"/>' % SENTENCE_BREAK_MS
     inner = joiner.join(xml_escape(sentence) for sentence in _ssml_sentences(text))
+    rate_value = rate or PROFILE_RATE
+    pitch_value = pitch or PROFILE_PITCH
+    attrs = "rate='%s'" % rate_value
+    if pitch_value != PROFILE_PITCH:
+        attrs += " pitch='%s'" % pitch_value
+    prosody = "<prosody %s>%s</prosody>" % (attrs, inner)
+    if style and style != PROFILE_STYLE:
+        body = "<mstts:express-as style='%s'>%s</mstts:express-as>" % (style, prosody)
+        return (
+            "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' "
+            "xmlns:mstts='http://www.w3.org/2001/mstts' xml:lang='%s'><voice name='%s'>%s</voice></speak>"
+            % (language, voice, body)
+        )
     return (
-        "<speak version='1.0' xml:lang='%s'><voice name='%s'><prosody rate='%s'>%s</prosody></voice></speak>"
-        % (language, voice, PROFILE_RATE, inner)
+        "<speak version='1.0' xml:lang='%s'><voice name='%s'>%s</voice></speak>"
+        % (language, voice, prosody)
     )
 
 
@@ -574,6 +651,8 @@ def _voices_view(providers: list[str]) -> tuple[list[dict], list[dict], Optional
     for item in VOICES:
         if item["provider"] not in providers:
             continue
+        if item.get("hidden"):
+            continue
         voices.append({
             "id": "%s:%s" % (item["provider"], item["voice"]),
             "provider": item["provider"],
@@ -583,6 +662,7 @@ def _voices_view(providers: list[str]) -> tuple[list[dict], list[dict], Optional
             "language": item["language"],
             "gender": item["gender"],
             "label": item["label"],
+            "styles": list(AZURE_STYLES.get(item["voice"], ())) if item["provider"] == "azure" else [],
         })
     packs = []
     for pack in PACKS:
@@ -624,14 +704,15 @@ class ProviderError(Exception):
     """Provider call failed; the message is short and never carries the text or key."""
 
 
-def _azure_synthesize(text: str, voice: str) -> bytes:
+def _azure_synthesize(text: str, voice: str, style: Optional[str] = None, rate: Optional[str] = None,
+                      pitch: Optional[str] = None) -> bytes:
     cfg = _voice_cfg()
     key = (cfg.get("AZURE_SPEECH_KEY") or "").strip()
     region = (cfg.get("AZURE_SPEECH_REGION") or "westeurope").strip() or "westeurope"
     entry = _voice_index().get("azure:" + voice)
     if entry is None:
         raise ProviderError("unknown_voice")
-    ssml = _build_ssml(entry["language"], voice, text)
+    ssml = _build_ssml(entry["language"], voice, text, style=style, rate=rate, pitch=pitch)
     endpoint = (cfg.get("AZURE_SPEECH_ENDPOINT") or "").strip()
     url = endpoint or ("https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % region)
     headers = {
@@ -687,9 +768,10 @@ def _eleven_synthesize(text: str, voice: str) -> bytes:
     return buf.getvalue()
 
 
-def _synthesize(provider: str, voice: str, text: str) -> bytes:
+def _synthesize(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
+                pitch: Optional[str] = None) -> bytes:
     if provider == "azure":
-        return _azure_synthesize(text, voice)
+        return _azure_synthesize(text, voice, style=style, rate=rate, pitch=pitch)
     if provider == "elevenlabs":
         return _eleven_synthesize(text, voice)
     raise ProviderError("unknown_provider")
@@ -699,9 +781,41 @@ def _is_wav(data: bytes) -> bool:
     return len(data) >= 44 and data[:4] == b"RIFF" and data[8:12] == b"WAVE"
 
 
-def _cache_key(provider: str, voice: str, text: str) -> str:
+def _norm_rate(raw: Any) -> Optional[str]:
+    """Normalise a client rate ("-4%", "0%", "+5%") to Azure form; None if invalid."""
+    if not isinstance(raw, str):
+        return None
+    match = _RATE_RE.match(raw.strip())
+    if match is None:
+        return None
+    sign, digits = match.groups()
+    value = int(digits) * (-1 if sign == "-" else 1)
+    if value < RATE_PERCENT_MIN or value > RATE_PERCENT_MAX:
+        return None
+    if value == 0:
+        return "0%"
+    return ("+" if value > 0 else "-") + str(abs(value)) + "%"
+
+
+def _norm_pitch(raw: Any) -> Optional[str]:
+    """Normalise a client pitch ("-2Hz", "+2Hz") to Azure form; None if invalid."""
+    if not isinstance(raw, str):
+        return None
+    match = _PITCH_RE.match(raw.strip())
+    if match is None:
+        return None
+    sign, digits = match.groups()
+    value = int(digits) * (-1 if sign == "-" else 1)
+    if value < PITCH_HZ_MIN or value > PITCH_HZ_MAX:
+        return None
+    return ("+" if value >= 0 else "-") + str(abs(value)) + "Hz"
+
+
+def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
+               pitch: Optional[str] = None) -> str:
     """sha256(provider|voice|style|rate|pitch|fmt|normalised_text); the text is never stored."""
-    material = "|".join((provider, voice, PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH, FMT, _normalise_text(text)))
+    material = "|".join((provider, voice, style or PROFILE_STYLE, rate or PROFILE_RATE, pitch or PROFILE_PITCH, FMT,
+                         _normalise_text(text)))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -724,6 +838,10 @@ async def voice_list(request: Request):
             "voices": voices,
             "packs": packs,
             "profile": {"style": PROFILE_STYLE, "rate": PROFILE_RATE, "pitch": PROFILE_PITCH},
+            "options": {
+                "rate_percent": [RATE_PERCENT_MIN, RATE_PERCENT_MAX],
+                "pitch_hz": [PITCH_HZ_MIN, PITCH_HZ_MAX],
+            },
         },
         headers={"Cache-Control": "no-store"},
     )
@@ -775,8 +893,37 @@ async def voice_tts(request: Request):
         if not providers or provider not in providers:
             return _fail(503, "no_provider")
 
+    # Round 0.55.0: optional Azure-only voice options; left out, the round 0.52.0
+    # profile (neutral, -4%, +0Hz) applies, so the SSML and the cache key of a
+    # plain {text, voice} request are unchanged.
+    raw_style = body.get("style")
+    raw_rate = body.get("rate")
+    raw_pitch = body.get("pitch")
+    style, rate, pitch = PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH
+    if raw_style is not None or raw_rate is not None or raw_pitch is not None:
+        if pack_id or provider != "azure":
+            return _fail(400, "bad_request")
+        if raw_style is not None:
+            if not isinstance(raw_style, str):
+                return _fail(400, "unsupported_style")
+            wanted = raw_style.strip().lower()
+            if wanted and wanted != PROFILE_STYLE:
+                if wanted not in AZURE_STYLES.get(voice, ()):
+                    return _fail(400, "unsupported_style")
+                style = wanted
+        if raw_rate is not None:
+            norm_rate = _norm_rate(raw_rate)
+            if norm_rate is None:
+                return _fail(400, "bad_rate")
+            rate = norm_rate
+        if raw_pitch is not None:
+            norm_pitch = _norm_pitch(raw_pitch)
+            if norm_pitch is None:
+                return _fail(400, "bad_pitch")
+            pitch = norm_pitch
+
     started = time.perf_counter()
-    cache_key = _cache_key(provider, voice, text)
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch)
     path = _ensure_db()
     cap = _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT)
     day = _utc_day()
@@ -787,6 +934,7 @@ async def voice_tts(request: Request):
         row = conn.execute(
             "SELECT audio, bytes, provider, voice, created_at FROM voice_cache WHERE cache_key=?", (cache_key,)
         ).fetchone()
+        # style/rate/pitch are bound to the cache key, so the resolved values below are the row's values.
         used, _requests = _usage_for(conn, licence_id, day)
     finally:
         conn.close()
@@ -821,6 +969,9 @@ async def voice_tts(request: Request):
                 "X-Voice-Latency-Ms": "%.3f" % latency_ms,
                 "X-Voice-Provider": str(row["provider"]),
                 "X-Voice-Voice": str(row["voice"]),
+                "X-Voice-Style": style,
+                "X-Voice-Rate": rate,
+                "X-Voice-Pitch": pitch,
                 "X-Voice-Format": FMT,
                 "X-Voice-Fair-Use-Limit": str(cap),
                 "X-Voice-Fair-Use-Remaining": str(max(0, cap - used)),
@@ -862,7 +1013,7 @@ async def voice_tts(request: Request):
     try:
         # Provider HTTP has a 15 s timeout; run it off the event loop so one cache miss
         # never stalls the rest of the admin API (licence check, sync, live pages).
-        audio = await asyncio.to_thread(_synthesize, provider, voice, text)
+        audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch)
     except ProviderError:
         audio = b""
     ok = bool(audio) and _is_wav(audio)
@@ -894,7 +1045,7 @@ async def voice_tts(request: Request):
                 "INSERT OR REPLACE INTO voice_cache(cache_key, provider, voice, fmt, bytes, chars, audio, created_at, hits, style, rate, pitch, last_used_at, size_bytes) "
                 "VALUES (?,?,?,?,?,?,?,?,0,?,?,?,?,?)",
                 (cache_key, provider, voice, FMT, len(audio), len(text), sqlite3.Binary(audio), _now(),
-                 PROFILE_STYLE, PROFILE_RATE, PROFILE_PITCH, time.time(), len(audio)),
+                 style, rate, pitch, time.time(), len(audio)),
             )
             conn.execute(
                 "UPDATE voice_usage SET requests = requests + 1 WHERE licence_id=? AND day=?",
@@ -924,6 +1075,9 @@ async def voice_tts(request: Request):
             "X-Voice-Latency-Ms": "%.3f" % latency_ms,
             "X-Voice-Provider": provider,
             "X-Voice-Voice": voice,
+            "X-Voice-Style": style,
+            "X-Voice-Rate": rate,
+            "X-Voice-Pitch": pitch,
             "X-Voice-Format": FMT,
             "X-Voice-Fair-Use-Limit": str(cap),
             "X-Voice-Fair-Use-Remaining": str(max(0, cap - used_after)),
