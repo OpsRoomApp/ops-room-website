@@ -31,6 +31,7 @@ const NAV_GROUPS = [
     links: [
       { to: '/pricing', label: 'Pricing' },
       { to: '/licensing', label: 'Licensing' },
+      { to: '/orders', label: 'Orders' },
       { to: '/roadmap', label: 'Roadmap' },
     ],
   },

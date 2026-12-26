@@ -128,6 +128,99 @@
   max-width: 90ch;
 }
 
+/* Round 0.58.0: Buy button, activation steps and the thank-you page. */
+.pro-buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.85rem;
+}
+.pro-buy-btn {
+  padding: 0.68rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.pro-buy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.pro-buy-hint {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+.pro-buy-note {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+  max-width: 62ch;
+}
+
+.pro-steps { margin-top: 1.25rem; }
+.pro-step-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--fg-soft);
+  max-width: 78ch;
+}
+.pro-step-list li::marker {
+  color: var(--acc);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.pro-thanks-card {
+  max-width: 760px;
+  margin-top: 1.25rem;
+}
+.pro-thanks-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--fg-soft);
+  margin-bottom: 0.75rem;
+  max-width: 68ch;
+}
+.pro-key-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-inset);
+}
+.pro-key {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.pro-copy { flex: 0 0 auto; }
+.pro-delivery {
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.pro-thanks-ref {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--fg-faint);
+}
+.pro-thanks-ref .mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
+
 @media (max-width: 860px) {
   .pro-columns { grid-template-columns: minmax(0, 1fr); }
 }

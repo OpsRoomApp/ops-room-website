@@ -120,6 +120,32 @@ services:
       - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}
       - VOICE_PROVIDER=${VOICE_PROVIDER:-}
       - VOICE_FAIR_USE_DAILY_CHARS=${VOICE_FAIR_USE_DAILY_CHARS:-20000}
+      # DRM (round 0.57.0): old-key verify window, device proof mode.
+      - LICENCE_OLD_VERIFY_KEYS=${LICENCE_OLD_VERIFY_KEYS:-}
+      - LICENCE_OLD_VERIFY_DAYS=${LICENCE_OLD_VERIFY_DAYS:-30}
+      - LICENCE_NONCE_TTL_MINUTES=${LICENCE_NONCE_TTL_MINUTES:-30}
+      - LICENCE_DEVICE_PROOF=${LICENCE_DEVICE_PROOF:-optional}
+      # Pro checkout (round 0.58.0): Stripe Checkout 14.99 EUR one-time + key mail.
+      # Empty keys = checkout stays closed (503 stripe_not_configured).
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+      - STRIPE_PRICE_CENTS=${STRIPE_PRICE_CENTS:-1499}
+      - STRIPE_CURRENCY=${STRIPE_CURRENCY:-eur}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-https://opsroom.live}
+      - LICENCE_PRO_DAYS=${LICENCE_PRO_DAYS:-3650}
+      # Mail provider: Resend, else Brevo, else SMTP, else only logged in the admin panel.
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - BREVO_API_KEY=${BREVO_API_KEY:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-support@opsroom.live}
+      - MAIL_FROM=${MAIL_FROM:-support@opsroom.live}
+      # Content packs (round 0.58.0): manifest + zips under /opt/opsroom-releases/packs.
+      - PACKS_DIR=/opt/opsroom-releases/packs
+      - PACK_URL_SECRET=${PACK_URL_SECRET:-}
+      - PACK_URL_TTL_SECONDS=${PACK_URL_TTL_SECONDS:-300}
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log

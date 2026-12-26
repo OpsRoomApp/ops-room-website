@@ -19,6 +19,7 @@ import SupportRequests from './pages/SupportRequests.jsx';
 import Analytics from './pages/Analytics.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 import Feedback from './pages/Feedback.jsx';
+import Orders from './pages/Orders.jsx';
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="audit" element={<AuditLog />} />
             <Route path="pricing" element={<Pricing />} />
             <Route path="licensing" element={<Licensing />} />
+            <Route path="orders" element={<Orders />} />
             <Route path="discord" element={<DiscordAdmin />} />
             <Route path="discord-users" element={<DiscordUsers />} />
             <Route path="beta-testers" element={<BetaTesters />} />

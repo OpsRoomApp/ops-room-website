@@ -1,0 +1,402 @@
+"""Tests for the Stripe checkout backend and the licence delivery mail (round 0.58.0).
+
+Run:  cd opsroom-website/admin-api && python tests/test_app_stripe.py
+
+No network is used: the Stripe API call is replaced by app_stripe._stripe_post,
+and the mail provider is left unconfigured so delivery falls back to the
+orders table (delivery='logged').
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+_BOOT_DIR = Path(tempfile.mkdtemp(prefix="stripe-boot-"))
+os.environ["LICENCE_DB_PATH"] = str(_BOOT_DIR / "licences.sqlite3")
+for _name in ("RESEND_API_KEY", "BREVO_API_KEY", "SMTP_HOST", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"):
+    os.environ.pop(_name, None)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from fastapi import FastAPI  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+import app_mail  # noqa: E402
+import app_stripe as st  # noqa: E402
+import auth  # noqa: E402
+
+WEBHOOK_SECRET = "whsec_test_secret_058"
+
+
+def _sign(raw: bytes, secret: str = WEBHOOK_SECRET, timestamp: int | None = None) -> str:
+    t = str(int(timestamp if timestamp is not None else time.time()))
+    signed = t.encode("ascii") + b"." + raw
+    digest = hmac.new(secret.encode("utf-8"), signed, hashlib.sha256).hexdigest()
+    return f"t={t},v1={digest}"
+
+
+def _event(session_id: str, *, paid: bool = True, email: str = "buyer@example.com", claim: str = "") -> bytes:
+    payload = {
+        "id": "evt_test_1",
+        "type": "checkout.session.completed",
+        "data": {
+            "object": {
+                "id": session_id,
+                "object": "checkout.session",
+                "payment_status": "paid" if paid else "unpaid",
+                "amount_total": 1499,
+                "currency": "eur",
+                "customer_details": {"email": email},
+                "metadata": {"claim_token": claim} if claim else {},
+            }
+        },
+    }
+    return json.dumps(payload).encode("utf-8")
+
+
+class StripeTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.mkdtemp(prefix="stripe-test-")
+        self.db = Path(self.tmp) / "licences.sqlite3"
+        self._env: dict[str, str | None] = {}
+        for name, value in (
+            ("LICENCE_DB_PATH", str(self.db)),
+            ("STRIPE_SECRET_KEY", "sk_test_fake_058"),
+            ("STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET),
+            ("STRIPE_PRICE_CENTS", None),
+            ("STRIPE_CURRENCY", None),
+            ("LICENCE_PRO_DAYS", None),
+            ("PUBLIC_BASE_URL", "https://opsroom.live"),
+            ("RESEND_API_KEY", None),
+            ("BREVO_API_KEY", None),
+            ("SMTP_HOST", None),
+        ):
+            self._env[name] = os.environ.get(name)
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+        st.reset_for_tests()
+
+        self.stripe_calls: list[tuple[str, dict]] = []
+
+        def fake_stripe(path: str, form: dict, idempotency_key: str = "") -> dict:
+            self.stripe_calls.append((path, dict(form)))
+            if path == "/checkout/sessions":
+                return {"id": "cs_test_058", "url": "https://checkout.stripe.com/c/pay/cs_test_058"}
+            raise st.StripeError("unexpected path")
+
+        self._orig_post = st._stripe_post
+        st._stripe_post = fake_stripe
+
+        self.app = FastAPI()
+        self.app.include_router(st.router)
+        self.client = TestClient(self.app)
+
+    def tearDown(self) -> None:
+        st._stripe_post = self._orig_post
+        st.reset_for_tests()
+        for name, value in self._env.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+    def _rows(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
+        conn = st._connect()  # ensures the schema exists
+        try:
+            return conn.execute(sql, args).fetchall()
+        finally:
+            conn.close()
+
+    def _checkout(self, **body) -> dict:
+        r = self.client.post("/api/stripe/checkout", json=body)
+        self.assertEqual(r.status_code, 200, r.text)
+        return r.json()
+
+
+class CheckoutTests(StripeTestCase):
+    def test_disabled_when_key_missing(self):
+        os.environ.pop("STRIPE_SECRET_KEY", None)
+        r = self.client.post("/api/stripe/checkout", json={})
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(r.json()["error"], "stripe_not_configured")
+
+    def test_checkout_creates_pending_order_and_session(self):
+        data = self._checkout(email="Buyer@Example.com", claim_token="claim-token-1234567890")
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["session_id"], "cs_test_058")
+        self.assertIn("checkout.stripe.com", data["url"])
+        path, form = self.stripe_calls[0]
+        self.assertEqual(path, "/checkout/sessions")
+        self.assertEqual(form["mode"], "payment")
+        self.assertEqual(form["line_items[0][price_data][unit_amount]"], "1499")
+        self.assertEqual(form["line_items[0][price_data][currency]"], "eur")
+        self.assertEqual(form["success_url"], "https://opsroom.live/pro/thanks?session_id={CHECKOUT_SESSION_ID}")
+        self.assertEqual(form["cancel_url"], "https://opsroom.live/pro")
+        self.assertEqual(form["customer_email"], "Buyer@Example.com")
+        self.assertEqual(form["metadata[claim_token]"], "claim-token-1234567890")
+        orders = self._rows("SELECT * FROM stripe_orders WHERE session_id=?", ("cs_test_058",))
+        self.assertEqual(len(orders), 1)
+        self.assertEqual(orders[0]["status"], "pending")
+        self.assertEqual(orders[0]["amount_cents"], 1499)
+
+    def test_bad_claim_token_rejected(self):
+        r = self.client.post("/api/stripe/checkout", json={"claim_token": "short"})
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["error"], "bad_claim_token")
+
+    def test_bad_email_rejected(self):
+        r = self.client.post("/api/stripe/checkout", json={"email": "nope"})
+        self.assertEqual(r.status_code, 400)
+
+    def test_https_required(self):
+        r = self.client.post("/api/stripe/checkout", json={}, headers={"X-Forwarded-Proto": "http"})
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.json()["error"], "https_required")
+
+
+class WebhookTests(StripeTestCase):
+    def test_bad_signature_rejected(self):
+        raw = _event("cs_test_058")
+        r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": "t=1,v1=deadbeef"})
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["error"], "bad_signature")
+        self.assertEqual(len(self._rows("SELECT * FROM stripe_orders")), 0)
+
+    def test_stale_timestamp_rejected(self):
+        raw = _event("cs_test_058")
+        r = self.client.post(
+            "/api/stripe/webhook",
+            content=raw,
+            headers={"Stripe-Signature": _sign(raw, timestamp=int(time.time()) - 900)},
+        )
+        self.assertEqual(r.status_code, 400)
+
+    def test_webhook_creates_one_licence_and_is_idempotent(self):
+        self._checkout(email="buyer@example.com")
+        raw = _event("cs_test_058", email="buyer@example.com")
+        r = self.client.post(
+            "/api/stripe/webhook",
+            content=raw,
+            headers={"Stripe-Signature": _sign(raw), "Content-Type": "application/json"},
+        )
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertTrue(r.json()["received"])
+        licences = self._rows("SELECT * FROM licences")
+        self.assertEqual(len(licences), 1)
+        lic = licences[0]
+        self.assertRegex(lic["licence_key"], r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+        self.assertEqual(lic["plan"], "pro")
+        self.assertEqual(lic["seats"], 2)
+        self.assertEqual(lic["status"], "active")
+        flags = json.loads(lic["flags"])
+        self.assertIn("pro.first_officer", flags)
+        self.assertIn("pro.voice.cloud", flags)
+        self.assertGreater(lic["expires_at"], int(time.time()) + 3000 * 86400)
+        self.assertEqual(lic["note"], "Stripe cs_test_058")
+
+        order = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_058'")[0]
+        self.assertEqual(order["status"], "fulfilled")
+        self.assertEqual(order["licence_key"], lic["licence_key"])
+        self.assertEqual(order["delivery"], "logged")  # no mail provider configured: key kept in admin panel
+        self.assertIsNotNone(order["paid_at"])
+
+        # Duplicate delivery of the same webhook: no second key, no error.
+        r2 = self.client.post(
+            "/api/stripe/webhook",
+            content=raw,
+            headers={"Stripe-Signature": _sign(raw), "Content-Type": "application/json"},
+        )
+        self.assertEqual(r2.status_code, 200)
+        self.assertEqual(len(self._rows("SELECT * FROM licences")), 1)
+        self.assertEqual(len(self._rows("SELECT * FROM stripe_orders")), 1)
+
+    def test_unpaid_session_not_fulfilled(self):
+        self._checkout()
+        raw = _event("cs_test_058", paid=False)
+        r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.json().get("pending"))
+        self.assertEqual(len(self._rows("SELECT * FROM licences")), 0)
+        self.assertEqual(self._rows("SELECT status FROM stripe_orders")[0]["status"], "pending")
+
+    def test_mail_sent_when_provider_configured(self):
+        sent: list[dict] = []
+
+        def fake_post(url, headers, payload, timeout=10.0):
+            sent.append({"url": url, "headers": headers, "payload": payload})
+            return 200, "{}"
+
+        orig = app_mail._post_json
+        app_mail._post_json = fake_post
+        try:
+            os.environ["RESEND_API_KEY"] = "re_test_058"
+            self._checkout(email="buyer@example.com")
+            raw = _event("cs_test_058", email="buyer@example.com")
+            r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+            self.assertEqual(r.status_code, 200)
+        finally:
+            app_mail._post_json = orig
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["url"], app_mail.RESEND_URL)
+        payload = sent[0]["payload"]
+        self.assertEqual(payload["to"], ["buyer@example.com"])
+        self.assertEqual(payload["reply_to"], "support@opsroom.live")
+        self.assertIn("support@opsroom.live", payload["from"])
+        key = self._rows("SELECT licence_key FROM licences")[0]["licence_key"]
+        self.assertIn(key, payload["text"])
+        self.assertIn("2 PCs", payload["text"])
+        self.assertIn("/pro/thanks?session_id=cs_test_058", payload["text"])
+        order = self._rows("SELECT delivery FROM stripe_orders")[0]
+        self.assertEqual(order["delivery"], "sent")
+
+    def test_mail_failure_keeps_order_fulfilled(self):
+        def broken_post(url, headers, payload, timeout=10.0):
+            raise RuntimeError("smtp down")
+
+        orig = app_mail._post_json
+        app_mail._post_json = broken_post
+        try:
+            os.environ["RESEND_API_KEY"] = "re_test_058"
+            self._checkout(email="buyer@example.com")
+            raw = _event("cs_test_058", email="buyer@example.com")
+            r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+            self.assertEqual(r.status_code, 200)
+        finally:
+            app_mail._post_json = orig
+        order = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_058'")[0]
+        self.assertEqual(order["status"], "fulfilled")
+        self.assertEqual(order["delivery"], "failed")
+        self.assertTrue(order["licence_key"].startswith("OR-"))
+
+    def test_webhook_not_configured(self):
+        os.environ.pop("STRIPE_WEBHOOK_SECRET", None)
+        raw = _event("cs_test_058")
+        r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        self.assertEqual(r.status_code, 503)
+
+
+class OrderClaimStatusTests(StripeTestCase):
+    def _fulfil(self, claim: str = "") -> str:
+        self._checkout(email="buyer@example.com", claim_token=claim) if claim else self._checkout(email="buyer@example.com")
+        raw = _event("cs_test_058", email="buyer@example.com", claim=claim)
+        r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        self.assertEqual(r.status_code, 200)
+        return self._rows("SELECT licence_key FROM stripe_orders WHERE session_id='cs_test_058'")[0]["licence_key"]
+
+    def test_order_hides_key_before_payment_and_shows_after(self):
+        self._checkout(email="buyer@example.com")
+        r = self.client.get("/api/stripe/order?session_id=cs_test_058")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(r.json()["paid"])
+        self.assertIsNone(r.json()["licence_key"])
+        self.assertEqual(r.json()["email"], "b***@example.com")
+
+        raw = _event("cs_test_058", email="buyer@example.com")
+        self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        r2 = self.client.get("/api/stripe/order?session_id=cs_test_058")
+        key = r2.json()["licence_key"]
+        self.assertTrue(r2.json()["paid"])
+        self.assertTrue(key.startswith("OR-"))
+        self.assertEqual(self.client.get("/api/stripe/order?session_id=cs_missing").status_code, 404)
+
+    def test_claim_flow(self):
+        token = "app-claim-token-058-abcdef"
+        r0 = self.client.get("/api/stripe/claim?token=" + token)
+        self.assertEqual(r0.json()["status"], "pending")
+        key = self._fulfil(claim=token)
+        r1 = self.client.get("/api/stripe/claim?token=" + token)
+        body = r1.json()
+        self.assertEqual(body["status"], "ready")
+        self.assertEqual(body["licence_key"], key)
+        self.assertEqual(body["plan"], "pro")
+        self.assertEqual(body["seats"], 2)
+        r2 = self.client.post("/api/stripe/claim/ack", json={"token": token})
+        self.assertTrue(r2.json()["ok"])
+        order = self._rows("SELECT claimed_at FROM stripe_orders WHERE session_id='cs_test_058'")[0]
+        self.assertIsNotNone(order["claimed_at"])
+
+    def test_claim_bad_token(self):
+        self.assertEqual(self.client.get("/api/stripe/claim?token=x").status_code, 400)
+        self.assertEqual(self.client.post("/api/stripe/claim/ack", json={"token": "x"}).status_code, 400)
+
+    def test_status_mode(self):
+        r = self.client.get("/api/stripe/status")
+        body = r.json()
+        self.assertTrue(body["enabled"])
+        self.assertEqual(body["mode"], "test")
+        self.assertEqual(body["price"], "14.99 EUR")
+        os.environ["STRIPE_SECRET_KEY"] = "sk_live_fake"
+        self.assertEqual(self.client.get("/api/stripe/status").json()["mode"], "live")
+        os.environ.pop("STRIPE_SECRET_KEY", None)
+        body = self.client.get("/api/stripe/status").json()
+        self.assertFalse(body["enabled"])
+        self.assertEqual(body["mode"], "none")
+
+
+class AdminTests(StripeTestCase):
+    def test_admin_requires_session(self):
+        self.assertEqual(self.client.get("/api/stripe/orders").status_code, 401)
+        self.assertEqual(self.client.post("/api/stripe/orders/cs_test_058/resend-email").status_code, 401)
+
+    def test_admin_lists_orders_and_resends(self):
+        self._checkout(email="buyer@example.com")
+        raw = _event("cs_test_058", email="buyer@example.com")
+        self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        self.app.dependency_overrides[auth.verify_session] = lambda: {"sub": "github:exzonom"}
+        try:
+            r = self.client.get("/api/stripe/orders")
+            self.assertEqual(r.status_code, 200)
+            orders = r.json()["orders"]
+            self.assertEqual(len(orders), 1)
+            self.assertEqual(orders[0]["status"], "fulfilled")
+            self.assertTrue(orders[0]["licence_key"].startswith("OR-"))
+            self.assertEqual(orders[0]["email"], "buyer@example.com")
+
+            # Resend with no provider configured: honest logged result.
+            r2 = self.client.post("/api/stripe/orders/cs_test_058/resend-email")
+            self.assertEqual(r2.status_code, 200)
+            self.assertFalse(r2.json()["sent"])
+            self.assertEqual(r2.json()["delivery"], "logged")
+
+            # Resend with a provider: sent.
+            sent: list[dict] = []
+
+            def fake_post(url, headers, payload, timeout=10.0):
+                sent.append(payload)
+                return 200, "{}"
+
+            orig = app_mail._post_json
+            app_mail._post_json = fake_post
+            try:
+                os.environ["RESEND_API_KEY"] = "re_test_058"
+                r3 = self.client.post("/api/stripe/orders/cs_test_058/resend-email")
+                self.assertTrue(r3.json()["sent"])
+            finally:
+                app_mail._post_json = orig
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(self.client.post("/api/stripe/orders/nope/resend-email").status_code, 404)
+        finally:
+            self.app.dependency_overrides.clear()
+
+
+class RateLimitTests(StripeTestCase):
+    def test_checkout_rate_limited(self):
+        for _ in range(10):
+            self.assertEqual(self.client.post("/api/stripe/checkout", json={}).status_code, 200)
+        r = self.client.post("/api/stripe/checkout", json={})
+        self.assertEqual(r.status_code, 429)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

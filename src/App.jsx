@@ -20,6 +20,7 @@ import EfbApps from './pages/EfbApps.jsx';
 import PressRelease from './pages/PressRelease.jsx';
 import LandingCard from './pages/LandingCard.jsx';
 import Pro from './pages/Pro.jsx';
+import ProThanks from './pages/ProThanks.jsx';
 
 /**
  * The route table, exported separately from the router wrapper so the SSR
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route path="f/:id" element={<LandingCard />} />
         {/* Round 0.46.0: hidden Pro page (draft). Nothing links here; the page itself checks the /api/pro-page.json flag and renders NotFound while it is off. */}
         <Route path="pro" element={<Pro />} />
+        <Route path="pro/thanks" element={<ProThanks />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
