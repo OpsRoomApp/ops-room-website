@@ -1,4 +1,14 @@
 import { useState, useCallback, useEffect } from 'react';
+import {
+  PageHeader,
+  Section,
+  Tabs,
+  Stat,
+  Badge,
+  Loading,
+  ErrorState,
+  EmptyState,
+} from '../components/ui.jsx';
 
 const API = '/api/analytics/web';
 const PERIODS = [
@@ -6,6 +16,14 @@ const PERIODS = [
   ['7d', 'Last 7 days'],
   ['30d', 'Last 30 days'],
   ['90d', 'Last 90 days'],
+];
+
+const METRIC_TABS = [
+  { id: 'pages', label: 'Pages', key: 'pages', column: 'Page' },
+  { id: 'referrers', label: 'Referrers', key: 'referrers', column: 'Source' },
+  { id: 'countries', label: 'Countries', key: 'countries', column: 'Country' },
+  { id: 'browsers', label: 'Browsers', key: 'browsers', column: 'Browser' },
+  { id: 'devices', label: 'Devices', key: 'devices', column: 'Device' },
 ];
 
 function fmtNum(n) {
@@ -43,19 +61,37 @@ async function fetchJson(url) {
   return body;
 }
 
-function MetricBar({ label, value, max }) {
-  const v = Number(value || 0);
-  const top = max || (v > 0 ? v : 1);
-  const width = top > 0 ? Math.max(2, Math.min(100, Math.round((v / top) * 100))) : 0;
+function MetricTable({ rows, column }) {
+  if (!rows || rows.length === 0) {
+    return <EmptyState title="No data for this period">Try a longer period or check back after visits arrive.</EmptyState>;
+  }
+  const max = rows[0]?.value || 1;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0' }}>
-      <span className="dim" style={{ fontSize: '0.75rem', width: '42%', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={label}>
-        {label || '-'}
-      </span>
-      <div style={{ flex: 1, background: 'rgba(255,255,255,0.07)', borderRadius: '2px', height: '10px', overflow: 'hidden' }}>
-        <div style={{ width: `${width}%`, background: '#00bcd4', height: '100%' }} />
-      </div>
-      <span className="mono-dim" style={{ fontSize: '0.75rem', width: '4rem', textAlign: 'right' }}>{fmtNum(value)}</span>
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
+          <tr><th>{column}</th><th className="num">Count</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => {
+            const v = Number(row.value || 0);
+            const pct = max > 0 ? Math.max(2, Math.min(100, Math.round((v / max) * 100))) : 0;
+            return (
+              <tr key={`${row.label || 'row'}-${i}`}>
+                <td style={{ maxWidth: 420 }}>
+                  <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={row.label || '-'}>
+                    {row.label || '-'}
+                  </div>
+                  <div style={{ height: 3, background: 'rgba(255,255,255,0.06)', borderRadius: 2, marginTop: 5, overflow: 'hidden' }}>
+                    <div style={{ width: `${pct}%`, height: '100%', background: 'var(--acc)', borderRadius: 2 }} />
+                  </div>
+                </td>
+                <td className="num">{fmtNum(row.value)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -65,6 +101,7 @@ export default function Analytics() {
   const [status, setStatus] = useState(null);
   const [overview, setOverview] = useState(null);
   const [metrics, setMetrics] = useState({ pages: [], referrers: [], browsers: [], devices: [], countries: [] });
+  const [metricTab, setMetricTab] = useState('pages');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -112,124 +149,72 @@ export default function Analytics() {
   };
 
   const periodLabel = PERIODS.find(([k]) => k === period)?.[1] || period;
+  const activeMetric = METRIC_TABS.find((t) => t.id === metricTab) || METRIC_TABS[0];
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ WEBSITE ANALYTICS</h1>
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-          <select value={period} onChange={(e) => changePeriod(e.target.value)}>
-            {PERIODS.map(([k, label]) => (
-              <option key={k} value={k}>{label}</option>
-            ))}
-          </select>
+      <PageHeader
+        title="Analytics"
+        subtitle="Website traffic from the Umami tracker."
+        actions={
           <button className="btn btn-sm" onClick={() => load()} disabled={loading}>
-            {loading ? 'Loading...' : 'Refresh'}
+            {loading ? 'Loading…' : 'Refresh'}
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {error && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,23,68,0.3)', background: 'rgba(255,23,68,0.05)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span className="badge badge-err">ERROR</span>
-            <span className="mono-dim" style={{ fontSize: '0.8rem' }}>{error}</span>
-          </div>
-        </div>
-      )}
+      <Tabs
+        tabs={PERIODS.map(([k, label]) => ({ id: k, label }))}
+        value={period}
+        onChange={changePeriod}
+      />
+
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={() => load()} /></div>}
 
       {status && !status.ok && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,152,0,0.3)', background: 'rgba(255,152,0,0.05)' }}>
-          <div className="card-head" style={{ marginBottom: '0.5rem' }}>
-            <span className="badge badge-warn">NOT CONFIGURED</span>
-          </div>
-          <div className="dim" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>
-            Umami is deployed with the stack, but the admin-api bridge has no credentials yet.
-            Complete the one-time Umami setup on the VPS (create the admin account + the
+        <Section title="Not configured" subtitle="Umami is deployed with the stack, but the admin API bridge has no credentials yet.">
+          <p className="dim" style={{ fontSize: 13, margin: 0, lineHeight: 1.6 }}>
+            Complete the one-time Umami setup on the VPS (create the admin account and the
             opsroom.live website), then add UMAMI_USERNAME, UMAMI_PASSWORD and UMAMI_WEBSITE_ID
             to the server .env and rebuild the admin-api container. Stats will appear here once
             the tracker starts receiving visits.
-          </div>
-        </div>
+          </p>
+        </Section>
       )}
 
-      {loading && !overview && <div className="loading-state">Loading analytics...</div>}
+      {loading && !overview && <Loading label="Loading analytics…" />}
 
       {overview && (
         <>
-          <div className="grid-4 mb-2">
-            {[
-              ['Active now', fmtNum(overview.active), 'badge-ok'],
-              ['Pageviews', fmtNum(overview.pageviews), ''],
-              ['Visitors', fmtNum(overview.visitors), ''],
-              ['Visits', fmtNum(overview.visits), ''],
-            ].map(([label, value, badge]) => (
-              <div className="card" key={label}>
-                <div className="card-head" style={{ marginBottom: '0.25rem' }}>{label.toUpperCase()}</div>
-                <div className="stat-value" style={{ fontSize: '1.3rem' }}>
-                  {badge ? <span className={`badge ${badge}`}>{value}</span> : value}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid-4 mb-2">
-            {[
-              ['Bounce rate', `${Math.round(Number(overview.bounceRate || 0) * 100)}%`, ''],
-              ['Avg visit', fmtTime(overview.averageTime), ''],
-              ['Total time', fmtTime(overview.totalTime), ''],
-              ['Period', periodLabel, ''],
-            ].map(([label, value, badge]) => (
-              <div className="card" key={label}>
-                <div className="card-head" style={{ marginBottom: '0.25rem' }}>{label.toUpperCase()}</div>
-                <div className="stat-value" style={{ fontSize: '1.1rem' }}>
-                  {badge ? <span className={`badge ${badge}`}>{value}</span> : value}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="card mb-2">
-            <div className="card-head" style={{ marginBottom: '0.5rem' }}>TOP PAGES</div>
-            {metrics.pages.length === 0 && <div className="empty-state">No page data for this period.</div>}
-            {metrics.pages.map((row) => (
-              <MetricBar key={row.label || Math.random()} label={row.label} value={row.value} max={metrics.pages[0]?.value} />
-            ))}
-          </div>
-
-          <div className="grid-2 mb-2">
-            <div className="card">
-              <div className="card-head" style={{ marginBottom: '0.5rem' }}>REFERRERS</div>
-              {metrics.referrers.length === 0 && <div className="empty-state">None.</div>}
-              {metrics.referrers.map((row) => (
-                <MetricBar key={row.label || Math.random()} label={row.label} value={row.value} max={metrics.referrers[0]?.value} />
-              ))}
+          <Section title="Summary" subtitle={periodLabel}>
+            <div className="grid-4">
+              <Stat
+                label="Active now"
+                value={<Badge tone="ok">{fmtNum(overview.active)}</Badge>}
+              />
+              <Stat label="Pageviews" value={fmtNum(overview.pageviews)} />
+              <Stat label="Visitors" value={fmtNum(overview.visitors)} />
+              <Stat label="Visits" value={fmtNum(overview.visits)} />
             </div>
-            <div className="card">
-              <div className="card-head" style={{ marginBottom: '0.5rem' }}>COUNTRIES</div>
-              {metrics.countries.length === 0 && <div className="empty-state">None.</div>}
-              {metrics.countries.map((row) => (
-                <MetricBar key={row.label || Math.random()} label={row.label} value={row.value} max={metrics.countries[0]?.value} />
-              ))}
+            <div className="section-label">Engagement</div>
+            <div className="grid-4">
+              <Stat label="Bounce rate" value={`${Math.round(Number(overview.bounceRate || 0) * 100)}%`} />
+              <Stat label="Avg visit" value={fmtTime(overview.averageTime)} />
+              <Stat label="Total time" value={fmtTime(overview.totalTime)} />
+              <Stat label="Period" value={periodLabel} />
             </div>
-          </div>
+          </Section>
 
-          <div className="grid-2">
-            <div className="card">
-              <div className="card-head" style={{ marginBottom: '0.5rem' }}>BROWSERS</div>
-              {metrics.browsers.length === 0 && <div className="empty-state">None.</div>}
-              {metrics.browsers.map((row) => (
-                <MetricBar key={row.label || Math.random()} label={row.label} value={row.value} max={metrics.browsers[0]?.value} />
-              ))}
+          <Section title="Breakdown" flush>
+            <div style={{ padding: '14px 18px 0' }}>
+              <Tabs
+                tabs={METRIC_TABS.map((t) => ({ id: t.id, label: t.label, count: metrics[t.key]?.length }))}
+                value={metricTab}
+                onChange={setMetricTab}
+              />
             </div>
-            <div className="card">
-              <div className="card-head" style={{ marginBottom: '0.5rem' }}>DEVICES</div>
-              {metrics.devices.length === 0 && <div className="empty-state">None.</div>}
-              {metrics.devices.map((row) => (
-                <MetricBar key={row.label || Math.random()} label={row.label} value={row.value} max={metrics.devices[0]?.value} />
-              ))}
-            </div>
-          </div>
+            <MetricTable rows={metrics[activeMetric.key]} column={activeMetric.column} />
+          </Section>
         </>
       )}
     </div>

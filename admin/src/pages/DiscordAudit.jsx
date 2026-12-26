@@ -1,7 +1,19 @@
 import { useState, useEffect } from 'react';
+import { PageHeader, Section, Toolbar, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/discord';
 const HEADERS = { 'Content-Type': 'application/json' };
+
+function typeTone(type) {
+  if (type === 'command' || type === 'ofp') return 'accent';
+  if (type === 'join' || type === 'welcome') return 'ok';
+  if (type === 'error' || type === 'api_failure' || type === 'purge') return 'err';
+  if (type === 'ticket' || type === 'ticket_created' || type === 'ticket_closed' || type === 'ticket_claimed') return 'accent';
+  if (type === 'bug') return 'warn';
+  if (type === 'announce') return 'accent';
+  if (type === 'betatester' || type === 'beta_tester') return 'accent';
+  return 'neutral';
+}
 
 export default function DiscordAudit() {
   const [logs, setLogs] = useState(null);
@@ -67,88 +79,97 @@ export default function DiscordAudit() {
     URL.revokeObjectURL(url);
   };
 
-  const getTypeColor = (type) => {
-    if (type === 'command' || type === 'ofp') return 'var(--acc)';
-    if (type === 'join' || type === 'welcome') return 'var(--green)';
-    if (type === 'error' || type === 'api_failure') return 'var(--red)';
-    if (type === 'ticket' || type === 'ticket_created' || type === 'ticket_closed' || type === 'ticket_claimed') return '#8B5CF6';
-    if (type === 'bug') return '#F59E0B';
-    if (type === 'announce') return '#2563EB';
-    if (type === 'betatester' || type === 'beta_tester') return '#0EA5E9';
-    if (type === 'purge') return '#EF4444';
-    return 'var(--dim)';
-  };
-
   return (
     <div>
-      <h1 className="page-title">/ DISCORD AUDIT LOG</h1>
+      <PageHeader title="Discord audit log" subtitle="Bot events with filters and CSV export." />
 
-      <div className="card mb-2">
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: '150px' }}>
-            <label className="dim" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.2rem' }}>Event Type</label>
-            <select className="input" value={eventFilter} onChange={(e) => setEventFilter(e.target.value)} style={{ fontSize: '0.8rem' }}>
-              <option value="">All Types</option>
+      <Section>
+        <form
+          onSubmit={(e) => { e.preventDefault(); loadLogs(0); }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 'var(--sp-3)', alignItems: 'end' }}
+        >
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label htmlFor="audit-type">Event type</label>
+            <select id="audit-type" value={eventFilter} onChange={(e) => setEventFilter(e.target.value)}>
+              <option value="">All types</option>
               {types.map((t) => (
                 <option key={t.event_type} value={t.event_type}>{t.event_type} ({t.count})</option>
               ))}
             </select>
           </div>
-          <div style={{ minWidth: '130px' }}>
-            <label className="dim" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.2rem' }}>User ID</label>
-            <input className="input" placeholder="Discord user ID" value={userIdFilter} onChange={(e) => setUserIdFilter(e.target.value)} style={{ fontSize: '0.8rem' }} />
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label htmlFor="audit-user">User ID</label>
+            <input id="audit-user" placeholder="Discord user ID" value={userIdFilter} onChange={(e) => setUserIdFilter(e.target.value)} />
           </div>
-          <div style={{ minWidth: '130px' }}>
-            <label className="dim" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.2rem' }}>From Date</label>
-            <input className="input" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} style={{ fontSize: '0.8rem' }} />
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label htmlFor="audit-from">From date</label>
+            <input id="audit-from" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </div>
-          <div style={{ minWidth: '130px' }}>
-            <label className="dim" style={{ fontSize: '0.7rem', display: 'block', marginBottom: '0.2rem' }}>To Date</label>
-            <input className="input" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} style={{ fontSize: '0.8rem' }} />
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label htmlFor="audit-to">To date</label>
+            <input id="audit-to" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
-          <button className="btn btn-primary" onClick={() => loadLogs(0)} disabled={loading}>Filter</button>
-          <button className="btn" onClick={exportCsv} disabled={!logs?.events?.length} style={{ marginLeft: '0.25rem' }}>Export CSV</button>
-        </div>
-      </div>
+          <div style={{ display: 'flex', gap: 'var(--sp-2)', flexWrap: 'wrap' }}>
+            <button type="submit" className="btn btn-primary" disabled={loading}>
+              {loading ? 'Loading…' : 'Filter'}
+            </button>
+            <button type="button" className="btn" onClick={exportCsv} disabled={!logs?.events?.length}>Export CSV</button>
+          </div>
+        </form>
+      </Section>
 
-      {error && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,59,48,0.3)', background: 'rgba(255,59,48,0.05)' }}>
-          <span style={{ color: 'var(--red)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{error}</span>
-        </div>
-      )}
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={() => loadLogs(offset)} /></div>}
 
-      {logs && (
-        <>
-          <div className="dim mb-1" style={{ fontSize: '0.75rem' }}>
-            {logs.total} events total | Showing {logs.offset + 1}-{Math.min(logs.offset + logs.events.length, logs.total)}
-          </div>
-
-          <div className="card">
-            <div style={{ maxHeight: '500px', overflowY: 'auto' }}>
-              {logs.events.map((ev) => (
-                <div key={ev.id} style={{ padding: '0.4rem 0.5rem', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.72rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.15rem' }}>
-                    <span style={{ color: getTypeColor(ev.event_type), fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{ev.event_type}</span>
-                    <span className="dim">{ev.created_at?.slice(0, 19)}</span>
-                    {ev.username && <span>{ev.username}</span>}
-                    {ev.user_id && <span className="mono-dim" style={{ fontSize: '0.65rem' }}>ID:{ev.user_id}</span>}
-                  </div>
-                  {ev.detail && <div className="dim" style={{ fontSize: '0.7rem' }}>{ev.detail.slice(0, 200)}</div>}
-                </div>
-              ))}
+      {loading && !logs ? (
+        <Loading label="Loading audit events…" />
+      ) : logs && (
+        <Section
+          title="Events"
+          subtitle={`${logs.total} total · showing ${logs.total === 0 ? 0 : logs.offset + 1}–${Math.min(logs.offset + logs.events.length, logs.total)}`}
+          flush
+        >
+          {logs.events.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>When</th>
+                    <th>User</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {logs.events.map((ev) => (
+                    <tr key={ev.id}>
+                      <td><Badge tone={typeTone(ev.event_type)}>{ev.event_type}</Badge></td>
+                      <td className="dim" style={{ whiteSpace: 'nowrap' }}>{ev.created_at?.slice(0, 19)}</td>
+                      <td>
+                        {ev.username || '-'}
+                        {ev.user_id && <div className="mono-dim" style={{ fontSize: 11 }}>ID {ev.user_id}</div>}
+                      </td>
+                      <td className="dim" style={{ maxWidth: '64ch' }}>{ev.detail ? ev.detail.slice(0, 200) : '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
+          ) : (
+            <EmptyState title="No events match these filters">Change the filters or clear them to see more.</EmptyState>
+          )}
 
-          <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', marginTop: '0.75rem' }}>
-            <button className="btn btn-sm" disabled={offset === 0} onClick={() => loadLogs(Math.max(0, offset - 50))}>
-              Prev
-            </button>
-            <span className="dim" style={{ fontSize: '0.8rem' }}>Page {Math.floor(offset / 50) + 1}</span>
-            <button className="btn btn-sm" disabled={logs.events.length < 50} onClick={() => loadLogs(offset + 50)}>
-              Next
-            </button>
+          <div style={{ padding: 'var(--sp-3) var(--sp-4)', borderTop: '1px solid var(--border)' }}>
+            <Toolbar>
+              <button type="button" className="btn btn-sm" disabled={offset === 0} onClick={() => loadLogs(Math.max(0, offset - 50))}>
+                Previous
+              </button>
+              <span className="dim" style={{ fontSize: 12.5 }}>Page {Math.floor(offset / 50) + 1}</span>
+              <button type="button" className="btn btn-sm" disabled={logs.events.length < 50} onClick={() => loadLogs(offset + 50)}>
+                Next
+              </button>
+            </Toolbar>
           </div>
-        </>
+        </Section>
       )}
     </div>
   );

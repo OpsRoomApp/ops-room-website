@@ -1,7 +1,29 @@
 import { useState } from 'react';
+import { PageHeader, Section, Toolbar, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/discord';
 const HEADERS = { 'Content-Type': 'application/json' };
+
+const field = {
+  height: 32,
+  padding: '0 10px',
+  background: 'rgba(0, 0, 0, 0.25)',
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--r-sm)',
+  color: 'var(--text)',
+  fontSize: 13,
+  fontFamily: 'var(--font-sans)',
+  minWidth: 0,
+};
+
+function Detail({ label, children }) {
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div className="dim" style={{ fontSize: 11.5, marginBottom: 2 }}>{label}</div>
+      <div style={{ fontSize: 13 }}>{children}</div>
+    </div>
+  );
+}
 
 export default function DiscordUsers() {
   const [search, setSearch] = useState('');
@@ -47,115 +69,146 @@ export default function DiscordUsers() {
 
   return (
     <div>
-      <h1 className="page-title">/ USER MANAGEMENT</h1>
+      <PageHeader title="Users" subtitle="Look up a Discord user and review their profile, tickets and moderation history." />
 
-      <div className="card mb-2">
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
-          <div style={{ flex: 1 }}>
-            <input
-              className="input"
-              placeholder="Search username or display name"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') doSearch(); }}
-            />
-          </div>
-          <button className="btn btn-primary" onClick={doSearch} disabled={loading}>
-            {loading ? 'Searching...' : 'Search'}
-          </button>
-        </div>
-      </div>
+      <form
+        className="toolbar"
+        onSubmit={(e) => { e.preventDefault(); doSearch(); }}
+      >
+        <input
+          style={{ ...field, flex: '1 1 220px', maxWidth: 420 }}
+          placeholder="Search username or display name"
+          aria-label="Search username or display name"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <button type="submit" className="btn btn-primary" disabled={loading}>
+          {loading ? 'Searching…' : 'Search'}
+        </button>
+      </form>
 
-      {error && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,59,48,0.3)', background: 'rgba(255,59,48,0.05)' }}>
-          <span style={{ color: 'var(--red)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{error}</span>
-        </div>
-      )}
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={doSearch} /></div>}
 
-      <div className="grid-2 mb-2">
-        <div className="card">
-          <div className="card-head">SEARCH RESULTS ({results.length})</div>
-          <div style={{ maxHeight: '500px', overflowY: 'auto' }}>
-            {results.map((r) => (
-              <div key={r.discord_id} style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.8rem', cursor: 'pointer' }} onClick={() => viewProfile(r.discord_id)}>
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                  <span className="mono-dim">{r.discord_id}</span>
-                  <span>{r.display_name || r.username}</span>
-                  <span className={`badge ${r.beta_status ? 'badge-ok' : ''}`}>{r.beta_status ? 'BETA' : ''}</span>
-                  <span className={`badge ${r.is_active ? 'badge-ok' : 'badge-warn'}`}>{r.is_active ? 'Active' : 'Inactive'}</span>
-                </div>
-                <div style={{ fontSize: '0.7rem' }} className="dim">
-                  {r.simulator || 'No sim'} | {r.network || 'No network'} | v{r.opsroom_version || '-'}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="grid-2">
+        <Section title="Search results" subtitle={`${results.length} found`} flush>
+          {loading && results.length === 0 ? (
+            <Loading />
+          ) : results.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Discord ID</th>
+                    <th>Status</th>
+                    <th>Setup</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {results.map((r) => (
+                    <tr key={r.discord_id}>
+                      <td>
+                        <div style={{ fontWeight: 500 }}>{r.display_name || r.username}</div>
+                        {r.beta_status && <Badge tone="ok">Beta</Badge>}
+                      </td>
+                      <td className="mono-dim">{r.discord_id}</td>
+                      <td><Badge tone={r.is_active ? 'ok' : 'warn'}>{r.is_active ? 'Active' : 'Inactive'}</Badge></td>
+                      <td className="dim" style={{ fontSize: 12 }}>
+                        {r.simulator || 'No sim'} · {r.network || 'No network'} · v{r.opsroom_version || '-'}
+                      </td>
+                      <td>
+                        <button type="button" className="btn btn-sm" onClick={() => viewProfile(r.discord_id)}>View</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <EmptyState title="No users to show">
+              Enter a username or display name and press Search.
+            </EmptyState>
+          )}
+        </Section>
 
-        <div className="card">
-          <div className="card-head">PROFILE</div>
+        <Section title="Profile" subtitle={profile ? profile.username || profile.discord_id : 'No user selected'}>
           {profile ? (
-            <div style={{ fontSize: '0.8rem' }}>
-              <div style={{ marginBottom: '0.5rem' }}>
-                <div className="dim">Discord ID</div>
-                <div className="mono-dim">{profile.discord_id}</div>
+            <div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 'var(--sp-3) var(--sp-4)', marginBottom: 'var(--sp-4)' }}>
+                <Detail label="Discord ID"><span className="mono-dim">{profile.discord_id}</span></Detail>
+                <Detail label="Username">{profile.username}</Detail>
+                {profile.display_name && profile.display_name !== profile.username && (
+                  <Detail label="Display name">{profile.display_name}</Detail>
+                )}
+                <Detail label="Simulator">{profile.simulator || '-'}</Detail>
+                <Detail label="Network">{profile.network || '-'}</Detail>
+                <Detail label="OPS ROOM version">{profile.opsroom_version || '-'}</Detail>
+                <Detail label="Beta tester"><Badge tone={profile.beta_status ? 'ok' : 'neutral'}>{profile.beta_status ? 'Yes' : 'No'}</Badge></Detail>
+                <Detail label="Flights logged">{profile.flights_logged}</Detail>
+                <Detail label="First seen">{profile.first_joined?.slice(0, 19) || '-'}</Detail>
+                <Detail label="Last seen">{profile.last_seen?.slice(0, 19) || '-'}</Detail>
+                {profile.simbrief && <Detail label="SimBrief">{profile.simbrief.username || '-'}</Detail>}
               </div>
-              <div style={{ marginBottom: '0.5rem' }}>
-                <div className="dim">Username</div>
-                <div>{profile.username}</div>
-              </div>
-              {profile.display_name && profile.display_name !== profile.username && (
-                <div style={{ marginBottom: '0.5rem' }}>
-                  <div className="dim">Display Name</div>
-                  <div>{profile.display_name}</div>
-                </div>
-              )}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <div><div className="dim">Simulator</div><div>{profile.simulator || '-'}</div></div>
-                <div><div className="dim">Network</div><div>{profile.network || '-'}</div></div>
-                <div><div className="dim">OPS ROOM Version</div><div>{profile.opsroom_version || '-'}</div></div>
-                <div><div className="dim">Beta Tester</div><div><span className={`badge ${profile.beta_status ? 'badge-ok' : ''}`}>{profile.beta_status ? 'YES' : 'NO'}</span></div></div>
-              </div>
-              <div style={{ marginBottom: '0.5rem' }}>
-                <div className="dim">First Seen</div><div>{profile.first_joined?.slice(0, 19)}</div>
-              </div>
-              <div style={{ marginBottom: '0.5rem' }}>
-                <div className="dim">Last Seen</div><div>{profile.last_seen?.slice(0, 19)}</div>
-              </div>
-              <div style={{ marginBottom: '0.5rem' }}>
-                <div className="dim">Flights Logged</div><div>{profile.flights_logged}</div>
-              </div>
-              {profile.simbrief && (
-                <div style={{ marginBottom: '0.5rem' }}>
-                  <div className="dim">SimBrief</div><div>{profile.simbrief.username || '-'}</div>
-                </div>
-              )}
+
               {profile.recent_tickets?.length > 0 && (
-                <div style={{ marginBottom: '0.5rem' }}>
-                  <div className="dim">Recent Tickets</div>
-                  {profile.recent_tickets.map((t) => (
-                    <div key={t.id} style={{ fontSize: '0.7rem' }} className="mono-dim">#{t.id} {t.subject} [{t.status}]</div>
-                  ))}
+                <div style={{ marginBottom: 'var(--sp-4)' }}>
+                  <div className="section-label" style={{ marginTop: 0 }}>Recent tickets ({profile.recent_tickets.length})</div>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Subject</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {profile.recent_tickets.map((t) => (
+                          <tr key={t.id}>
+                            <td className="mono-dim">#{t.id}</td>
+                            <td>{t.subject}</td>
+                            <td><Badge tone={t.status === 'open' ? 'ok' : 'neutral'}>{t.status}</Badge></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               )}
+
               {profile.moderation_cases?.length > 0 && (
-                <div style={{ marginBottom: '0.5rem' }}>
-                  <div className="dim" style={{ marginBottom: '0.25rem' }}>Moderation History ({profile.moderation_cases.length})</div>
-                  {profile.moderation_cases.map((c) => (
-                    <div key={c.id} style={{ fontSize: '0.7rem', padding: '0.25rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                      <span className="mono-dim" style={{ color: 'var(--acc)' }}>{c.action_type}</span>
-                      <span className="dim"> · {c.created_at?.slice(0, 16)}</span>
-                      {c.active ? <span className="badge badge-warn" style={{ marginLeft: '0.4rem' }}>ACTIVE</span> : null}
-                      <div className="dim" style={{ fontSize: '0.65rem' }}>{c.reason || ''}</div>
-                    </div>
-                  ))}
+                <div>
+                  <div className="section-label" style={{ marginTop: 0 }}>Moderation history ({profile.moderation_cases.length})</div>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Action</th>
+                          <th>When</th>
+                          <th>Status</th>
+                          <th>Reason</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {profile.moderation_cases.map((c) => (
+                          <tr key={c.id}>
+                            <td style={{ color: 'var(--acc)' }}>{c.action_type}</td>
+                            <td className="dim" style={{ whiteSpace: 'nowrap' }}>{c.created_at?.slice(0, 16)}</td>
+                            <td><Badge tone={c.active ? 'warn' : 'neutral'}>{c.active ? 'Active' : 'Resolved'}</Badge></td>
+                            <td className="dim">{c.reason || '-'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               )}
             </div>
           ) : (
-            <div className="dim" style={{ fontSize: '0.8rem' }}>Click a user from search results to view profile.</div>
+            <EmptyState title="No user selected">Pick a user from the search results to view the profile.</EmptyState>
           )}
-        </div>
+        </Section>
       </div>
     </div>
   );

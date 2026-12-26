@@ -1,12 +1,23 @@
 import { useState, useCallback, useEffect } from 'react';
+import { PageHeader, Section, Tabs, Toolbar, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/v1/support';
 
-const STATUS_LABELS = { new: 'NEW', open: 'OPEN', closed: 'CLOSED' };
-const STATUS_BADGE = { new: 'badge-err', open: 'badge-warn', closed: 'badge-ok' };
+const STATUS_LABELS = { new: 'New', open: 'Open', closed: 'Closed' };
+const STATUS_TONES = { new: 'err', open: 'warn', closed: 'ok' };
 
 function statusBadge(status) {
-  return <span className={`badge ${STATUS_BADGE[status] || 'badge-warn'}`}>{STATUS_LABELS[status] || String(status || '?').toUpperCase()}</span>;
+  const key = String(status || '').toLowerCase();
+  return <Badge tone={STATUS_TONES[key] || 'warn'}>{STATUS_LABELS[key] || key || 'Unknown'}</Badge>;
+}
+
+function Meta({ label, children }) {
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 2 }}>{label}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '—'}</div>
+    </div>
+  );
 }
 
 export default function SupportRequests() {
@@ -97,182 +108,202 @@ export default function SupportRequests() {
     load(blank);
   };
 
+  const selectStatus = (nextStatus) => {
+    const next = { ...filters, status: nextStatus, offset: 0 };
+    setFilters(next);
+    load(next);
+  };
+
+  const statusTabs = [
+    { id: '', label: 'All', count: counts.total },
+    { id: 'new', label: 'New', count: counts.new },
+    { id: 'open', label: 'Open', count: counts.open },
+    { id: 'closed', label: 'Closed', count: counts.closed },
+  ];
+
   const detail = selected;
+  const pageLimit = filters.limit || 50;
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ SUPPORT REQUESTS</h1>
-        <button className="btn btn-sm" onClick={() => load()} disabled={loading}>
-          {loading ? 'Loading...' : 'Refresh'}
-        </button>
-      </div>
+      <PageHeader
+        title="Support requests"
+        subtitle="Messages from the opsroom.live support form."
+        actions={
+          <button className="btn btn-sm" onClick={() => load()} disabled={loading}>
+            {loading ? 'Loading…' : 'Refresh'}
+          </button>
+        }
+      />
 
-      {error && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,23,68,0.3)', background: 'rgba(255,23,68,0.05)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span className="badge badge-err">ERROR</span>
-            <span className="mono-dim" style={{ fontSize: '0.8rem' }}>{error}</span>
-          </div>
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={() => load()} /></div>}
+
+      <Tabs tabs={statusTabs} value={filters.status} onChange={selectStatus} />
+
+      <Toolbar>
+        <div className="form-group" style={{ marginBottom: 0, flex: '2 1 240px' }}>
+          <input
+            aria-label="Search support requests"
+            value={filters.q}
+            placeholder="Search ID, name, email, subject, message…"
+            onChange={(e) => setFilters({ ...filters, q: e.target.value, offset: 0 })}
+            onKeyDown={(e) => { if (e.key === 'Enter') load(); }}
+          />
         </div>
-      )}
-
-      <div className="grid-4 mb-2">
-        {[['New', counts.new, 'badge-err'], ['Open', counts.open, 'badge-warn'], ['Closed', counts.closed, 'badge-ok'], ['Total', counts.total, '']].map(([label, value, badge]) => (
-          <div className="card" key={label}>
-            <div className="card-head" style={{ marginBottom: '0.25rem' }}>{label.toUpperCase()}</div>
-            <div className="stat-value" style={{ fontSize: '1.1rem' }}>
-              {badge ? <span className={`badge ${badge}`}>{value}</span> : value}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="card mb-2">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'flex-end' }}>
-          <div style={{ minWidth: '120px', flex: 1 }}>
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Status</label>
-              <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value, offset: 0 })}>
-                <option value="">All</option>
-                <option value="new">New</option>
-                <option value="open">Open</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
-          </div>
-          <div style={{ minWidth: '200px', flex: 2 }}>
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Search</label>
-              <input value={filters.q} placeholder="ID, name, email, subject, message..." onChange={(e) => setFilters({ ...filters, q: e.target.value, offset: 0 })} />
-            </div>
-          </div>
-          <div style={{ minWidth: '90px' }}>
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Per page</label>
-              <select value={filters.limit} onChange={(e) => setFilters({ ...filters, limit: Number(e.target.value), offset: 0 })}>
-                <option value={25}>25</option>
-                <option value={50}>50</option>
-                <option value={100}>100</option>
-              </select>
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button className="btn btn-sm btn-primary" onClick={() => load()} disabled={loading}>Apply</button>
-            <button className="btn btn-sm" onClick={clearFilters} disabled={loading}>Clear</button>
-          </div>
+        <div className="form-group" style={{ marginBottom: 0, flex: '0 1 130px' }}>
+          <select
+            aria-label="Messages per page"
+            value={filters.limit}
+            onChange={(e) => setFilters({ ...filters, limit: Number(e.target.value), offset: 0 })}
+          >
+            <option value={25}>25 per page</option>
+            <option value={50}>50 per page</option>
+            <option value={100}>100 per page</option>
+          </select>
         </div>
-      </div>
-
-      <div className="card">
-        <div className="mono-dim" style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>
-          {total} message{total === 1 ? '' : 's'} · from the opsroom.live /support form
-        </div>
-        {loading && !items.length && <div className="loading-state">Loading support requests...</div>}
-        {!loading && !items.length && <div className="empty-state">No support requests match the current filters.</div>}
-        {items.length > 0 && (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Received (UTC)</th>
-                <th>Status</th>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Subject</th>
-                <th>Message</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id}>
-                  <td className="mono-dim" style={{ fontSize: '0.7rem', whiteSpace: 'nowrap' }}>
-                    {String(item.received_at || '').slice(0, 16).replace('T', ' ')}
-                  </td>
-                  <td>{statusBadge(item.status)}</td>
-                  <td className="mono-dim" style={{ fontSize: '0.7rem' }}>{item.id}</td>
-                  <td style={{ fontSize: '0.75rem' }}>{item.name || '-'}</td>
-                  <td style={{ fontSize: '0.75rem' }}>{item.email || '-'}</td>
-                  <td style={{ fontSize: '0.75rem', maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {item.subject || '-'}
-                  </td>
-                  <td className="dim" style={{ fontSize: '0.75rem', maxWidth: '240px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {item.message || '-'}
-                  </td>
-                  <td style={{ whiteSpace: 'nowrap' }}>
-                    <button className="btn btn-sm" onClick={() => openDetail(item.id)}>View</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-        {total > (filters.limit || 50) && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem' }}>
-            <span className="mono-dim" style={{ fontSize: '0.7rem' }}>
-              {filters.offset + 1}-{Math.min(filters.offset + (filters.limit || 50), total)} of {total}
-            </span>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button className="btn btn-sm" disabled={!filters.offset} onClick={() => load({ ...filters, offset: Math.max(0, filters.offset - (filters.limit || 50)) })}>
-                Prev
-              </button>
-              <button className="btn btn-sm" disabled={filters.offset + (filters.limit || 50) >= total}
-                onClick={() => load({ ...filters, offset: filters.offset + (filters.limit || 50) })}>
-                Next
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
+        <button className="btn btn-sm btn-primary" onClick={() => load()} disabled={loading}>Apply</button>
+        <button className="btn btn-sm" onClick={clearFilters} disabled={loading}>Clear</button>
+      </Toolbar>
 
       {detail && (
-        <div className="card mb-2" style={{ marginTop: '1.25rem', borderColor: 'rgba(0,188,212,0.25)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-            <div className="card-head" style={{ marginBottom: 0 }}>MESSAGE {detail.id}</div>
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <button className="btn btn-sm" onClick={closeDetail}>Close</button>
-            </div>
+        <Section
+          title={`Message ${detail.id}`}
+          subtitle={detail.subject || undefined}
+          actions={<button className="btn btn-sm" onClick={closeDetail}>Close</button>}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: 'var(--sp-3)',
+              marginBottom: 'var(--sp-4)',
+            }}
+          >
+            <Meta label="Status">{statusBadge(detail.status)}</Meta>
+            <Meta label="Received">{detail.received_at}</Meta>
+            <Meta label="Name">{detail.name}</Meta>
+            <Meta label="Email">{detail.email}</Meta>
+            <Meta label="Subject">{detail.subject}</Meta>
+            <Meta label="Source IP">{detail.source_ip}</Meta>
           </div>
 
-          <div className="grid-2 mb-2">
-            <div>
-              <div className="section-label" style={{ marginTop: 0 }}>FROM</div>
-              <div className="mono-dim" style={{ fontSize: '0.75rem' }}>
-                received = {detail.received_at}<br />
-                name = {detail.name || '-'}<br />
-                email = {detail.email || '-'}<br />
-                subject = {detail.subject || '-'}<br />
-                source IP = {detail.source_ip || '-'}
-              </div>
-            </div>
-            <div>
-              <div className="section-label" style={{ marginTop: 0 }}>MESSAGE</div>
-              <div className="dim" style={{ fontSize: '0.85rem', whiteSpace: 'pre-wrap' }}>{detail.message || '-'}</div>
-            </div>
+          <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>Message</div>
+          <div style={{ fontSize: 13, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55, marginBottom: 'var(--sp-5)' }}>
+            {detail.message || '—'}
           </div>
 
-          <div className="grid-2" style={{ marginTop: '1rem' }}>
+          <div className="grid-2">
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Status</label>
-              <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              <label htmlFor="support-request-status">Status</label>
+              <select id="support-request-status" value={status} onChange={(e) => setStatus(e.target.value)}>
                 <option value="new">New</option>
                 <option value="open">Open</option>
                 <option value="closed">Closed</option>
               </select>
             </div>
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Notes</label>
-              <textarea value={notes} rows={4} placeholder="Internal notes about this message..." onChange={(e) => setNotes(e.target.value)} />
+              <label htmlFor="support-request-notes">Internal notes</label>
+              <textarea
+                id="support-request-notes"
+                value={notes}
+                rows={4}
+                placeholder="Notes about this message…"
+                onChange={(e) => setNotes(e.target.value)}
+              />
             </div>
           </div>
-          <div style={{ marginTop: '0.75rem', display: 'flex', justifyContent: 'flex-end' }}>
-            <button className="btn btn-sm btn-primary" onClick={saveDetail} disabled={saving}>
-              {saving ? 'Saving...' : 'Save status & notes'}
+          <div style={{ marginTop: 'var(--sp-4)', display: 'flex', justifyContent: 'flex-end' }}>
+            <button className="btn btn-primary" onClick={saveDetail} disabled={saving}>
+              {saving ? 'Saving…' : 'Save status & notes'}
             </button>
           </div>
-        </div>
+        </Section>
       )}
+
+      <Section
+        title="Messages"
+        subtitle={total === 1 ? '1 message' : `${total} messages`}
+        flush
+      >
+        {loading && !items.length && <div style={{ padding: 'var(--sp-4)' }}><Loading label="Loading support requests…" /></div>}
+        {!loading && !items.length && (
+          <EmptyState title="No support requests">
+            No messages match the current filters. Clear the filters or choose another status.
+          </EmptyState>
+        )}
+        {items.length > 0 && (
+          <>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Received (UTC)</th>
+                    <th>Status</th>
+                    <th>From</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th aria-label="Actions" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item) => (
+                    <tr key={item.id}>
+                      <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>
+                        {String(item.received_at || '').slice(0, 16).replace('T', ' ')}
+                      </td>
+                      <td>{statusBadge(item.status)}</td>
+                      <td>
+                        <div>{item.name || '—'}</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>{item.email || '—'}</div>
+                      </td>
+                      <td style={{ maxWidth: '220px' }}>
+                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {item.subject || '—'}
+                        </div>
+                        <div className="mono-dim" style={{ fontSize: 11 }}>{item.id}</div>
+                      </td>
+                      <td style={{ maxWidth: '320px' }}>
+                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-dim)' }}>
+                          {item.message || '—'}
+                        </div>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
+                        <button className="btn btn-sm" onClick={() => openDetail(item.id)}>View</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {total > pageLimit && (
+              <div style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--sp-2)',
+                padding: '12px 16px', borderTop: '1px solid var(--border)',
+              }}>
+                <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>
+                  {filters.offset + 1}–{Math.min(filters.offset + pageLimit, total)} of {total}
+                </span>
+                <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
+                  <button
+                    className="btn btn-sm"
+                    disabled={!filters.offset}
+                    onClick={() => load({ ...filters, offset: Math.max(0, filters.offset - pageLimit) })}
+                  >
+                    Previous
+                  </button>
+                  <button
+                    className="btn btn-sm"
+                    disabled={filters.offset + pageLimit >= total}
+                    onClick={() => load({ ...filters, offset: filters.offset + pageLimit })}
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </Section>
     </div>
   );
 }

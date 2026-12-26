@@ -41,25 +41,29 @@ export default function ReleaseNotesEditor({ value, onChange }) {
 
   return (
     <div className="release-notes-editor">
-      <textarea
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={'## Summary\nA short paragraph about this release.\n\n## Highlights\n- One thing\n- Another thing'}
-        rows={10}
-      />
+      <div className="form-group" style={{ marginBottom: 'var(--sp-2)' }}>
+        <label htmlFor="rne-notes">Release notes (Markdown)</label>
+        <textarea
+          id="rne-notes"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={'## Summary\nA short paragraph about this release.\n\n## Highlights\n- One thing\n- Another thing'}
+          rows={10}
+        />
+      </div>
 
       <div className="rne-toolbar">
-        <button type="button" className="btn" onClick={copyForGitHub}>
-          {copied ? 'Copied!' : 'Copy for GitHub'}
+        <button type="button" className="btn btn-sm" onClick={copyForGitHub}>
+          {copied ? 'Copied' : 'Copy for GitHub'}
         </button>
-        <span className={`rne-count ${over ? 'rne-count-over' : ''}`}>
+        <span className={`rne-count ${over ? 'rne-count-over' : ''}`} role="status">
           Discord preview: {discord.length} / {DISCORD_BUDGET} chars{over ? ' - will be truncated with \u2026' : ''}
         </span>
       </div>
 
       <div className="rne-grid">
         <div className="rne-pane">
-          <div className="rne-pane-title">WEBSITE PREVIEW</div>
+          <div className="rne-pane-title">Website preview</div>
           <div className="rne-website-preview">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {value || '_Nothing to preview yet._'}
@@ -67,7 +71,7 @@ export default function ReleaseNotesEditor({ value, onChange }) {
           </div>
         </div>
         <div className="rne-pane">
-          <div className="rne-pane-title">DISCORD PREVIEW</div>
+          <div className="rne-pane-title">Discord preview</div>
           <div className="rne-discord-preview">
             <div className="rne-discord-embed">
               <div className="rne-discord-title">OPS ROOM vX.Y.Z Released</div>

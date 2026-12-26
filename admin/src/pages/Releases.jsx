@@ -1,20 +1,18 @@
 import { useState, useEffect } from 'react';
+import {
+  PageHeader,
+  Section,
+  Tabs,
+  Badge,
+  EmptyState,
+  ErrorState,
+  Loading,
+} from '../components/ui.jsx';
 
 const API = '/api/releases';
 
-const STATE_BADGES = {
-  draft: 'badge-warn',
-  testing: 'badge-stable',
-  published: 'badge-ok',
-  archived: 'badge-err',
-};
-
-const STATE_LABELS = {
-  draft: 'DRAFT',
-  testing: 'TESTING',
-  published: 'PUBLISHED',
-  archived: 'ARCHIVED',
-};
+const STATE_TONE = { draft: 'warn', testing: 'accent', published: 'ok', archived: 'err' };
+const STATE_LABELS = { draft: 'Draft', testing: 'Testing', published: 'Published', archived: 'Archived' };
 
 export default function Releases() {
   const [data, setData] = useState(null);
@@ -84,126 +82,171 @@ export default function Releases() {
     }
   };
 
-  if (error) return <div className="card"><span className="badge badge-err">ERROR</span> {error}</div>;
-  if (!data) return <div className="loading-state">Loading release data...</div>;
+  if (error && !data) {
+    return (
+      <>
+        <PageHeader title="Releases" subtitle="Release catalog and stored ZIP files." />
+        <ErrorState message={error} onRetry={() => { setError(''); load(); }} />
+      </>
+    );
+  }
+  if (!data) {
+    return (
+      <>
+        <PageHeader title="Releases" subtitle="Release catalog and stored ZIP files." />
+        <Loading label="Loading release data..." />
+      </>
+    );
+  }
 
   const { catalog, zips } = data;
-  const draftCount = catalog.filter((c) => c.state === 'draft').length;
+  const count = (state) => catalog.filter((c) => c.state === state).length;
+  const filteredCatalog = tab === 'all' ? catalog : catalog.filter((c) => c.state === tab);
+  const sortedCatalog = [...filteredCatalog].sort((a, b) => (b.uploaded_at || '').localeCompare(a.uploaded_at || ''));
 
-  const filteredCatalog = tab === 'all'
-    ? catalog
-    : catalog.filter((c) => c.state === tab);
+  const tabs = [
+    { id: 'all', label: 'All', count: catalog.length },
+    { id: 'draft', label: 'Draft', count: count('draft') },
+    { id: 'testing', label: 'Testing', count: count('testing') },
+    { id: 'published', label: 'Published', count: count('published') },
+    { id: 'archived', label: 'Archived', count: count('archived') },
+    { id: 'zips', label: 'ZIP files', count: zips.length },
+  ];
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ RELEASE HISTORY</h1>
-      </div>
+    <>
+      <PageHeader
+        title="Releases"
+        subtitle="Review the release catalog, change states, roll back production or archive old versions."
+      />
 
-      {stateMsg && <div className="card mb-1"><span className="badge badge-ok">OK</span> {stateMsg}</div>}
-
-      {/* State tabs */}
-      <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
-        {[
-          { key: 'all', label: `All (${catalog.length})` },
-          { key: 'draft', label: `Draft (${draftCount})` },
-          { key: 'testing', label: `Testing (${catalog.filter((c) => c.state === 'testing').length})` },
-          { key: 'published', label: `Published (${catalog.filter((c) => c.state === 'published').length})` },
-          { key: 'archived', label: `Archived (${catalog.filter((c) => c.state === 'archived').length})` },
-          { key: 'zips', label: `ZIPs (${zips.length})` },
-        ].map((t) => (
-          <button
-            key={t.key}
-            className={`btn btn-sm ${tab === t.key ? 'btn-primary' : ''}`}
-            onClick={() => setTab(t.key)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {tab !== 'zips' && (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Version</th>
-              <th>Channel</th>
-              <th>State</th>
-              <th>Filename</th>
-              <th>Size</th>
-              <th>SHA256</th>
-              <th>Published</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredCatalog.sort((a, b) => (b.uploaded_at || '').localeCompare(a.uploaded_at || '')).map((r) => (
-              <tr key={r.version}>
-                <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>v{r.version}</td>
-                <td><span className={`badge badge-${r.channel === 'beta' ? 'warn' : 'stable'}`}>{r.channel}</span></td>
-                <td><span className={`badge ${STATE_BADGES[r.state] || 'badge-warn'}`}>{STATE_LABELS[r.state] || r.state}</span></td>
-                <td className="mono-dim" style={{ fontSize: '0.7rem' }}>{r.filename}</td>
-                <td>{r.size_mb} MB</td>
-                <td className="mono-dim" style={{ fontSize: '0.65rem' }}>{r.sha256.slice(0, 12)}...</td>
-                <td style={{ fontSize: '0.7rem' }}>{r.published_at ? new Date(r.published_at).toLocaleDateString() : r.uploaded_at ? new Date(r.uploaded_at).toLocaleDateString() : '-'}</td>
-                <td style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-                  {r.state === 'draft' && (
-                    <>
-                      <button className="btn btn-sm" onClick={() => handleState(r.version, 'testing')}>Test</button>
-                      <button className="btn btn-sm btn-primary" onClick={() => handleState(r.version, 'published')}>Publish</button>
-                    </>
-                  )}
-                  {r.state === 'testing' && (
-                    <>
-                      <button className="btn btn-sm" onClick={() => handleState(r.version, 'draft')}>Back to Draft</button>
-                      <button className="btn btn-sm btn-primary" onClick={() => handleState(r.version, 'published')}>Publish</button>
-                    </>
-                  )}
-                  {r.state === 'published' && (
-                    <>
-                      <button className="btn btn-sm" onClick={() => handleState(r.version, 'testing')}>Demote to Test</button>
-                      <button className="btn btn-sm" onClick={() => handleArchive(r.version)}>Archive</button>
-                      <button className="btn btn-sm btn-danger" onClick={() => handleRollback(r.filename)}>Rollback</button>
-                    </>
-                  )}
-                  {r.state === 'archived' && (
-                    <>
-                      <button className="btn btn-sm" onClick={() => handleState(r.version, 'draft')}>Restore Draft</button>
-                      <button className="btn btn-sm" onClick={() => handleRollback(r.filename)}>Rollback</button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {filteredCatalog.length === 0 && (
-              <tr><td colSpan="8" style={{ textAlign: 'center', color: 'var(--text-dim)', padding: '1.5rem' }}>No releases in this state.</td></tr>
-            )}
-          </tbody>
-        </table>
+      {error && (
+        <div className="mb-1">
+          <ErrorState message={error} onRetry={() => { setError(''); load(); }} />
+        </div>
+      )}
+      {stateMsg && (
+        <div className="mb-1" role="status">
+          <span className="badge badge-ok" style={{ marginRight: '8px' }}>Updated</span>
+          <span className="dim">{stateMsg}</span>
+        </div>
       )}
 
-      {tab === 'zips' && (
-        <table className="data-table">
-          <thead>
-            <tr><th>Filename</th><th>Size</th><th>Modified</th><th>Actions</th></tr>
-          </thead>
-          <tbody>
-            {zips.map((z) => (
-              <tr key={z.filename}>
-                <td className="mono-dim">{z.filename}</td>
-                <td>{z.size_mb} MB</td>
-                <td>{new Date(z.modified).toLocaleDateString()}</td>
-                <td>
-                  <button className="btn btn-sm btn-danger" onClick={() => handleRollback(z.filename)}>Rollback</button>
-                </td>
-              </tr>
-            ))}
-            {zips.length === 0 && (
-              <tr><td colSpan="4" style={{ textAlign: 'center', color: 'var(--text-dim)', padding: '1.5rem' }}>No release ZIPs found.</td></tr>
-            )}
-          </tbody>
-        </table>
+      <Tabs tabs={tabs} value={tab} onChange={setTab} />
+
+      {tab !== 'zips' ? (
+        <Section flush>
+          {sortedCatalog.length === 0 ? (
+            <EmptyState title="No releases in this state">
+              Pick another state or upload a new release.
+            </EmptyState>
+          ) : (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Version</th>
+                    <th>Channel</th>
+                    <th>State</th>
+                    <th>Filename</th>
+                    <th className="num">Size</th>
+                    <th>SHA256</th>
+                    <th>Published</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sortedCatalog.map((r) => (
+                    <tr key={r.version}>
+                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, whiteSpace: 'nowrap' }}>v{r.version}</td>
+                      <td>
+                        <Badge tone={r.channel === 'beta' ? 'warn' : 'accent'}>{r.channel}</Badge>
+                      </td>
+                      <td>
+                        <Badge tone={STATE_TONE[r.state] || 'warn'}>{STATE_LABELS[r.state] || r.state}</Badge>
+                      </td>
+                      <td className="mono-dim" style={{ maxWidth: '230px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={r.filename}>
+                        {r.filename}
+                      </td>
+                      <td className="num" style={{ whiteSpace: 'nowrap' }}>{r.size_mb} MB</td>
+                      <td className="mono-dim" title={r.sha256}>{r.sha256.slice(0, 12)}...</td>
+                      <td className="dim" style={{ whiteSpace: 'nowrap' }}>
+                        {r.published_at
+                          ? new Date(r.published_at).toLocaleDateString()
+                          : r.uploaded_at
+                            ? new Date(r.uploaded_at).toLocaleDateString()
+                            : '-'}
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                          {r.state === 'draft' && (
+                            <>
+                              <button className="btn btn-sm" onClick={() => handleState(r.version, 'testing')}>Test</button>
+                              <button className="btn btn-sm btn-primary" onClick={() => handleState(r.version, 'published')}>Publish</button>
+                            </>
+                          )}
+                          {r.state === 'testing' && (
+                            <>
+                              <button className="btn btn-sm" onClick={() => handleState(r.version, 'draft')}>Back to draft</button>
+                              <button className="btn btn-sm btn-primary" onClick={() => handleState(r.version, 'published')}>Publish</button>
+                            </>
+                          )}
+                          {r.state === 'published' && (
+                            <>
+                              <button className="btn btn-sm" onClick={() => handleState(r.version, 'testing')}>Demote to test</button>
+                              <button className="btn btn-sm" onClick={() => handleArchive(r.version)}>Archive</button>
+                              <button className="btn btn-sm btn-danger" onClick={() => handleRollback(r.filename)}>Rollback</button>
+                            </>
+                          )}
+                          {r.state === 'archived' && (
+                            <>
+                              <button className="btn btn-sm" onClick={() => handleState(r.version, 'draft')}>Restore draft</button>
+                              <button className="btn btn-sm" onClick={() => handleRollback(r.filename)}>Rollback</button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Section>
+      ) : (
+        <Section flush>
+          {zips.length === 0 ? (
+            <EmptyState title="No release ZIP files found">
+              Upload a release to add one.
+            </EmptyState>
+          ) : (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Filename</th>
+                    <th className="num">Size</th>
+                    <th>Modified</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {zips.map((z) => (
+                    <tr key={z.filename}>
+                      <td className="mono-dim">{z.filename}</td>
+                      <td className="num" style={{ whiteSpace: 'nowrap' }}>{z.size_mb} MB</td>
+                      <td className="dim" style={{ whiteSpace: 'nowrap' }}>{new Date(z.modified).toLocaleDateString()}</td>
+                      <td>
+                        <button className="btn btn-sm btn-danger" onClick={() => handleRollback(z.filename)}>Rollback</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Section>
       )}
-    </div>
+    </>
   );
 }

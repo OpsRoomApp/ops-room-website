@@ -1,13 +1,30 @@
 import { useState, useCallback, useEffect } from 'react';
+import { PageHeader, Section, Tabs, Toolbar, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/v1/feedback';
 
-const STATUS_LABELS = { new: 'NEW', open: 'OPEN', accepted: 'ACCEPTED', planned: 'PLANNED', closed: 'CLOSED' };
-const STATUS_BADGE = { new: 'badge-err', open: 'badge-warn', accepted: 'badge-ok', planned: 'badge-stable', closed: 'badge' };
-const KIND_LABELS = { feedback: 'FEEDBACK', feature_request: 'FEATURE', bug: 'BUG' };
+const STATUS_LABELS = { new: 'New', open: 'Open', accepted: 'Accepted', planned: 'Planned', closed: 'Closed' };
+const STATUS_TONES = { new: 'err', open: 'warn', accepted: 'ok', planned: 'accent', closed: 'neutral' };
+const KIND_LABELS = { feedback: 'Feedback', feature_request: 'Feature request', bug: 'Bug' };
+const KIND_TONES = { feedback: 'neutral', feature_request: 'accent', bug: 'warn' };
 
 function statusBadge(status) {
-  return <span className={`badge ${STATUS_BADGE[status] || 'badge-warn'}`}>{STATUS_LABELS[status] || String(status || '?').toUpperCase()}</span>;
+  const key = String(status || '').toLowerCase();
+  return <Badge tone={STATUS_TONES[key] || 'warn'}>{STATUS_LABELS[key] || key || 'Unknown'}</Badge>;
+}
+
+function kindBadge(kind) {
+  const key = String(kind || '').toLowerCase();
+  return <Badge tone={KIND_TONES[key] || 'neutral'}>{KIND_LABELS[key] || key || 'Other'}</Badge>;
+}
+
+function Meta({ label, children }) {
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 2 }}>{label}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '—'}</div>
+    </div>
+  );
 }
 
 export default function Feedback() {
@@ -91,80 +108,161 @@ export default function Feedback() {
     }
   };
 
+  const selectStatus = (nextStatus) => {
+    const next = { ...filters, status: nextStatus, offset: 0 };
+    setFilters(next);
+    load(next);
+  };
+
+  const statusTabs = [
+    { id: '', label: 'All', count: counts.total },
+    ...Object.keys(STATUS_LABELS).map((s) => ({
+      id: s,
+      label: STATUS_LABELS[s],
+      count: counts[s] ?? 0,
+    })),
+  ];
+
+  const detail = selected;
+
   return (
     <div>
-      <div className="card-head">FEEDBACK &amp; FEATURE REQUESTS ({counts.total} total, {counts.new} new)</div>
-      {error && <p style={{ color: 'var(--red)' }}>{error}</p>}
+      <PageHeader
+        title="Feedback"
+        subtitle="Feedback, feature requests and bug notes from the website and app."
+        actions={
+          <button className="btn btn-sm" onClick={() => load()} disabled={loading}>
+            {loading ? 'Loading…' : 'Refresh'}
+          </button>
+        }
+      />
 
-      <div className="card">
-        <div className="card-head">FILTERS</div>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={() => load()} /></div>}
+
+      <Tabs tabs={statusTabs} value={filters.status} onChange={selectStatus} />
+
+      <Toolbar>
+        <div className="form-group" style={{ marginBottom: 0, flex: '0 1 190px' }}>
           <select
-            value={filters.status}
-            onChange={(e) => load({ ...filters, status: e.target.value, offset: 0 })}
-            style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.4rem' }}
-          >
-            <option value="">ALL STATUSES</option>
-            {Object.keys(STATUS_LABELS).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-          </select>
-          <select
+            aria-label="Filter by kind"
             value={filters.kind}
             onChange={(e) => load({ ...filters, kind: e.target.value, offset: 0 })}
-            style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.4rem' }}
           >
-            <option value="">ALL KINDS</option>
-            {Object.keys(KIND_LABELS).map((k) => <option key={k} value={k}>{KIND_LABELS[k]}</option>)}
+            <option value="">All kinds</option>
+            {Object.keys(KIND_LABELS).map((k) => (
+              <option key={k} value={k}>{KIND_LABELS[k]}</option>
+            ))}
           </select>
+        </div>
+        <div className="form-group" style={{ marginBottom: 0, flex: '2 1 240px' }}>
           <input
+            aria-label="Search feedback"
             value={filters.q}
             onChange={(e) => load({ ...filters, q: e.target.value, offset: 0 })}
-            placeholder="Search title / description / contact"
-            style={{ flex: 1, background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.4rem 0.6rem' }}
+            placeholder="Search title, description, contact…"
           />
         </div>
-      </div>
+      </Toolbar>
 
-      {loading ? <p>Loading...</p> : (
-        <div className="card">
-          {items.length === 0 ? (
-            <p style={{ opacity: 0.6 }}>No feedback matching the filters.</p>
-          ) : (
-            items.map((item) => (
-              <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.45rem 0', borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => openDetail(item.id)}>
-                <span className="badge badge-stable">{KIND_LABELS[item.kind] || String(item.kind || '?').toUpperCase()}</span>
-                {statusBadge(item.status)}
-                <span style={{ flex: 1 }}>{item.title}</span>
-                <small style={{ opacity: 0.6 }}>{item.id} · {(item.received_at || '').slice(0, 16).replace('T', ' ')}Z</small>
-              </div>
-            ))
-          )}
-        </div>
-      )}
-
-      {selected && (
-        <div className="card">
-          <div className="card-head">{selected.id} — {selected.title}</div>
-          <p>{selected.description}</p>
-          <p style={{ opacity: 0.6 }}>Kind: {KIND_LABELS[selected.kind] || selected.kind} · Source: {selected.source} · Contact: {selected.contact || '—'} · Received: {selected.received_at}</p>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginTop: '0.5rem' }}>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-              style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.4rem' }}
-            >
-              {Object.keys(STATUS_LABELS).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-            </select>
-            <input
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Internal notes"
-              style={{ flex: 1, background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.4rem 0.6rem' }}
-            />
-            <button className="btn btn-primary btn-sm" onClick={saveDetail} disabled={saving}>SAVE</button>
-            <button className="btn btn-sm" onClick={closeDetail}>CLOSE</button>
+      {detail && (
+        <Section
+          title={detail.title || detail.id}
+          subtitle={detail.id}
+          actions={<button className="btn btn-sm" onClick={closeDetail}>Close</button>}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: 'var(--sp-3)',
+              marginBottom: 'var(--sp-4)',
+            }}
+          >
+            <Meta label="Kind">{kindBadge(detail.kind)}</Meta>
+            <Meta label="Status">{statusBadge(detail.status)}</Meta>
+            <Meta label="Source">{detail.source}</Meta>
+            <Meta label="Contact">{detail.contact}</Meta>
+            <Meta label="Received">{detail.received_at}</Meta>
+            <Meta label="ID">{detail.id}</Meta>
           </div>
-        </div>
+
+          <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>Description</div>
+          <div style={{ fontSize: 13, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55, marginBottom: 'var(--sp-5)' }}>
+            {detail.description || '—'}
+          </div>
+
+          <div className="grid-2">
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label htmlFor="feedback-status">Status</label>
+              <select id="feedback-status" value={status} onChange={(e) => setStatus(e.target.value)}>
+                {Object.keys(STATUS_LABELS).map((s) => (
+                  <option key={s} value={s}>{STATUS_LABELS[s]}</option>
+                ))}
+              </select>
+            </div>
+            <div className="form-group" style={{ marginBottom: 0 }}>
+              <label htmlFor="feedback-notes">Internal notes</label>
+              <input
+                id="feedback-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Notes about this item…"
+              />
+            </div>
+          </div>
+          <div style={{ marginTop: 'var(--sp-4)', display: 'flex', justifyContent: 'flex-end' }}>
+            <button className="btn btn-primary" onClick={saveDetail} disabled={saving}>
+              {saving ? 'Saving…' : 'Save'}
+            </button>
+          </div>
+        </Section>
       )}
+
+      <Section
+        title="Items"
+        subtitle={total === 1 ? '1 item' : `${total} items`}
+        flush
+      >
+        {loading && !items.length && <div style={{ padding: 'var(--sp-4)' }}><Loading label="Loading feedback…" /></div>}
+        {!loading && !items.length && (
+          <EmptyState title="No feedback">
+            Nothing matches the current filters. Try another status or clear the search.
+          </EmptyState>
+        )}
+        {items.length > 0 && (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Received (UTC)</th>
+                  <th>Kind</th>
+                  <th>Status</th>
+                  <th>Title</th>
+                  <th aria-label="Actions" />
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr key={item.id}>
+                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>
+                      {String(item.received_at || '').slice(0, 16).replace('T', ' ')}
+                    </td>
+                    <td>{kindBadge(item.kind)}</td>
+                    <td>{statusBadge(item.status)}</td>
+                    <td>
+                      <div>{item.title || '—'}</div>
+                      <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>{item.id}</div>
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
+                      <button className="btn btn-sm" onClick={() => openDetail(item.id)}>View</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Section>
     </div>
   );
 }

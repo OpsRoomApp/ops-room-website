@@ -1,17 +1,44 @@
 import { useState, useEffect } from 'react';
+import { PageHeader, Section, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/health/system';
+
+function Meta({ label, children }) {
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children}</div>
+    </div>
+  );
+}
+
+function CopyRow({ title, description, buttonLabel, onCopy }) {
+  return (
+    <div style={{
+      display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
+      gap: 'var(--sp-3)', padding: 'var(--sp-3) 0',
+    }}>
+      <div style={{ minWidth: 0, flex: '1 1 240px' }}>
+        <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 2 }}>{title}</div>
+        <div style={{ fontSize: 12.5, color: 'var(--text-dim)', lineHeight: 1.5 }}>{description}</div>
+      </div>
+      <button className="btn btn-sm" onClick={onCopy}>{buttonLabel}</button>
+    </div>
+  );
+}
 
 export default function Support() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const load = () => {
     setLoading(true);
+    setError('');
     fetch(API, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then(setData)
-      .catch(() => {})
+      .catch(() => setError('Could not fetch system status.'))
       .finally(() => setLoading(false));
   };
 
@@ -21,8 +48,8 @@ export default function Support() {
     const text = [
       'OPS ROOM Updater Diagnostic',
       '-----------------------------',
-      `Update URL: https://opsroom.live/api/update.json`,
-      `Fallback URL: https://github.com/OpsRoomApp/ops-room-releases/releases/latest`,
+      'Update URL: https://opsroom.live/api/update.json',
+      'Fallback URL: https://github.com/OpsRoomApp/ops-room-releases/releases/latest',
       `Timestamp: ${new Date().toISOString()}`,
     ].join('\n');
     navigator.clipboard.writeText(text).catch(() => {});
@@ -43,73 +70,92 @@ export default function Support() {
     alert('Troubleshooting text copied to clipboard.');
   };
 
+  const services = Array.isArray(data?.services) ? data.services : [];
+
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ SUPPORT TOOLS</h1>
-        <button className="btn btn-sm" onClick={load} disabled={loading}>
-          {loading ? 'Checking...' : 'Refresh'}
-        </button>
-      </div>
+      <PageHeader
+        title="Support tools"
+        subtitle="System status and copy-ready diagnostics to share with users."
+        actions={
+          <button className="btn btn-sm" onClick={load} disabled={loading}>
+            {loading ? 'Checking…' : 'Refresh'}
+          </button>
+        }
+      />
 
-      {/* System Status */}
-      <div className="card mb-2">
-        <div className="card-head">SYSTEM STATUS</div>
-        {loading && <div className="loading-state">Checking services...</div>}
-        {!loading && !data && <div className="dim">Could not fetch system status.</div>}
-        {data && (
-          <div>
-            <div style={{ marginBottom: '0.75rem' }}>
-              <span className={data.all_online ? 'badge badge-ok' : 'badge badge-err'}>
-                {data.all_online ? 'ALL ONLINE' : 'DEGRADED'}
-              </span>
-              <span className="mono-dim" style={{ marginLeft: '0.5rem', fontSize: '0.7rem' }}>{data.checked_at}</span>
-            </div>
-            {data.services.map((s) => (
-              <div key={s.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: '0.8rem' }}>
-                <span>{s.name}</span>
-                <span>
-                  <span className={`badge ${s.online ? 'badge-ok' : 'badge-err'}`}>{s.online ? 'ONLINE' : 'OFFLINE'}</span>
-                  <span className="mono-dim" style={{ marginLeft: '0.5rem', fontSize: '0.65rem' }}>{s.response_ms}ms</span>
-                </span>
-              </div>
-            ))}
-          </div>
+      {error && !data && <div className="mb-1"><ErrorState message={error} onRetry={load} /></div>}
+
+      <Section
+        title="System status"
+        subtitle={data?.checked_at ? `Checked ${data.checked_at}` : undefined}
+        actions={data ? (
+          <Badge tone={data.all_online ? 'ok' : 'err'}>{data.all_online ? 'All online' : 'Degraded'}</Badge>
+        ) : undefined}
+        flush
+      >
+        {loading && !data && <div style={{ padding: 'var(--sp-4)' }}><Loading label="Checking services…" /></div>}
+        {!loading && !data && (
+          <EmptyState title="Status unavailable">
+            Could not fetch system status. Use Refresh to try again.
+          </EmptyState>
         )}
-      </div>
+        {data && (
+          services.length > 0 ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th className="num">Response</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {services.map((s) => (
+                    <tr key={s.name}>
+                      <td>{s.name}</td>
+                      <td><Badge tone={s.online ? 'ok' : 'err'}>{s.online ? 'Online' : 'Offline'}</Badge></td>
+                      <td className="num">{s.response_ms} ms</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <EmptyState title="No services reported">
+              The system status endpoint did not return any services.
+            </EmptyState>
+          )
+        )}
+      </Section>
 
-      {/* Support utilities */}
-      <div className="grid-2 mb-2">
-        <div className="card">
-          <div className="card-head">UPDATER DIAGNOSTICS</div>
-          <p className="dim" style={{ fontSize: '0.8rem', marginBottom: '0.75rem' }}>
-            Copy the updater diagnostic text to share with users who are having update issues.
-          </p>
-          <button className="btn btn-sm" onClick={copyUpdaterDiag}>Copy Updater Diagnostic</button>
-        </div>
-        <div className="card">
-          <div className="card-head">DOWNLOAD TROUBLESHOOTING</div>
-          <p className="dim" style={{ fontSize: '0.8rem', marginBottom: '0.75rem' }}>
-            Copy a standard troubleshooting guide for users who cannot download OPS ROOM.
-          </p>
-          <button className="btn btn-sm" onClick={copyDownloadHelp}>Copy Download Help</button>
-        </div>
-      </div>
+      <Section title="Diagnostics for users" subtitle="Copy the text, then paste it in a reply.">
+        <CopyRow
+          title="Updater diagnostic"
+          description="For users who have trouble with in-app updates or checks against update.json."
+          buttonLabel="Copy updater diagnostic"
+          onCopy={copyUpdaterDiag}
+        />
+        <div style={{ borderTop: '1px solid var(--border)' }} />
+        <CopyRow
+          title="Download troubleshooting"
+          description="Standard steps for users who cannot download OPS ROOM or reach the release server."
+          buttonLabel="Copy download help"
+          onCopy={copyDownloadHelp}
+        />
+      </Section>
 
-      {/* Release info */}
-      <div className="card">
-        <div className="card-head">QUICK REFERENCE</div>
+      <Section title="Reference">
         <div className="grid-2">
-          <div>
-            <div className="card-head" style={{ fontSize: '0.65rem', color: 'var(--text-dim)' }}>MULTI-DOMAIN CERT</div>
-            <code className="mono-dim" style={{ fontSize: '0.7rem' }}>certbot --nginx -d opsroom.live -d www.opsroom.live -d admin.opsroom.live</code>
-          </div>
-          <div>
-            <div className="card-head" style={{ fontSize: '0.65rem', color: 'var(--text-dim)' }}>UPDATE API URL</div>
-            <code className="mono-dim" style={{ fontSize: '0.7rem' }}>https://opsroom.live/api/update.json</code>
-          </div>
+          <Meta label="Multi-domain certificate">
+            <code>certbot --nginx -d opsroom.live -d www.opsroom.live -d admin.opsroom.live</code>
+          </Meta>
+          <Meta label="Update API URL">
+            <code>https://opsroom.live/api/update.json</code>
+          </Meta>
         </div>
-      </div>
+      </Section>
     </div>
   );
 }

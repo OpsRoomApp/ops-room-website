@@ -1,12 +1,32 @@
 import { useState, useEffect, useCallback } from 'react';
+import { PageHeader, Section, Toolbar, EmptyState, ErrorState, Loading, Badge } from '../components/ui.jsx';
 
 const API = '/api/audit';
+
+function badgeFor(action) {
+  const a = (action || '').toLowerCase();
+  if (a.includes('publish')) return <Badge tone="ok">Publish</Badge>;
+  if (a.includes('upload')) return <Badge tone="accent">Upload</Badge>;
+  if (a.includes('rollback')) return <Badge tone="warn">Rollback</Badge>;
+  if (a.includes('archive')) return <Badge tone="neutral">Archive</Badge>;
+  if (a.includes('test') || a.includes('validate')) return <Badge tone="accent">Test</Badge>;
+  if (a.includes('delete') || a.includes('fail')) return <Badge tone="err">Failed</Badge>;
+  return <Badge tone="neutral">{action || 'Action'}</Badge>;
+}
+
+function detailOf(e) {
+  if (e.error) return e.error;
+  if (e.filename) return e.filename;
+  if (e.result) return `${e.result}${e.state ? ` / ${e.state}` : ''}`;
+  return '—';
+}
 
 export default function AuditLog() {
   const [entries, setEntries] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [limit, setLimit] = useState(50);
+  const [query, setQuery] = useState('');
 
   const load = useCallback(() => {
     setLoading(true);
@@ -19,74 +39,102 @@ export default function AuditLog() {
 
   useEffect(() => { load(); }, [load]);
 
-  const badgeFor = (action) => {
-    const a = (action || '').toLowerCase();
-    if (a.includes('publish')) return <span className="badge badge-ok">PUBLISH</span>;
-    if (a.includes('upload')) return <span className="badge" style={{ background: 'rgba(0,188,212,0.1)', color: 'var(--acc)' }}>UPLOAD</span>;
-    if (a.includes('rollback')) return <span className="badge badge-warn">ROLLBACK</span>;
-    if (a.includes('archive')) return <span className="badge" style={{ color: 'var(--fg-muted)' }}>ARCHIVE</span>;
-    if (a.includes('test') || a.includes('validate')) return <span className="badge" style={{ background: 'rgba(0,188,212,0.1)', color: 'var(--acc)' }}>TEST</span>;
-    if (a.includes('delete') || a.includes('fail')) return <span className="badge badge-err">FAILED</span>;
-    return <span className="badge">{action}</span>;
-  };
+  const needle = query.trim().toLowerCase();
+  const shown = needle
+    ? entries.filter((e) => {
+        const hay = [e.action, e.user, e.version, detailOf(e)].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(needle);
+      })
+    : entries;
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ AUDIT LOG</h1>
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-          <span className="dim" style={{ fontSize: '0.75rem' }}>Show</span>
-          {[25, 50, 100, 200].map((n) => (
-            <button key={n} className={`btn btn-sm ${limit === n ? 'btn-primary' : ''}`} onClick={() => setLimit(n)}>
-              {n}
-            </button>
-          ))}
+      <PageHeader
+        title="Audit log"
+        subtitle="Uploads, publishes, rollbacks and other release admin actions."
+        actions={
           <button className="btn btn-sm" onClick={load} disabled={loading}>
-            {loading ? 'Loading...' : 'Refresh'}
+            {loading ? 'Loading…' : 'Refresh'}
           </button>
+        }
+      />
+
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={load} /></div>}
+
+      <Toolbar>
+        <div className="form-group" style={{ marginBottom: 0, flex: '2 1 240px' }}>
+          <input
+            aria-label="Filter audit entries"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter by action, user, version or detail…"
+          />
         </div>
-      </div>
+        <div className="form-group" style={{ marginBottom: 0, flex: '0 1 140px' }}>
+          <select
+            aria-label="Entries to load"
+            value={limit}
+            onChange={(e) => setLimit(Number(e.target.value))}
+          >
+            <option value={25}>Show 25</option>
+            <option value={50}>Show 50</option>
+            <option value={100}>Show 100</option>
+            <option value={200}>Show 200</option>
+          </select>
+        </div>
+      </Toolbar>
 
-      {error && <div className="mb-1"><span className="badge badge-err">ERROR</span> {error}</div>}
-
-      {!loading && entries.length === 0 && (
-        <div className="card">
-          <div className="dim" style={{ textAlign: 'center', padding: '2rem', fontSize: '0.85rem' }}>
-            No audit entries recorded yet. Actions like uploads, publishes, and rollbacks will appear here.
+      <Section
+        title="Entries"
+        subtitle={
+          entries.length > 0
+            ? `${shown.length} of ${entries.length} loaded${limit !== 50 ? ` (max ${limit})` : ''}`
+            : undefined
+        }
+        flush
+      >
+        {loading && !entries.length && <div style={{ padding: 'var(--sp-4)' }}><Loading label="Loading audit log…" /></div>}
+        {!loading && entries.length === 0 && (
+          <EmptyState title="No audit entries yet">
+            Actions like uploads, publishes and rollbacks will appear here.
+          </EmptyState>
+        )}
+        {entries.length > 0 && shown.length === 0 && (
+          <EmptyState title="No matching entries">
+            No loaded entry matches “{query}”. Clear the filter to see all entries.
+          </EmptyState>
+        )}
+        {shown.length > 0 && (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th style={{ width: 160 }}>Time (UTC)</th>
+                  <th style={{ width: 110 }}>Action</th>
+                  <th>User</th>
+                  <th>Version</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((e, i) => (
+                  <tr key={i}>
+                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.t?.slice(0, 19) || '—'}</td>
+                    <td>{badgeFor(e.action)}</td>
+                    <td>{e.user || '—'}</td>
+                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.version ? `v${e.version}` : '—'}</td>
+                    <td style={{ maxWidth: '380px' }}>
+                      <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-dim)' }}>
+                        {detailOf(e)}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
-      )}
-
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th style={{ width: '160px' }}>Time</th>
-            <th style={{ width: '100px' }}>Action</th>
-            <th>User</th>
-            <th>Version</th>
-            <th>Detail</th>
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((e, i) => (
-            <tr key={i}>
-              <td className="mono-dim" style={{ fontSize: '0.7rem' }}>{e.t?.slice(0, 19) || '-'}</td>
-              <td>{badgeFor(e.action)}</td>
-              <td className="mono-dim" style={{ fontSize: '0.75rem' }}>{e.user || '-'}</td>
-              <td className="mono-dim" style={{ fontSize: '0.75rem' }}>{e.version ? `v${e.version}` : '-'}</td>
-              <td className="dim" style={{ fontSize: '0.75rem', maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {e.error || e.filename || (e.result ? `${e.result} / ${e.state || ''}` : '-')}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {entries.length > 0 && (
-        <div className="dim" style={{ marginTop: '0.5rem', fontSize: '0.7rem', textAlign: 'right' }}>
-          Showing {entries.length} entries (max {limit})
-        </div>
-      )}
+        )}
+      </Section>
     </div>
   );
 }

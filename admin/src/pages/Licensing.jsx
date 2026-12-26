@@ -1,6 +1,18 @@
 import { useState, useEffect } from 'react';
+import {
+  PageHeader,
+  Section,
+  Tabs,
+  Stat,
+  Badge,
+  EmptyState,
+  ErrorState,
+  Loading,
+} from '../components/ui.jsx';
 
 const LICENSE_API = '/api/licenses';
+
+const STATUS_TONE = { active: 'ok', expired: 'warn', revoked: 'err' };
 
 export default function Licensing() {
   const [licenses, setLicenses] = useState([]);
@@ -8,6 +20,7 @@ export default function Licensing() {
   const [error, setError] = useState('');
   const [generating, setGenerating] = useState(false);
   const [genForm, setGenForm] = useState({ count: 1, tier: '', email: '', notes: '' });
+  const [tab, setTab] = useState('all');
 
   const load = () => {
     fetch(LICENSE_API, { credentials: 'include' })
@@ -21,6 +34,7 @@ export default function Licensing() {
 
   const handleGenerate = async () => {
     setGenerating(true);
+    setError('');
     try {
       const resp = await fetch(`${LICENSE_API}/generate`, {
         method: 'POST',
@@ -64,101 +78,158 @@ export default function Licensing() {
       .catch(() => setError('Failed to extend'));
   };
 
-  if (loading) return <div className="loading-state">Loading license data...</div>;
-
   const active = licenses.filter((l) => l.status === 'active');
   const revoked = licenses.filter((l) => l.status === 'revoked');
   const expired = licenses.filter((l) => l.status === 'expired');
+  const visible = tab === 'all' ? licenses : licenses.filter((l) => l.status === tab);
+
+  const tabs = [
+    { id: 'all', label: 'All', count: licenses.length },
+    { id: 'active', label: 'Active', count: active.length },
+    { id: 'expired', label: 'Expired', count: expired.length },
+    { id: 'revoked', label: 'Revoked', count: revoked.length },
+  ];
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h1 className="page-title" style={{ marginBottom: 0 }}>/ LICENSE MANAGEMENT</h1>
-      </div>
+    <>
+      <PageHeader
+        title="Licensing"
+        subtitle="Licence keys issued from the store database. App licences (OR-…) are managed in the licence service."
+      />
 
-      {error && <div className="mb-1"><span className="badge badge-err">ERROR</span> {error}</div>}
+      {error && (
+        <div className="mb-1">
+          <ErrorState message={error} onRetry={() => { setError(''); load(); }} />
+        </div>
+      )}
 
-      <div className="grid-3 mb-2">
-        <div className="card" style={{ borderLeft: '3px solid var(--green)' }}>
-          <div className="card-head">ACTIVE</div>
-          <div className="stat-value" style={{ color: 'var(--green)' }}>{active.length}</div>
-        </div>
-        <div className="card" style={{ borderLeft: '3px solid var(--amber)' }}>
-          <div className="card-head">EXPIRED</div>
-          <div className="stat-value" style={{ color: 'var(--amber)' }}>{expired.length}</div>
-        </div>
-        <div className="card" style={{ borderLeft: '3px solid var(--red)' }}>
-          <div className="card-head">REVOKED</div>
-          <div className="stat-value" style={{ color: 'var(--red)' }}>{revoked.length}</div>
-        </div>
-      </div>
+      {loading ? (
+        <Loading label="Loading licence data..." />
+      ) : (
+        <>
+          <Section title="Overview">
+            <div className="grid-3">
+              <Stat label="Active" value={active.length} />
+              <Stat label="Expired" value={expired.length} />
+              <Stat label="Revoked" value={revoked.length} />
+            </div>
+          </Section>
 
-      <div className="card mb-2" style={{ borderColor: 'var(--acc)', background: 'rgba(0,188,212,0.03)' }}>
-        <div className="card-head">GENERATE NEW LICENSES</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.75rem', marginTop: '0.5rem' }}>
-          <div className="form-group" style={{ marginBottom: 0 }}>
-            <label>Count</label>
-            <input type="number" min="1" max="100" value={genForm.count} onChange={(e) => setGenForm({ ...genForm, count: parseInt(e.target.value) || 1 })} />
-          </div>
-          <div className="form-group" style={{ marginBottom: 0 }}>
-            <label>Tier</label>
-            <select value={genForm.tier} onChange={(e) => setGenForm({ ...genForm, tier: e.target.value })}>
-              <option value="">(Any)</option>
-              <option value="pro">Pro</option>
-              <option value="enterprise">Enterprise</option>
-            </select>
-          </div>
-          <div className="form-group" style={{ marginBottom: 0 }}>
-            <label>Email (optional)</label>
-            <input value={genForm.email} onChange={(e) => setGenForm({ ...genForm, email: e.target.value })} placeholder="customer@email.com" />
-          </div>
-          <div className="form-group" style={{ marginBottom: 0, display: 'flex', alignItems: 'flex-end' }}>
-            <button className="btn btn-primary btn-sm" onClick={handleGenerate} disabled={generating}>
-              {generating ? 'Generating...' : `Generate ${genForm.count}`}
-            </button>
-          </div>
-        </div>
-        <div className="form-group" style={{ marginBottom: 0, marginTop: '0.75rem' }}>
-          <label>Notes</label>
-          <input value={genForm.notes} onChange={(e) => setGenForm({ ...genForm, notes: e.target.value })} placeholder="Batch description..." />
-        </div>
-      </div>
+          <Section
+            title="Generate licence keys"
+            subtitle="Create one or more keys and, optionally, attach a customer email and a note."
+            actions={(
+              <button className="btn btn-primary btn-sm" onClick={handleGenerate} disabled={generating}>
+                {generating ? 'Generating...' : `Generate ${genForm.count}`}
+              </button>
+            )}
+          >
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 'var(--sp-3)' }}>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label htmlFor="lic-count">Count</label>
+                <input
+                  id="lic-count"
+                  type="number"
+                  min="1"
+                  max="100"
+                  value={genForm.count}
+                  onChange={(e) => setGenForm({ ...genForm, count: parseInt(e.target.value) || 1 })}
+                />
+              </div>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label htmlFor="lic-tier">Tier</label>
+                <select
+                  id="lic-tier"
+                  value={genForm.tier}
+                  onChange={(e) => setGenForm({ ...genForm, tier: e.target.value })}
+                >
+                  <option value="">(Any)</option>
+                  <option value="pro">Pro</option>
+                  <option value="enterprise">Enterprise</option>
+                </select>
+              </div>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label htmlFor="lic-email">Email (optional)</label>
+                <input
+                  id="lic-email"
+                  value={genForm.email}
+                  onChange={(e) => setGenForm({ ...genForm, email: e.target.value })}
+                  placeholder="customer@email.com"
+                />
+              </div>
+              <div className="form-group" style={{ marginBottom: 0, gridColumn: '1 / -1' }}>
+                <label htmlFor="lic-notes">Notes</label>
+                <input
+                  id="lic-notes"
+                  value={genForm.notes}
+                  onChange={(e) => setGenForm({ ...genForm, notes: e.target.value })}
+                  placeholder="Batch description..."
+                />
+              </div>
+            </div>
+          </Section>
 
-      <table className="data-table">
-        <thead>
-          <tr><th>License Key</th><th>Tier</th><th>Status</th><th>Email</th><th>Issued</th><th>Expires</th><th>Notes</th><th>Actions</th></tr>
-        </thead>
-        <tbody>
-          {licenses.length === 0 && (
-            <tr><td colSpan="8" className="empty-state">No licenses generated yet. Use the form above to create license keys.</td></tr>
-          )}
-          {licenses.map((l) => (
-            <tr key={l.key} style={{ transition: 'background 0.12s' }} onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(0,188,212,0.04)'} onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}>
-              <td className="mono-dim" style={{ fontSize: '0.75rem' }}>{l.key}</td>
-              <td><span className="badge badge-stable">{l.tier || 'standard'}</span></td>
-              <td>
-                <span className={`badge badge-${l.status === 'active' ? 'ok' : l.status === 'expired' ? 'warn' : 'err'}`}>
-                  {l.status}
-                </span>
-              </td>
-              <td className="dim" style={{ fontSize: '0.75rem' }}>{l.email || '-'}</td>
-              <td className="dim" style={{ fontSize: '0.7rem' }}>{l.issued_at?.slice(0, 10) || '-'}</td>
-              <td className="dim" style={{ fontSize: '0.7rem', color: l.expires_at && new Date(l.expires_at) < new Date() ? 'var(--red)' : 'inherit' }}>
-                {l.expires_at?.slice(0, 10) || 'Never'}
-              </td>
-              <td className="dim" style={{ fontSize: '0.7rem', maxWidth: '120px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {l.notes || '-'}
-              </td>
-              <td>
-                <button className="btn btn-sm" onClick={() => handleExtend(l.key)}>Extend</button>
-                {l.status === 'active' && (
-                  <button className="btn btn-sm btn-danger" style={{ marginLeft: '0.4rem' }} onClick={() => handleRevoke(l.key)}>Revoke</button>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          <Tabs tabs={tabs} value={tab} onChange={setTab} />
+
+          <Section flush>
+            {visible.length === 0 ? (
+              <EmptyState title="No licences here">
+                {licenses.length === 0
+                  ? 'No licences have been generated yet. Use the form above to create keys.'
+                  : 'No licences have this status.'}
+              </EmptyState>
+            ) : (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Key</th>
+                      <th>Tier</th>
+                      <th>Status</th>
+                      <th>Email</th>
+                      <th>Issued</th>
+                      <th>Expires</th>
+                      <th>Notes</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visible.map((l) => (
+                      <tr key={l.key}>
+                        <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{l.key}</td>
+                        <td><Badge tone="accent">{l.tier || 'standard'}</Badge></td>
+                        <td><Badge tone={STATUS_TONE[l.status] || 'neutral'}>{l.status}</Badge></td>
+                        <td className="dim">{l.email || '-'}</td>
+                        <td className="dim" style={{ whiteSpace: 'nowrap' }}>{l.issued_at?.slice(0, 10) || '-'}</td>
+                        <td
+                          className="dim"
+                          style={{
+                            whiteSpace: 'nowrap',
+                            color: l.expires_at && new Date(l.expires_at) < new Date() ? 'var(--red)' : undefined,
+                          }}
+                        >
+                          {l.expires_at?.slice(0, 10) || 'Never'}
+                        </td>
+                        <td className="dim" style={{ maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.notes || ''}>
+                          {l.notes || '-'}
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                            <button className="btn btn-sm" onClick={() => handleExtend(l.key)}>Extend</button>
+                            {l.status === 'active' && (
+                              <button className="btn btn-sm btn-danger" onClick={() => handleRevoke(l.key)}>Revoke</button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Section>
+        </>
+      )}
+    </>
   );
 }

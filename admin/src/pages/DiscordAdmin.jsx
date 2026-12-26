@@ -1,59 +1,51 @@
 import { useState, useEffect } from 'react';
+import {
+  PageHeader,
+  Section,
+  Tabs,
+  Toolbar,
+  EmptyState,
+  ErrorState,
+  Loading,
+  Badge,
+  Stat,
+} from '../components/ui.jsx';
 
 const API = '/api/discord';
 const HEADERS = { 'Content-Type': 'application/json' };
 
-function StatCard({ label, value, sub }) {
-  return (
-    <div className="card" style={{ minWidth: 0 }}>
-      <div className="card-head">{label}</div>
-      <div className="stat-value">{value}</div>
-      {sub && <div className="stat-label">{sub}</div>}
-    </div>
-  );
-}
+// Compact field style for inline toolbar/table inputs (App.css has .form-group
+// for full forms but no standalone .input class).
+const field = {
+  height: 32,
+  padding: '0 10px',
+  background: 'rgba(0, 0, 0, 0.25)',
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--r-sm)',
+  color: 'var(--text)',
+  fontSize: 13,
+  fontFamily: 'var(--font-sans)',
+  minWidth: 0,
+};
+const fieldSm = { ...field, height: 28, padding: '0 8px', fontSize: 12 };
 
-function TabBar({ tabs, active, onSelect }) {
-  return (
-    <div style={{ display: 'flex', gap: '0', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.06)', flexWrap: 'wrap' }}>
-      {tabs.map((t) => (
-        <button
-          key={t.key}
-          onClick={() => onSelect(t.key)}
-          style={{
-            padding: '0.5rem 1.2rem',
-            background: 'transparent',
-            border: 'none',
-            borderBottom: active === t.key ? '2px solid var(--acc)' : '2px solid transparent',
-            color: active === t.key ? 'var(--acc)' : 'var(--dim)',
-            cursor: 'pointer',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.75rem',
-            textTransform: 'uppercase',
-          }}
-        >
-          {t.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+const STATUS_TONE = { completed: 'ok', sent: 'ok', failed: 'err', processing: 'warn', pending: 'neutral', scheduled: 'neutral' };
 
 // Dependency-free horizontal bar chart (divs only) for time-series data.
 function SimpleBarChart({ data, labelKey, valueKey, accent = 'var(--acc)' }) {
   const max = Math.max(1, ...(data || []).map((d) => Number(d[valueKey]) || 0));
+  if (!data || data.length === 0) return <EmptyState title="No data yet" />;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-      {(data || []).map((d, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span className="mono-dim" style={{ width: '72px', flexShrink: 0, fontSize: '0.65rem', textAlign: 'right' }}>{d[labelKey]}</span>
-          <div style={{ flex: 1, background: 'rgba(255,255,255,0.04)', borderRadius: '2px', height: '14px', overflow: 'hidden' }}>
-            <div style={{ width: `${((Number(d[valueKey]) || 0) / max) * 100}%`, background: accent, height: '100%', borderRadius: '2px' }} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      {data.map((d, i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span className="mono-dim" style={{ width: 72, flexShrink: 0, fontSize: 11, textAlign: 'right' }}>{d[labelKey]}</span>
+          <div style={{ flex: 1, background: 'var(--surface-2)', borderRadius: 4, height: 12, overflow: 'hidden' }}>
+            <div style={{ width: `${((Number(d[valueKey]) || 0) / max) * 100}%`, background: accent, height: '100%', borderRadius: 4, minWidth: 2 }} />
           </div>
-          <span className="dim" style={{ width: '34px', fontSize: '0.65rem' }}>{d[valueKey]}</span>
+          <span className="dim" style={{ width: 38, flexShrink: 0, fontSize: 11, fontVariantNumeric: 'tabular-nums' }}>{d[valueKey]}</span>
         </div>
       ))}
-      {(!data || data.length === 0) && <div className="dim" style={{ fontSize: '0.75rem' }}>No data yet.</div>}
     </div>
   );
 }
@@ -70,7 +62,7 @@ export default function DiscordAdmin() {
   const [error, setError] = useState('');
   const [annForm, setAnnForm] = useState({ title: '', content: '', channel_id: '', embed_color: '#3498db', image_url: '', scheduled_at: '' });
   const [annStatus, setAnnStatus] = useState('');
-  const [assignId, setAssignId] = useState('');
+  const [assignValues, setAssignValues] = useState({});
   // C2 additions
   const [ticketAnalytics, setTicketAnalytics] = useState(null);
   const [modCases, setModCases] = useState(null);
@@ -103,8 +95,6 @@ export default function DiscordAdmin() {
       .catch((e) => setError(`Connection error: ${e.message}`))
       .finally(() => setLoading(false));
   };
-
-  useEffect(() => { loadAll(); }, []);
 
   const loadTickets = (filter) => {
     setTicketFilter(filter);
@@ -185,13 +175,13 @@ export default function DiscordAdmin() {
     }
   };
 
-  const handleAssign = async (ticketId) => {
-    const uid = parseInt(assignId, 10);
+  const handleAssign = async (ticketId, raw) => {
+    const uid = parseInt(raw, 10);
     if (!uid) return;
     try {
       await fetchApi(`/tickets/${ticketId}/assign`, { method: 'POST', body: JSON.stringify({ assigned_to: uid }) });
+      setAssignValues((v) => ({ ...v, [ticketId]: '' }));
       loadTickets(ticketFilter);
-      setAssignId('');
     } catch (e) {
       alert(`Assign failed: ${e.message}`);
     }
@@ -215,434 +205,649 @@ export default function DiscordAdmin() {
     }
   };
 
-  const tabs = [
-    { key: 'dashboard', label: 'DASHBOARD' },
-    { key: 'tickets', label: 'TICKETS' },
-    { key: 'announcements', label: 'ANNOUNCEMENTS' },
-    { key: 'analytics', label: 'ANALYTICS' },
-    { key: 'moderation', label: 'MODERATION' },
-    { key: 'automod', label: 'AUTOMOD' },
-    { key: 'appeals', label: 'APPEALS' },
-    { key: 'allowlist', label: 'ALLOWLIST' },
-  ];
+  const closeBug = async (bugId) => {
+    try {
+      await fetchApi(`/bugs/${bugId}/close`, { method: 'POST' });
+      loadTickets(ticketFilter);
+    } catch (e) {
+      alert(e.message);
+    }
+  };
 
-  if (loading) return <div className="loading-state">Connecting to Discord bot database...</div>;
+  const tabs = [
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'tickets', label: 'Tickets', count: tickets?.tickets?.length ?? undefined },
+    { id: 'announcements', label: 'Announcements' },
+    { id: 'analytics', label: 'Analytics' },
+    { id: 'moderation', label: 'Moderation' },
+    { id: 'automod', label: 'AutoMod' },
+    { id: 'appeals', label: 'Appeals', count: appeals.filter((a) => a.status === 'pending').length || undefined },
+    { id: 'allowlist', label: 'Allowlist' },
+  ];
 
   return (
     <div>
-      <h1 className="page-title">/ DISCORD OPERATIONS</h1>
+      <PageHeader title="Discord" subtitle="Bot status, support tickets, announcements, moderation and staff access." />
 
-      {error && (
-        <div className="card mb-2" style={{ borderColor: 'rgba(255,59,48,0.3)', background: 'rgba(255,59,48,0.05)' }}>
-          <span style={{ color: 'var(--red)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>{error}</span>
-        </div>
-      )}
+      {error && <div className="mb-1"><ErrorState message={error} onRetry={loadAll} /></div>}
 
-      <TabBar tabs={tabs} active={tab} onSelect={setTab} />
+      <Tabs tabs={tabs} value={tab} onChange={setTab} />
 
-      {/* ================================================================ */}
-      {/* DASHBOARD */}
-      {/* ================================================================ */}
-      {tab === 'dashboard' && status && (
+      {loading && <Loading label="Connecting to Discord bot database…" />}
+
+      {/* ------------------------------------------------------------ Dashboard */}
+      {!loading && tab === 'dashboard' && status && (
         <>
-          <div className="grid-4 mb-2">
-            <StatCard label="BOT STATUS" value={<span className="badge badge-ok">ONLINE</span>} sub={status.timestamp?.slice(0, 19)} />
-            <StatCard label="REGISTERED USERS" value={status.users} />
-            <StatCard label="OPEN TICKETS" value={status.open_tickets} sub={`${status.closed_tickets} closed`} />
-            <StatCard label="FLIGHTS LOGGED" value={status.flights_logged} />
-          </div>
-          <div className="grid-4 mb-2">
-            <StatCard label="BETA TESTERS" value={status.beta_testers} />
-            <StatCard label="BUGS REPORTED" value={status.bugs_reported} />
-            <StatCard label="ACTIVE NOTAMS" value={status.active_notams} />
-            <StatCard label="ANNOUNCEMENTS" value={status.announcements_sent} sub={`${status.simbrief_linked} SimBrief linked`} />
-          </div>
+          <Section title="Bot overview" flush={false}>
+            <div className="grid-4">
+              <Stat label="Bot status" value={<Badge tone="ok">Online</Badge>} sub={status.timestamp?.slice(0, 19)} />
+              <Stat label="Registered users" value={status.users} />
+              <Stat label="Open tickets" value={status.open_tickets} sub={`${status.closed_tickets} closed`} />
+              <Stat label="Flights logged" value={status.flights_logged} />
+            </div>
+            <div className="grid-4" style={{ marginTop: 'var(--sp-5)' }}>
+              <Stat label="Beta testers" value={status.beta_testers} />
+              <Stat label="Bugs reported" value={status.bugs_reported} />
+              <Stat label="Active NOTAMs" value={status.active_notams} />
+              <Stat label="Announcements" value={status.announcements_sent} sub={`${status.simbrief_linked} SimBrief linked`} />
+            </div>
+          </Section>
         </>
       )}
 
-      {/* ================================================================ */}
-      {/* TICKETS */}
-      {/* ================================================================ */}
-      {tab === 'tickets' && tickets && (
+      {/* -------------------------------------------------------------- Tickets */}
+      {tab === 'tickets' && (
         <>
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+          <Toolbar>
             {['open', 'closed', 'all'].map((f) => (
-              <button key={f} className={`btn btn-sm ${ticketFilter === f ? 'btn-primary' : ''}`} onClick={() => loadTickets(f)}>
-                {f.toUpperCase()}
+              <button
+                key={f}
+                type="button"
+                className={`btn btn-sm${ticketFilter === f ? ' btn-primary' : ''}`}
+                aria-pressed={ticketFilter === f}
+                onClick={() => loadTickets(f)}
+              >
+                {f === 'all' ? 'All' : f === 'open' ? 'Open' : 'Closed'}
               </button>
             ))}
-          </div>
+          </Toolbar>
 
-          <div className="card mb-2">
-            <div className="card-head">SUPPORT TICKETS ({tickets.tickets?.length || 0})</div>
-            <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
-              {tickets.tickets?.map((t) => (
-                <div key={`t-${t.id}`} style={{ padding: '0.6rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.8rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.25rem' }}>
-                    <span className="mono-dim">#{t.id}</span>
-                    <span>{t.username}</span>
-                    <span className={`badge badge-${t.priority === 'Critical' ? 'err' : t.priority === 'High' ? 'warn' : 'dim'}`}>{t.priority}</span>
-                    <span className="badge">{t.category}</span>
-                    <span className="badge" style={{ background: t.status === 'open' ? 'rgba(0,200,83,0.15)' : 'rgba(255,255,255,0.05)', color: t.status === 'open' ? 'var(--green)' : 'var(--dim)' }}>{t.status}</span>
-                    {t.assigned_to && <span className="dim" style={{ fontSize: '0.7rem' }}>Assign: {t.assigned_to}</span>}
-                  </div>
-                  <div className="dim" style={{ marginBottom: '0.25rem' }}><strong>{t.subject}</strong></div>
-                  <div className="dim" style={{ fontSize: '0.7rem', marginBottom: '0.25rem' }}>{t.description?.slice(0, 200)}</div>
-                  <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                    {t.channel_id && <span className="dim" style={{ fontSize: '0.65rem' }}>Channel: {t.channel_id}</span>}
-                    <span className="dim" style={{ fontSize: '0.65rem' }}>{t.created_at?.slice(0, 19)}</span>
-                    {t.status === 'open' && (
-                      <>
-                        <input className="input" placeholder="Assign user ID" value={assignId === `t-${t.id}` ? undefined : ''} onChange={(e) => {}} onFocus={() => setAssignId(`t-${t.id}`)} onKeyDown={(e) => { if (e.key === 'Enter') handleAssign(t.id); }} style={{ width: '120px', fontSize: '0.7rem', padding: '0.1rem 0.3rem' }} />
-                        <button className="btn btn-sm" onClick={() => handleAssign(t.id)}>Assign</button>
-                        <button className="btn btn-sm" onClick={() => handleClose(t.id)} style={{ color: 'var(--red)' }}>Close</button>
-                      </>
-                    )}
-                    {t.status !== 'open' && (
-                      <button className="btn btn-sm" onClick={() => handleReopen(t.id)}>Reopen</button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Section title="Support tickets" subtitle={`${tickets?.tickets?.length || 0} shown`} flush>
+            {tickets?.tickets?.length ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>User</th>
+                      <th>Ticket</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tickets.tickets.map((t) => (
+                      <tr key={`t-${t.id}`}>
+                        <td className="mono-dim">#{t.id}</td>
+                        <td>{t.username}</td>
+                        <td>
+                          <div style={{ fontWeight: 500 }}>{t.subject}</div>
+                          {t.description && <div className="dim" style={{ fontSize: 12, marginTop: 2, maxWidth: '48ch' }}>{t.description.slice(0, 200)}</div>}
+                          <div className="dim" style={{ fontSize: 11, marginTop: 4, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                            {t.category && <span>{t.category}</span>}
+                            {t.channel_id && <span>Channel {t.channel_id}</span>}
+                            {t.assigned_to && <span>Assigned {t.assigned_to}</span>}
+                          </div>
+                        </td>
+                        <td><Badge tone={t.priority === 'Critical' ? 'err' : t.priority === 'High' ? 'warn' : 'neutral'}>{t.priority || 'Normal'}</Badge></td>
+                        <td><Badge tone={t.status === 'open' ? 'ok' : 'neutral'}>{t.status}</Badge></td>
+                        <td className="dim" style={{ whiteSpace: 'nowrap' }}>{t.created_at?.slice(0, 19)}</td>
+                        <td>
+                          {t.status === 'open' ? (
+                            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                              <input
+                                style={{ ...fieldSm, width: 112 }}
+                                placeholder="User ID"
+                                aria-label={`Assign ticket ${t.id} to Discord user ID`}
+                                value={assignValues[t.id] || ''}
+                                onChange={(e) => setAssignValues((v) => ({ ...v, [t.id]: e.target.value }))}
+                                onKeyDown={(e) => { if (e.key === 'Enter') handleAssign(t.id, assignValues[t.id] || ''); }}
+                              />
+                              <button type="button" className="btn btn-sm" onClick={() => handleAssign(t.id, assignValues[t.id] || '')}>Assign</button>
+                              <button type="button" className="btn btn-sm btn-danger" onClick={() => handleClose(t.id)}>Close</button>
+                            </div>
+                          ) : (
+                            <button type="button" className="btn btn-sm" onClick={() => handleReopen(t.id)}>Reopen</button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <EmptyState title="No tickets here" >Switch the filter to see closed or all tickets.</EmptyState>
+            )}
+          </Section>
 
-          <div className="card">
-            <div className="card-head">BUG REPORTS ({tickets.bugs?.length || 0})</div>
-            <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
-              {tickets.bugs?.map((b) => (
-                <div key={`b-${b.id}`} style={{ padding: '0.6rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.8rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.25rem' }}>
-                    <span className="mono-dim">#{b.id}</span>
-                    <span>{b.username}</span>
-                    <span className="badge">{b.module}</span>
-                    <span className="dim">v{b.version}</span>
-                    <span className="badge" style={{ background: b.status === 'open' ? 'rgba(0,200,83,0.15)' : 'rgba(255,255,255,0.05)', color: b.status === 'open' ? 'var(--green)' : 'var(--dim)' }}>{b.status}</span>
-                  </div>
-                  <div className="dim" style={{ marginBottom: '0.25rem' }}><strong>{b.subject}</strong></div>
-                  <div className="dim" style={{ fontSize: '0.7rem', marginBottom: '0.25rem' }}>{b.description?.slice(0, 200)}</div>
-                  <div style={{ display: 'flex', gap: '0.3rem' }}>
-                    <span className="dim" style={{ fontSize: '0.65rem' }}>{b.created_at?.slice(0, 19)}</span>
-                    {b.status === 'open' && (
-                      <button className="btn btn-sm" onClick={async () => { try { await fetchApi(`/bugs/${b.id}/close`, { method: 'POST' }); loadTickets(ticketFilter); } catch(e) { alert(e.message); } }} style={{ color: 'var(--red)' }}>Close</button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Section title="Bug reports" subtitle={`${tickets?.bugs?.length || 0} shown`} flush>
+            {tickets?.bugs?.length ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>User</th>
+                      <th>Report</th>
+                      <th>Version</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tickets.bugs.map((b) => (
+                      <tr key={`b-${b.id}`}>
+                        <td className="mono-dim">#{b.id}</td>
+                        <td>{b.username}</td>
+                        <td>
+                          <div style={{ fontWeight: 500 }}>{b.subject}</div>
+                          {b.description && <div className="dim" style={{ fontSize: 12, marginTop: 2, maxWidth: '48ch' }}>{b.description.slice(0, 200)}</div>}
+                          {b.module && <div className="dim" style={{ fontSize: 11, marginTop: 4 }}>{b.module}</div>}
+                        </td>
+                        <td className="dim">v{b.version}</td>
+                        <td><Badge tone={b.status === 'open' ? 'ok' : 'neutral'}>{b.status}</Badge></td>
+                        <td className="dim" style={{ whiteSpace: 'nowrap' }}>{b.created_at?.slice(0, 19)}</td>
+                        <td>
+                          {b.status === 'open' && (
+                            <button type="button" className="btn btn-sm btn-danger" onClick={() => closeBug(b.id)}>Close</button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <EmptyState title="No bug reports" />
+            )}
+          </Section>
         </>
       )}
 
-      {/* ================================================================ */}
-      {/* ANNOUNCEMENTS */}
-      {/* ================================================================ */}
+      {/* -------------------------------------------------------- Announcements */}
       {tab === 'announcements' && (
         <>
-          <div className="card mb-2">
-            <div className="card-head">DISPATCH QUEUE STATUS</div>
-            <div className="grid-4">
+          <Section title="Queue status">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 'var(--sp-4)' }}>
               {['pending', 'scheduled', 'processing', 'completed', 'failed'].map((s) => (
-                <StatCard key={s} label={s.toUpperCase()} value={pendingActions?.counts?.[s] ?? 0} />
+                <Stat key={s} label={s} value={pendingActions?.counts?.[s] ?? 0} />
               ))}
             </div>
-          </div>
+          </Section>
 
-          <div className="card mb-2">
-            <div className="card-head">PENDING ACTIONS</div>
-            <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
-              {(pendingActions?.actions || []).slice(0, 20).map((a) => (
-                <div key={a.id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', padding: '0.4rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                  <span className="mono-dim">#{a.id}</span>
-                  <span style={{ color: 'var(--acc)' }}>{a.action_type}</span>
-                  <span className={`badge badge-${a.status === 'completed' ? 'ok' : a.status === 'failed' ? 'err' : a.status === 'processing' ? 'warn' : 'dim'}`}>{a.status}</span>
-                  <span className="dim">attempts: {a.attempts}</span>
-                  <span className="dim" style={{ marginLeft: 'auto' }}>{a.created_at?.slice(0, 19)}</span>
-                </div>
-              ))}
-              {(!pendingActions?.actions || pendingActions.actions.length === 0) && (
-                <div className="dim" style={{ padding: '0.5rem 0', fontSize: '0.75rem' }}>Queue is empty.</div>
-              )}
-            </div>
-          </div>
-
-          <div className="card mb-2">
-            <div className="card-head">CREATE ANNOUNCEMENT</div>
-            <form onSubmit={handleAnnounce} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <input className="input" placeholder="Title" value={annForm.title} onChange={(e) => setAnnForm({ ...annForm, title: e.target.value })} required />
-              <textarea className="input" placeholder="Content (Markdown supported)" rows={4} value={annForm.content} onChange={(e) => setAnnForm({ ...annForm, content: e.target.value })} required />
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                <input className="input" placeholder="Embed Color (hex)" value={annForm.embed_color} onChange={(e) => setAnnForm({ ...annForm, embed_color: e.target.value })} />
-                <input className="input" placeholder="Discord Channel ID" value={annForm.channel_id} onChange={(e) => setAnnForm({ ...annForm, channel_id: e.target.value })} required />
+          <Section title="Pending actions" flush>
+            {(pendingActions?.actions || []).length ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Action</th>
+                      <th>Status</th>
+                      <th className="num">Attempts</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(pendingActions.actions || []).slice(0, 20).map((a) => (
+                      <tr key={a.id}>
+                        <td className="mono-dim">#{a.id}</td>
+                        <td style={{ color: 'var(--acc)' }}>{a.action_type}</td>
+                        <td><Badge tone={STATUS_TONE[a.status] || 'neutral'}>{a.status}</Badge></td>
+                        <td className="num dim">{a.attempts}</td>
+                        <td className="dim" style={{ whiteSpace: 'nowrap' }}>{a.created_at?.slice(0, 19)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-              <input className="input" placeholder="Image URL (optional)" value={annForm.image_url} onChange={(e) => setAnnForm({ ...annForm, image_url: e.target.value })} />
-              <input className="input" placeholder="Schedule (ISO timestamp, optional)" value={annForm.scheduled_at} onChange={(e) => setAnnForm({ ...annForm, scheduled_at: e.target.value })} />
-              <button type="submit" className="btn btn-primary">Schedule Announcement</button>
-            </form>
-            {annStatus && <div className="dim mt-1" style={{ fontSize: '0.8rem' }}>{annStatus}</div>}
-          </div>
+            ) : (
+              <EmptyState title="Queue is empty" />
+            )}
+          </Section>
 
-          <div className="card">
-            <div className="card-head">PREVIOUS ANNOUNCEMENTS ({announcements.length})</div>
-            <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
-              {announcements.map((a) => (
-                <div key={a.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                    <span className="mono-dim">#{a.id}</span>
-                    <span style={{ color: 'var(--acc)' }}>{a.title}</span>
-                    <span className={`badge badge-${(a.queue_status || a.status) === 'completed' || a.status === 'sent' ? 'ok' : (a.queue_status || a.status) === 'failed' ? 'err' : 'warn'}`}>{a.queue_status || a.status}</span>
-                    {a.queue_status && a.queue_status !== a.status && a.status !== 'completed' && (
-                      <span className="dim" style={{ fontSize: '0.65rem' }}>record: {a.status}</span>
-                    )}
-                    <span className="dim">Channel: {a.channel_id}</span>
-                  </div>
-                  <div className="dim" style={{ fontSize: '0.7rem', marginTop: '0.2rem' }}>
-                    {a.content?.slice(0, 150)}
-                    {a.scheduled_at && <span style={{ marginLeft: '0.5rem' }}>Scheduled: {a.scheduled_at.slice(0, 19)}</span>}
-                    {a.announced_at && <span style={{ marginLeft: '0.5rem' }}>Sent: {a.announced_at.slice(0, 19)}</span>}
-                  </div>
+          <Section title="Create announcement">
+            <form onSubmit={handleAnnounce}>
+              <div className="grid-2">
+                <div className="form-group">
+                  <label htmlFor="ann-title">Title</label>
+                  <input id="ann-title" placeholder="Title" value={annForm.title} onChange={(e) => setAnnForm({ ...annForm, title: e.target.value })} required />
                 </div>
-              ))}
-            </div>
-          </div>
+                <div className="form-group">
+                  <label htmlFor="ann-channel">Discord channel ID</label>
+                  <input id="ann-channel" placeholder="Discord channel ID" value={annForm.channel_id} onChange={(e) => setAnnForm({ ...annForm, channel_id: e.target.value })} required />
+                </div>
+              </div>
+              <div className="form-group">
+                <label htmlFor="ann-content">Content (Markdown supported)</label>
+                <textarea id="ann-content" placeholder="Content (Markdown supported)" rows={4} value={annForm.content} onChange={(e) => setAnnForm({ ...annForm, content: e.target.value })} required />
+              </div>
+              <div className="grid-3">
+                <div className="form-group">
+                  <label htmlFor="ann-color">Embed color (hex)</label>
+                  <input id="ann-color" placeholder="#3498db" value={annForm.embed_color} onChange={(e) => setAnnForm({ ...annForm, embed_color: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="ann-image">Image URL (optional)</label>
+                  <input id="ann-image" placeholder="https://…" value={annForm.image_url} onChange={(e) => setAnnForm({ ...annForm, image_url: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="ann-schedule">Schedule (ISO timestamp, optional)</label>
+                  <input id="ann-schedule" placeholder="2026-01-01T18:00:00Z" value={annForm.scheduled_at} onChange={(e) => setAnnForm({ ...annForm, scheduled_at: e.target.value })} />
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)', flexWrap: 'wrap' }}>
+                <button type="submit" className="btn btn-primary" disabled={annStatus === 'Sending...'}>
+                  {annStatus === 'Sending...' ? 'Scheduling…' : 'Schedule announcement'}
+                </button>
+                {annStatus && annStatus !== 'Sending...' && <span className="dim" role="status">{annStatus}</span>}
+              </div>
+            </form>
+          </Section>
+
+          <Section title="Previous announcements" subtitle={`${announcements.length} total`} flush>
+            {announcements.length ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Title</th>
+                      <th>Status</th>
+                      <th>Channel</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {announcements.map((a) => {
+                      const st = a.queue_status || a.status;
+                      return (
+                        <tr key={a.id}>
+                          <td className="mono-dim">#{a.id}</td>
+                          <td style={{ color: 'var(--acc)' }}>{a.title}</td>
+                          <td>
+                            <Badge tone={st === 'completed' || a.status === 'sent' ? 'ok' : st === 'failed' ? 'err' : 'warn'}>{st}</Badge>
+                            {a.queue_status && a.queue_status !== a.status && a.status !== 'completed' && (
+                              <span className="dim" style={{ fontSize: 11, marginLeft: 6 }}>record: {a.status}</span>
+                            )}
+                          </td>
+                          <td className="mono-dim">{a.channel_id}</td>
+                          <td style={{ maxWidth: '52ch' }}>
+                            {a.content && <div className="dim" style={{ fontSize: 12 }}>{a.content.slice(0, 150)}</div>}
+                            <div className="dim" style={{ fontSize: 11, marginTop: 4, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                              {a.scheduled_at && <span>Scheduled {a.scheduled_at.slice(0, 19)}</span>}
+                              {a.announced_at && <span>Sent {a.announced_at.slice(0, 19)}</span>}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <EmptyState title="No announcements yet" />
+            )}
+          </Section>
         </>
       )}
 
-      {/* ================================================================ */}
-      {/* ANALYTICS */}
-      {/* ================================================================ */}
-      {tab === 'analytics' && analytics && (
+      {/* ------------------------------------------------------------ Analytics */}
+      {tab === 'analytics' && (analytics ? (
         <>
-          <div className="grid-2 mb-2">
-            <div className="card">
-              <div className="card-head">COMMAND USAGE</div>
-              <div className="stat-value" style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>{analytics.total_events} total events</div>
-              <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
-                {analytics.command_usage?.map((cmd, i) => (
-                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.2rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                    <span className="mono-dim">{cmd.command}</span>
-                    <span className="dim">{cmd.count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="card">
-              <div className="card-head">ACTIVE USERS (7d)</div>
-              <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
-                {analytics.active_users?.map((u, i) => (
-                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.2rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                    <span>{u.username}</span>
-                    <span className="dim">{u.actions} actions</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="grid-2">
+            <Section title="Command usage" subtitle={`${analytics.total_events} total events`} flush>
+              {analytics.command_usage?.length ? (
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Command</th>
+                        <th className="num">Count</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {analytics.command_usage.map((cmd, i) => (
+                        <tr key={i}>
+                          <td className="mono-dim">{cmd.command}</td>
+                          <td className="num">{cmd.count}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <EmptyState title="No command usage yet" />
+              )}
+            </Section>
+
+            <Section title="Active users (7d)" flush>
+              {analytics.active_users?.length ? (
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>User</th>
+                        <th className="num">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {analytics.active_users.map((u, i) => (
+                        <tr key={i}>
+                          <td>{u.username}</td>
+                          <td className="num dim">{u.actions}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <EmptyState title="No active users" />
+              )}
+            </Section>
           </div>
 
           <div className="grid-2">
-            <div className="card">
-              <div className="card-head">BOT ACTIVITY (30d)</div>
+            <Section title="Bot activity (30d)">
               <SimpleBarChart data={analytics.command_timeline} labelKey="day" valueKey="count" />
-            </div>
-            <div className="card">
-              <div className="card-head">TICKET VOLUME (14d)</div>
+            </Section>
+
+            <Section title="Ticket volume (14d)">
               <SimpleBarChart data={ticketAnalytics?.volume_by_day} labelKey="day" valueKey="count" accent="var(--amber)" />
-              <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
-                <div className="dim" style={{ fontSize: '0.7rem' }}>Avg claim: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.avg_time_to_claim_minutes ?? '-'} min</b></div>
-                <div className="dim" style={{ fontSize: '0.7rem' }}>Avg close: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.avg_time_to_close_minutes ?? '-'} min</b></div>
-                <div className="dim" style={{ fontSize: '0.7rem' }}>Closed w/ reason: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.closed_with_reason ?? 0}</b></div>
+              <div style={{ display: 'flex', gap: 'var(--sp-4)', marginTop: 'var(--sp-4)', flexWrap: 'wrap' }}>
+                <div className="dim" style={{ fontSize: 12 }}>Avg claim: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.avg_time_to_claim_minutes ?? '-'} min</b></div>
+                <div className="dim" style={{ fontSize: 12 }}>Avg close: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.avg_time_to_close_minutes ?? '-'} min</b></div>
+                <div className="dim" style={{ fontSize: 12 }}>Closed with reason: <b style={{ color: 'var(--text)' }}>{ticketAnalytics?.closed_with_reason ?? 0}</b></div>
               </div>
-            </div>
+            </Section>
           </div>
 
-          <div className="card mt-2">
-            <div className="card-head">TICKET VOLUME BY PRIORITY</div>
+          <Section title="Ticket volume by priority">
             <SimpleBarChart
               data={Object.entries(ticketAnalytics?.volume_by_priority || {}).map(([p, c]) => ({ priority: p, count: c }))}
-              labelKey="priority" valueKey="count" accent="var(--green)"
+              labelKey="priority"
+              valueKey="count"
+              accent="var(--green)"
             />
-          </div>
+          </Section>
         </>
-      )}
+      ) : (
+        <EmptyState title="No analytics yet" />
+      ))}
 
-      {/* ================================================================ */}
-      {/* MODERATION */}
-      {/* ================================================================ */}
+      {/* ----------------------------------------------------------- Moderation */}
       {tab === 'moderation' && (
-        <>
-          <div className="card mb-2">
-            <div className="card-head">MODERATION CASE HISTORY</div>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem' }}>
-              <input
-                className="input"
-                placeholder="Filter by Discord user ID"
-                value={modFilterUser}
-                onChange={(e) => setModFilterUser(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') loadModCases(modFilterUser.trim()); }}
-                style={{ width: '220px', fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
-              />
-              <button className="btn btn-sm" onClick={() => loadModCases(modFilterUser.trim())}>Apply</button>
-              {modFilterUser && <button className="btn btn-sm" onClick={() => loadModCases('')}>Clear</button>}
-              <span className="dim" style={{ alignSelf: 'center', fontSize: '0.7rem', marginLeft: 'auto' }}>{modCases?.total ?? 0} cases</span>
-            </div>
-            <div style={{ maxHeight: '480px', overflowY: 'auto' }}>
-              {(modCases?.cases || []).map((c) => (
-                <div key={c.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <span className="mono-dim">#{c.id}</span>
-                    <span style={{ color: 'var(--acc)' }}>{c.action_type}</span>
-                    <span className="dim">user: {c.user_id}</span>
-                    <span className="dim">mod: {c.moderator_id}</span>
-                    <span className={`badge badge-${c.active ? 'warn' : 'dim'}`}>{c.active ? 'ACTIVE' : 'RESOLVED'}</span>
-                    <span className="dim" style={{ marginLeft: 'auto' }}>{c.created_at?.slice(0, 19)}</span>
-                  </div>
-                  <div className="dim" style={{ fontSize: '0.7rem', marginTop: '0.2rem' }}>{c.reason || '(no reason)'}{c.expires_at ? ` · expires ${c.expires_at.slice(0, 16)}` : ''}</div>
-                </div>
-              ))}
-              {(!modCases?.cases || modCases.cases.length === 0) && <div className="dim" style={{ padding: '0.5rem 0', fontSize: '0.75rem' }}>No moderation cases recorded.</div>}
-            </div>
+        <Section
+          title="Moderation case history"
+          subtitle={`${modCases?.total ?? 0} cases`}
+          flush
+        >
+          <div className="toolbar" style={{ padding: 'var(--sp-3) var(--sp-4)', marginBottom: 0 }}>
+            <input
+              style={{ ...field, width: 220 }}
+              placeholder="Filter by Discord user ID"
+              aria-label="Filter by Discord user ID"
+              value={modFilterUser}
+              onChange={(e) => setModFilterUser(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') loadModCases(modFilterUser.trim()); }}
+            />
+            <button type="button" className="btn btn-sm" onClick={() => loadModCases(modFilterUser.trim())}>Apply</button>
+            {modFilterUser && <button type="button" className="btn btn-sm" onClick={() => loadModCases('')}>Clear</button>}
           </div>
-        </>
-      )}
 
-      {/* ================================================================ */}
-      {/* AUTOMOD */}
-      {/* ================================================================ */}
-      {tab === 'automod' && (
-        <div className="card">
-          <div className="card-head">AUTOMOD RULES</div>
-          <p className="dim" style={{ fontSize: '0.75rem', marginBottom: '0.75rem' }}>
-            Rules are stored in the bot database (automod_config) and read live by the bot. Enabled rules with a 'warn' action log a case to the mod log; 'timeout' applies a 15-minute timeout; 'delete' removes the message.
-          </p>
-          {(automodRules || []).map((rule) => (
-            <div key={rule.rule_key} style={{ padding: '0.75rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)', display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
-              <span className="mono-dim" style={{ minWidth: '170px', color: 'var(--acc)' }}>{rule.rule_key}</span>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem' }}>
-                <input
-                  type="checkbox"
-                  checked={!!rule.enabled}
-                  onChange={(e) => handleAutomodSave({ ...rule, enabled: e.target.checked })}
-                  disabled={automodSaving === rule.rule_key}
-                />
-                Enabled
-              </label>
-              <select
-                className="input"
-                value={rule.action || 'warn'}
-                onChange={(e) => handleAutomodSave({ ...rule, action: e.target.value })}
-                disabled={automodSaving === rule.rule_key}
-                style={{ width: '110px', fontSize: '0.7rem', padding: '0.2rem 0.4rem' }}
-              >
-                <option value="warn">warn</option>
-                <option value="timeout">timeout</option>
-                <option value="delete">delete</option>
-                <option value="log">log</option>
-              </select>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem' }} className="dim">
-                Threshold:
-                <input
-                  className="input"
-                  type="number"
-                  step="0.1"
-                  value={rule.threshold ?? ''}
-                  onChange={(e) => handleAutomodSave({ ...rule, threshold: e.target.value === '' ? null : Number(e.target.value) })}
-                  disabled={automodSaving === rule.rule_key}
-                  style={{ width: '70px', fontSize: '0.7rem', padding: '0.2rem 0.4rem' }}
-                />
-              </div>
-              {automodSaving === rule.rule_key && <span className="dim" style={{ fontSize: '0.65rem' }}>saving…</span>}
+          {(modCases?.cases || []).length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Action</th>
+                    <th>User</th>
+                    <th>Moderator</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                    <th>Created</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {modCases.cases.map((c) => (
+                    <tr key={c.id}>
+                      <td className="mono-dim">#{c.id}</td>
+                      <td style={{ color: 'var(--acc)' }}>{c.action_type}</td>
+                      <td className="mono-dim">{c.user_id}</td>
+                      <td className="mono-dim">{c.moderator_id}</td>
+                      <td><Badge tone={c.active ? 'warn' : 'neutral'}>{c.active ? 'Active' : 'Resolved'}</Badge></td>
+                      <td style={{ maxWidth: '40ch' }}>
+                        <span className="dim">{c.reason || '(no reason)'}</span>
+                        {c.expires_at && <div className="dim" style={{ fontSize: 11, marginTop: 2 }}>Expires {c.expires_at.slice(0, 16)}</div>}
+                      </td>
+                      <td className="dim" style={{ whiteSpace: 'nowrap' }}>{c.created_at?.slice(0, 19)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          ))}
-          {(automodRules || []).length === 0 && (
-            <div className="dim" style={{ padding: '0.5rem 0', fontSize: '0.75rem' }}>
-              No rules found. Rules are created when the bot first triggers an automod check; defaults are: spam (5/5s), excessive_mentions (8), excessive_caps (0.7).
-            </div>
+          ) : (
+            <EmptyState title="No moderation cases recorded" />
           )}
-        </div>
+        </Section>
       )}
 
-      {/* ================================================================ */}
-      {/* APPEALS */}
-      {/* ================================================================ */}
-      {tab === 'appeals' && (
-        <>
-          <div className="card mb-2">
-            <div className="card-head">APPEAL REVIEW QUEUE ({appeals.length})</div>
-            <p className="dim" style={{ fontSize: '0.75rem', marginBottom: '0.75rem' }}>
-              Approving an appeal enqueues a moderation_reverse action that the bot dispatcher picks up to unban / clear the timeout on Discord.
-            </p>
-            <div style={{ maxHeight: '480px', overflowY: 'auto' }}>
-              {(appeals || []).map((a) => (
-                <div key={a.id} style={{ padding: '0.7rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: '0.78rem' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <span className="mono-dim">#{a.id}</span>
-                    <span>{a.username || a.user_id || 'unknown'}</span>
-                    {a.action_type && <span className="badge">{a.action_type}</span>}
-                    <span className={`badge badge-${a.status === 'pending' ? 'warn' : a.status === 'approved' ? 'ok' : 'err'}`}>{a.status}</span>
-                    <span className="dim" style={{ marginLeft: 'auto' }}>{a.created_at?.slice(0, 19)}</span>
-                  </div>
-                  <div className="dim" style={{ fontSize: '0.72rem', marginTop: '0.3rem' }}>{a.statement}</div>
-                  {a.status === 'pending' ? (
-                    <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <input
-                        className="input"
-                        placeholder="Resolution note (required to approve)"
-                        value={appealResolution[a.id] || ''}
-                        onChange={(e) => setAppealResolution({ ...appealResolution, [a.id]: e.target.value })}
-                        style={{ flex: 1, minWidth: '200px', fontSize: '0.7rem', padding: '0.25rem 0.5rem' }}
-                      />
-                      <button className="btn btn-sm" style={{ color: 'var(--green)' }} onClick={() => handleAppealReview(a.id, 'approved')}>Approve</button>
-                      <button className="btn btn-sm" style={{ color: 'var(--red)' }} onClick={() => handleAppealReview(a.id, 'denied')}>Deny</button>
-                    </div>
-                  ) : (
-                    <div className="dim" style={{ fontSize: '0.7rem', marginTop: '0.3rem' }}>
-                      Reviewed {a.reviewed_at?.slice(0, 19)}{a.resolution ? ` - ${a.resolution}` : ''}
-                    </div>
-                  )}
-                </div>
-              ))}
-              {(appeals || []).length === 0 && <div className="dim" style={{ padding: '0.5rem 0', fontSize: '0.75rem' }}>No appeals submitted.</div>}
+      {/* -------------------------------------------------------------- AutoMod */}
+      {tab === 'automod' && (
+        <Section
+          title="AutoMod rules"
+          subtitle="Stored in the bot database (automod_config) and read live by the bot. Enabled rules: warn logs a case to the mod log, timeout applies a 15-minute timeout, delete removes the message."
+          flush
+        >
+          {(automodRules || []).length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Rule</th>
+                    <th>Enabled</th>
+                    <th>Action</th>
+                    <th>Threshold</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {automodRules.map((rule) => (
+                    <tr key={rule.rule_key}>
+                      <td className="mono-dim" style={{ color: 'var(--acc)' }}>{rule.rule_key}</td>
+                      <td>
+                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={!!rule.enabled}
+                            onChange={(e) => handleAutomodSave({ ...rule, enabled: e.target.checked })}
+                            disabled={automodSaving === rule.rule_key}
+                          />
+                          {rule.enabled ? 'On' : 'Off'}
+                        </label>
+                      </td>
+                      <td>
+                        <select
+                          style={{ ...fieldSm, width: 110 }}
+                          aria-label={`${rule.rule_key} action`}
+                          value={rule.action || 'warn'}
+                          onChange={(e) => handleAutomodSave({ ...rule, action: e.target.value })}
+                          disabled={automodSaving === rule.rule_key}
+                        >
+                          <option value="warn">warn</option>
+                          <option value="timeout">timeout</option>
+                          <option value="delete">delete</option>
+                          <option value="log">log</option>
+                        </select>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <input
+                            style={{ ...fieldSm, width: 76 }}
+                            type="number"
+                            step="0.1"
+                            aria-label={`${rule.rule_key} threshold`}
+                            value={rule.threshold ?? ''}
+                            onChange={(e) => handleAutomodSave({ ...rule, threshold: e.target.value === '' ? null : Number(e.target.value) })}
+                            disabled={automodSaving === rule.rule_key}
+                          />
+                          {automodSaving === rule.rule_key && <span className="dim" style={{ fontSize: 11 }}>Saving…</span>}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
-        </>
+          ) : (
+            <EmptyState title="No rules found">
+              Rules are created when the bot first triggers an automod check. Defaults: spam (5/5s), excessive_mentions (8), excessive_caps (0.7).
+            </EmptyState>
+          )}
+        </Section>
       )}
 
-      {/* ================================================================ */}
-      {/* ALLOWLIST */}
-      {/* ================================================================ */}
+      {/* -------------------------------------------------------------- Appeals */}
+      {tab === 'appeals' && (
+        <Section
+          title="Appeal review queue"
+          subtitle={`${appeals.length} total. Approving an appeal enqueues a moderation_reverse action that the bot dispatcher picks up to unban or clear the timeout on Discord.`}
+          flush
+        >
+          {(appeals || []).length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Statement</th>
+                    <th>Decision</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {appeals.map((a) => (
+                    <tr key={a.id}>
+                      <td className="mono-dim">#{a.id}</td>
+                      <td>{a.username || a.user_id || 'unknown'}</td>
+                      <td>{a.action_type ? <Badge tone="neutral">{a.action_type}</Badge> : <span className="dim">-</span>}</td>
+                      <td><Badge tone={a.status === 'pending' ? 'warn' : a.status === 'approved' ? 'ok' : 'err'}>{a.status}</Badge></td>
+                      <td style={{ maxWidth: '44ch' }}><span className="dim">{a.statement}</span></td>
+                      <td>
+                        {a.status === 'pending' ? (
+                          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                            <input
+                              style={{ ...fieldSm, width: 190 }}
+                              placeholder="Resolution note (required to approve)"
+                              aria-label={`Resolution note for appeal ${a.id}`}
+                              value={appealResolution[a.id] || ''}
+                              onChange={(e) => setAppealResolution({ ...appealResolution, [a.id]: e.target.value })}
+                            />
+                            <button type="button" className="btn btn-sm" onClick={() => handleAppealReview(a.id, 'approved')}>Approve</button>
+                            <button type="button" className="btn btn-sm btn-danger" onClick={() => handleAppealReview(a.id, 'denied')}>Deny</button>
+                          </div>
+                        ) : (
+                          <span className="dim" style={{ fontSize: 12 }}>
+                            Reviewed {a.reviewed_at?.slice(0, 19)}{a.resolution ? ` - ${a.resolution}` : ''}
+                          </span>
+                        )}
+                      </td>
+                      <td className="dim" style={{ whiteSpace: 'nowrap' }}>{a.created_at?.slice(0, 19)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <EmptyState title="No appeals submitted" />
+          )}
+        </Section>
+      )}
+
+      {/* ------------------------------------------------------------ Allowlist */}
       {tab === 'allowlist' && (
         <>
-          <div className="card mb-2">
-            <div className="card-head">STAFF ALLOWLIST</div>
-            <p className="dim" style={{ fontSize: '0.75rem', marginBottom: '0.75rem' }}>
-              This is the source of truth checked by auth at login time (GitHub usernames and Discord user IDs).
-            </p>
-            <form onSubmit={handleAllowlistAdd} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-              <select className="input" value={allowlistForm.provider} onChange={(e) => setAllowlistForm({ ...allowlistForm, provider: e.target.value })} style={{ width: '110px', fontSize: '0.75rem', padding: '0.3rem 0.5rem' }}>
+          <Section title="Staff allowlist" subtitle="Source of truth checked by auth at login time (GitHub usernames and Discord user IDs). Env vars seed it on first boot.">
+            <form onSubmit={handleAllowlistAdd} className="toolbar" style={{ marginBottom: 0 }}>
+              <select
+                style={{ ...field, width: 110 }}
+                aria-label="Provider"
+                value={allowlistForm.provider}
+                onChange={(e) => setAllowlistForm({ ...allowlistForm, provider: e.target.value })}
+              >
                 <option value="github">github</option>
                 <option value="discord">discord</option>
               </select>
-              <input className="input" placeholder={allowlistForm.provider === 'github' ? 'GitHub username' : 'Discord user ID'} value={allowlistForm.identifier} onChange={(e) => setAllowlistForm({ ...allowlistForm, identifier: e.target.value })} style={{ width: '220px', fontSize: '0.75rem', padding: '0.3rem 0.5rem' }} required />
-              <input className="input" placeholder="Display name (optional)" value={allowlistForm.display} onChange={(e) => setAllowlistForm({ ...allowlistForm, display: e.target.value })} style={{ width: '180px', fontSize: '0.75rem', padding: '0.3rem 0.5rem' }} />
+              <input
+                style={{ ...field, width: 220 }}
+                placeholder={allowlistForm.provider === 'github' ? 'GitHub username' : 'Discord user ID'}
+                aria-label={allowlistForm.provider === 'github' ? 'GitHub username' : 'Discord user ID'}
+                value={allowlistForm.identifier}
+                onChange={(e) => setAllowlistForm({ ...allowlistForm, identifier: e.target.value })}
+                required
+              />
+              <input
+                style={{ ...field, width: 190 }}
+                placeholder="Display name (optional)"
+                aria-label="Display name (optional)"
+                value={allowlistForm.display}
+                onChange={(e) => setAllowlistForm({ ...allowlistForm, display: e.target.value })}
+              />
               <button className="btn btn-sm btn-primary" type="submit">Add</button>
-              {allowlistStatus && <span className="dim" style={{ fontSize: '0.7rem' }}>{allowlistStatus}</span>}
+              {allowlistStatus && <span className="dim" role="status" style={{ fontSize: 12 }}>{allowlistStatus}</span>}
             </form>
-          </div>
-          <div className="card">
-            <div className="card-head">CURRENT ENTRIES ({allowlist.length})</div>
-            <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
-              {(allowlist || []).map((e) => (
-                <div key={`${e.provider}-${e.identifier}`} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', padding: '0.4rem 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: '0.75rem' }}>
-                  <span className={`badge badge-${e.provider === 'github' ? 'stable' : 'warn'}`}>{e.provider}</span>
-                  <span className="mono-dim">{e.identifier}</span>
-                  {e.display && <span className="dim">({e.display})</span>}
-                  <span className="dim" style={{ marginLeft: 'auto' }}>{e.added_at?.slice(0, 19)}</span>
-                  <button className="btn btn-sm" style={{ color: 'var(--red)' }} onClick={() => handleAllowlistRemove(e.provider, e.identifier)}>Remove</button>
-                </div>
-              ))}
-              {(allowlist || []).length === 0 && <div className="dim" style={{ padding: '0.5rem 0', fontSize: '0.75rem' }}>Allowlist is empty - env vars (APPROVED_GITHUB_USERS / APPROVED_DISCORD_USERS) seed it on first boot.</div>}
-            </div>
-          </div>
+          </Section>
+
+          <Section title="Current entries" subtitle={`${allowlist.length} total`} flush>
+            {(allowlist || []).length ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Identifier</th>
+                      <th>Display name</th>
+                      <th>Added</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {allowlist.map((e) => (
+                      <tr key={`${e.provider}-${e.identifier}`}>
+                        <td><Badge tone={e.provider === 'github' ? 'accent' : 'warn'}>{e.provider}</Badge></td>
+                        <td className="mono-dim">{e.identifier}</td>
+                        <td className="dim">{e.display || '-'}</td>
+                        <td className="dim" style={{ whiteSpace: 'nowrap' }}>{e.added_at?.slice(0, 19)}</td>
+                        <td>
+                          <button type="button" className="btn btn-sm btn-danger" onClick={() => handleAllowlistRemove(e.provider, e.identifier)}>Remove</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <EmptyState title="Allowlist is empty">
+                Env vars (APPROVED_GITHUB_USERS / APPROVED_DISCORD_USERS) seed it on first boot.
+              </EmptyState>
+            )}
+          </Section>
         </>
       )}
     </div>

@@ -1,19 +1,27 @@
 import { useState, useCallback, useEffect } from 'react';
+import {
+  PageHeader,
+  Section,
+  Tabs,
+  Badge,
+  EmptyState,
+  ErrorState,
+  Loading,
+} from '../components/ui.jsx';
 
 const API = '/api/v1/roadmap';
 
-const STATUS_LABELS = { planned: 'PLANNED', in_progress: 'IN PROGRESS', completed: 'COMPLETED' };
-const STATUS_BADGE = { planned: 'badge-warn', in_progress: 'badge-stable', completed: 'badge-ok' };
+const STATUS_LABELS = { planned: 'Planned', in_progress: 'In progress', completed: 'Completed' };
+const STATUS_TONE = { planned: 'warn', in_progress: 'accent', completed: 'ok' };
 
-function statusBadge(status) {
-  return <span className={`badge ${STATUS_BADGE[status] || 'badge-warn'}`}>{STATUS_LABELS[status] || String(status || '?').toUpperCase()}</span>;
-}
+const fieldStyle = { flex: 1, minWidth: 0 };
 
 export default function Roadmap() {
   const [data, setData] = useState({ current_sprint: '', revision: 0, items: [] });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [tab, setTab] = useState('planned');
 
   const [sprint, setSprint] = useState('');
   const [newTitle, setNewTitle] = useState('');
@@ -60,6 +68,7 @@ export default function Roadmap() {
       await api('/items', { method: 'POST', body: JSON.stringify({ title: newTitle, status: newStatus }) });
       setNewTitle('');
       setNewStatus('planned');
+      setTab(newStatus);
       await load();
     } catch (err) {
       setError(err?.message || 'Failed to add item');
@@ -113,87 +122,159 @@ export default function Roadmap() {
     }
   };
 
-  const orderItems = (status) => data.items.filter((i) => i.status === status);
+  const itemsFor = (status) => data.items.filter((i) => i.status === status);
 
-  const renderGroup = (status) => (
-    <div className="card">
-      <div className="card-head">{STATUS_LABELS[status]} ({orderItems(status).length})</div>
-      {orderItems(status).length === 0 ? (
-        <p style={{ opacity: 0.6 }}>No items.</p>
-      ) : (
-        orderItems(status).map((item) => (
-          <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.45rem 0', borderBottom: '1px solid var(--border)' }}>
-            <span style={{ flex: 1 }}>{item.title}</span>
-            {item.sprint && <span className="badge badge-stable">{item.sprint}</span>}
-            <select
-              value={item.status}
-              onChange={(e) => updateItem(item.id, { status: e.target.value })}
-              style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.2rem 0.4rem' }}
-            >
-              {Object.keys(STATUS_LABELS).map((s) => (
-                <option key={s} value={s}>{STATUS_LABELS[s]}</option>
-              ))}
-            </select>
-            <button className="btn btn-sm" title="Move up" onClick={() => updateItem(item.id, { sort_order: (item.sort_order || 0) - 1 })}>▲</button>
-            <button className="btn btn-sm" title="Move down" onClick={() => updateItem(item.id, { sort_order: (item.sort_order || 0) + 1 })}>▼</button>
-            <button className="btn btn-sm btn-danger" onClick={() => deleteItem(item.id)}>Delete</button>
-          </div>
-        ))
-      )}
-    </div>
-  );
+  const tabs = Object.keys(STATUS_LABELS).map((s) => ({
+    id: s,
+    label: STATUS_LABELS[s],
+    count: itemsFor(s).length,
+  }));
 
   return (
-    <div>
-      <div className="card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span>ROADMAP (revision {data.revision})</span>
-        <button className="btn btn-primary btn-sm" onClick={publish} disabled={saving}>PUBLISH TO DISCORD</button>
-      </div>
-      {publishStatus && <p style={{ color: 'var(--amber)' }}>{publishStatus}</p>}
-      {error && <p style={{ color: 'var(--red)' }}>{error}</p>}
-      {loading ? <p>Loading...</p> : (
+    <>
+      <PageHeader
+        title="Roadmap"
+        subtitle={`Public roadmap editor · revision ${data.revision}`}
+        actions={(
+          <button className="btn btn-primary btn-sm" onClick={publish} disabled={saving}>
+            Publish to Discord
+          </button>
+        )}
+      />
+
+      {publishStatus && (
+        <p className="dim" role="status" style={{ marginBottom: 'var(--sp-4)', fontSize: '13px' }}>
+          {publishStatus}
+        </p>
+      )}
+
+      {error && (
+        <div className="mb-1">
+          <ErrorState message={error} onRetry={() => { setError(''); load(); }} />
+        </div>
+      )}
+
+      {loading ? (
+        <Loading label="Loading roadmap..." />
+      ) : (
         <>
-          <div className="card">
-            <div className="card-head">CURRENT SPRINT</div>
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <input
-                value={sprint}
-                onChange={(e) => setSprint(e.target.value)}
-                placeholder="e.g. v0.26 Development"
-                style={{ flex: 1, background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.45rem 0.6rem' }}
-              />
-              <button className="btn btn-sm" onClick={saveSprint} disabled={saving}>SAVE SPRINT</button>
+          <Section title="Current sprint">
+            <div style={{ display: 'flex', gap: 'var(--sp-2)', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div className="form-group" style={{ ...fieldStyle, marginBottom: 0, flex: '1 1 220px' }}>
+                <label htmlFor="roadmap-sprint" className="dim" style={{ fontSize: '12px', display: 'block', marginBottom: '6px' }}>
+                  Sprint label
+                </label>
+                <input
+                  id="roadmap-sprint"
+                  value={sprint}
+                  onChange={(e) => setSprint(e.target.value)}
+                  placeholder="e.g. v0.26 Development"
+                />
+              </div>
+              <button className="btn" onClick={saveSprint} disabled={saving} style={{ alignSelf: 'flex-end', height: '36px' }}>
+                Save sprint
+              </button>
             </div>
-          </div>
+          </Section>
 
-          <div className="card">
-            <div className="card-head">ADD ITEM</div>
-            <form onSubmit={addItem} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <input
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                placeholder="Item title"
-                required
-                style={{ flex: 1, background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.45rem 0.6rem' }}
-              />
-              <select
-                value={newStatus}
-                onChange={(e) => setNewStatus(e.target.value)}
-                style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)', padding: '0.45rem 0.4rem' }}
-              >
-                {Object.keys(STATUS_LABELS).map((s) => (
-                  <option key={s} value={s}>{STATUS_LABELS[s]}</option>
-                ))}
-              </select>
-              <button className="btn btn-primary btn-sm" type="submit" disabled={saving}>ADD</button>
+          <Section title="Add item">
+            <form
+              onSubmit={addItem}
+              style={{ display: 'flex', gap: 'var(--sp-2)', alignItems: 'flex-end', flexWrap: 'wrap' }}
+            >
+              <div className="form-group" style={{ ...fieldStyle, marginBottom: 0, flex: '1 1 240px' }}>
+                <label htmlFor="roadmap-title" className="dim" style={{ fontSize: '12px', display: 'block', marginBottom: '6px' }}>
+                  Title
+                </label>
+                <input
+                  id="roadmap-title"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  placeholder="Item title"
+                  required
+                />
+              </div>
+              <div className="form-group" style={{ marginBottom: 0, minWidth: '140px' }}>
+                <label htmlFor="roadmap-status" className="dim" style={{ fontSize: '12px', display: 'block', marginBottom: '6px' }}>
+                  Status
+                </label>
+                <select
+                  id="roadmap-status"
+                  value={newStatus}
+                  onChange={(e) => setNewStatus(e.target.value)}
+                >
+                  {Object.keys(STATUS_LABELS).map((s) => (
+                    <option key={s} value={s}>{STATUS_LABELS[s]}</option>
+                  ))}
+                </select>
+              </div>
+              <button className="btn btn-primary" type="submit" disabled={saving} style={{ height: '36px' }}>
+                Add item
+              </button>
             </form>
-          </div>
+          </Section>
 
-          {renderGroup('planned')}
-          {renderGroup('in_progress')}
-          {renderGroup('completed')}
+          <Tabs tabs={tabs} value={tab} onChange={setTab} />
+
+          <Section flush>
+            {itemsFor(tab).length === 0 ? (
+              <EmptyState title={`No ${STATUS_LABELS[tab].toLowerCase()} items`}>
+                Add an item above or move one into this group.
+              </EmptyState>
+            ) : (
+              <div>
+                {itemsFor(tab).map((item) => (
+                  <div
+                    key={item.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 'var(--sp-2)',
+                      padding: '12px 18px',
+                      borderBottom: '1px solid rgba(255, 255, 255, 0.045)',
+                    }}
+                  >
+                    <span style={{ flex: '1 1 200px', minWidth: 0, fontSize: '13.5px' }}>{item.title}</span>
+                    {item.sprint && <Badge tone="accent">{item.sprint}</Badge>}
+                    <div className="form-group" style={{ marginBottom: 0, minWidth: '130px' }}>
+                      <select
+                        aria-label={`Status for ${item.title}`}
+                        value={item.status}
+                        onChange={(e) => updateItem(item.id, { status: e.target.value })}
+                        style={{ minHeight: '30px', padding: '4px 8px', fontSize: '12.5px' }}
+                      >
+                        {Object.keys(STATUS_LABELS).map((s) => (
+                          <option key={s} value={s}>{STATUS_LABELS[s]}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div style={{ display: 'flex', gap: '4px' }}>
+                      <button
+                        className="btn btn-sm"
+                        aria-label={`Move ${item.title} up`}
+                        title="Move up"
+                        onClick={() => updateItem(item.id, { sort_order: (item.sort_order || 0) - 1 })}
+                      >
+                        &#9650;
+                      </button>
+                      <button
+                        className="btn btn-sm"
+                        aria-label={`Move ${item.title} down`}
+                        title="Move down"
+                        onClick={() => updateItem(item.id, { sort_order: (item.sort_order || 0) + 1 })}
+                      >
+                        &#9660;
+                      </button>
+                      <button className="btn btn-sm btn-danger" onClick={() => deleteItem(item.id)}>Delete</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Section>
         </>
       )}
-    </div>
+    </>
   );
 }
