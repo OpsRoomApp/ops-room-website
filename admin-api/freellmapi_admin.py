@@ -837,6 +837,11 @@ def _rewrite_body(data: bytes) -> bytes:
         (b"/favicon.svg", b"/freellmapi/favicon.svg"),
         (b"/icons.svg", b"/freellmapi/icons.svg"),
         (b"/wrapped-sample.", b"/freellmapi/wrapped-sample."),
+        # The dashboard hardcodes the router basename "/" and builds lazy chunk
+        # paths as "/" + "assets/...". Prefix both for the /freellmapi/ mount.
+        (b"basename:`/`", b"basename:`/freellmapi`"),
+        (b"return`/`+e}", b"return`/freellmapi/`+e}"),
+        (b"window.location.origin}/v1", b"window.location.origin}/freellmapi/v1"),
     ):
         data = data.replace(old, new)
     return data

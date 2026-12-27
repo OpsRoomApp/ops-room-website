@@ -168,7 +168,9 @@ class MockFreeLLM:
                     self._text(200, '<!doctype html><html><head><link href="/assets/app.js"></head>'
                                     '<body><a href="/api/keys">keys</a></body></html>', "text/html")
                 elif path == "/assets/app.js":
-                    self._text(200, "const u='/api/keys';const a='/assets/x.js';", "application/javascript")
+                    self._text(200, "const u='/api/keys';const a='/assets/x.js';"
+                                    "const b=function(){basename:`/`};"
+                                    "m=function(e){return`/`+e};", "application/javascript")
                 elif path == "/redirect":
                     self.send_response(302)
                     self.send_header("Location", "/after-login?x=1")
@@ -565,6 +567,9 @@ class FreeLLMAdminTests(unittest.TestCase):
         self.assertEqual(200, js.status_code)
         self.assertIn("'/freellmapi/api/keys'", js.text)
         self.assertIn("'/freellmapi/assets/x.js'", js.text)
+        self.assertIn("basename:`/freellmapi`", js.text)
+        self.assertIn("m=function(e){return`/freellmapi/`+e}", js.text)
+        self.assertNotIn("m=function(e){return`/freellmapi//`+e}", js.text)
         redirect = self.client.get("/freellmapi/redirect", follow_redirects=False)
         self.assertEqual(302, redirect.status_code)
         self.assertEqual("/freellmapi/after-login?x=1", redirect.headers["location"])
