@@ -16,8 +16,18 @@
     "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022rope",
     "not set",
     "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022M38A",
-    "not set",
-    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20221/v1"
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20229ee4",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20221/v1",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20229ee4",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey",
+    "****ey"
   ],
   "restart_containers": [
     "opsroom-website",
@@ -27,10 +37,10 @@
     "opsroom-stt-relay",
     "ops-control-bot",
     "opsroom-admin-api",
-    "opsroom-freellmapi"
+    "opsroom-admin-api"
   ],
-  "usage_text": "unavailable\nFreeLLMAPI key is not configured on the server.\nFO_LLM_API_KEY is not set. FreeLLMAPI usage is not available.",
-  "save_notice": "Saved FreeLLMAPI URL. Backup: .env.bak.20261227T223805Z.",
+  "usage_text": "REQUESTS\n0\n2026-12\nTOKENS\n0\nresets 2027-01-01 00:00:00 UTC\nPROVIDERS\nAI Horde\nhealthy\n1 key\nAI SENSE\nhealthy\n1 key\nclassifier.dev\nhealthy\n1 key\nHAL-X\nhealthy\n1 key\nKeenable\nhealthy\n1 key\nKilo Gateway\nhealthy\n1 key\nOVH AI Endpoints\nhealthy\n1 key\nParallel\nhealthy\n1 key\nTanod\nhealthy\n1 key\nSERVED BY PLATFORM\n\nNo requests recorded this month.",
+  "save_notice": "Saved FreeLLMAPI URL. Backup: .env.bak.20261227T231440Z.",
   "usage_sample_mock": true,
   "usage_sample_providers": [
     "Cerebras",

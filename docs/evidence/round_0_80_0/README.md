@@ -87,15 +87,63 @@ chat, git, code or logs.
   Stripe, licence/backfill, voice and packs tests. New tests: `test_fo_relay.py`
   25 passed; `test_server_admin.py` 10 passed.
 
+## Follow-up: protected FreeLLMAPI dashboard and provider manager (still 2026-12-27)
+
+- Dashboard path: `https://admin.opsroom.live/freellmapi/`. Nginx forwards the
+  prefix to admin-api; admin-api checks the admin session before any upstream
+  call. Logged-out browser navigation gets `302 /login`; logged-out API/assets
+  get `401` JSON. No public port was added; FreeLLMAPI stays on
+  `127.0.0.1:3001` and `opsroom.live/freellmapi/` is only the public website SPA.
+- admin-api holds its own private FreeLLMAPI dashboard session (stored mode 600
+  at `/opt/opsroom-backups/freellmapi-session.json`) and injects it upstream.
+  It rewrites root asset/API paths, React Router basename, lazy chunk base,
+  redirects and cookie paths; responses are `no-store`; rate limit default 600
+  proxied requests/min per admin+IP.
+- One-time setup was completed live through `POST /api/server/freellmapi/setup`
+  with no setup code typed: admin-api read the `First-run setup code:` line from
+  the `opsroom-freellmapi` container logs through the Docker socket. It created
+  the private generated dashboard account; no password/token is in API output,
+  logs or evidence.
+- Server page now has a **FreeLLMAPI providers** section: core providers
+  (Cerebras, OpenRouter, NVIDIA, Cloudflare), keyless providers, masked key rows,
+  add/replace key, enable/disable, unified key show-once/copy, and the one-click
+  **Use as FO_LLM_API_KEY and restart admin-api** action.
+- Live unified-key action wrote `FO_LLM_API_KEY` to the host `.env` (backup
+  `.env.bak.20261227T231024Z`, mode 600), audited without the value and
+  requested admin-api restart. Relay and usage read `FO_LLM_API_KEY` and
+  `FO_LLM_BASE_URL` from the mounted host `.env`, because Docker restart keeps
+  old container env; relay health now returns `configured:true`, usage returns
+  `ok:true` with 9 healthy keyless providers, 0 requests, 0 tokens.
+- Live reveal was checked: full key returned only on explicit admin POST with
+  `Cache-Control: no-store`, never logged; status stays masked `••••••••9ee4`.
+- Provider key add/replace/toggle, setup code paths, unauth blocking, proxy
+  rewriting/cookies/redirects/rate limit are proven by 11 new tests in
+  `tests/test_freellmapi_admin.py`. Broader relevant tests: 158 passed, 1 skipped
+  (`pytest_backend_round080_followup.txt`).
+- Evidence: `freellmapi_dashboard_proxied.png`, `freellmapi_dashboard_keys_proxied.png`,
+  `freellmapi_logged_out_login.png`, `freellmapi_dashboard_proof.json`,
+  `freellmapi_live_checks.json`, updated `server_page_deployed.png`.
+- Safety note: the browser talks only to admin.opsroom.live over HTTPS with the
+  admin session; provider keys are typed into the admin page, sent to admin-api
+  and then server-to-server to FreeLLMAPI, never in URLs/history/logs. The full
+  unified key is returned only on the explicit admin reveal/copy action; all
+  other responses/audit lines show masked/last-4 values. The Docker socket is
+  already trusted by the admin-api container; the admin login is the only gate
+  to `/freellmapi/` and `/api/server/freellmapi/*`.
+
 ## Not done / limits
 
-- No real LLM key was added and no real provider call was made. End-to-end
-  two-way chat is proven with a local mock FreeLLMAPI HTTP server only.
-- The owner must create the FreeLLMAPI dashboard account, paste Cerebras and
-  OpenRouter keys, copy the unified key to Server -> FO_LLM_API_KEY, and restart
-  `opsroom-admin-api`.
-- Restart all and self-restart are covered by API tests/mocks; live restart was
-  tested only for `opsroom-freellmapi`.
+- No Cerebras/OpenRouter/NVIDIA/Cloudflare provider key was added (the owner
+  adds his own keys in Admin -> Server -> FreeLLMAPI providers). Real-key
+  two-way chat is therefore not yet tested with those providers; the 9 keyless
+  providers are enabled and healthy in FreeLLMAPI.
+- Provider key add/replace/toggle is covered by tests against a mock FreeLLMAPI
+  server; only setup, unified key use/reveal, dashboard proxy and usage were
+  exercised live on OCI. A fake key was not saved to production.
+- Restart all and self-restart are covered by API tests/mocks; live self-restart
+  was exercised by the unified-key action (admin-api back healthy in 2 s).
 - Admin dist was copied into the running container; it is not persisted in the
   website image until the next deliberate website rebuild (not done this round).
 - Public website pages and local Pro copy were not published or changed.
+- `.env` backups/audit/session files are mode 600 owned by root inside the
+  mounted host backup directory; reading them directly as host `opc` needs root.

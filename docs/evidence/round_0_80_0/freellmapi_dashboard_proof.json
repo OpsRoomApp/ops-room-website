@@ -1,0 +1,19 @@
+{
+  "url": "https://admin.opsroom.live/freellmapi/",
+  "screenshots": [
+    "freellmapi_logged_out_login.png",
+    "freellmapi_dashboard_proxied.png",
+    "freellmapi_dashboard_keys_proxied.png"
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "logged_out_url": "https://admin.opsroom.live/login",
+  "logged_out_text": "OPS ROOM Admin\n\nSign in with an approved GitHub or Discord account.\n\nSign in with GitHub\nSign in with Discord",
+  "logged_in_url": "https://admin.opsroom.live/freellmapi/models/chat",
+  "logged_in_title": "FreeLLMAPI \u00b7 Unified LLM Router",
+  "logged_in_text": "FreeLLMAPI\nModels\nPlayground\nKeys\nAgents\nAnalytics\nPremium\nCtrl K\nModels\n\nPick a routing strategy. In Manual mode you drag to set the order; the other strategies route by live score across reliability, speed and intelligence.\n\nChat models\nImage\nVideo\nAudio\nEmbeddings\nDecision\nSearch\nFusion\nGetting started\n\nThree steps to route your first request.\n\n1 of 3\n\nNo-key providers are on\n\nFree models are ready, no sign-up needed. Add your own keys for more and faster models.\n\nAdd keys\n2\n\nSend a test request\n\nPick any model in the Playground and say hello.\n\nOpen Playground\n3\n\nConnect your app\n\nUse your unified API key with any OpenAI-compatible client.\n\nCopy API key\nCopy base URL\nRouting strategy\nreli",
+  "has_login_form": 0,
+  "keys_url": "https://admin.opsroom.live/freellmapi/keys",
+  "keys_heading": "Keys",
+  "keys_text": "FreeLLMAPI\nModels\nPlayground\nKeys\nAgents\nAnalytics\nPremium\nCtrl K\nKeys\n\nProvider credentials and the unified API key your apps connect with.\n\nCheck all\nExport\nAdd key\nProviders\nQuota signals\nUnified API key\nAnthropic\nAgents\n9 of 117 providers configured\nAll\nHealthy\nIssues\nDisabled\n9 providers \u00b7 9 keys\nSEARCH\n\nWeb search keys. Used by /freellmapi/v1/search and by Claude Code / Codex web search, never for chat.\n\nParallel (no key needed)\nSearch\n1\n1 healthy\nKeenable (no key needed)\nSearch\n1\n1 healthy\nMODELS\nHAL-X (keyless decisions)\n1\n1 healthy\nAI SENSE (keyless decisions)\n1\n1 healthy\nclassifier.dev (keyless decisions)\n1\n1 healthy\nTanod (keyless, shared daily calls)\n1\n1 healthy\nKilo Gateway (no "
+}

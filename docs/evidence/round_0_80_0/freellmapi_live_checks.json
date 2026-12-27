@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-12-27T23:16:00Z",
+  "container": {
+    "name": "opsroom-freellmapi",
+    "status": "Up (healthy)",
+    "bind": "127.0.0.1:3001->3001/tcp",
+    "image": "ghcr.io/tashfeenahmed/freellmapi:v0.16.88"
+  },
+  "dashboard": {
+    "url": "https://admin.opsroom.live/freellmapi/",
+    "logged_out_browser_url": "https://admin.opsroom.live/login",
+    "logged_out_login_form": true,
+    "logged_out_api_status": 401,
+    "logged_out_asset_status": 401,
+    "logged_in_final_url": "https://admin.opsroom.live/freellmapi/models/chat",
+    "logged_in_keys_url": "https://admin.opsroom.live/freellmapi/keys",
+    "logged_in_title": "FreeLLMAPI · Unified LLM Router",
+    "console_errors": [],
+    "failed_requests": [],
+    "headers": {
+      "cache_control": "no-store",
+      "x_frame_options": "DENY",
+      "referrer_policy": "no-referrer",
+      "x_content_type_options": "nosniff"
+    }
+  },
+  "public_path": {
+    "https://opsroom.live/freellmapi/": "public website SPA HTML, not the FreeLLMAPI dashboard"
+  },
+  "server_side_setup": {
+    "action": "POST /api/server/freellmapi/setup body {}",
+    "result": "ok",
+    "used_container_log_setup_code": true,
+    "email": "opsroom-admin@opsroom.live",
+    "session_file": "/opt/opsroom-backups/freellmapi-session.json mode 600",
+    "secret_in_response": false
+  },
+  "unified_key": {
+    "present": true,
+    "masked_last4_only": "••••••••9ee4",
+    "in_env": true,
+    "reveal_action": "returns full key only on explicit admin POST with Cache-Control: no-store; never logged",
+    "use_action": {
+      "result": "ok",
+      "wrote": "FO_LLM_API_KEY in /opt/opsroom-website/.env mode 600",
+      "backup": ".env.bak.20261227T231024Z",
+      "restart_requested": "opsroom-admin-api",
+      "full_key_in_response": false
+    }
+  },
+  "providers": {
+    "core_unconfigured": ["cerebras", "openrouter", "nvidia", "cloudflare"],
+    "keyless_available": [
+      {"platform": "aihorde", "name": "AI Horde", "configured": true, "enabled": true},
+      {"platform": "aisense", "name": "AI SENSE", "configured": true, "enabled": true},
+      {"platform": "classifierdev", "name": "classifier.dev", "configured": true, "enabled": true},
+      {"platform": "halx", "name": "HAL-X", "configured": true, "enabled": true},
+      {"platform": "hfspaces", "name": "Hugging Face Spaces", "configured": false, "enabled": false},
+      {"platform": "keenable", "name": "Keenable", "configured": true, "enabled": true},
+      {"platform": "kilo", "name": "Kilo Gateway", "configured": true, "enabled": true},
+      {"platform": "ovh", "name": "OVH AI Endpoints", "configured": true, "enabled": true},
+      {"platform": "parallel", "name": "Parallel", "configured": true, "enabled": true},
+      {"platform": "sttai", "name": "STT.ai", "configured": false, "enabled": false},
+      {"platform": "tanod", "name": "Tanod", "configured": true, "enabled": true}
+    ]
+  },
+  "relay_health": {
+    "ok": true,
+    "configured": true,
+    "available": true,
+    "upstream_reachable": true,
+    "upstream_status": 200,
+    "upstream_ready": true,
+    "base_url_host": "opsroom-freellmapi:3001",
+    "model": "auto",
+    "timeout_seconds": 3.0,
+    "daily_cap_per_licence": 150
+  },
+  "usage": {
+    "ok": true,
+    "available": true,
+    "requests": 0,
+    "tokens": 0,
+    "counts": {"healthy": 9, "rate_limited": 0, "invalid": 0, "unknown": 0}
+  },
+  "tests": {
+    "freellmapi_admin": "11 passed",
+    "server_admin_and_relay": "35 passed (existing)",
+    "broader_relevant_flow": "158 passed, 1 skipped (test_freellmapi_admin, test_server_admin, test_fo_relay, test_app_stripe, test_app_licences, test_app_voice, test_app_packs)"
+  }
+}
