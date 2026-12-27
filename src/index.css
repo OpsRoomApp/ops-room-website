@@ -311,6 +311,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   color: var(--text-faint); font-size: 0.8125rem;
 }
 .footer-live { display: inline-flex; align-items: center; gap: 0.45rem; }
+.footer-credit { white-space: nowrap; }
 @media (max-width: 860px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
   .footer-brand-col { grid-column: 1 / -1; }

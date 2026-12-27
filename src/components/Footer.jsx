@@ -64,6 +64,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Build v{version} · {year} · opsroom.live</span>
+          <span className="footer-credit">made with &lt;3 by exzonom</span>
           <VatsimLive />
         </div>
       </div>
