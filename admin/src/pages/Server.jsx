@@ -275,6 +275,9 @@ export default function Server() {
   const containers = (status?.containers || []).filter((c) => c.whitelisted !== false);
   const anyRestartNeeded = Boolean(status?.restart_needed) || keys.some((k) => k.restart_needed);
   const lastRestart = status?.last_restart || null;
+  const hasRestart = Boolean(
+    lastRestart && lastRestart.container && lastRestart.status !== 'none' && lastRestart.ok !== null && lastRestart.ok !== undefined
+  );
   const providers = Array.isArray(usage?.providers) ? usage.providers : [];
   const byPlatform = Array.isArray(usage?.by_platform)
     ? usage.by_platform
@@ -544,7 +547,7 @@ export default function Server() {
 
             <div className="server-last-restart">
               <span className="section-label" style={{ margin: 0 }}>Last restart</span>
-              {lastRestart ? (
+              {hasRestart ? (
                 <div className="server-last-restart-line">
                   <Badge tone={lastRestart.ok ? 'ok' : 'err'}>{lastRestart.ok ? 'ok' : 'failed'}</Badge>
                   <span className="server-container-name">{lastRestart.container || '-'}</span>
@@ -552,7 +555,7 @@ export default function Server() {
                   {lastRestart.message && <span className="dim server-last-message">{lastRestart.message}</span>}
                 </div>
               ) : (
-                <span className="dim">No restart recorded yet.</span>
+                <span className="dim">No restart requested yet.</span>
               )}
             </div>
           </Section>

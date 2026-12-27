@@ -1,0 +1,11 @@
+Date: 2026-12-27T22:37:00Z
+GET https://opsroom.live/api/fo/health
+{"ok":true,"configured":false,"mock":false,"available":false,"upstream_reachable":true,"upstream_status":200,"upstream_ready":true,"upstream_reason":"","base_url_host":"opsroom-freellmapi:3001","model":"auto","timeout_seconds":3.0,"daily_cap_per_licence":150}
+GET https://opsroom.live/api/fo/status
+{"ok":true,"configured":false,"mock":false,"available":false,"auth_required":true,"max_reply_sentences":2,"streaming":true,"daily_cap_per_licence":150,"timeout_seconds":3.0}
+POST https://opsroom.live/api/fo/chat (no licence)
+{"ok":false,"error":"token_required","detail":"A signed OPS ROOM Pro licence is required for two-way chat."}
+HTTP 401
+GET https://admin.opsroom.live/api/server/status (no session)
+{"detail":"Not authenticated"}
+HTTP 401

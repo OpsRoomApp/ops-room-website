@@ -1,0 +1,43 @@
+{
+  "url": "https://admin.opsroom.live/server",
+  "screenshots": [
+    "server_page_deployed.png",
+    "server_page_saved.png",
+    "server_page_usage_sample.png"
+  ],
+  "console_errors": [],
+  "title": "OPS ROOM Admin",
+  "heading": "Server",
+  "key_rows": 8,
+  "masked_values": [
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022G96L",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022xKE2",
+    "not set",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022rope",
+    "not set",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022M38A",
+    "not set",
+    "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u20221/v1"
+  ],
+  "restart_containers": [
+    "opsroom-website",
+    "opsroom-freellmapi",
+    "opsroom-umami",
+    "opsroom-umami-db",
+    "opsroom-stt-relay",
+    "ops-control-bot",
+    "opsroom-admin-api",
+    "opsroom-freellmapi"
+  ],
+  "usage_text": "unavailable\nFreeLLMAPI key is not configured on the server.\nFO_LLM_API_KEY is not set. FreeLLMAPI usage is not available.",
+  "save_notice": "Saved FreeLLMAPI URL. Backup: .env.bak.20261227T223805Z.",
+  "usage_sample_mock": true,
+  "usage_sample_providers": [
+    "Cerebras",
+    "OpenRouter"
+  ],
+  "usage_sample_statuses": [
+    "rate limited",
+    "failing"
+  ]
+}

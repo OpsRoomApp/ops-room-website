@@ -1,0 +1,36 @@
+OPS ROOM round 0.80 deployment checks (UTC 2026-12-27)
+
+Containers (OCI):
+- opsroom-freellmapi  Up (healthy)  127.0.0.1:3001->3001/tcp
+  image ghcr.io/tashfeenahmed/freellmapi:v0.16.88
+  restart=unless-stopped  volume=freellmapi-data:/app/server/data
+  /api/ping {"status":"ok",...}
+  /livez {"status":"ok","version":"0.4.1",...}
+  /api/auth/status {"needsSetup":true,...}
+- opsroom-admin-api   Up (healthy)  127.0.0.1:8000->8000/tcp
+- opsroom-website     Up (healthy)  80/443 (not rebuilt)
+- ops-control-bot, opsroom-umami, opsroom-umami-db, opsroom-stt-relay running
+- cleareddirect-backend, cleareddirect-whisper untouched
+
+admin-api inside checks:
+- FO_RELAY_PUBLIC_KEYS set (public key only)
+- FO_LLM_BASE_URL set (http://opsroom-freellmapi:3001/v1)
+- FO_LLM_API_KEY empty as expected
+- /host-opsroom/.env mounted, mode 600
+- /opt/opsroom-backups writable
+- http://opsroom-freellmapi:3001/api/ping -> 200 ok
+- Docker socket read (GET /containers/opsroom-freellmapi/json) -> running
+
+Public routes:
+- GET https://opsroom.live/api/fo/health -> 200 JSON, upstream_reachable true
+- GET https://opsroom.live/api/fo/status -> 200 JSON, configured false
+- POST https://opsroom.live/api/fo/chat (no token) -> 401 token_required
+- GET https://admin.opsroom.live/api/server/status (no session) -> 401
+- admin index references new built assets
+
+Server page:
+- Safe edit of FO_LLM_BASE_URL through deployed page saved, backup created,
+  restart_needed false (same effective value), audit logged user exzonom + time.
+- Live restart of opsroom-freellmapi via POST /api/server/restart/opsroom-freellmapi
+  -> ok true, message Restarted, time 2026-12-27T22:37:52+00:00.
+- Container healthy again; relay health upstream_reachable true.
