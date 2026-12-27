@@ -6,49 +6,48 @@ import './secondary-a.css';
 const PRESS = {
   en: {
     release: 'FOR IMMEDIATE RELEASE',
-    headline: 'OPS ROOM Brings a Complete Airline Operations Center to Microsoft Flight Simulator, Free',
-    lead: 'OPS ROOM is now available as a free, all-in-one cockpit operations suite for Microsoft Flight Simulator 2020 and 2024, covering everything from SimBrief dispatch and performance calculations to Black Box flight recording, GSX ground automation and a native app inside the MSFS 2024 cockpit EFB.',
+    headline: 'OPS ROOM 0.74.0 Adds X-Plane 12 Support and a Pro Tier for Voice, Airline Packs and Career',
+    lead: 'OPS ROOM 0.74.0 is available for Windows. The cockpit operations suite now runs with Microsoft Flight Simulator 2020 and 2024 and with X-Plane 12, and adds an optional Pro licence for cloud voices, 77 airline announcement packs and backgrounds, a pilot career, a cloud logbook and a cabin and crew simulation.',
     intro: [
-      'OPS ROOM is a free Windows companion that turns a home flight deck into an airline operations center. Instead of juggling separate windows for dispatch, weather, recording and ground services, pilots get one connected workspace that follows every flight from the first briefing to the final logbook entry. It runs alongside the simulator as a desktop app, in any browser, on a tablet or iPad over the local network, as a toolbar tablet panel inside both MSFS 2020 and 2024, and as a native app inside the MSFS 2024 cockpit EFB.',
-      'No plugins are required, no account is needed and everything runs locally. OPS ROOM is free during its public beta.',
+      'OPS ROOM turns a home flight deck into an airline operations center. Dispatch, briefing, flight watch, flight recording, checklists, VATSIM tools and ground services sit in one workspace. It runs as a desktop app, in a browser, on a tablet or iPad over the local network, and inside MSFS as a toolbar tablet panel and the MSFS 2024 EFB app.',
+      'The core app stays free, and every VATSIM feature stays free forever. Pro is one payment of 24.99 EUR and covers up to 6 PCs, with no subscription.',
     ],
     sections: [
       {
-        title: 'Plan the flight',
+        title: 'Free on every flight',
         paragraphs: [
-          'The Briefing module imports the SimBrief operational flight plan and brings the route, weather, METAR and TAF data, live precipitation radar, FAA NOTAMs, charts and airport information into one screen. Procedures provides aircraft checklists and flows, and Scratchpad keeps personal notes with the flight.',
-          'The Performance module is a first-party takeoff and landing calculator for the A320 family and the 737 family, delivering V speeds, flap and trim settings, flex and assumed temperature, and runway distance guidance. It auto-fills runway, wind, temperature, QNH and weights from SimBrief, live weather and the simulator, leaving the pilot to review and confirm one value.',
-          'The Live OFP dispatch board compares the plan against what actually happens in the simulator: planned versus actual times, fuel and weights at every stage, with a signed loadsheet before departure and a signed flight completion after arrival.',
+          'Every VATSIM feature is free: FIDS, Network, Live Map, CPDLC Datalink, Ground Control and Runway Awareness. The free app also includes Status, Dispatch, Briefing, Performance, Procedures, Kneeboard, Scratchpad, the Logbook and PIREP review, and the Black Box recorder with replay and CSV, GPX and KML export.',
+          'The free Announcer plays the default announcements with local voices. One airline background is included. No account is needed, and the core features run locally on the PC.',
         ],
       },
       {
-        title: 'Run the operation',
+        title: 'Two simulators',
         paragraphs: [
-          'Flight Watch gives a live view of the aircraft, position and flight state, and Ground Control coordinates GSX across the major airliner add-ons, including Fenix, PMDG, iniBuilds, Aerosoft and FSLabs, handling boarding, catering, water, pushback and arrival services with every service recorded as a receipt linked to the flight. Fenix A320 pilots get extra depth with loadsheet synchronization and takeoff performance data. Runway Awareness provides RAAS-style callouts and closure alerts, and CPDLC over Hoppie adds full controller-pilot datalink including PDC requests. The Announcer handles automated cabin and operational announcements, with volume that follows the selected camera view.',
-          'VATSIM pilots get an integrated FIDS display of live network traffic, and while the aircraft is parked at the gate during boarding you can pick any aircraft on the network and follow it with the native sim camera: watch arrivals glide down the approach, judge other pilots\' landings, and enjoy a bit of planespotting while you wait. Discord integration adds rich presence, opt-in flight sharing and a public leaderboard.',
+          'OPS ROOM connects to Microsoft Flight Simulator 2020 and 2024 through FSUIPC 7 or 8, with SimConnect as a fallback, and to X-Plane 12 (12.1.1 or later) through the X-Plane local API. The simulator is chosen in Settings > Simulator. Flight Watch, Black Box, the logbook, dispatch, announcements and radio tuning work with the selected simulator.',
+          'Some features are MSFS only and stay marked as such: GSX Pro and Ground Control, the MSFS 2024 EFB app, the in-sim toolbar panel, the Fenix, PMDG, iniBuilds and FlyByWire aircraft adapters, and in-sim replay. X-Plane 12 support was tested against local test responders. A flight in a running X-Plane 12 is not yet verified.',
         ],
       },
       {
-        title: 'Record, replay and review',
+        title: 'Pro tier',
         paragraphs: [
-          'Black Box is a continuous flight data recorder built into the app. It captures the flight path, aircraft motion, controls, engines, systems, autopilot, flaps and gear at up to 30 Hz during takeoff, approach and landing, and reconstructs landing performance including touchdown speed, vertical speed, G-loading and bounce detection. Recordings replay inside the simulator with scrubbing, pause, loop and speed controls, and export to CSV, GPX and KML.',
-          'Live FAA NOTAMs show up as in-sim closure markers on runways and taxiways, shipped as an MSFS Community package for both 2020 and 2024.',
-          'After landing, the Logbook and PIREP review the whole flight: runway profiles, stability gates, touchdown metrics, passenger satisfaction and a full score breakdown. Finances adds airline and pilot economy with revenue, costs, GSX receipts and balances, and receipts print to a thermal or POS printer.',
+          'Pro is a one-time purchase of 24.99 EUR for up to 6 PCs. It adds cloud neural voices and cabin crew voice packs, the first officer voice with checklists, callouts and spoken commands, all 77 airline announcement packs with airline backgrounds, airline SOP packs for the first officer checklists and cabin announcements, a cabin and crew simulation, a pilot career with ranks, contracts and pay, a cloud logbook with PDF export and a live flight page, a streamer kit with OBS overlays and MP4 clip export, and GSX turnaround automation.',
+          'The generic SOP pack is free. The shipped airline SOP packs for Delta, PSA and Pakistan International Airlines change only the announcement lines that public sources document. Every other item comes from the generic SOP. The pilot career uses the logbook and adds pay, bonuses, delay penalties and reputation from each completed flight.',
         ],
       },
       {
-        title: 'One console, everywhere',
+        title: 'Cabin and crew simulation',
         paragraphs: [
-          'OPS ROOM runs on the PC, in any tablet browser, inside the simulator as a toolbar tablet panel for MSFS 2020 and 2024, and as a native app in the MSFS 2024 EFB alongside other cockpit apps. Every surface shows the same live data because they all talk to the one desktop app on the PC.',
-          '"OPS ROOM started as a handful of cockpit tools and grew into the operations center I wanted to exist," said the developer. "Every module is built and tested in real flights, and the whole thing is free during beta. If you fly airliners with GSX or on VATSIM, it replaces a pile of separate windows with one console."',
+          'The animated cabin view shows passengers and crew from above. Passengers board, find a seat and leave at the end of the flight. The crew greets at the door, runs the secure check, serves the trolley and sees passengers off. Comfort and PA quality make up the cabin score, and the crew uniform follows the airline colour.',
+          'The purser answers status and cabin-ready requests over the intercom. Door arming is read only from the PMDG 777 SDK, for doors 1L and 1R. Other aircraft report door position at most, or nothing. A door that is not armed holds the pushback and counts as a ground delay. The four seat-level readiness items are scored only when a telemetry source reports them. The door and readiness model was tested with a telemetry file and a GSX replay, not in a live MSFS flight.',
         ],
+        after: '"OPS ROOM started as a handful of cockpit tools and grew into the operations center I wanted to exist," said Nishant, developer of OPS ROOM. "The core stays free, including every VATSIM feature. Pro is for pilots who want airline voices, a first officer, a career and the cabin simulation."',
       },
     ],
     availability: [
-      'OPS ROOM is free during public beta for Windows and works with Microsoft Flight Simulator 2020 and 2024. A live demo of the interface is available at https://opsroom.live/demo, and the full download, release history and community leaderboard are at https://opsroom.live.',
+      'OPS ROOM 0.74.0 is available for Windows 10 and 11. The core app is free. Pro is 24.99 EUR as a one-time purchase and covers up to 6 PCs. Download: https://opsroom.live/download. Live demo: https://opsroom.live/demo. Airline packs: https://opsroom.live/airline-packs.',
     ],
     about: [
-      'OPS ROOM is a free, local-first cockpit operations suite for Microsoft Flight Simulator. It brings dispatch, performance, flight recording, weather, NOTAMs, ground services, datalink, announcements and debriefing into one connected workspace for MSFS 2020 and 2024. It is developed and tested by real-world flights with a community of testers, and is available during public beta at https://opsroom.live.',
+      'OPS ROOM is a local-first cockpit operations suite for Microsoft Flight Simulator 2020 and 2024 and X-Plane 12. It brings dispatch, briefing, performance, flight recording, VATSIM tools, ground services, cabin and crew simulation, a pilot career and a logbook into one app. It is developed by Nishant with a community of testers.',
     ],
     contact: {
       heading: 'Media contact',
@@ -59,49 +58,48 @@ const PRESS = {
   },
   de: {
     release: 'SOFORT ZUR VERÖFFENTLICHUNG',
-    headline: 'OPS ROOM bringt ein komplettes Airline-Operations-Center in Microsoft Flight Simulator, kostenlos',
-    lead: 'OPS ROOM ist jetzt als kostenlose All-in-One-Operations-Suite für Microsoft Flight Simulator 2020 und 2024 verfügbar: von SimBrief-Dispatch und Leistungsberechnung über Black-Box-Flugaufzeichnung und GSX-Bodenautomation bis zur nativen App im MSFS-2024-Cockpit-EFB.',
+    headline: 'OPS ROOM 0.74.0 bringt X-Plane-12-Unterstützung und eine Pro-Stufe für Stimmen, Airline-Pakete und Karriere',
+    lead: 'OPS ROOM 0.74.0 ist für Windows verfügbar. Die Cockpit-Operations-Suite läuft jetzt mit Microsoft Flight Simulator 2020 und 2024 sowie mit X-Plane 12 und ergänzt eine optionale Pro-Lizenz für Cloud-Stimmen, 77 Airline-Ansagepakete und Hintergründe, eine Pilotenkarriere, ein Cloud-Logbuch und eine Kabinen- und Crew-Simulation.',
     intro: [
-      'OPS ROOM ist ein kostenloser Windows-Begleiter, der das heimische Flugdeck in ein Airline-Operations-Center verwandelt. Anstatt für Dispatch, Wetter, Aufzeichnung und Bodendienste mehrere Fenster offen zu halten, bekommen Piloten einen einzigen vernetzten Arbeitsbereich, der jeden Flug von der ersten Einweisung bis zum letzten Logbucheintrag begleitet. Die App läuft parallel zum Simulator: als Desktop-App, in jedem Browser, auf einem Tablet oder iPad im lokalen Netzwerk, als Tablet-Panel in der Simulator-Toolbar von MSFS 2020 und 2024 sowie als native App im MSFS-2024-Cockpit-EFB.',
-      'Keine Plugins erforderlich, kein Konto nötig, alles läuft lokal. OPS ROOM ist während der öffentlichen Beta kostenlos.',
+      'OPS ROOM macht aus einem heimischen Flugdeck ein Airline-Operations-Center. Dispatch, Briefing, Flight Watch, Flugaufzeichnung, Checklisten, VATSIM-Werkzeuge und Bodendienste liegen in einem Arbeitsbereich. Die App läuft als Desktop-App, im Browser, auf einem Tablet oder iPad im lokalen Netzwerk und im MSFS als Tablet-Panel in der Toolbar sowie als App im MSFS-2024-EFB.',
+      'Die Kern-App bleibt kostenlos, und alle VATSIM-Funktionen bleiben dauerhaft kostenlos. Pro kostet einmalig 24,99 EUR und gilt für bis zu 6 PCs, ohne Abonnement.',
     ],
     sections: [
       {
-        title: 'Den Flug planen',
+        title: 'Kostenlos in jedem Flug',
         paragraphs: [
-          'Das Briefing-Modul importiert den operationellen Flugplan von SimBrief und bündelt Route, Wetter, METAR- und TAF-Daten, Live-Regenradar, FAA-NOTAMs, Karten und Flughafeninformationen in einem Bildschirm. Procedures liefert Checklisten und Abläufe für das jeweilige Flugzeug, und Scratchpad hält persönliche Notizen beim Flug.',
-          'Das Performance-Modul ist ein eigener Start- und Landerechner für die A320-Familie und die 737-Familie. Es liefert V-Geschwindigkeiten, Klappen- und Trimm-Einstellungen, Flex- und angenommene Temperatur sowie Startbahn-Distanzangaben. Runway, Wind, Temperatur, QNH und Gewichte werden automatisch aus SimBrief, Live-Wetter und Simulator übernommen; der Pilot prüft und bestätigt nur noch einen Wert.',
-          'Das Live-OFP-Dispatch-Board vergleicht den Plan mit dem, was tatsächlich im Simulator passiert: geplante gegen tatsächliche Zeiten, Treibstoff und Gewichte in jeder Phase, mit unterschriebenem Loadsheet vor dem Abflug und unterschriebenem Flugabschluss nach der Ankunft.',
+          'Alle VATSIM-Funktionen sind kostenlos: FIDS, Network, Live Map, CPDLC Datalink, Ground Control und Runway Awareness. Die kostenlose App enthält außerdem Status, Dispatch, Briefing, Performance, Procedures, Kneeboard, Scratchpad, Logbuch und PIREP-Auswertung sowie den Black-Box-Rekorder mit Wiedergabe und Export als CSV, GPX und KML.',
+          'Der kostenlose Announcer spielt die Standard-Ansagen mit lokalen Stimmen ab. Ein Airline-Hintergrund ist enthalten. Ein Konto ist nicht nötig, und die Kernfunktionen laufen lokal auf dem PC.',
         ],
       },
       {
-        title: 'Den Betrieb führen',
+        title: 'Zwei Simulatoren',
         paragraphs: [
-          'Flight Watch zeigt einen Live-Blick auf Flugzeug, Position und Flugzustand. Ground Control koordiniert GSX über die großen Airliner-Add-ons hinweg, darunter Fenix, PMDG, iniBuilds, Aerosoft und FSLabs, und übernimmt Boarding, Catering, Wasser, Pushback und Ankunfts-Services, wobei jede Leistung als Quittung dem Flug zugeordnet wird. Fenix-A320-Piloten bekommen zusätzlich Loadsheet-Synchronisierung und Start-Performance-Daten. Runway Awareness bietet RAAS-artige Callouts und Schließungs-Warnungen, und CPDLC über Hoppie ergänzt die vollständige Controller-Pilot-Datenverbindung inklusive PDC-Requests. Der Announcer übernimmt automatisierte Kabinen- und Betriebsansagen, mit einer Lautstärke, die der gewählten Kameraperspektive folgt.',
-          'VATSIM-Piloten erhalten ein integriertes FIDS-Display mit dem Live-Verkehr im Netzwerk. Während das Flugzeug beim Boarding am Gate geparkt ist, kann man jedes Flugzeug im Netzwerk auswählen und mit der nativen Sim-Kamera verfolgen: Ankünfte im Anflug beobachten, Landungen anderer Piloten bewerten und dabei ein bisschen Planespotting betreiben. Die Discord-Integration ergänzt Rich Presence, optionales Teilen von Flügen und ein öffentliches Leaderboard.',
+          'OPS ROOM verbindet sich mit Microsoft Flight Simulator 2020 und 2024 über FSUIPC 7 oder 8, mit SimConnect als Rückfallebene, und mit X-Plane 12 (12.1.1 oder neuer) über die lokale X-Plane-API. Der Simulator wird in den Einstellungen unter Simulator gewählt. Flight Watch, Black Box, Logbuch, Dispatch, Ansagen und Funkfrequenzen arbeiten mit dem gewählten Simulator.',
+          'Einige Funktionen gelten nur für MSFS und sind dort auch so gekennzeichnet: GSX Pro und Ground Control, die App im MSFS-2024-EFB, das Toolbar-Panel im Simulator, die Flugzeug-Adapter für Fenix, PMDG, iniBuilds und FlyByWire sowie die Wiedergabe im Simulator. Die X-Plane-12-Unterstützung wurde gegen lokale Test-Gegenstellen geprüft. Ein Flug in einem laufenden X-Plane 12 ist noch nicht geprüft.',
         ],
       },
       {
-        title: 'Aufzeichnen, wiedergeben und auswerten',
+        title: 'Pro-Stufe',
         paragraphs: [
-          'Black Box ist ein kontinuierlicher Flugdatenrekorder, der direkt in die App integriert ist. Er erfasst Flugweg, Bewegung des Flugzeugs, Steuerflächen, Triebwerke, Systeme, Autopilot, Klappen und Fahrwerk mit bis zu 30 Hz während Start, Anflug und Landung und rekonstruiert die Landeleistung inklusive Aufsetzgeschwindigkeit, Sinkrate, G-Belastung und Bounce-Erkennung. Aufzeichnungen lassen sich im Simulator mit Spulen, Pause, Schleife und Geschwindigkeitsregelung wiedergeben und als CSV, GPX und KML exportieren.',
-          'Live-FAA-NOTAMs erscheinen als In-Sim-Schließungsmarkierungen auf Start- und Rollbahnen, ausgeliefert als MSFS-Community-Paket für 2020 und 2024.',
-          'Nach der Landung werten Logbuch und PIREP den gesamten Flug aus: Runway-Profile, Stabilitätskriterien, Aufsetz-Metriken, Passagierzufriedenheit und eine vollständige Punkteaufschlüsselung. Finances ergänzt Airline- und Pilotenökonomie mit Einnahmen, Kosten, GSX-Quittungen und Salden, und Quittungen lassen sich auf einem Thermodrucker oder POS-Drucker ausgeben.',
+          'Pro kostet einmalig 24,99 EUR und gilt für bis zu 6 PCs. Enthalten sind Cloud-Sprachstimmen und Stimm-Pakete für die Kabinen-Crew, die Stimme des Ersten Offiziers mit Checklisten, Callouts und Sprachbefehlen, alle 77 Airline-Ansagepakete mit Airline-Hintergründen, Airline-SOP-Pakete für die Checklisten des Ersten Offiziers und die Kabinen-Ansagen, eine Kabinen- und Crew-Simulation, eine Pilotenkarriere mit Rängen, Verträgen und Gehalt, ein Cloud-Logbuch mit PDF-Export und einer Live-Flugseite, ein Streamer-Kit mit OBS-Overlays und MP4-Clip-Export sowie die Automatisierung des GSX-Turnarounds.',
+          'Das generische SOP-Paket ist kostenlos. Die mitgelieferten Airline-SOP-Pakete für Delta, PSA und Pakistan International Airlines ändern nur die Ansagetexte, die öffentliche Quellen belegen. Alle übrigen Punkte kommen aus dem generischen SOP. Die Pilotenkarriere nutzt das Logbuch und berechnet für jeden abgeschlossenen Flug Gehalt, Boni, Verspätungsabzüge und Reputation.',
         ],
       },
       {
-        title: 'Eine Konsole, überall',
+        title: 'Kabinen- und Crew-Simulation',
         paragraphs: [
-          'OPS ROOM läuft auf dem PC, in jedem Tablet-Browser, im Simulator als Tablet-Panel für MSFS 2020 und 2024 und als native App im MSFS-2024-EFB neben anderen Cockpit-Apps. Jede Oberfläche zeigt dieselben Live-Daten, weil alle mit derselben Desktop-App auf dem PC verbunden sind.',
-          '„OPS ROOM begann als eine Handvoll Cockpit-Tools und wuchs zu dem Operations-Center heran, das ich haben wollte", sagt der Entwickler. „Jedes Modul wird in echten Flügen gebaut und getestet, und während der Beta ist das Ganze kostenlos. Wer Airliner mit GSX oder auf VATSIM fliegt, ersetzt damit einen Stapel einzelner Fenster durch eine einzige Konsole."',
+          'Die animierte Kabinenansicht zeigt Fluggäste und Crew von oben. Fluggäste gehen an Bord, suchen sich einen Platz und verlassen das Flugzeug am Ende des Flugs. Die Crew begrüßt an der Tür, prüft die Kabine, fährt den Servicewagen und verabschiedet die Fluggäste. Komfort und Ansagequalität bilden die Kabinennote, und die Crew-Uniform folgt der Airline-Farbe.',
+          'Der Purser beantwortet Status- und Bereitschaftsanfragen über die Sprechanlage. Die Türverriegelung wird nur aus dem PMDG-777-SDK gelesen, für die Türen 1L und 1R. Andere Flugzeuge melden höchstens die Türposition oder nichts. Eine nicht verriegelte Tür hält den Pushback an und zählt als Bodenverzögerung. Die vier Bereitschaftspunkte auf Sitzplatzebene werden nur gewertet, wenn eine Telemetriequelle sie meldet. Das Tür- und Bereitschaftsmodell wurde mit einer Telemetriedatei und einer GSX-Aufzeichnung geprüft, nicht in einem laufenden MSFS-Flug.',
         ],
+        after: '„OPS ROOM begann als eine Handvoll Cockpit-Werkzeuge und wurde zu dem Operations-Center, das ich haben wollte", sagt Nishant, Entwickler von OPS ROOM. „Der Kern bleibt kostenlos, einschließlich aller VATSIM-Funktionen. Pro ist für Piloten gedacht, die Airline-Stimmen, einen Ersten Offizier, eine Karriere und die Kabinen-Simulation wollen."',
       },
     ],
     availability: [
-      'OPS ROOM ist während der öffentlichen Beta für Windows kostenlos und funktioniert mit Microsoft Flight Simulator 2020 und 2024. Eine Live-Demo der Oberfläche ist unter https://opsroom.live/demo verfügbar; Download, Versionsgeschichte und Community-Leaderboard gibt es unter https://opsroom.live.',
+      'OPS ROOM 0.74.0 ist für Windows 10 und 11 verfügbar. Die Kern-App ist kostenlos. Pro kostet einmalig 24,99 EUR und gilt für bis zu 6 PCs. Download: https://opsroom.live/download. Live-Demo: https://opsroom.live/demo. Airline-Pakete: https://opsroom.live/airline-packs.',
     ],
     about: [
-      'OPS ROOM ist eine kostenlose, lokal ausgeführte Cockpit-Operations-Suite für Microsoft Flight Simulator. Sie bündelt Dispatch, Performance, Flugaufzeichnung, Wetter, NOTAMs, Bodendienste, Datalink, Ansagen und Debriefing in einem vernetzten Arbeitsbereich für MSFS 2020 und 2024. Die Suite wird in echten Flügen mit einer Community von Testern entwickelt und getestet und ist während der öffentlichen Beta unter https://opsroom.live verfügbar.',
+      'OPS ROOM ist eine lokal arbeitende Cockpit-Operations-Suite für Microsoft Flight Simulator 2020 und 2024 und für X-Plane 12. Sie bündelt Dispatch, Briefing, Performance, Flugaufzeichnung, VATSIM-Werkzeuge, Bodendienste, Kabinen- und Crew-Simulation, eine Pilotenkarriere und ein Logbuch in einer App. Entwickelt wird sie von Nishant mit einer Community von Testern.',
     ],
     contact: {
       heading: 'Pressekontakt',
@@ -114,18 +112,23 @@ const PRESS = {
 
 function Links({ text }) {
   // Turn bare https:// URLs in plain paragraphs into real links.
+  // A sentence period after a URL is not part of the link.
   const parts = text.split(/(https:\/\/[^\s]+)/g);
   return (
     <>
-      {parts.map((part, i) =>
-        part.startsWith('https://') ? (
-          <a key={i} href={part} target="_blank" rel="noopener noreferrer">
-            {part}
-          </a>
-        ) : (
-          <span key={i}>{part}</span>
-        )
-      )}
+      {parts.map((part, i) => {
+        if (!part.startsWith('https://')) return <span key={i}>{part}</span>;
+        const url = part.replace(/[.,;:]+$/, '');
+        const tail = part.slice(url.length);
+        return (
+          <span key={i}>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {url}
+            </a>
+            {tail}
+          </span>
+        );
+      })}
     </>
   );
 }
@@ -152,7 +155,7 @@ export default function PressRelease() {
     <>
       <SEO
         title={PAGE_TITLES.press}
-        description="Press release: OPS ROOM brings a complete airline operations center to Microsoft Flight Simulator, free. Available in English and German."
+        description="Press release: OPS ROOM 0.74.0 adds X-Plane 12 support and a Pro tier for voice, airline packs, career and cabin simulation. Available in English and German."
         path="/press"
       />
 
@@ -190,6 +193,7 @@ export default function PressRelease() {
                 {section.paragraphs.map((p, pi) => (
                   <p key={pi}><Links text={p} /></p>
                 ))}
+                {section.after && <p><Links text={section.after} /></p>}
               </section>
             ))}
 
