@@ -6,9 +6,8 @@ import './docs.css';
 const GUIDES = [
   {
     id: 'aircraft',
-    number: '01',
     title: 'Aircraft setup',
-    summary: 'Per-aircraft adapter hooks in OPS ROOM. Native for the four used in production, generic SimConnect for everything else.',
+    summary: 'Native adapters for the four aircraft used in production. SimConnect for everything else.',
     steps: [
       {
         h: 'Fenix A320',
@@ -34,9 +33,8 @@ const GUIDES = [
   },
   {
     id: 'integrations',
-    number: '02',
     title: 'Integrations',
-    summary: 'Each integration is opt-in. Tokens live in your local OPS ROOM profile.',
+    summary: 'Opt-in only. Tokens stay in your local profile.',
     steps: [
       {
         h: 'VATSIM',
@@ -66,9 +64,8 @@ const GUIDES = [
   },
   {
     id: 'charts',
-    number: '03',
     title: 'Charts and procedures',
-    summary: 'How OPS ROOM serves charts and indexed procedures.',
+    summary: '',
     steps: [
       {
         h: 'Inside Briefing',
@@ -82,9 +79,8 @@ const GUIDES = [
   },
   {
     id: 'troubleshoot',
-    number: '04',
     title: 'Troubleshooting',
-    summary: 'The fastest paths to a working OPS ROOM when something is off.',
+    summary: '',
     steps: [
       {
         h: 'Simulator not detected',
@@ -121,12 +117,10 @@ export default function Documentation() {
       />
       <div className="container">
         <div className="page-head">
-          <span className="eyebrow">Documentation</span>
           <h1>Reference guides.</h1>
           <p className="lead">
-            Four reference guides cover aircraft adapters, integrations, charts and troubleshooting.
-            For install and first-run steps, start with the <Link to="/getting-started">Setup Guide</Link>.
-            For how the modules work together, read the <Link to="/flight">flight story</Link>.
+            New here? Start with the <Link to="/getting-started">Setup Guide</Link>. For how the
+            modules work together, read the <Link to="/flight">flight story</Link>.
           </p>
         </div>
 
@@ -136,7 +130,6 @@ export default function Documentation() {
             <nav>
               {GUIDES.map((g) => (
                 <a key={g.id} href={`#${g.id}`} className="docs-toc-link">
-                  <span className="docs-toc-num">{g.number}</span>
                   <span>{g.title}</span>
                 </a>
               ))}
@@ -147,9 +140,8 @@ export default function Documentation() {
             {GUIDES.map((g) => (
               <section key={g.id} id={g.id} className="docs-guide">
                 <div className="docs-guide-head">
-                  <span className="docs-guide-num">Guide {g.number}</span>
                   <h2>{g.title}</h2>
-                  <p>{g.summary}</p>
+                  {g.summary && <p>{g.summary}</p>}
                 </div>
                 <div className="docs-steps">
                   {g.steps.map((s, i) => (
@@ -162,8 +154,7 @@ export default function Documentation() {
               </section>
             ))}
             <p className="docs-foot">
-              Still stuck? Open a ticket on the <Link to="/support">Support page</Link> or ask on{' '}
-              <Link to="/discord">Discord</Link>.
+              More help: <Link to="/support">Support</Link> or <Link to="/discord">Discord</Link>.
             </p>
           </div>
         </div>

@@ -29,30 +29,10 @@
   font-variant-numeric: tabular-nums;
 }
 .pk-count-label { color: var(--text); font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
-.pk-count-sub { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.55; margin-top: 0.45rem; }
 
 /* Player column */
 .pk-listen { min-width: 0; }
-.pk-listen-head { margin-bottom: 0.9rem; }
-.pk-kicker {
-  display: block;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.45rem;
-}
-.pk-listen-line { color: var(--text); font-size: 0.9375rem; line-height: 1.5; }
 .pk-listen .ann-player { max-width: none; }
-.pk-listen-note {
-  color: var(--text-faint);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  margin-top: 0.75rem;
-  max-width: 46ch;
-}
 
 /* ---------- How packs work ---------- */
 .pk-how-grid {
@@ -63,28 +43,10 @@
 }
 .pk-how-copy { min-width: 0; }
 .pk-how-copy h2 { margin-bottom: 0.75rem; max-width: 13ch; }
-.pk-how-lead {
-  color: var(--text-dim);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  max-width: 36ch;
-  text-wrap: pretty;
-}
-.pk-facts { list-style: none; margin-top: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid var(--border); }
+.pk-facts { list-style: none; border-top: 1px solid var(--border); }
 .pk-facts li {
-  display: grid;
-  grid-template-columns: 2.1rem minmax(0, 1fr);
-  gap: 0.65rem;
-  padding: 0.9rem 0;
+  padding: 1.05rem 0;
   border-bottom: 1px solid var(--border);
-  align-items: baseline;
-}
-.pk-fact-num {
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
 }
 .pk-facts p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
 .pk-facts strong { color: var(--text); font-weight: 500; }
@@ -99,14 +61,7 @@
   align-items: end;
 }
 .pk-close-copy { min-width: 0; }
-.pk-close-copy h2 { margin-bottom: 0.75rem; max-width: 18ch; }
-.pk-close-line {
-  color: var(--text-dim);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  max-width: 52ch;
-  text-wrap: pretty;
-}
+.pk-close-copy h2 { margin-bottom: 0; max-width: 18ch; }
 .pk-close-copy .btn-row { margin-top: 1.5rem; }
 .pk-close-links {
   display: flex;
@@ -124,8 +79,7 @@
 
 @media (max-width: 900px) {
   .pk-how-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 2rem); }
-  .pk-how-copy h2,
-  .pk-how-lead { max-width: none; }
+  .pk-how-copy h2 { max-width: none; }
 }
 
 @media (max-width: 760px) {

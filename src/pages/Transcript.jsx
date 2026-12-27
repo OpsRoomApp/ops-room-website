@@ -68,7 +68,6 @@ export default function Transcript() {
       <section className="page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">Support transcript</span>
             <h1>
               {loading ? 'Loading transcript…' : expired ? 'This transcript has expired.' : data ? `Ticket #${data.ticket_number || ticketId}` : 'Transcript unavailable'}
             </h1>

@@ -48,33 +48,6 @@ const ROWS = [
   },
 ];
 
-const NOTES = [
-  {
-    name: 'OPS ROOM',
-    note: 'A full cockpit operations console: dispatch with a signed OFP, live VATSIM FIDS, Black Box recorder with landing analysis, RAAS, automated announcements, GSX ground automation and CPDLC datalink, all in one app.',
-  },
-  {
-    name: 'Navigraph',
-    note: 'The industry standard for Jeppesen charts and updated nav data. If charts and navigation data are your priority, this is the safe choice.',
-  },
-  {
-    name: 'Sky4Sim',
-    note: 'A polished, feature-rich EFB with a tablet-style workflow. Strong if you want a dedicated EFB experience focused on maps and performance.',
-  },
-  {
-    name: 'FlightNexus',
-    note: 'A free companion app for a phone or tablet you already own. Good for basic flight plan and aircraft data on a second screen.',
-  },
-  {
-    name: 'VFRNAV',
-    note: 'A free, focused chart reader for the MSFS 2024 EFB. Handles one job well and pairs with a planning app for the rest.',
-  },
-  {
-    name: 'iFly Schedules',
-    note: 'A newer EFB focused on airline-style scheduling and operations, usable on a real iPad as well as in the sim.',
-  },
-];
-
 export default function EfbApps() {
   return (
     <>
@@ -87,13 +60,9 @@ export default function EfbApps() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Guide</span>
             <h1>Best MSFS 2024 EFB apps in 2026.</h1>
             <p className="lead">
-              The MSFS 2024 EFB is a real tablet inside the cockpit, and a small but growing
-              group of apps live inside it. Here is an honest rundown of what is available,
-              what each one does, and what it costs. OPS ROOM is on this list too, so you can
-              compare it against the rest before you decide.
+              Apps that run in the MSFS 2024 EFB, compared. OPS ROOM is on the list too.
             </p>
           </div>
 
@@ -124,34 +93,7 @@ export default function EfbApps() {
             </table>
           </div>
 
-          <div className="efb-notes">
-            {NOTES.map((n) => (
-              <div key={n.name} className="efb-note">
-                <h2>{n.name}</h2>
-                <p>{n.note}</p>
-                {n.name === 'OPS ROOM' && (
-                  <Link to="/download" className="btn btn-primary">Download OPS ROOM</Link>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="efb-choose">
-            <h2>Which EFB app should you pick?</h2>
-            <p>
-              If you want the industry standard for charts and nav data, Navigraph is the safe
-              choice. If you want a polished standalone tablet experience, Sky4Sim is strong.
-              If you want a free companion screen on a device you already own, FlightNexus is
-              the easy call. If all you need is a chart reader, VFRNAV does the job for free.
-            </p>
-            <p>
-              OPS ROOM takes a different approach. Instead of doing one thing well, it is a
-              full cockpit operations console that lives inside the MSFS 2024 EFB and in a
-              browser on any screen. It is free during public beta. If you want an all-in-one
-              cockpit suite rather than a single tool, download OPS ROOM and see for yourself.
-            </p>
-            <Link to="/download" className="btn btn-primary">Get OPS ROOM free</Link>
-          </div>
+          <Link to="/download" className="btn btn-primary">Download OPS ROOM</Link>
         </div>
       </section>
     </>

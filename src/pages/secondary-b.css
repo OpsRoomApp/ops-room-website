@@ -62,16 +62,6 @@
 .efb-table td.efb-name { color: var(--text); font-weight: 500; white-space: nowrap; }
 .efb-table td.efb-name a { color: var(--acc); }
 .efb-table td.efb-name a:hover { color: #4fd6e8; text-decoration: underline; text-underline-offset: 3px; }
-.efb-notes { max-width: 760px; border-top: 1px solid var(--border); }
-.efb-note { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
-.efb-note h2 { font-size: 1rem; margin-bottom: 0.3rem; }
-.efb-note p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.65; max-width: 58ch; }
-.efb-note .btn { margin-top: 0.85rem; }
-.efb-choose { margin-top: clamp(2.5rem, 5vw, 3.5rem); max-width: 760px; }
-.efb-choose h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: 1rem; }
-.efb-choose p { color: var(--text-dim); font-size: 0.9875rem; line-height: 1.7; max-width: 58ch; }
-.efb-choose p + p { margin-top: 1rem; }
-.efb-choose .btn { margin-top: 1.5rem; }
 
 /* ---------- Forms: Appeal and Support-style fields ---------- */
 .form-stack { display: flex; flex-direction: column; gap: 1.25rem; max-width: 640px; }
@@ -119,7 +109,7 @@
 .tr-msg-body .muted { font-style: italic; }
 .tr-msg-body a { color: var(--acc); overflow-wrap: anywhere; }
 .tr-attach { margin-top: 0.35rem; font-size: 0.875rem; }
-.tr-embed { border-left: 2px solid var(--acc); padding-left: 0.7rem; margin-top: 0.5rem; color: var(--text-dim); font-size: 0.9rem; }
+.tr-embed { border-left: 2px solid var(--border-strong); padding-left: 0.7rem; margin-top: 0.5rem; color: var(--text-dim); font-size: 0.9rem; }
 .tr-embed strong { color: var(--text); }
 .tr-foot { margin-top: 1.75rem; }
 @media (max-width: 600px) {
@@ -132,6 +122,6 @@
 @media (max-width: 640px) {
   .lb-tab { min-height: 44px; padding: 0.5rem 0.95rem; }
   .lb-sort { min-height: 44px; padding: 0.4rem 0; }
-  .lb-pilot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .lb-pilot a, .lb-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .efb-table td.efb-name a { display: inline-flex; align-items: center; min-height: 44px; }
 }

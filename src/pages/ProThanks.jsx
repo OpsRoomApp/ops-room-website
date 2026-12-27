@@ -108,7 +108,6 @@ function ThanksPage() {
 
       <section className="page pro-page">
         <div className="container container--narrow">
-          <span className="eyebrow">OPS ROOM Pro</span>
           <h1 className="thanks-title">
             {fulfilled ? 'Thank you. Your Pro licence is ready.' : 'Thank you for your order.'}
           </h1>

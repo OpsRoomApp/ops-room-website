@@ -26,7 +26,7 @@
   align-self: center;
   padding: clamp(1.5rem, 2.5vw, 2rem);
   background: var(--bg-elev);
-  border-top: 2px solid var(--acc);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
   position: sticky;
   top: 88px;
@@ -94,7 +94,6 @@
   gap: 0.65rem;
   margin-bottom: 0.9rem;
 }
-.pro-chapter-meta .eyebrow { margin-bottom: 0; }
 .pro-chapter-num {
   color: var(--text-faint);
   font-family: var(--font-mono);
@@ -180,7 +179,6 @@
   padding: clamp(1.25rem, 2.2vw, 1.75rem);
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-top: 2px solid var(--acc);
   border-radius: var(--r-md);
 }
 .pro-cta-line {

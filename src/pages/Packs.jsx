@@ -59,7 +59,6 @@ export default function Packs() {
       <section className="pk-hero" aria-labelledby="pk-title">
         <div className="container pk-hero-grid">
           <div className="pk-hero-copy">
-            <span className="eyebrow">Airline packs</span>
             <h1 id="pk-title">Every airline, its own crew.</h1>
             <p className="lead">{EVERY_AIRLINE_LINE}</p>
 
@@ -68,21 +67,11 @@ export default function Packs() {
                 <span className="pk-count-num">{PACK_COUNT}</span>
                 <span className="pk-count-label">airline packs in the library</span>
               </p>
-              <p className="pk-count-sub">
-                4 real clips on this page: British Airways, Lufthansa, Ryanair and Emirates.
-              </p>
             </div>
           </div>
 
           <div className="pk-listen">
-            <div className="pk-listen-head">
-              <span className="pk-kicker">Real clips</span>
-              <p className="pk-listen-line">Real announcements from the airline packs. Press play.</p>
-            </div>
             <AnnouncementPlayer />
-            <p className="pk-listen-note">
-              Each clip is a real recording from the pack for that airline, converted to MP3 for this page.
-            </p>
           </div>
         </div>
       </section>
@@ -91,15 +80,10 @@ export default function Packs() {
       <section className="section pk-how" aria-labelledby="pk-how-title">
         <div className="container pk-how-grid">
           <Reveal className="pk-how-copy">
-            <span className="eyebrow">How packs work</span>
             <h2 id="pk-how-title">Packs download on their own.</h2>
-            <p className="pk-how-lead">
-              Nothing airline-specific ships in the installer. The app fetches only the pack it needs.
-            </p>
             <ol className="pk-facts">
-              {HOW_FACTS.map((fact, i) => (
+              {HOW_FACTS.map((fact) => (
                 <li key={fact.lead}>
-                  <span className="pk-fact-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <p>
                     <strong>{fact.lead}</strong>{fact.rest ? ` ${fact.rest}` : ''}
                   </p>
@@ -118,7 +102,6 @@ export default function Packs() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Theme and airline packs. Real OPS ROOM screen.</figcaption>
           </figure>
         </div>
       </section>
@@ -127,11 +110,7 @@ export default function Packs() {
       <section className="section pk-close" aria-labelledby="pk-close-title">
         <div className="container pk-close-grid">
           <Reveal className="pk-close-copy">
-            <span className="eyebrow">Get OPS ROOM</span>
             <h2 id="pk-close-title">The full library lives in the app.</h2>
-            <p className="pk-close-line">
-              This page plays four real clips. The full library of {PACK_COUNT} airline packs lives in the app.
-            </p>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download free</Link>
               {proOn && (

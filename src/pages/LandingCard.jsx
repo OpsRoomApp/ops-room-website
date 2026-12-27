@@ -29,7 +29,6 @@ export default function LandingCard() {
       <section className="page">
         <div className="container landing-wrap">
           <div className="landing-head">
-            <span className="eyebrow">Shared landing report</span>
             <h1 className="landing-title">{payload.callsign || 'Landing report'}</h1>
           </div>
 

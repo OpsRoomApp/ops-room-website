@@ -15,40 +15,35 @@ const STEPS = [
     id: 'home',
     label: 'Home',
     src: '/demo/panels/home.html',
-    title: 'The module launcher',
-    caption: 'The EFB home board. Every module opens from one place: status, dispatch, briefing, logbook, Black Box and more.',
+    caption: 'The home board. Every module opens from here.',
     height: 800,
   },
   {
     id: 'briefing',
     label: 'Briefing',
     src: '/demo/panels/briefing.html',
-    title: 'One flight package',
-    caption: 'Route, fuel, weather, NOTAMs and charts stay in one view. The briefing is signed before departure.',
+    caption: 'Route, fuel, weather, NOTAMs and charts in one view, signed before departure.',
     height: 820,
   },
   {
     id: 'voices',
     label: 'Voices',
     src: '/demo/panels/voices.html',
-    title: 'The first officer and the cabin',
-    caption: 'The first officer reads each checklist item and waits for your answer. Callouts follow the flight phase from the simulator.',
+    caption: 'The first officer reads each checklist item and waits for your answer.',
     height: 700,
   },
   {
     id: 'career',
     label: 'Career',
     src: '/demo/panels/career.html',
-    title: 'A pilot career that adds up',
-    caption: 'Rank, reputation, pilot pay, costs and type ratings. Flights from real schedules feed the record.',
+    caption: 'Rank, pay, costs and type ratings, fed by real schedules.',
     height: 760,
   },
   {
     id: 'logbook',
     label: 'Logbook',
     src: '/demo/panels/logbook.html',
-    title: 'Every flight scored and saved',
-    caption: 'Each flight gets a score, a landing grade and a full debrief. Export CSV, JSON or a PDF logbook.',
+    caption: 'Each flight gets a score, a landing grade and a full debrief. Export CSV, JSON or PDF.',
     height: 880,
   },
 ];
@@ -105,11 +100,8 @@ export default function Demo() {
       <section className="page demo-page">
         <div className="container">
           <div className="page-head demo-head">
-            <span className="eyebrow">Live demo</span>
             <h1>See OPS ROOM before you install.</h1>
-            <p className="lead">
-              Five real screens from the desktop app, shown with sample data. Follow the short tour, or jump to any stop.
-            </p>
+            <p className="lead">Five real screens from the app, with sample data.</p>
           </div>
 
           <div className="demo-tour" role="tablist" aria-label="Demo tour steps" onKeyDown={onTourKeyDown}>
@@ -133,11 +125,6 @@ export default function Demo() {
           </div>
 
           <figure className="demo-viewer" id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${step.id}`}>
-            <div className="demo-viewer-bar">
-              <span className="demo-viewer-dot" aria-hidden="true" />
-              <span className="demo-viewer-title">OPS ROOM · {step.label}</span>
-              <span className="demo-viewer-count">{index + 1} / {STEPS.length}</span>
-            </div>
             <iframe
               key={step.id}
               className="demo-frame"
@@ -150,14 +137,12 @@ export default function Demo() {
 
           <div className="demo-caption">
             <div className="demo-caption-text">
-              <h2>{step.title}</h2>
               <p>{step.caption}</p>
               {step.id === 'voices' && proOn && (
                 <p className="demo-pro-line">
                   The realistic first officer and cabin voices are part of <Link to="/pro">Pro</Link>.
                 </p>
               )}
-              <p className="demo-note">Sample data. Use the tabs above to change the screen.</p>
             </div>
             <div className="demo-caption-nav">
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => go(index - 1)} disabled={index === 0}>

@@ -1,13 +1,5 @@
 /* Flight story (round 0.69.0). Tokens come from src/index.css. */
 
-.fs-count {
-  margin-top: 0.9rem;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-}
-
 .fs-layout {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -17,29 +9,19 @@
 
 /* ---------- Phase rail ---------- */
 .fs-rail { position: sticky; top: 96px; }
-.fs-rail-title {
-  display: block;
-  margin-bottom: 0.85rem;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.fs-rail ol { list-style: none; display: flex; flex-direction: column; }
+.fs-rail ol { list-style: none; display: flex; flex-direction: column; gap: 0.1rem; }
 .fs-rail-link {
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
-  padding: 0.42rem 0 0.42rem 0.9rem;
-  border-left: 2px solid var(--border);
+  padding: 0.45rem 0;
   color: var(--text-faint);
   font-size: 0.875rem;
   line-height: 1.35;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 .fs-rail-link:hover { color: var(--text); }
-.fs-rail-link.active { color: var(--text); border-left-color: var(--acc); }
+.fs-rail-link.active { color: var(--text); }
 .fs-rail-link:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 .fs-rail-num {
   flex: none;
@@ -48,7 +30,7 @@
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
-.fs-rail-link.active .fs-rail-num { color: var(--acc); }
+.fs-rail-link.active .fs-rail-num { color: var(--text); }
 
 /* ---------- Phases: copy left, real screens right, one top baseline ---------- */
 .fs-body { min-width: 0; }
@@ -57,11 +39,10 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
-  padding: clamp(2rem, 3.8vw, 3.1rem) 0;
-  border-top: 1px solid var(--border);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
   scroll-margin-top: 92px;
 }
-.fs-phase:first-child { border-top: 0; padding-top: 0; }
+.fs-phase:first-child { padding-top: 0; }
 .fs-copy { min-width: 0; }
 .fs-media {
   display: flex;
@@ -70,20 +51,13 @@
   min-width: 0;
 }
 
-.fs-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem; }
+.fs-meta { margin-bottom: 0.85rem; }
 .fs-num {
-  color: var(--acc);
+  color: var(--text-faint);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-.fs-tag {
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .fs-phase h2 {
@@ -101,69 +75,8 @@
 }
 .fs-p + .fs-p { margin-top: 0.85rem; }
 
-.fs-aside {
-  margin-top: 1.1rem;
-  padding-left: 0.9rem;
-  border-left: 2px solid rgba(0, 188, 212, 0.5);
-  color: var(--text);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-/* Hear / See */
-.fs-notes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.9rem 1.5rem;
-  margin-top: 1.4rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-.fs-note-label {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.fs-note p { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.55; text-wrap: pretty; }
-
-/* Module chips */
-.fs-mods {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.55rem;
-  margin-top: 1.3rem;
-}
-.fs-mods-label {
-  margin-right: 0.25rem;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.fs-mod {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.68rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-dim);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.35;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-.fs-mod:hover {
-  color: var(--text);
-  border-color: rgba(0, 188, 212, 0.45);
-  background: var(--surface-2);
-}
+/* A line the pilot hears at this phase. */
+.fs-hear { margin-top: 1.1rem; color: var(--text); }
 
 .fs-shot { margin-top: 0; }
 .fs-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -180,8 +93,7 @@
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--border);
 }
-.fs-next h2 { margin-bottom: 0.55rem; }
-.fs-next p { color: var(--text-dim); font-size: 1rem; max-width: 46ch; }
+.fs-next h2 { margin-bottom: 0; }
 
 @media (max-width: 960px) {
   /* Block flow, not grid rows: the sticky rail must travel with the whole story. */
@@ -204,7 +116,6 @@
     border-bottom: 1px solid var(--border);
   }
   .fs-rail::-webkit-scrollbar { display: none; }
-  .fs-rail-title { display: none; }
   .fs-rail ol { flex-direction: row; gap: 0.4rem; width: max-content; }
   .fs-rail-link {
     align-items: center;
@@ -220,8 +131,8 @@
   .fs-rail-num { font-size: 0.72rem; }
   .fs-rail-link:hover { border-color: var(--border-strong); }
   .fs-rail-link.active {
-    border-color: rgba(0, 188, 212, 0.5);
-    background: var(--acc-soft);
+    border-color: var(--border-strong);
+    background: var(--surface-2);
   }
   .fs-phase {
     grid-template-columns: minmax(0, 1fr);
@@ -237,7 +148,6 @@
 @media (max-width: 620px) {
   .fs-p { font-size: 1rem; }
   .fs-phase h2 { max-width: none; }
-  .fs-mod { min-height: 40px; padding: 0.35rem 0.8rem; }
-  .fs-next { align-items: flex-start; }
+  .fs-next { align-items: flex-start; gap: 1.25rem 3rem; }
   .fs-next .btn-row .btn { flex: 0 0 auto; }
 }

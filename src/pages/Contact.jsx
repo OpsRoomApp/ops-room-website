@@ -44,27 +44,20 @@ export default function Support() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Support</span>
             <h1>Get help with OPS ROOM.</h1>
-            <p className="lead">
-              Send us a message, ask the community on Discord, or check the documentation first.
-            </p>
           </div>
 
           <div className="sup-channels">
             <div className="sup-channel">
               <h3>Email support</h3>
-              <p>Installer, telemetry or adapter problems. Response is typical within 24 hours.</p>
               <a href="mailto:support@opsroom.live">support@opsroom.live</a>
             </div>
             <div className="sup-channel">
               <h3>Documentation</h3>
-              <p>Installation, aircraft adapters, integrations and troubleshooting.</p>
               <Link to="/documentation">Open the documentation</Link>
             </div>
             <div className="sup-channel">
               <h3>Community</h3>
-              <p>Real-time help from other OPS ROOM operators. Bug reports are welcome.</p>
               <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Join the Discord</a>
             </div>
           </div>
@@ -72,12 +65,7 @@ export default function Support() {
           <div className="sup-form-wrap">
             <div className="sup-form-intro">
               <h2>Send us a message</h2>
-              <p>
-                For anything that does not belong on a public Discord thread, such as installer
-                or licensing issues, adapter problems, or private questions, use this form.
-                It lands directly in the OPS ROOM support inbox.
-              </p>
-              <p className="faint small">Usually answered within 24 hours.</p>
+              <p className="faint small">Replies usually arrive within 24 hours.</p>
             </div>
 
             <form className="sup-form" onSubmit={submit} noValidate={false}>

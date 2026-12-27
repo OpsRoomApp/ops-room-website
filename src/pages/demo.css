@@ -56,26 +56,6 @@
   background: #070c11;
   box-shadow: var(--shadow-lg);
 }
-.demo-viewer-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.95rem;
-  border-bottom: 1px solid var(--border);
-  background: #0e1218;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-}
-.demo-viewer-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--acc);
-  flex-shrink: 0;
-}
-.demo-viewer-title { font-weight: 500; color: var(--text); }
-.demo-viewer-count { margin-left: auto; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-
 .demo-frame {
   display: block;
   width: 100%;
@@ -93,11 +73,9 @@
   margin-top: 1.5rem;
 }
 .demo-caption-text { max-width: 60ch; }
-.demo-caption-text h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: 0.4rem; }
-.demo-caption-text p { color: var(--text-dim); font-size: 0.975rem; }
+.demo-caption-text p { color: var(--text); font-size: 0.975rem; }
 .demo-caption-text .demo-pro-line { color: var(--text); margin-top: 0.65rem; font-size: 0.9375rem; }
 .demo-caption-text .demo-pro-line a { text-decoration: underline; text-underline-offset: 3px; }
-.demo-caption-text .demo-note { color: var(--text-faint); font-size: 0.8125rem; margin-top: 0.75rem; }
 .demo-caption-nav { display: flex; gap: 0.5rem; flex-shrink: 0; }
 
 .demo-foot {

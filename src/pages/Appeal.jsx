@@ -63,12 +63,9 @@ export default function Appeal() {
       <section className="page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">Appeal</span>
             <h1>Appeal a moderation action</h1>
             <p className="lead">
-              If you believe a warning, timeout, mute, or ban was applied in error, submit an appeal
-              here. Our moderation team reviews every submission. Please include enough detail for us
-              to investigate.
+              If a warning, timeout, mute or ban was applied in error, submit an appeal here. Staff review every submission.
             </p>
           </div>
 

@@ -30,7 +30,6 @@
 .faq-item[open] .faq-chevron::after { transform: rotate(0deg); }
 .faq-a { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.65; padding: 0 2.25rem 1.4rem 0; max-width: 68ch; }
 .faq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
-.faq-foot p { font-size: 0.9rem; }
 
 /* ---------- Changelog ---------- */
 .cl-list { border-top: 1px solid var(--border); }

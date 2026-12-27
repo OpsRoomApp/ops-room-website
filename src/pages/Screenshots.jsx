@@ -5,19 +5,19 @@ import { shotWebp, shotWebpSet, shotRaw } from '../config/shots.js';
 import './secondary-a.css';
 
 const SHOTS = [
-  { file: 'flight-deck.png',   label: 'Status board',           note: 'Live flight state, OFP, position and advisories in one board.' },
-  { file: 'efb-home.png',      label: 'EFB home',               note: 'Every module in one launcher, built for the MSFS 2024 EFB and the desktop.' },
-  { file: 'briefing.png',      label: 'Briefing',               note: 'Route, weather, NOTAMs and the SimBrief OFP in one signed view.' },
-  { file: 'dispatch.png',      label: 'Dispatch',               note: 'SimBrief route search and suggested flights for your aircraft.' },
-  { file: 'live-map.png',      label: 'Live map',               note: 'VATSIM traffic, your route and ground taxi guidance on one map.' },
-  { file: 'black-box.png',     label: 'Black Box',              note: 'Flight recorder controls and recorded flight graphs for replay and export.' },
-  { file: 'career.png',        label: 'Career and finances',    note: 'Rank, pay, reputation, contract and type ratings.' },
-  { file: 'logbook.png',       label: 'Logbook',                note: 'Flights, landing rate, career totals and current flight progress.' },
-  { file: 'voice-setup.png',   label: 'Announcer',              note: 'Cabin announcements, automation and volume controls.' },
-  { file: 'cabin-sim.png',     label: 'Cabin simulation',       note: 'Cabin stage, seats and passenger plan for the flight.' },
-  { file: 'packs.png',         label: 'Theme and airline packs', note: 'Theme and airline packs for the tablet.' },
-  { file: 'performance.png',   label: 'Performance',            note: 'Takeoff and landing calculator with live weather.' },
-  { file: 'audio-settings.png', label: 'Audio settings',        note: 'Audio devices, voice output and cabin sound levels.' },
+  { file: 'flight-deck.png',   label: 'Status board' },
+  { file: 'efb-home.png',      label: 'EFB home' },
+  { file: 'briefing.png',      label: 'Briefing' },
+  { file: 'dispatch.png',      label: 'Dispatch' },
+  { file: 'live-map.png',      label: 'Live map' },
+  { file: 'black-box.png',     label: 'Black Box' },
+  { file: 'career.png',        label: 'Career and finances' },
+  { file: 'logbook.png',       label: 'Logbook' },
+  { file: 'voice-setup.png',   label: 'Announcer' },
+  { file: 'cabin-sim.png',     label: 'Cabin simulation' },
+  { file: 'packs.png',         label: 'Theme and airline packs' },
+  { file: 'performance.png',   label: 'Performance' },
+  { file: 'audio-settings.png', label: 'Audio settings' },
 ];
 
 function Chevron({ dir }) {
@@ -118,11 +118,9 @@ export default function Screenshots() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Screenshots</span>
             <h1>Inside OPS ROOM.</h1>
             <p className="lead">
-              Real captures from the current build. Callsigns, routes and numbers come from
-              sample SimBrief, VATSIM and flight data. Click any image to open it at full size.
+              Real captures from the current build. Click any image to open it at full size.
             </p>
           </div>
 
@@ -137,7 +135,6 @@ export default function Screenshots() {
             </button>
             <figcaption>
               <span className="shot-label">{featured.label}</span>
-              <span className="shot-note">{featured.note}</span>
             </figcaption>
           </figure>
 
@@ -155,7 +152,6 @@ export default function Screenshots() {
                 </button>
                 <figcaption>
                   <span className="shot-label">{s.label}</span>
-                  <span className="shot-note">{s.note}</span>
                 </figcaption>
               </figure>
             ))}
@@ -184,7 +180,6 @@ export default function Screenshots() {
             <figcaption>
               <span className="shot-lightbox-text">
                 <span className="shot-label">{active.label}</span>
-                <span className="shot-note">{active.note}</span>
               </span>
               <span className="shot-lightbox-ctrl">
                 <button type="button" className="shot-nav" onClick={() => step(-1)} aria-label="Previous screenshot" title="Previous screenshot">

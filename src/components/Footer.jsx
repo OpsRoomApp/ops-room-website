@@ -27,7 +27,6 @@ export default function Footer() {
             </div>
             <p className="footer-about">
               A free flight operations suite for Microsoft Flight Simulator 2020 and 2024.
-              It runs on your PC and connects to VATSIM, SimBrief, GSX and your EFB.
             </p>
           </div>
           <div className="footer-col">

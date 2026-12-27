@@ -20,14 +20,13 @@
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .docs-toc-link:hover,
-.docs-toc-link:focus-visible { color: var(--text); border-left-color: var(--acc); }
-.docs-toc-num { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.72rem; }
+.docs-toc-link:focus-visible { color: var(--text); border-left-color: var(--border-strong); }
 
 .docs-body { display: flex; flex-direction: column; gap: 3.5rem; min-width: 0; }
 .docs-guide { scroll-margin-top: 88px; }
 .docs-guide-head { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-strong); margin-bottom: 0.5rem; }
-.docs-guide-num { display: block; color: var(--acc); font-size: 0.8125rem; font-weight: 500; margin-bottom: 0.5rem; }
-.docs-guide-head h2 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); margin-bottom: 0.5rem; }
+.docs-guide-head h2 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+.docs-guide-head h2 + p { margin-top: 0.5rem; }
 .docs-guide-head p { color: var(--text-dim); font-size: 1rem; max-width: 62ch; }
 .docs-step {
   display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr);

@@ -94,13 +94,7 @@ export default function FAQ() {
       <section className="page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">FAQ</span>
             <h1>Frequently asked questions.</h1>
-            <p className="lead">
-              Common questions from OPS ROOM operators. If you do not find what you need here, check the{' '}
-              <Link to="/documentation">Documentation</Link> or join the{' '}
-              <a href="https://discord.gg/Dv6fNAjhAt" target="_blank" rel="noopener noreferrer">Discord</a>.
-            </p>
           </div>
 
           <div className="faq-list">
@@ -116,7 +110,6 @@ export default function FAQ() {
           </div>
 
           <div className="faq-foot">
-            <p className="muted">Still need help?</p>
             <div className="btn-row">
               <Link to="/support" className="btn btn-secondary btn-sm">Contact support</Link>
               <Link to="/discord" className="btn btn-ghost btn-sm">Join the Discord</Link>

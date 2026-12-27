@@ -159,13 +159,7 @@ export default function PressRelease() {
       <section className="page press-page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">Press</span>
             <h1>Press release.</h1>
-            <p className="lead">
-              OPS ROOM is a free, all-in-one cockpit operations suite for Microsoft
-              Flight Simulator 2020 and 2024. The full release is below, in English
-              and German.
-            </p>
             <div className="press-toggle" role="group" aria-label="Press release language">
               {['en', 'de'].map((code) => (
                 <button

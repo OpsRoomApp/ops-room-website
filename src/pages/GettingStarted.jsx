@@ -8,8 +8,7 @@ import './getting-started.css';
 /*
  * Setup Guide: six steps from download to a live Status Board on Windows.
  * Every step uses real labels from the installer, the first-run page, the
- * Host status console and the app. Screens are real captures; steps with no
- * public capture show a plain spec or path panel instead.
+ * Host status console and the app. Screens are real captures.
  */
 
 const STEPS = [
@@ -18,7 +17,7 @@ const STEPS = [
     rail: 'Check the PC',
     title: 'Check the PC first.',
     intro:
-      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator on the same PC. A standard user account is enough. You do not need administrator rights.',
+      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator on the same PC. A standard user account is enough. No administrator rights needed.',
     card: {
       heading: 'What you need',
       rows: [
@@ -33,15 +32,7 @@ const STEPS = [
     actionsLabel: 'Do this first',
     actions: [
       <>Install <strong>FSUIPC 7 or 8</strong> in MSFS before your first flight.</>,
-      <>Check your Windows version in <strong>Settings › System › About</strong>.</>,
-      'Keep at least 350 MB free on the drive.',
     ],
-    note: (
-      <>
-        <strong>Sim and FSUIPC:</strong> FSUIPC 7 or 8 gives full telemetry and aircraft
-        data. SimConnect gives basic data only.
-      </>
-    ),
     fixes: [
       {
         p: 'FSUIPC does not show up.',
@@ -54,15 +45,7 @@ const STEPS = [
     rail: 'Download and verify',
     title: 'Download and verify.',
     intro:
-      'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer. The Downloads page shows the SHA-256 of the current build.',
-    card: {
-      heading: 'Which file',
-      rows: [
-        ['Installer', 'OPS_ROOM_Setup_<version>.exe. Recommended.'],
-        ['Portable ZIP', 'Unzip it anywhere you can write to. No installation.'],
-        ['Verify', 'The SHA-256 hash is shown on the Downloads page.'],
-      ],
-    },
+      'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer.',
     actionsLabel: 'What to click',
     actions: [
       <><Link to="/download">Open the Downloads page</Link> and download the installer.</>,
@@ -84,29 +67,19 @@ const STEPS = [
     rail: 'Run the installer',
     title: 'Run the installer.',
     intro:
-      'Run the EXE as a standard user. No admin prompt appears. The installer copies OPS ROOM into your user profile and adds the shortcuts.',
-    card: {
-      heading: 'The installer window',
-      rows: [
-        ['Install', 'Copies OPS ROOM and adds the shortcuts.'],
-        ['Uninstall', 'Removes OPS ROOM.'],
-        ['Launch OPS ROOM', 'Starts OPS ROOM when the install is done.'],
-        ['Close', 'Closes the installer window.'],
-      ],
-    },
+      'Run the EXE as a standard user. No admin prompt appears. OPS ROOM installs into your user profile and adds the shortcuts.',
     actionsLabel: 'What to click',
     actions: [
       <>Double-click <strong>OPS_ROOM_Setup_&lt;version&gt;.exe</strong>.</>,
       <>Press <strong>Install</strong> and wait for it to finish.</>,
       <>Press <strong>Launch OPS ROOM</strong>, or use the new OPS ROOM shortcut.</>,
-      'To remove OPS ROOM later, use Windows Settings › Apps, or run unins.exe.',
     ],
     files: {
       heading: 'Where files go',
       items: [
         {
           path: '%LOCALAPPDATA%\\Programs\\OPS ROOM',
-          note: 'The installed app. About 4,500 files.',
+          note: 'The installed app.',
         },
         {
           path: 'Desktop and Start Menu',
@@ -134,11 +107,10 @@ const STEPS = [
     rail: 'First-run setup',
     title: 'First run: choose how OPS ROOM starts.',
     intro:
-      'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app. You can change it later in Settings › Startup & windows.',
+      'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app.',
     figure: {
       src: '/screenshots/setup-first-run.png',
       alt: 'OPS ROOM first-run setup: How should OPS ROOM start?',
-      caption: 'The first-run setup screen, shown once on a fresh install.',
       w: 1100,
       h: 1040,
       narrow: true,
@@ -148,10 +120,6 @@ const STEPS = [
       <><strong>App window</strong> (Recommended) opens OPS ROOM in its own desktop window. <strong>Browser</strong> opens it in your default browser. <strong>Notification area (tray)</strong> keeps it in the tray.</>,
       <><strong>Start OPS ROOM with the simulator</strong> is optional. When on, OPS ROOM starts in the tray with MSFS 2024 and adds one entry to EXE.xml. Other add-ons stay unchanged.</>,
       <>Press <strong>SAVE AND CONTINUE</strong>, then <strong>OPEN OPS ROOM</strong>.</>,
-    ],
-    extras: [
-      'Optional: Take the tour. A one-minute look at the main app and the floating bubble.',
-      'Optional: Voice profile. Set a push-to-talk key and read 24 sentences to tune speech on this PC.',
     ],
     figure2: {
       src: '/screenshots/setup-startup-windows.png',
@@ -176,37 +144,21 @@ const STEPS = [
     rail: 'Connect apps',
     title: 'Connect apps and the host console.',
     intro:
-      'The Host status console reports the local service and every connection. Accounts, integrations and LAN access are set in Settings. The console only reports status.',
+      'The Host status console reports the local service and every connection. Accounts and integrations are set in Settings.',
     figure: {
       src: '/screenshots/setup-host-console.png',
       alt: 'OPS ROOM Host status console with system connections and tablet and LAN access',
-      caption: 'The Host status console: local service, system connections and the tablet and LAN address.',
       w: 1400,
       h: 900,
     },
-    card: {
-      heading: 'What the host console shows',
-      rows: [
-        ['Local service', 'RUNNING'],
-        ['System connections', 'MSFS / Telemetry, Telemetry source, VATSIM identity, SimBrief, vPilot, Hoppie, GSX Pro'],
-        ['Tablet and LAN access', 'Preferred address and a QR code for devices on the same network'],
-      ],
-    },
     actionsLabel: 'What to click',
     actions: [
-      <>Open <strong>Settings</strong> in OPS ROOM and enter your SimBrief pilot ID or username (Settings › Integrations).</>,
+      <>Open <strong>Settings › Integrations</strong> and enter your SimBrief pilot ID or username.</>,
       <>Add your <strong>VATSIM CID</strong> and password in Settings if you fly on VATSIM.</>,
       <>Add your <strong>Hoppie logon code</strong> in Settings for CPDLC. It is free at <a href="https://www.hoppie.nl/acars/system/register.html" target="_blank" rel="noopener noreferrer">hoppie.nl</a>.</>,
-      <>For GSX Pro, keep <strong>GSX Pro</strong> running on the same PC.</>,
-      <>For ChartFox charts, open <strong>Briefing › Charts</strong> and press <strong>CONNECT</strong>.</>,
+      <>For GSX Pro, keep <strong>GSX Pro</strong> running on the same PC. For ChartFox charts, open <strong>Briefing › Charts</strong> and press <strong>CONNECT</strong>.</>,
       <>For a tablet or second screen on the same network, scan the QR code in the host console or press <strong>Copy LAN address</strong>.</>,
     ],
-    note: (
-      <>
-        <strong>Sim and FSUIPC:</strong> the console shows MSFS / Telemetry and Telemetry
-        source. Standby is normal until MSFS is running.
-      </>
-    ),
     fixes: [
       {
         p: 'The tablet cannot connect.',
@@ -231,16 +183,13 @@ const STEPS = [
     figure: {
       src: '/screenshots/flight-deck.png',
       alt: 'OPS ROOM Status Board with an active flight, aircraft position and advisories',
-      caption: 'The Status Board: active flight, aircraft position and advisories.',
       w: 2880,
       h: 1800,
     },
     actionsLabel: 'What to click',
     actions: [
       'Start Microsoft Flight Simulator 2020 or 2024 and load into a flight.',
-      <>Open <strong>Status Board</strong> to see the aircraft, airport and phase.</>,
-      <>Open <strong>Flight Watch</strong> to see live telemetry and phase changes.</>,
-      'Nothing else to start. The telemetry connection and the Black Box recorder are already running.',
+      <>Open <strong>Status Board</strong> for the aircraft, airport and phase, or <strong>Flight Watch</strong> for live telemetry.</>,
     ],
     fixes: [
       {
@@ -290,7 +239,7 @@ function Figure({ src, alt, caption, w, h, narrow }) {
         loading="lazy"
         decoding="async"
       />
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
@@ -342,7 +291,6 @@ export default function GettingStarted() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Setup Guide</span>
             <h1>Set up OPS ROOM.</h1>
             <p className="lead">
               Six steps from download to a live Status Board on Windows 10 or 11.
@@ -355,7 +303,6 @@ export default function GettingStarted() {
                 <span className="gs-progress-label">Setup progress</span>
                 <div className="gs-progress-meta">
                   <span>Step {step + 1} of {total}</span>
-                  <span>{visited.size} / {total} seen</span>
                 </div>
                 <div
                   className="gs-bar"
@@ -396,7 +343,6 @@ export default function GettingStarted() {
 
             <div className="gs-panel" role="region" aria-label={`Step ${step + 1} of ${total}: ${active.rail}`} ref={panelRef}>
               <article key={active.id} className="gs-step" aria-labelledby="gs-step-title">
-                <span className="eyebrow">Step {step + 1} of {total}</span>
                 <h2 id="gs-step-title" tabIndex={-1} ref={headingRef}>{active.title}</h2>
                 <p className="gs-intro">{active.intro}</p>
 
@@ -425,15 +371,6 @@ export default function GettingStarted() {
                   </section>
                 )}
 
-                {active.extras && (
-                  <section className="gs-block">
-                    <h3>Optional after you save</h3>
-                    <ul className="gs-extras">
-                      {active.extras.map((e) => <li key={e}>{e}</li>)}
-                    </ul>
-                  </section>
-                )}
-
                 {active.files && (
                   <div className="gs-card gs-card--paths">
                     <h3>{active.files.heading}</h3>
@@ -447,8 +384,6 @@ export default function GettingStarted() {
                     </ul>
                   </div>
                 )}
-
-                {active.note && <p className="gs-note">{active.note}</p>}
 
                 {active.figure2 && <Figure {...active.figure2} />}
 

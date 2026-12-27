@@ -49,8 +49,6 @@ export default function Download() {
   const version = manifest?.latest_version || manifest?.version || '';
   const downloadUrl = manifest?.download_url || manifest?.url || '';
   const installerUrl = manifest?.installer_url || '';
-  const codename = manifest?.codename || '';
-  const channel = manifest?.channel || 'stable';
   const sha256 = manifest?.sha256 || '';
   const notes = manifest?.notes || '';
   const noteMarkdown = stripReleaseTitle(rawNotes);
@@ -77,12 +75,8 @@ export default function Download() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Downloads</span>
             <h1>OPS ROOM for Windows.</h1>
-            <p className="lead">
-              Free stable release for Microsoft Flight Simulator 2020 and 2024. The installer is
-              recommended. A portable ZIP is there for PCs without admin rights.
-            </p>
+            <p className="lead">Free for Microsoft Flight Simulator 2020 and 2024.</p>
           </div>
 
           {error && (
@@ -101,12 +95,8 @@ export default function Download() {
                   <div className="dl-card-top">
                     <div>
                       <p className="dl-ver">OPS ROOM v{version}</p>
-                      <p className="muted small">
-                        Windows 10 or 11 · Free
-                        {codename ? ` · ${codename}` : ''}
-                      </p>
+                      <p className="muted small">Windows 10 or 11 · Free</p>
                     </div>
-                    <span className="pill"><span className="dot" style={{ color: 'var(--green)' }} />{channel}</span>
                   </div>
 
                   <div className="btn-row dl-actions">
@@ -123,11 +113,9 @@ export default function Download() {
                         Portable ZIP
                       </a>
                     )}
-                    <Link className="btn btn-ghost" to="/changelog">Changelog</Link>
                   </div>
 
                   <dl className="dl-meta">
-                    <div><dt>Version</dt><dd>v{version}</dd></div>
                     {installerUrl && <div><dt>Format</dt><dd>Installer (.exe)</dd></div>}
                     {sha256 && <div><dt>SHA-256</dt><dd className="mono">{sha256.slice(0, 16)}…</dd></div>}
                   </dl>
@@ -139,12 +127,10 @@ export default function Download() {
                       <span className="dl-skel dl-skel-title" />
                       <span className="dl-skel dl-skel-sub" />
                     </div>
-                    <span className="dl-skel dl-skel-pill" />
                   </div>
                   <div className="dl-skel-row">
                     <span className="dl-skel dl-skel-btn" />
                     <span className="dl-skel dl-skel-btn" />
-                    <span className="dl-skel dl-skel-ghost" />
                   </div>
                   <div className="dl-skel-meta">
                     <span className="dl-skel dl-skel-item" />
@@ -171,25 +157,23 @@ export default function Download() {
 
             <aside className="dl-aside">
               <div className="callout">
-                <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> walks through
-                the install, first-run setup and first flight in six steps. It lists what to click,
-                where files go and the fix when a step does not work.
+                <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> covers
+                install, first flight and the fixes.
               </div>
 
               <div className="dl-side">
                 <h3>After the download</h3>
                 <ul className="dl-links">
-                  <li><Link to="/getting-started">Setup Guide</Link><span>Install to a live Status Board</span></li>
-                  <li><Link to="/flight">Flight story</Link><span>One flight, cold and dark to shutdown</span></li>
-                  <li><Link to="/documentation">Documentation</Link><span>Aircraft, integrations, charts, troubleshooting</span></li>
+                  <li><Link to="/getting-started">Setup Guide</Link></li>
+                  <li><Link to="/flight">Flight story</Link></li>
+                  <li><Link to="/documentation">Documentation</Link></li>
                 </ul>
               </div>
 
               <div className="dl-side">
                 <h3>Need help?</h3>
                 <p className="muted small">
-                  Installer problems, telemetry issues or aircraft adapter questions:
-                  see <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
+                  See <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
                 </p>
               </div>
             </aside>

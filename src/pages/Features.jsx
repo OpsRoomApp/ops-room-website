@@ -15,262 +15,172 @@ import './features.css';
 const MODULES = [
   {
     code: 'FIDS', group: 'Operations', title: 'VATSIM FIDS',
-    brief: 'Live airport departures and arrivals from the VATSIM network.',
+    brief: 'Live airport departures and arrivals from VATSIM.',
     shot: { file: 'fids-board.png' },
-    reads: ['VATSIM network feed (not the simulator).'],
+    reads: ['VATSIM network feed'],
     shows: [
-      'Departures, arrivals and prefiles for any ICAO.',
-      'ATIS summary and METAR in the same view.',
-      'Everything updates as the VATSIM feed refreshes.',
-    ],
-    bullets: [
-      'Search any ICAO to read departures, arrivals and prefiles.',
-      'ATIS summary and METAR in the same view.',
-      'The view updates as the VATSIM feed refreshes.',
+      'Departures, arrivals and prefiles for any ICAO',
+      'ATIS and METAR in one view',
+      'Updates as the VATSIM feed refreshes',
     ],
   },
   {
     code: 'DSP', group: 'Operations', title: 'Dispatch',
-    brief: 'Pre-flight route selection, fuel planning and a signed OFP.',
+    brief: 'Route selection, fuel planning and a signed OFP.',
     shot: { file: 'dispatch.png' },
-    reads: ['Your SimBrief pilot ID and latest OFP.', 'Aircraft type and planned route.'],
+    reads: ['SimBrief pilot ID and latest OFP', 'Aircraft type and route'],
     shows: [
-      'Routes scored against your aircraft type and ATC.',
-      'Fuel, alternates and ATC cross-checks.',
-      'A signed OFP that downstream modules work from.',
-    ],
-    bullets: [
-      'Routes are scored against your aircraft type and ATC.',
-      'Pulls from your SimBrief identifiers.',
-      'Cross-checks fuel, alternates and ATC sectors.',
+      'Routes scored against aircraft type and ATC',
+      'Fuel, alternates and ATC cross-checks',
+      'A signed OFP for every later module',
     ],
   },
   {
     code: 'BRF', group: 'Operations', title: 'Briefing',
-    brief: 'Signed flight briefing: charts, weather pack, route, METAR and TAF.',
+    brief: 'Charts, weather, route, METAR and TAF in one signed view.',
     shot: { file: 'briefing.png' },
-    reads: ['SimBrief OFP (HTML and text variants).', 'ChartFox and Navigraph chart catalogues.'],
+    reads: ['SimBrief OFP', 'ChartFox and Navigraph charts'],
     shows: [
-      'Charts, weather pack, route, METAR and TAF in one view.',
-      'A status pill when the briefing is signed.',
-      'Charts open in the local PDF viewer.',
-    ],
-    bullets: [
-      'Reads SimBrief OFP HTML and text variants.',
-      'ChartFox and Navigraph catalogues open inside OPS ROOM.',
-      'The status pill shows when the briefing is signed.',
+      'Charts, weather, route, METAR and TAF in one view',
+      'Charts open in the local PDF viewer',
+      'Status shows when the briefing is signed',
     ],
   },
   {
     code: 'GND', group: 'Operations', title: 'Ground Control',
-    brief: 'GSX Pro coordination for boarding, fueling and pushback.',
+    brief: 'GSX Pro boarding, fueling and pushback.',
     shot: null,
-    reads: ['GSX Pro running on the same PC (local COM bridge).'],
+    reads: ['GSX Pro on the same PC (local COM bridge)'],
     shows: [
-      'Boarding, fueling and pushback controls inside OPS ROOM.',
-      'Boarding, fueling and pushback times logged against ETD.',
-      'OFP ETD updated with the real ground time.',
-    ],
-    bullets: [
-      'Runs GSX Pro menus from inside OPS ROOM.',
-      'Logs boarding, fueling and pushback time against ETD.',
-      'Updates the OFP ETD with the real ground time.',
+      'Boarding, fueling and pushback from OPS ROOM',
+      'Ground times logged against ETD',
     ],
   },
   {
     code: 'AOC', group: 'Operations', title: 'Announcer',
-    brief: 'Cabin-style voice announcements from sim events.',
+    brief: 'Cabin voice announcements from sim events.',
     shot: { file: 'voice-setup.png' },
-    reads: [
-      'Sim events: boarding, safety, taxi, takeoff, after takeoff, descent, arrival.',
-      'Camera distance, so PA cues follow the view.',
-    ],
+    reads: ['Sim events: boarding, safety, taxi, takeoff, descent, arrival', 'Camera distance'],
     shows: [
-      'Cabin-style announcements from the bundled default set.',
-      'Pro adds cloud neural voices and cabin crew voice packs.',
-      'On/off in Settings; no per-aircraft setup.',
-    ],
-    bullets: [
-      'Boarding, safety, taxi, takeoff, after takeoff, descent and arrival.',
-      'Volume follows the camera distance, so PA cues sound like the cabin.',
-      'Switch on in Settings. No per-aircraft setup is needed.',
+      'Bundled announcements with local voices',
+      'Pro adds cloud neural voices and cabin crew packs',
+      'Switch on in Settings; no per-aircraft setup',
     ],
   },
   {
     code: 'WTC', group: 'Watch', title: 'Flight Watch',
-    brief: 'Live aircraft telemetry over WebSocket, phase changes and uplink state.',
+    brief: 'Live aircraft telemetry, phase changes and fuel.',
     shot: { file: 'flight-watch.png' },
-    reads: ['Live aircraft telemetry over WebSocket.', 'Planned and actual fuel burn.'],
+    reads: ['Live telemetry over WebSocket', 'Planned and actual fuel'],
     shows: [
-      'Phase changes: STD, TAXOUT, RWY, CRZ, DSC, ARR.',
-      'Planned vs actual fuel comparison.',
-      'Unstable approaches flagged on the same tick.',
-    ],
-    bullets: [
-      'Reports phase changes STD, TAXOUT, RWY, CRZ, DSC and ARR.',
-      'Compares planned and actual fuel burn.',
-      'Flags unstable approaches on the same tick.',
+      'Phases: STD, TAXOUT, RWY, CRZ, DSC, ARR',
+      'Planned vs actual fuel',
+      'Unstable approaches flagged',
     ],
   },
   {
     code: 'RAAS', group: 'Watch', title: 'Runway Awareness',
-    brief: 'Aural warnings for runway incursion and approach hazards.',
+    brief: 'Aural warnings for approach and runway hazards.',
     shot: null,
-    reads: ['Runway state from the simulator.'],
+    reads: ['Runway state from the simulator'],
     shows: [
-      'Aural cues for approaching, on runway, hold short, opposite-direction traffic.',
-      'The same RAAS cues used on real airliners.',
-    ],
-    bullets: [
-      'Reads runway state from the simulator.',
-      'Plays the same RAAS cues used on real airliners.',
-      'Approaching, on runway, hold short, opposite-direction traffic.',
+      'Aural cues for approaching, on runway, hold short and opposite-direction traffic',
+      'The same RAAS cues as real airliners',
     ],
   },
   {
     code: 'MAP', group: 'Watch', title: 'Live Map',
-    brief: 'Ownship, VATSIM traffic, navaids, airways and airspaces.',
+    brief: 'Ownship, VATSIM traffic, navaids and airspaces.',
     shot: { file: 'live-map.png' },
-    reads: [
-      'Ownship position.',
-      'VATSIM traffic, navaids, airways, airspaces and airport surface data.',
-    ],
+    reads: ['Ownship position', 'VATSIM traffic, navaids, airways, airspaces and airport surfaces'],
     shows: [
-      'Layer toggles for traffic, navaids, airways and airspaces.',
-      'Click a traffic flight to target it with the in-sim camera.',
-      'Your route drawn against the active OFP.',
-    ],
-    bullets: [
-      'Layer toggles for traffic, navaids, airways and airspaces.',
-      'Click a traffic flight to target it with the in-sim camera.',
-      'Shows your route against the active OFP.',
+      'Layer toggles for traffic, navaids, airways and airspaces',
+      'Click traffic to target it with the in-sim camera',
+      'Your route against the active OFP',
     ],
   },
   {
     code: 'BBX', group: 'Recording', title: 'Black Box',
-    brief: 'Continuous flight recorder with scrubbable replay.',
+    brief: 'Flight recorder with scrubbable replay.',
     shot: { file: 'black-box.png' },
-    reads: ['60+ simulator parameters every cycle.'],
+    reads: ['60+ simulator parameters every cycle'],
     shows: [
-      'Continuous recording with scrubbable replay.',
-      'Hard-landing and overspeed markers on the timeline.',
-      'Export a portable .opsroom bundle, plus CSV, GPX and KML.',
-    ],
-    bullets: [
-      'Captures 60+ parameters every cycle.',
-      'Hard-landing markers and overspeed flags on the timeline.',
-      'Exports a portable .opsroom bundle for debrief.',
+      'Continuous recording with scrubbable replay',
+      'Hard-landing and overspeed markers on the timeline',
+      'Export .opsroom, CSV, GPX and KML',
     ],
   },
   {
     code: 'LOC', group: 'Recording', title: 'Logbook',
-    brief: 'Automatic flight logbook with stats and PDF export.',
+    brief: 'Automatic logbook with stats and export.',
     shot: { file: 'logbook.png' },
-    reads: ['Each flight from the automatic recorder: route, aircraft, time, fuel, landings and PIREP data.'],
+    reads: ['Each recorded flight: route, aircraft, time, fuel, landings and PIREP data'],
     shows: [
-      'Stats per aircraft type, per month and per destination.',
-      'Per-flight PDF and CSV export.',
-      'Pro adds cloud sync, PDF export and a live flight page.',
-    ],
-    bullets: [
-      'Every flight: route, aircraft, time, fuel, landings and PIREP.',
-      'Stats roll up per type, per month and per destination.',
-      'Per-flight PDF and CSV export.',
+      'Stats per aircraft type, month and destination',
+      'Per-flight PDF and CSV export',
+      'Pro adds cloud sync and a live flight page',
     ],
   },
   {
     code: 'ANL', group: 'Analysis', title: 'Flight Analysis',
-    brief: 'Landing grade, taxi time, fuel efficiency and active PIREP filing.',
+    brief: 'Landing grade, taxi time, fuel and PIREPs.',
     shot: null,
-    reads: [
-      'Touchdown telemetry and the stabilised gate at 1000 ft.',
-      'Planned vs actual fuel burn.',
-    ],
+    reads: ['Touchdown telemetry and the stabilised gate at 1000 ft', 'Planned and actual fuel'],
     shows: [
-      'Landing grade: vertical speed, G-force and centreline.',
-      'Structured PIREPs submitted to VATSIM.',
-      'Fuel efficiency and taxi time per flight.',
-    ],
-    bullets: [
-      'Grades touchdown vertical speed, G-force and centreline.',
-      'Compares planned and actual fuel burn.',
-      'Builds structured PIREPs and submits them to VATSIM.',
+      'Landing grade: vertical speed, G-force and centreline',
+      'Fuel efficiency and taxi time',
+      'PIREPs filed to VATSIM',
     ],
   },
   {
     code: 'OBS', group: 'Analysis', title: 'OBS Tools',
-    brief: 'Streaming overlays and brand artwork for cockpit recording.',
+    brief: 'Streaming overlays and airline branding.',
     shot: { file: 'obs-overlay.png' },
-    reads: ['Your airline branding from your SimBrief identifier.'],
+    reads: ['Airline branding from your SimBrief ID'],
     shows: [
-      'Custom logo, airline branding and status badges.',
-      'A side-pinned overlay that stays clear of sim controls.',
-    ],
-    bullets: [
-      'Custom logo, airline branding and status badges.',
-      'Pulls your airline branding from your SimBrief identifier.',
-      'Side-pinned overlay that stays clear of sim controls.',
+      'Logo, airline branding and status badges',
+      'Side-pinned overlay clear of sim controls',
     ],
   },
   {
     code: 'DAT', group: 'Comms', title: 'CPDLC Datalink',
-    brief: 'Controller-pilot data link over the Hoppie network.',
+    brief: 'Controller-pilot text over the Hoppie network.',
     shot: null,
-    reads: ['Hoppie logon code and your live callsign.', 'ACARS uplink and downlink messages.'],
+    reads: ['Hoppie logon code and live callsign', 'ACARS uplink and downlink messages'],
     shows: [
-      'A terminal-style history of every exchange.',
-      'The upstream return code when a message fails.',
-    ],
-    bullets: [
-      'Uplink and downlink messages on the live callsign.',
-      'A history of every exchange in the terminal style.',
-      'Shows the upstream return code when a message fails.',
+      'A terminal-style history of every exchange',
+      'The upstream return code on failure',
     ],
   },
   {
     code: 'NET', group: 'Comms', title: 'Network / Comms',
-    brief: 'Discrete ATC frequencies, swap and squawk state.',
+    brief: 'ATC frequencies, swap and squawk state.',
     shot: null,
-    reads: ['Active and standby frequencies and the transponder squawk.'],
+    reads: ['Active and standby frequencies, transponder squawk'],
     shows: [
-      'The same labels and order as the in-sim panel.',
-      'Active squawk checked against the transponder.',
-      'One click swaps to the next frequency when ATC asks.',
-    ],
-    bullets: [
-      'Same labels and order as the in-sim panel.',
-      'Active squawk is checked against the transponder.',
-      'One click swaps to the next frequency when ATC asks.',
+      'Same labels and order as the in-sim panel',
+      'Squawk checked against the transponder',
+      'One click swaps frequency',
     ],
   },
   {
     code: 'SP', group: 'Briefing', title: 'Kneeboard',
-    brief: 'ATIS letters, gate, altimeter and transponder in flight.',
+    brief: 'ATIS, gate, altimeter and transponder in flight.',
     shot: null,
-    reads: ['ATIS letters, gate, altimeter and transponder.'],
+    reads: ['ATIS letters, gate, altimeter and transponder'],
     shows: [
-      'A quick-reference scratchpad pinned while you fly.',
-      'Items reorder freely; notes persist for each flight.',
-    ],
-    bullets: [
-      'Quick reference scratchpad pinned while you fly.',
-      'Reorder items freely. Notes persist for each flight.',
-      'A compact panel that reads well at small font.',
+      'Quick scratchpad pinned while you fly',
+      'Items reorder freely; notes persist per flight',
     ],
   },
   {
     code: 'PRC', group: 'Briefing', title: 'Procedures',
-    brief: 'Normal and non-normal checklists and SOPs.',
+    brief: 'Normal and non-normal checklists.',
     shot: null,
-    reads: ['The active aircraft checklist index.'],
+    reads: ['The active aircraft checklist index'],
     shows: [
-      'Normal and non-normal checklists and QRH items.',
-      'Tracks which steps are complete.',
-    ],
-    bullets: [
-      'Checklists indexed to the active aircraft.',
-      'QRH items for non-normal conditions.',
-      'Tracks which steps are complete.',
+      'Normal, non-normal and QRH checklists',
+      'Step tracking',
     ],
   },
 ];
@@ -366,14 +276,7 @@ export default function Features() {
       <section className="page page--tight mx-page">
         <div className="container container--wide">
           <div className="page-head">
-            <span className="eyebrow">Modules</span>
-            <h1>Sixteen modules. One app on your PC.</h1>
-            <p className="mx-count">16 modules · 6 groups · 9 real screens</p>
-            <p className="lead">
-              One OPS ROOM process shares telemetry, the dispatch board and the local flight
-              database across every module. Pick a module to see what it reads and what the
-              pilot sees.
-            </p>
+            <h1>16 modules. One app on your PC.</h1>
           </div>
 
           <div className="mx-explorer" id="explorer" ref={explorerRef}>
@@ -385,14 +288,12 @@ export default function Features() {
               aria-orientation="vertical"
               onKeyDown={onKeyDown}
             >
-              <p className="mx-rail-hint">Pick a module. Its panel and details open below.</p>
               {GROUPS.map((group) => {
                 const items = MODULES.filter((m) => m.group === group);
                 return (
                   <div key={group} className="mx-group">
                     <div className="mx-group-head">
                       <span>{group}</span>
-                      <span className="mx-group-count">{items.length}</span>
                     </div>
                     <div className="mx-group-items">
                       {items.map((m) => (
@@ -408,7 +309,6 @@ export default function Features() {
                           className={`mx-tab${m.code === active ? ' is-active' : ''}`}
                           onClick={() => select(m.code, { scroll: true })}
                         >
-                          <span className="mx-tab-code">{m.code}</span>
                           <span className="mx-tab-title">{m.title}</span>
                         </button>
                       ))}
@@ -427,11 +327,6 @@ export default function Features() {
               tabIndex={-1}
             >
               <div className="mx-detail-head">
-                <div className="mx-kicker">
-                  <span className="mx-kicker-code">{mod.code}</span>
-                  <span>{mod.group}</span>
-                  <span className="pill pill--ok">Free</span>
-                </div>
                 <h2>{mod.title}</h2>
                 <p className="mx-brief">{mod.brief}</p>
               </div>
@@ -439,11 +334,11 @@ export default function Features() {
               <div className="mx-detail-body">
                 <div className="mx-facts">
                   <div>
-                    <h3>Reads from the sim</h3>
+                    <h3>Reads</h3>
                     <Points items={mod.reads} />
                   </div>
                   <div>
-                    <h3>What the pilot sees</h3>
+                    <h3>Shows</h3>
                     <Points items={mod.shows} />
                   </div>
                 </div>
@@ -460,11 +355,9 @@ export default function Features() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <figcaption>{mod.title} panel. Real OPS ROOM screen.</figcaption>
                   </figure>
                 ) : (
                   <div className="mx-signal">
-                    <span className="mx-signal-code">{mod.code}</span>
                     <p className="mx-signal-title">{mod.title}</p>
                     <p className="mx-signal-note">No public screen capture of this panel yet.</p>
                   </div>
@@ -478,51 +371,38 @@ export default function Features() {
       <section className="section mx-close" id="all-modules">
         <div className="container container--wide">
           <div className="mx-close-head">
-            <div>
-              <span className="eyebrow">Free</span>
-              <h2>All sixteen modules are free.</h2>
-            </div>
-            <div className="mx-close-copy">
-              <p>
-                Every module on this page ships with the free app. Airline announcement packs and
-                the Pro extras are on the Airline packs page. To see how the modules work together
-                on one flight, read the flight story.
-              </p>
-              <div className="mx-close-links">
-                <Link to="/airline-packs" className="text-link">Hear the airline packs <Arrow /></Link>
-                <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
-                <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
-              </div>
+            <h2>All sixteen modules are free.</h2>
+            <div className="mx-close-links">
+              <Link to="/airline-packs" className="text-link">Hear the airline packs <Arrow /></Link>
+              <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
+              <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
             </div>
           </div>
 
-          <div className="mx-close-screens">
-            <p className="mx-close-label">Nine real module screens. Pick one to open its tab above.</p>
-            <ul className="mx-tiles">
-              {SHOT_MODULES.map((m) => (
-                <li key={m.code}>
-                  <button
-                    type="button"
-                    className="mx-tile"
-                    onClick={() => openModule(m.code)}
-                    aria-label={`Open ${m.title} in the module list`}
-                  >
-                    <span className="mx-tile-thumb">
-                      <img
-                        src={shotWebp(m.shot.file, 400)}
-                        alt=""
-                        width="1600"
-                        height="1000"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <span className="mx-tile-title">{m.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mx-tiles">
+            {SHOT_MODULES.map((m) => (
+              <li key={m.code}>
+                <button
+                  type="button"
+                  className="mx-tile"
+                  onClick={() => openModule(m.code)}
+                  aria-label={`Open ${m.title} in the module list`}
+                >
+                  <span className="mx-tile-thumb">
+                    <img
+                      src={shotWebp(m.shot.file, 400)}
+                      alt=""
+                      width="1600"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="mx-tile-title">{m.title}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

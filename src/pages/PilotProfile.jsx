@@ -46,12 +46,7 @@ export default function PilotProfile() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Public flight profile</span>
             <h1>{username || 'Pilot'}</h1>
-            <p className="lead">
-              Flights shared publicly with the OPS ROOM community. Only public-visibility
-              flights appear here.
-            </p>
           </div>
 
           {state.loading && <div className="lb-state">Loading profile…</div>}

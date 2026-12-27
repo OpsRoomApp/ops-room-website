@@ -21,10 +21,8 @@
 .dl-skel-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .dl-skel-title { width: 190px; height: 22px; }
 .dl-skel-sub { width: 230px; height: 12px; margin-top: 0.6rem; }
-.dl-skel-pill { width: 72px; height: 24px; border-radius: 999px; }
 .dl-skel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .dl-skel-btn { width: 168px; height: 44px; border-radius: 10px; }
-.dl-skel-ghost { width: 96px; height: 44px; background: transparent; animation: none; }
 .dl-skel-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; border-top: 1px solid var(--border); padding-top: 1.1rem; }
 .dl-skel-item { width: 108px; height: 30px; }
 @keyframes dl-skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -50,21 +48,17 @@
   .dl-meta { gap: 0.75rem 1.5rem; }
   .dl-actions .btn { width: 100%; }
   .dl-skel-btn { width: 100%; }
-  .dl-skel-ghost { display: none; }
 }
 
 /* Short link list in the Download aside */
 .dl-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-.dl-links li { display: flex; flex-direction: column; gap: 0.1rem; }
 .dl-links a { font-size: 0.9rem; font-weight: 500; }
-.dl-links span { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.45; }
 
 /* Page lead: 51ch keeps rendered lines at about 65 characters at 1440. */
 .page-head .lead { max-width: 51ch; }
 
-/* Phone: each aside link is a 44px row; the note sits directly under it. */
+/* Phone: each aside link is a 44px row. */
 @media (max-width: 640px) {
   .dl-links { gap: 0.5rem; }
   .dl-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .dl-links span { margin-top: -0.35rem; }
 }

@@ -60,12 +60,7 @@ export default function Changelog() {
       <section className="page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">Changelog</span>
             <h1>What&apos;s new.</h1>
-            <p className="lead">
-              OPS ROOM is freeware for Windows and works alongside Microsoft Flight Simulator
-              2020 and 2024 - from briefing to debrief, in one app.
-            </p>
           </div>
 
           <div className="cl-list">

@@ -171,7 +171,6 @@ function ProPage() {
           {/* Hero: short promise on the left, price and the one Buy button on the right */}
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <span className="eyebrow">OPS ROOM Pro</span>
               <h1>Pro adds the voices, the packs and the career.</h1>
               <p className="lead">
                 OPS ROOM stays free. Pro is an optional one-time licence for the extras on top.
@@ -196,7 +195,6 @@ function ProPage() {
                 <div className="pro-chapter-copy">
                   <div className="pro-chapter-meta">
                     <span className="pro-chapter-num" aria-hidden="true">{ch.num}</span>
-                    <span className="eyebrow">{ch.label}</span>
                   </div>
                   <h2 id={`ch-${ch.id}`}>{ch.title}</h2>
                   {ch.body.map((line) => <p key={line}>{line}</p>)}
@@ -225,7 +223,6 @@ function ProPage() {
           <section className="pro-block pro-free" aria-labelledby="free-title">
             <div className="pro-free-grid">
               <div>
-                <span className="eyebrow">Free stays free</span>
                 <h2 id="free-title">The free app is not a trial.</h2>
               </div>
               <div className="pro-free-body">
@@ -243,7 +240,6 @@ function ProPage() {
             <div className="pro-activate-grid">
               <div>
                 <div className="section-head">
-                  <span className="eyebrow">Activation</span>
                   <h2 id="steps-title">How activation works</h2>
                 </div>
                 <ol className="steps pro-steps">

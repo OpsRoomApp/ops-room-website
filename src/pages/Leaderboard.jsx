@@ -83,12 +83,9 @@ export default function Leaderboard() {
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <span className="eyebrow">Community</span>
             <h1>Community flight leaderboard.</h1>
             <p className="lead">
-              Ranked from flights logged by OPS ROOM pilots who opted into public
-              visibility. Landing rate is the softest touchdown. A rate closer to
-              zero is better.
+              Opt-in only. Landing rate is the softest touchdown, and a rate closer to zero is better.
             </p>
           </div>
 
@@ -166,7 +163,6 @@ export default function Leaderboard() {
           </div>
 
           <p className="lb-foot">
-            Flights appear here only when a pilot turns on public visibility.{' '}
             <Link to="/download">Get OPS ROOM and join the leaderboard</Link>.
           </p>
         </div>

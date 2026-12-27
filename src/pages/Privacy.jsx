@@ -9,7 +9,6 @@ export default function Privacy() {
       <section className="page">
         <div className="container container--narrow">
           <div className="page-head">
-            <span className="eyebrow">Legal</span>
             <h1>Privacy Policy</h1>
             <p className="lead">Last updated: August 2026</p>
           </div>

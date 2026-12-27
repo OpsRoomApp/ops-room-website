@@ -5,12 +5,11 @@ import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
 import { shotWebp } from '../config/shots.js';
 import CommunityMap from '../components/CommunityMap.jsx';
-import FlightsimBadge from '../components/FlightsimBadge.jsx';
 import FreeProTable from '../components/FreeProTable.jsx';
 import HeroGallery from '../components/HeroGallery.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
-import { LOGBOOK_LINE, PRICE_LINE, PRICE_TERMS } from '../data/proOffer.js';
+import { PRICE_LINE, PRICE_TERMS } from '../data/proOffer.js';
 import './home.css';
 
 // Modules by group. The full explorer with screenshots lives on /features.
@@ -24,21 +23,13 @@ const MODULE_GROUPS = [
 ];
 const MODULE_TOTAL = MODULE_GROUPS.reduce((n, g) => n + g.names.length, 0);
 
-// Real panels not shown in the hero gallery. Notes match the Screenshots page.
+// Real panels not shown in the hero gallery.
 const PROOF_SHOTS = [
-  { file: 'black-box.png', label: 'Black Box', note: 'Flight recorder controls and recorded flight graphs for replay and export.' },
-  { file: 'live-map.png', label: 'Live map', note: 'VATSIM traffic, your route and ground taxi guidance on one map.' },
-  { file: 'dispatch.png', label: 'Dispatch', note: 'SimBrief route search and suggested flights for your aircraft.' },
-  { file: 'logbook.png', label: 'Logbook', note: 'Flights, landing rate, career totals and current flight progress.' },
+  { file: 'black-box.png', label: 'Black Box' },
+  { file: 'live-map.png', label: 'Live map' },
+  { file: 'dispatch.png', label: 'Dispatch' },
+  { file: 'logbook.png', label: 'Logbook' },
 ];
-
-function Chevron() {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" focusable="false">
-      <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function useProFlag() {
   const [on, setOn] = useState(false);
@@ -59,7 +50,6 @@ function HomeLeaderboard() {
     <div className="surface home-board">
       <div className="home-panel-head">
         <span className="home-panel-title">Most active pilots</span>
-        <span className="small faint">All time</span>
       </div>
       {loading ? (
         <div className="home-board-empty muted">Loading…</div>
@@ -84,7 +74,6 @@ function HomeLeaderboard() {
       )}
       <div className="home-board-foot">
         <Link to="/leaderboard" className="text-link">Full leaderboard</Link>
-        <span className="small faint">Opt-in only</span>
       </div>
     </div>
   );
@@ -102,11 +91,10 @@ export default function Home() {
       <section className="home-hero">
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
-            <span className="eyebrow">For Microsoft Flight Simulator 2020 and 2024</span>
             <h1>Run the whole flight, from dispatch to debrief.</h1>
             <p className="lead">
-              OPS ROOM is a free desktop suite for pilots on VATSIM. It covers dispatch,
-              briefing, Black Box replay, flight watch and your logbook.
+              A free desktop suite for Microsoft Flight Simulator 2020 and 2024.
+              Dispatch, briefing, Black Box replay, flight watch and your logbook in one app.
             </p>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
@@ -114,7 +102,6 @@ export default function Home() {
             </div>
             <div className="home-hero-meta">
               <span className="small faint">Version {version} · Free · Windows 10 and 11</span>
-              <FlightsimBadge compact />
             </div>
           </div>
           <div className="home-hero-shot">
@@ -127,9 +114,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="section-head home-proof-head">
-            <span className="eyebrow">Inside the app</span>
             <h2>One app for every phase of the flight.</h2>
-            <p>Every screen here is a real OPS ROOM panel from the current build.</p>
           </Reveal>
           <ol className="home-proof-list">
             {PROOF_SHOTS.map((s, i) => (
@@ -146,13 +131,8 @@ export default function Home() {
                     />
                   </span>
                   <span className="home-proof-text">
-                    <span className="home-proof-label">
-                      <span className="home-proof-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                      {s.label}
-                    </span>
-                    <span className="home-proof-note">{s.note}</span>
+                    <span className="home-proof-label">{s.label}</span>
                   </span>
-                  <span className="home-proof-go"><Chevron /></span>
                 </Link>
               </Reveal>
             ))}
@@ -169,9 +149,7 @@ export default function Home() {
       <section className="section" id="free-pro">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">Free and Pro</span>
             <h2>The core stays free. Pro adds voice, packs and career.</h2>
-            <p>Every free feature, and what changes with Pro.</p>
           </Reveal>
           <FreeProTable />
           <div className="home-offer">
@@ -179,15 +157,12 @@ export default function Home() {
               <p className="home-price-line">{PRICE_LINE}</p>
               <p className="home-price-strip">{PRICE_TERMS.join(' · ')}</p>
               <div className="home-offer-actions">
-                {proOn ? (
+                {proOn && (
                   <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
-                ) : (
-                  <span className="small faint">Available as an optional one-time licence in the app.</span>
                 )}
                 <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
               </div>
             </div>
-            <p className="home-logbook-line">{LOGBOOK_LINE}</p>
           </div>
         </div>
       </section>
@@ -196,16 +171,13 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">Modules</span>
             <h2>Sixteen modules that share one data source.</h2>
-            <p>They run in one process on your PC and read the same live telemetry, flight plan and logbook.</p>
           </Reveal>
           <ul className="home-groups">
             {MODULE_GROUPS.map((g, i) => (
               <Reveal as="li" key={g.group} delay={i * 45}>
                 <span className="home-group-name">{g.group}</span>
                 <span className="home-group-list">{g.names.join(' · ')}</span>
-                <span className="home-group-count" aria-label={`${g.names.length} modules`}>{g.names.length}</span>
               </Reveal>
             ))}
           </ul>
@@ -220,9 +192,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">Live network</span>
-            <h2>See what other OPS ROOM pilots are flying right now.</h2>
-            <p>Every flight here is shared on purpose. Nothing leaves your sim without your consent.</p>
+            <h2>See what other pilots are flying right now.</h2>
           </Reveal>
           <div className="home-live">
             <CommunityMap />
