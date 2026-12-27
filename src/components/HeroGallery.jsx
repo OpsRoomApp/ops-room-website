@@ -6,16 +6,19 @@ const SHOTS = [
   {
     file: 'flight-deck.png',
     label: 'Status board',
+    tab: 'Status board',
     note: 'Live flight state, OFP, position and advisories in one board.',
   },
   {
     file: 'briefing.png',
     label: 'Briefing',
+    tab: 'Briefing',
     note: 'Charts, weather pack, route, METAR and TAF, signed.',
   },
   {
     file: 'career.png',
     label: 'Career and finances',
+    tab: 'Career',
     note: 'Rank, pay, reputation, contract and type ratings.',
   },
 ];
@@ -62,7 +65,7 @@ export default function HeroGallery() {
       </figure>
 
       <div className="hg-caption" aria-live="polite">
-        <span className="hg-label">{shot.label}</span>
+        <span className="sr-only">{shot.label}</span>
         <span className="hg-note">{shot.note}</span>
       </div>
 
@@ -89,7 +92,7 @@ export default function HeroGallery() {
               loading="lazy"
               decoding="async"
             />
-            <span className="hg-tab-label">{s.label}</span>
+            <span className="hg-tab-label">{s.tab}</span>
           </button>
         ))}
       </div>

@@ -9,6 +9,10 @@
   align-items: center;
 }
 .home-hero-copy h1 { margin-bottom: 1.35rem; max-width: 15ch; }
+/* Greedy wrap on desktop keeps "dispatch to" together (no one-word line). */
+@media (min-width: 981px) {
+  .home-hero-copy h1 { text-wrap: wrap; }
+}
 .home-hero-copy .lead { margin-bottom: 2rem; max-width: 48ch; }
 .home-hero-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;

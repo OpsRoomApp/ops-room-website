@@ -23,6 +23,7 @@
 .pro-hero-list { margin-top: 1.9rem; max-width: 60ch; }
 
 .pro-price-card {
+  align-self: center;
   padding: clamp(1.5rem, 2.5vw, 2rem);
   background: var(--bg-elev);
   border-top: 2px solid var(--acc);
@@ -187,9 +188,9 @@
 .thanks-steps > li { color: var(--text-dim); font-size: 0.9375rem; }
 .thanks-ref { margin-top: 1.5rem; color: var(--text-faint); font-size: 0.8125rem; }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .pro-hero { grid-template-columns: 1fr; }
-  .pro-price-card { position: static; }
+  .pro-price-card { position: static; align-self: auto; }
   .pro-hear-grid,
   .pro-logbook-grid { grid-template-columns: 1fr; }
   .pro-hear-copy p { max-width: 60ch; }
