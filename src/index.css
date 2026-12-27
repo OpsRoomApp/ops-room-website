@@ -1027,7 +1027,7 @@ h3 { font-size: 1rem; }
   .hero { padding: 4rem 0 3rem; }
 
   /* iPad portrait: hero stacks for clearer reading */
-  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .hero-headline { font-size: clamp(1.85rem, 3.6vw, 2.5rem); }
 
   /* FIDS widget can be shorter on tablet */
