@@ -98,24 +98,35 @@ a:hover { color: #4fd6e8; }
 .page { padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(4rem, 7vw, 6rem); }
 .page--tight { padding-top: clamp(2rem, 4vw, 3.5rem); }
 
-.section { padding: clamp(3.5rem, 7vw, 6rem) 0; border-top: 1px solid var(--border); }
+.section { padding: clamp(3.25rem, 6vw, 5.25rem) 0; border-top: 1px solid var(--border); }
 .section--flush { border-top: 0; }
 .section--alt { background: var(--bg-elev); }
 
 /* ---------- Type ---------- */
 h1, h2, h3, h4 { font-weight: 600; color: var(--text); }
-h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.2vw, 4.15rem); line-height: 1.0; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
 h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
 h4 { font-size: 0.9375rem; line-height: 1.4; }
 
+/* Section label: one short rule, then the label. Does not repeat its heading. */
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--acc);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0;
-  margin-bottom: 0.9rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.85rem;
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
 }
 .lead { color: var(--text-dim); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
 .muted { color: var(--text-dim); }
@@ -123,10 +134,10 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .mono { font-family: var(--font-mono); font-size: 0.92em; }
 .small { font-size: 0.8125rem; }
 
-.page-head { max-width: 760px; margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
-.page-head h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+.page-head { max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.page-head h1 { font-size: clamp(2.125rem, 4.2vw, 3.25rem); line-height: 1.02; margin-bottom: 1rem; }
 .page-head p { text-wrap: pretty; }
-.section-head { max-width: 720px; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.section-head { max-width: 720px; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .section-head h2 { margin-bottom: 0.75rem; }
 .section-head p { color: var(--text-dim); font-size: 1.0625rem; max-width: 60ch; text-wrap: pretty; }
 

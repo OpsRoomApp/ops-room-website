@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { PACK_COUNT } from '../data/packs.js';
 import './features.css';
 
 const MODULES = [
@@ -227,7 +228,7 @@ function ProBlock() {
       <div>
         <h3>OPS ROOM Pro</h3>
         <p>
-          Pro adds realistic first officer and cabin voices, 77 airline announcement packs,
+          Pro adds realistic first officer and cabin voices, {PACK_COUNT} airline announcement packs,
           a pilot career with schedules, pay and rank, and a cloud logbook with a live page.
           The free app stays free.
         </p>
@@ -310,7 +311,7 @@ export default function Features() {
               <p>
                 Every VATSIM feature, every flight recording tool and the local announcer voices
                 stay free. Pro is one optional licence for the extras: realistic officer and
-                cabin voices, 77 airline announcement packs, a pilot career, and a cloud
+                cabin voices, {PACK_COUNT} airline announcement packs, a pilot career, and a cloud
                 logbook with a live page.
               </p>
             </div>

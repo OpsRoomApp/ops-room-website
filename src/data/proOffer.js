@@ -4,14 +4,16 @@
  * Every line here is approved wording. Do not add numbers or claims.
  */
 
-export const PACK_COUNT = 77;
+import { PACK_COUNT } from './packs.js';
+
+export { PACK_COUNT };
 export const PRICE_EUR = '24.99';
 export const PRICE_LINE = '€24.99 once. No subscription.';
 export const PRICE_TERMS = ['One payment', 'Up to 6 PCs', 'Yours to keep'];
 export const LOGBOOK_LINE =
   'Your logbook follows you. Pro keeps your career and cloud logbook with you, so your hours, rank and flights are there on every PC you fly from.';
 export const EVERY_AIRLINE_LINE =
-  'Free gives the default announcements. Pro unlocks all 77 airline announcement packs and airline backgrounds for the tablet.';
+  `Free gives the default announcements. Pro unlocks all ${PACK_COUNT} airline announcement packs and airline backgrounds for the tablet.`;
 
 /* Free vs Pro summary: 8 rows, max. Free column = what stays free forever.
    Pro column = what Pro adds. Matches the app tier list and site copy. */

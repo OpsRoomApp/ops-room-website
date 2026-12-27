@@ -1,13 +1,9 @@
-/* OPS ROOM Pro page and thank-you page (round 0.65.0).
-   Uses the design tokens from index.css (same as the admin panel). */
+/* OPS ROOM Pro page and thank-you page.
+   Uses the design tokens from index.css (same as the admin panel and Home).
+   Round 0.68.0: matches the Home rhythm. Hairline section rules, editorial
+   two-column blocks, and the price line as the anchor of the price card. */
 
-.pro-page { padding-top: clamp(2rem, 4vw, 3.25rem); }
-
-.pro-draft {
-  color: var(--text-faint);
-  font-size: 0.8125rem;
-  margin-bottom: 2rem;
-}
+.pro-page { padding-top: clamp(2.25rem, 4.5vw, 3.75rem); }
 
 /* ---------- Hero ---------- */
 .pro-hero {
@@ -15,35 +11,47 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-  border-bottom: 1px solid var(--border);
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
 }
 .pro-hero-copy h1 {
-  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
-  margin-bottom: 1.15rem;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
   text-wrap: balance;
 }
-.pro-hero-list { margin-top: 1.75rem; max-width: 60ch; }
+.pro-hero-list { margin-top: 1.9rem; max-width: 60ch; }
 
 .pro-price-card {
   padding: clamp(1.5rem, 2.5vw, 2rem);
   background: var(--bg-elev);
+  border-top: 2px solid var(--acc);
   box-shadow: var(--shadow-md);
   position: sticky;
   top: 88px;
 }
-.pro-price-label { display: block; color: var(--text-dim); font-size: 0.875rem; margin-bottom: 0.6rem; }
-.pro-price-line { display: flex; align-items: baseline; gap: 0.5rem; }
-.pro-price-value {
-  font-size: clamp(2.6rem, 5vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--text);
+.pro-price-label {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.7rem;
 }
-.pro-price-unit { color: var(--text-dim); font-size: 1rem; font-weight: 500; }
-.pro-price-sub { color: var(--text-dim); font-size: 0.9375rem; margin-top: 0.75rem; }
-.pro-price-terms { color: var(--text-faint); font-size: 0.8125rem; margin-top: 0.3rem; line-height: 1.5; }
+.pro-price-line {
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.pro-price-terms {
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  margin-top: 0.55rem;
+  line-height: 1.5;
+}
 
 .buy-block { margin-top: 1.5rem; }
 .buy-btn { width: 100%; height: 48px; font-size: 1rem; }
@@ -63,18 +71,51 @@
   line-height: 1.5;
 }
 
-/* ---------- Sections ---------- */
-.pro-block { padding: clamp(3rem, 6vw, 4.5rem) 0 0; }
-.pro-block .section-head { margin-bottom: 1.75rem; }
+/* ---------- Sections: same rhythm as Home ---------- */
+.pro-block {
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-top: 1px solid var(--border);
+}
+.pro-block:last-child { padding-bottom: 0; }
+.pro-block .section-head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 
-/* ---------- Hear it ---------- */
-.pro-hear .section-head { margin-bottom: 0; }
-.pro-hear-note { margin-top: 1rem; color: var(--text-dim); font-size: 0.9375rem; }
-.pro-hear-player { margin-top: 1rem; max-width: 760px; }
+/* ---------- Hear it: copy left, player right ---------- */
+.pro-hear-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.pro-hear-copy h2 { margin-bottom: 0.85rem; }
+.pro-hear-copy p {
+  color: var(--text-dim);
+  font-size: 1.0625rem;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.pro-hear-copy .pro-hear-note {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+.pro-hear-player { min-width: 0; }
+.pro-hear-player .ann-player { max-width: none; }
 
-/* ---------- Logbook follows you ---------- */
-.pro-logbook .section-head { margin-bottom: 0; }
-.pro-logbook .section-head p { max-width: 62ch; }
+/* ---------- Logbook follows you: quiet editorial band ---------- */
+.pro-logbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.pro-logbook-lead h2 { margin-bottom: 0; }
+.pro-logbook-body {
+  color: var(--text-dim);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 46ch;
+  padding-top: 0.3rem;
+  text-wrap: pretty;
+}
 
 /* ---------- Pack shelf ---------- */
 .shelf { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--border); max-width: 860px; }
@@ -149,6 +190,10 @@
 @media (max-width: 900px) {
   .pro-hero { grid-template-columns: 1fr; }
   .pro-price-card { position: static; }
+  .pro-hear-grid,
+  .pro-logbook-grid { grid-template-columns: 1fr; }
+  .pro-hear-copy p { max-width: 60ch; }
+  .pro-logbook-body { max-width: 60ch; padding-top: 0; }
 }
 @media (max-width: 680px) {
   .shelf-row { flex-wrap: wrap; gap: 0.75rem; }

@@ -1,0 +1,108 @@
+/* Hero product-shot gallery (round 0.68.0).
+   Real screenshots in one stage. Calm fade on tab change, no autoplay. */
+
+.hg { display: flex; flex-direction: column; min-width: 0; }
+
+.hg-stage {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-lg);
+}
+
+.hg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  animation: hg-fade 180ms ease-out;
+}
+
+@keyframes hg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hg-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.9rem 0 0;
+  min-width: 0;
+}
+.hg-label {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hg-note {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.hg-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  min-width: 0;
+}
+
+.hg-tab {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 94px;
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+  color: var(--text-dim);
+  transition: color 0.14s ease;
+}
+.hg-tab:hover { color: var(--text); }
+.hg-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 8px; }
+
+.hg-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  opacity: 0.72;
+  transition: opacity 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.hg-tab:hover .hg-thumb { opacity: 1; border-color: var(--border-strong); }
+.hg-tab.is-active .hg-thumb {
+  opacity: 1;
+  border-color: transparent;
+  box-shadow: 0 0 0 1px var(--acc);
+}
+
+.hg-tab-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.hg-tab.is-active .hg-tab-label { color: var(--text); }
+
+@media (max-width: 520px) {
+  .hg-tabs { gap: 0.6rem; }
+  .hg-tab { flex: 1 1 0; width: auto; }
+  .hg-tab-label { font-size: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-img { animation: none; }
+  .hg-tab, .hg-thumb, .hg-tab-label { transition: none; }
+}

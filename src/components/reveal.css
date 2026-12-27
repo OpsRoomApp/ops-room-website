@@ -1,0 +1,18 @@
+/* Scroll reveal (round 0.68.0). Armed only after mount, only below the fold. */
+
+.rv--armed {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.rv--armed.rv--in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 480ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms),
+    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv--armed { opacity: 1; transform: none; transition: none; }
+}

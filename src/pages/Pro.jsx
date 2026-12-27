@@ -24,7 +24,7 @@ import './pro.css';
  */
 
 /* Pack shelf. Only claims that are true today.
-   Docs: docs/CONTENT_PACKS.md. The airline library has 77 announcement packs
+   Docs: docs/CONTENT_PACKS.md. The count comes from src/data/packs.js
    (owner count, Dec 2026: Announcements folder minus Default). */
 const PACKS = [
   {
@@ -166,11 +166,7 @@ function ProPage() {
 
             <aside className="surface pro-price-card" aria-label="Pro price">
               <span className="pro-price-label">One-time licence</span>
-              <div className="pro-price-line">
-                <span className="pro-price-value">€{PRICE_EUR}</span>
-                <span className="pro-price-unit">EUR</span>
-              </div>
-              <p className="pro-price-sub">{PRICE_LINE}</p>
+              <p className="pro-price-line">{PRICE_LINE}</p>
               <p className="pro-price-terms">{PRICE_TERMS.join(' · ')}</p>
               <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
               <p className="pro-price-after">
@@ -179,39 +175,46 @@ function ProPage() {
             </aside>
           </div>
 
-          {/* Hear it: real clips from the airline packs */}
+          {/* Hear it: real clips from the airline packs. Copy left, player right. */}
           <section className="pro-block pro-hear" aria-labelledby="hear-title">
-            <div className="section-head">
-              <span className="eyebrow">Hear it</span>
-              <h2 id="hear-title">Every airline, its own crew.</h2>
-              <p>{EVERY_AIRLINE_LINE}</p>
-            </div>
-            <p className="pro-hear-note">Real announcements from the airline packs. Press play.</p>
-            <div className="pro-hear-player">
-              <AnnouncementPlayer />
+            <div className="pro-hear-grid">
+              <div className="pro-hear-copy">
+                <span className="eyebrow">Hear it</span>
+                <h2 id="hear-title">Every airline, its own crew.</h2>
+                <p>{EVERY_AIRLINE_LINE}</p>
+                <p className="pro-hear-note">Real announcements from the airline packs. Press play.</p>
+              </div>
+              <div className="pro-hear-player">
+                <AnnouncementPlayer />
+              </div>
             </div>
           </section>
 
           {/* Free vs Pro */}
           <section className="pro-block" aria-labelledby="cmp-title">
             <div className="section-head">
+              <span className="eyebrow">Free and Pro</span>
               <h2 id="cmp-title">Free and Pro, side by side</h2>
               <p>Free is complete on its own. Pro never takes a free feature away.</p>
             </div>
             <FreeProTable ariaLabel="Free and Pro comparison" />
           </section>
 
-          {/* Logbook follows you */}
+          {/* Logbook follows you. Quiet editorial band: heading left, sentence right. */}
           <section className="pro-block pro-logbook" aria-labelledby="logbook-title">
-            <div className="section-head">
-              <h2 id="logbook-title">Your logbook follows you.</h2>
-              <p>{LOGBOOK_BODY}</p>
+            <div className="pro-logbook-grid">
+              <div className="pro-logbook-lead">
+                <span className="eyebrow">Logbook</span>
+                <h2 id="logbook-title">Your logbook follows you.</h2>
+              </div>
+              <p className="pro-logbook-body">{LOGBOOK_BODY}</p>
             </div>
           </section>
 
           {/* Pack shelf */}
           <section className="pro-block" aria-labelledby="packs-title">
             <div className="section-head">
+              <span className="eyebrow">Pack library</span>
               <h2 id="packs-title">Airline packs</h2>
               <p>
                 Packs download on their own inside the app. It reads the airline in your SimBrief
@@ -237,6 +240,7 @@ function ProPage() {
           {/* Activation */}
           <section className="pro-block" aria-labelledby="steps-title">
             <div className="section-head">
+              <span className="eyebrow">Activation</span>
               <h2 id="steps-title">How activation works</h2>
             </div>
             <ol className="steps pro-steps">

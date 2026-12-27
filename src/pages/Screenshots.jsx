@@ -19,26 +19,92 @@ const SHOTS = [
   { file: 'audio-settings.png', label: 'Audio settings',        note: 'Audio devices, voice output and cabin sound levels.' },
 ];
 
+function Chevron({ dir }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d={dir === 'prev' ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5'}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export default function Screenshots() {
-  const [active, setActive] = useState(null);
+  // Index into SHOTS while the lightbox is open, null when closed.
+  const [activeIndex, setActiveIndex] = useState(null);
+  const isOpen = activeIndex !== null;
+  const active = isOpen ? SHOTS[activeIndex] : null;
   const closeRef = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
-    if (!active) return undefined;
+    if (!isOpen) return undefined;
     const trigger = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
-    const onKey = (e) => { if (e.key === 'Escape') setActive(null); };
+
+    const step = (delta) => {
+      setActiveIndex((i) => (i === null ? i : (i + delta + SHOTS.length) % SHOTS.length));
+    };
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setActiveIndex(null);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const items = Array.from(dialog.querySelectorAll(FOCUSABLE)).filter(
+          (el) => !el.hasAttribute('disabled') && el.getClientRects().length > 0
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const current = document.activeElement;
+        if (e.shiftKey) {
+          if (current === first || !dialog.contains(current)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (current === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
       if (trigger && typeof trigger.focus === 'function') trigger.focus();
     };
-  }, [active]);
+  }, [isOpen]);
 
   const [featured, ...rest] = SHOTS;
+
+  const openAt = (index) => setActiveIndex(index);
+  const step = (delta) => {
+    setActiveIndex((i) => (i === null ? i : (i + delta + SHOTS.length) % SHOTS.length));
+  };
 
   return (
     <>
@@ -60,7 +126,7 @@ export default function Screenshots() {
           </div>
 
           <figure className="shot-feature">
-            <button type="button" className="shot-open" onClick={() => setActive(featured)} aria-label={`Open ${featured.label} at full size`}>
+            <button type="button" className="shot-open" onClick={() => openAt(0)} aria-label={`Open ${featured.label} at full size`}>
               <img src={`/screenshots/${featured.file}`} alt={`OPS ROOM ${featured.label}`} />
             </button>
             <figcaption>
@@ -70,9 +136,9 @@ export default function Screenshots() {
           </figure>
 
           <div className="shot-grid">
-            {rest.map((s) => (
+            {rest.map((s, i) => (
               <figure key={s.file} className="shot-item">
-                <button type="button" className="shot-open" onClick={() => setActive(s)} aria-label={`Open ${s.label} at full size`}>
+                <button type="button" className="shot-open" onClick={() => openAt(i + 1)} aria-label={`Open ${s.label} at full size`}>
                   <img src={`/screenshots/${s.file}`} alt={`OPS ROOM ${s.label}`} loading="lazy" />
                 </button>
                 <figcaption>
@@ -85,21 +151,35 @@ export default function Screenshots() {
         </div>
       </section>
 
-      {active && (
+      {isOpen && (
         <div
+          ref={dialogRef}
           className="shot-lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={`${active.label} full size`}
-          onClick={() => setActive(null)}
+          onClick={() => setActiveIndex(null)}
         >
-          <button ref={closeRef} type="button" className="shot-close" onClick={() => setActive(null)} aria-label="Close image">Close</button>
+          <button ref={closeRef} type="button" className="shot-close" onClick={() => setActiveIndex(null)} aria-label="Close image">Close</button>
           <figure className="shot-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <img src={`/screenshots/${active.file}`} alt={`OPS ROOM ${active.label}`} />
+            <img key={active.file} src={`/screenshots/${active.file}`} alt={`OPS ROOM ${active.label}`} />
             <figcaption>
-              <span className="shot-label">{active.label}</span>
-              <span className="shot-note">{active.note}</span>
-              <a href={`/screenshots/${active.file}`} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
+              <span className="shot-lightbox-text">
+                <span className="shot-label">{active.label}</span>
+                <span className="shot-note">{active.note}</span>
+              </span>
+              <span className="shot-lightbox-ctrl">
+                <button type="button" className="shot-nav" onClick={() => step(-1)} aria-label="Previous screenshot" title="Previous screenshot">
+                  <Chevron dir="prev" />
+                </button>
+                <span className="shot-counter" aria-live="polite" aria-atomic="true">
+                  {activeIndex + 1} / {SHOTS.length}
+                </span>
+                <button type="button" className="shot-nav" onClick={() => step(1)} aria-label="Next screenshot" title="Next screenshot">
+                  <Chevron dir="next" />
+                </button>
+                <a href={`/screenshots/${active.file}`} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
+              </span>
             </figcaption>
           </figure>
         </div>

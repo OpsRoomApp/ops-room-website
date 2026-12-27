@@ -7,7 +7,10 @@ import CommunityMap from '../components/CommunityMap.jsx';
 import FlightsimBadge from '../components/FlightsimBadge.jsx';
 import FreeProTable from '../components/FreeProTable.jsx';
 import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
+import HeroGallery from '../components/HeroGallery.jsx';
+import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
+import { PACK_COUNT } from '../data/packs.js';
 import {
   EVERY_AIRLINE_LINE,
   LOGBOOK_LINE,
@@ -35,11 +38,21 @@ const MODULES = [
   { title: 'OBS Tools', brief: 'Streaming overlays and brand artwork.' },
 ];
 
+// Real panels not shown in the hero gallery. Notes match the Screenshots page.
 const PROOF_SHOTS = [
-  { file: 'briefing.png', label: 'Briefing', text: 'OFP, charts, weather and route in one signed pack.' },
-  { file: 'cabin-sim.png', label: 'Cabin simulation', text: 'Board and serve the cabin, on the ground and in the air.' },
-  { file: 'career.png', label: 'Career', text: 'Real schedules, pay and rank across your airline.' },
+  { file: 'black-box.png', label: 'Black Box', note: 'Flight recorder controls and recorded flight graphs for replay and export.' },
+  { file: 'live-map.png', label: 'Live map', note: 'VATSIM traffic, your route and ground taxi guidance on one map.' },
+  { file: 'dispatch.png', label: 'Dispatch', note: 'SimBrief route search and suggested flights for your aircraft.' },
+  { file: 'logbook.png', label: 'Logbook', note: 'Flights, landing rate, career totals and current flight progress.' },
 ];
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function useProFlag() {
   const [on, setOn] = useState(false);
@@ -99,7 +112,7 @@ export default function Home() {
     <div className="home">
       <SEO title={PAGE_TITLES.home} description={SITE.description} path="/" />
 
-      {/* Hero: headline left, one real product screenshot right */}
+      {/* Hero: promise left, real product panel right */}
       <section className="home-hero">
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
@@ -108,7 +121,7 @@ export default function Home() {
             <p className="lead">
               OPS ROOM is a free desktop suite for pilots on VATSIM. It covers dispatch,
               briefing, Black Box replay, flight watch and your logbook. Pro adds
-              realistic first officer and cabin voices, 77 airline announcement packs,
+              realistic first officer and cabin voices, {PACK_COUNT} airline announcement packs,
               a pilot career and a cloud logbook.
             </p>
             <div className="btn-row">
@@ -120,47 +133,70 @@ export default function Home() {
               <FlightsimBadge compact />
             </div>
           </div>
-          <figure className="home-hero-shot feature-shot">
-            <img
-              src="/screenshots/flight-deck.png"
-              alt="OPS ROOM flight deck panel in Microsoft Flight Simulator"
-              width="1440"
-              height="900"
-            />
-          </figure>
+          <div className="home-hero-shot">
+            <HeroGallery />
+          </div>
         </div>
       </section>
 
-      {/* Product proof: real panels */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
+      {/* Inside the app: real panels as an index, one idea per row */}
+      <Reveal as="section" className="section">
+        <div className="container home-proof-grid">
+          <div className="home-proof-head">
             <span className="eyebrow">Inside the app</span>
             <h2>One app for every phase of the flight.</h2>
-            <p>Every screen below is a real OPS ROOM panel from the current build.</p>
+            <p>Every screen here is a real OPS ROOM panel from the current build.</p>
+            <div className="home-proof-links">
+              <Link to="/features" className="text-link">See all 16 modules</Link>
+              <Link to="/screenshots" className="text-link">All 13 screenshots</Link>
+            </div>
           </div>
-          <div className="home-proof">
-            {PROOF_SHOTS.map((s) => (
-              <figure key={s.file} className="home-proof-item">
-                <div className="feature-shot">
-                  <img src={`/screenshots/${s.file}`} alt={`OPS ROOM ${s.label} panel`} loading="lazy" />
-                </div>
-                <figcaption>
-                  <h3>{s.label}</h3>
-                  <p>{s.text}</p>
-                </figcaption>
-              </figure>
+          <ol className="home-proof-list">
+            {PROOF_SHOTS.map((s, i) => (
+              <li key={s.file}>
+                <Link to="/screenshots" className="home-proof-row" aria-label={`${s.label}. Open all screenshots`}>
+                  <span className="home-proof-thumb">
+                    <img
+                      src={`/screenshots/${s.file}`}
+                      alt={`OPS ROOM ${s.label} panel`}
+                      width="2880"
+                      height="1800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="home-proof-text">
+                    <span className="home-proof-label">
+                      <span className="home-proof-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      {s.label}
+                    </span>
+                    <span className="home-proof-note">{s.note}</span>
+                  </span>
+                  <span className="home-proof-go"><Chevron /></span>
+                </Link>
+              </li>
             ))}
+          </ol>
+        </div>
+      </Reveal>
+
+      {/* Hear it: the Pro hook you can hear, next to its copy */}
+      <Reveal as="section" className="section">
+        <div className="container home-hear-grid">
+          <div className="home-hear-copy">
+            <span className="eyebrow">Hear it</span>
+            <h2>Every airline, its own crew.</h2>
+            <p className="home-hear-lead">{EVERY_AIRLINE_LINE}</p>
+            <p className="home-hear-note">Real announcements from the airline packs. Press play.</p>
           </div>
-          <div className="home-more">
-            <Link to="/features" className="text-link">See all 16 modules</Link>
-            <Link to="/screenshots" className="text-link">All screenshots</Link>
+          <div className="home-hear-player">
+            <AnnouncementPlayer />
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      {/* Free and Pro: short table, one price line, one price terms strip */}
-      <section className="section">
+      {/* Free and Pro: 8-row table, then the price once and the logbook line */}
+      <Reveal as="section" className="section">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Free and Pro</span>
@@ -171,36 +207,23 @@ export default function Home() {
             </p>
           </div>
           <FreeProTable />
-          <div className="home-terms">
-            <p className="home-price-line">{PRICE_LINE}</p>
-            <p className="home-price-strip">{PRICE_TERMS.join(' · ')}</p>
-            {proOn ? (
-              <Link to="/pro" className="text-link">See what Pro includes</Link>
-            ) : (
-              <span className="small faint">Available as an optional one-time licence in the app.</span>
-            )}
-          </div>
-          <p className="home-logbook-line">{LOGBOOK_LINE}</p>
-        </div>
-      </section>
-
-      {/* Hear it: real clips from the airline packs, press play */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head home-hear-head">
-            <span className="eyebrow">Hear it</span>
-            <h2>Every airline, its own crew.</h2>
-            <p>{EVERY_AIRLINE_LINE}</p>
-          </div>
-          <p className="home-hear-note">Real announcements from the airline packs. Press play.</p>
-          <div className="home-hear-player">
-            <AnnouncementPlayer />
+          <div className="home-offer">
+            <div className="home-offer-price">
+              <p className="home-price-line">{PRICE_LINE}</p>
+              <p className="home-price-strip">{PRICE_TERMS.join(' · ')}</p>
+              {proOn ? (
+                <Link to="/pro" className="btn btn-secondary btn-sm home-offer-link">See what Pro includes</Link>
+              ) : (
+                <span className="small faint">Available as an optional one-time licence in the app.</span>
+              )}
+            </div>
+            <p className="home-logbook-line">{LOGBOOK_LINE}</p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Modules overview */}
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Modules</span>
@@ -220,10 +243,10 @@ export default function Home() {
             <Link to="/demo" className="btn btn-ghost">Try the live demo</Link>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Live network */}
-      <section className="section">
+      <Reveal as="section" className="section">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Live network</span>
@@ -235,25 +258,25 @@ export default function Home() {
             <HomeLeaderboard />
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Pro block: only when the flag is on */}
       {proOn && (
-        <section className="section home-pro-band">
+        <Reveal as="section" className="section home-pro-band">
           <div className="container">
             <div className="home-pro-panel surface surface-pad">
               <div>
                 <span className="eyebrow">OPS ROOM Pro</span>
                 <h2>More voice, more airline, more career.</h2>
                 <p className="muted">
-                  Realistic first officer and cabin voices, 77 airline announcement packs,
+                  Realistic first officer and cabin voices, {PACK_COUNT} airline announcement packs,
                   a pilot career with schedules, pay and rank, and a cloud logbook.
                 </p>
               </div>
               <Link to="/pro" className="btn btn-secondary">See OPS ROOM Pro</Link>
             </div>
           </div>
-        </section>
+        </Reveal>
       )}
     </div>
   );
