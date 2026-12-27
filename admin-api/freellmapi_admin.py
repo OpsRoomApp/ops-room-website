@@ -985,6 +985,7 @@ async def _dashboard_proxy(path: str, request: Request) -> Response:
         "content-encoding", "content-length", "transfer-encoding", "connection", "keep-alive",
         "proxy-authenticate", "proxy-authorization", "te", "trailers", "upgrade",
         "content-security-policy", "content-security-policy-report-only", "set-cookie", "location",
+        "cache-control", "pragma", "expires", "x-frame-options", "referrer-policy", "x-content-type-options",
     }
     for name, value in upstream.headers.items():
         if name.lower() in skip:
