@@ -371,6 +371,7 @@ h3 { font-size: 1rem; }
   gap: 3rem;
   align-items: center;
 }
+.hero-grid > * { min-width: 0; }
 .hero-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .hero-headline {
   font-size: clamp(2rem, 4.6vw, 3rem);
@@ -405,7 +406,7 @@ h3 { font-size: 1rem; }
 .hero-stats .kpi:last-child { border-right: 0; }
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
   .hero-stats .kpi:nth-child(2) { border-right: 0; }
   .hero-stats .kpi:nth-child(odd) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
