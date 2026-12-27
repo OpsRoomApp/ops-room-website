@@ -5,9 +5,10 @@ import NotFound from './NotFound.jsx';
 import {
   PRICE_EUR,
   PRICE_LINE,
-  PRICE_TERMS,
-  LOGBOOK_LINE,
-  EVERY_AIRLINE_LINE,
+  VATSIM_LINE,
+  PRO_LEADS,
+  FREE_PACKS_LINE,
+  PACKS_LOOK_LINE,
 } from '../data/proOffer.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './pro.css';
@@ -19,11 +20,7 @@ import './pro.css';
  * Missing file or {"enabled": false} -> the normal NotFound view.
  * While the flag is on the page still sends noindex, nofollow.
  * The page never renders a Buy button unless /api/stripe/status says checkout is enabled.
- * Price: 24.99 EUR one-time. No launch discount, no timers.
- *
- * Round 0.69.0: walkthrough page. Four chapters (voices, packs, career,
- * cloud logbook), one short free band, activation and a second Buy button.
- * The audio player lives on /packs and the Free vs Pro table lives on Home.
+ * Price: 24.99 EUR once, not a subscription, up to 6 PCs.
  */
 
 const CHAPTERS = [
@@ -31,11 +28,8 @@ const CHAPTERS = [
     id: 'voices',
     num: '01',
     label: 'Voices',
-    title: 'Realistic first officer and cabin voices.',
-    body: [
-      'First officer and cabin crew voices for the Announcer and cabin calls.',
-      'The bundled default announcer and local voices stay free.',
-    ],
+    title: 'First officer and cabin crew voices.',
+    body: ['First officer and cabin crew voices for the flight.'],
     shot: 'voice-setup.png',
     alt: 'OPS ROOM Announcer and audio settings',
     caption: 'Announcer settings. Real OPS ROOM screen.',
@@ -44,11 +38,8 @@ const CHAPTERS = [
     id: 'packs',
     num: '02',
     label: 'Airline packs',
-    title: 'Every airline, its own crew.',
-    body: [
-      EVERY_AIRLINE_LINE,
-      'Packs download on their own when the airline in your SimBrief plan matches, and update without a new installer.',
-    ],
+    title: '6 free packs. 140 more with Pro.',
+    body: [FREE_PACKS_LINE, PACKS_LOOK_LINE],
     link: { to: '/airline-packs', label: 'Hear four real clips' },
     shot: 'packs.png',
     alt: 'OPS ROOM theme and airline packs screen',
@@ -58,10 +49,8 @@ const CHAPTERS = [
     id: 'career',
     num: '03',
     label: 'Career',
-    title: 'A career, not just a log.',
-    body: [
-      'Real schedules, pay and rank. Rank, pay, reputation, contract and type ratings grow flight by flight.',
-    ],
+    title: 'Pilot career.',
+    body: ['Start as Cadet First Officer. Move up to First Officer, then Captain.'],
     shot: 'career.png',
     alt: 'OPS ROOM career and finances screen',
     caption: 'Career and finances. Real OPS ROOM screen.',
@@ -70,8 +59,8 @@ const CHAPTERS = [
     id: 'logbook',
     num: '04',
     label: 'Cloud logbook',
-    title: 'Every hour, rank and flight on every PC.',
-    body: [LOGBOOK_LINE],
+    title: 'Cloud logbook.',
+    body: ['Your logbook follows you to every PC.'],
     shot: 'logbook.png',
     alt: 'OPS ROOM logbook screen',
     caption: 'Logbook. Real OPS ROOM screen.',
@@ -79,10 +68,10 @@ const CHAPTERS = [
 ];
 
 const ACTIVATION_STEPS = [
-  'Buy Pro. Stripe handles the card payment on its secure checkout page.',
-  'Your licence key appears on the thank-you page. We also email it to you.',
-  'Open OPS ROOM and go to Licence. Paste the key and press Activate. Pro unlocks at once.',
-  'To move Pro to another PC, deactivate the key on the old PC first, then activate it on the new one.',
+  'Press Buy Pro. Stripe handles the card payment on its secure checkout page.',
+  'Your licence key appears on the thank-you page and arrives by email.',
+  'Open OPS ROOM, open Licence & Pro, paste the key and press ACTIVATE.',
+  'To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate the key on the new one.',
 ];
 
 function BuyButton({ status, buyState, buyError, onBuy, compact = false }) {
@@ -162,28 +151,30 @@ function ProPage() {
       <Helmet>
         <title>Pro: OPS ROOM</title>
         <meta name="robots" content="noindex, nofollow" />
-        <meta name="description" content="OPS ROOM Pro: optional one-time licence for voices, airline packs, career and cloud logbook. Free stays free." />
+        <meta name="description" content="OPS ROOM Pro: €24.99 once, up to 6 PCs. First officer and cabin crew voices, 6 free packs and 140 more with Pro, pilot career, cloud logbook and streamer kit. VATSIM features stay free forever." />
       </Helmet>
 
       <section className="page pro-page">
         <div className="container">
 
-          {/* Hero: short promise on the left, price and the one Buy button on the right */}
+          {/* Hero: what Pro adds, the current five Pro features, price and Buy button */}
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <h1>Pro adds the voices, the packs and the career.</h1>
+              <h1>Pro adds the voices, the packs, the career, the cloud logbook and the streamer kit.</h1>
               <p className="lead">
-                OPS ROOM stays free. Pro is an optional one-time licence for the extras on top.
+                The optional one-time licence for OPS ROOM.
               </p>
+              <ul className="pro-leads">
+                {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
+              </ul>
             </div>
 
             <aside className="surface pro-price-card" aria-label="Pro price">
               <span className="pro-price-label">One-time licence</span>
               <p className="pro-price-line">{PRICE_LINE}</p>
-              <p className="pro-price-terms">{PRICE_TERMS.join(' · ')}</p>
               <BuyButton {...buyProps} />
               <p className="pro-price-after">
-                The key appears on the thank-you page and arrives by email right after payment.
+                The key appears on the thank-you page and arrives by email.
               </p>
             </aside>
           </div>
@@ -219,18 +210,15 @@ function ProPage() {
             </section>
           ))}
 
-          {/* Free stays free: one line, then a pointer to the Home table */}
+          {/* Free stays free: one plain line */}
           <section className="pro-block pro-free" aria-labelledby="free-title">
             <div className="pro-free-grid">
               <div>
-                <h2 id="free-title">The free app is not a trial.</h2>
+                <h2 id="free-title">{VATSIM_LINE}</h2>
               </div>
               <div className="pro-free-body">
-                <p>
-                  Every VATSIM module, dispatch, briefing, Black Box and the EFB home stay free.
-                  Pro never takes a free feature away.
-                </p>
-                <a href="/#free-pro" className="text-link">Compare Free and Pro</a>
+                <p>The free app is not a trial. Pro is optional.</p>
+                <a href="/#free-pro" className="text-link">See what stays free</a>
               </div>
             </div>
           </section>

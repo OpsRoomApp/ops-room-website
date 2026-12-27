@@ -54,6 +54,14 @@ router = APIRouter(prefix="/api/sync", tags=["sync"])
 _db_lock = threading.Lock()
 _ready: set[str] = set()
 
+# Career rank ladder from the app (CareerService.ContractRanks). Only the two
+# promotion steps post a Discord message; nothing else is inferred.
+CAREER_RANKS = ("cadet", "first_officer", "captain")
+CAREER_RANK_UP = {
+    ("cadet", "first_officer"): "First Officer",
+    ("first_officer", "captain"): "Captain",
+}
+
 
 # --------------------------------------------------------------------------- helpers
 
@@ -229,6 +237,84 @@ def _server_time() -> str:
     return _utc_text(datetime.now(timezone.utc))
 
 
+def _rank_from_payload(raw: Any) -> Optional[str]:
+    """Return profile.contract_rank from a stored career payload, else None."""
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        payload = json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return None
+    if not isinstance(payload, dict):
+        return None
+    profile = payload.get("profile")
+    if not isinstance(profile, dict):
+        return None
+    rank = str(profile.get("contract_rank") or "").strip().lower()
+    return rank if rank in CAREER_RANKS else None
+
+
+def _bot_db_path() -> str:
+    for key in ("OPS_CONTROL_DB", "OPS_CONTROL_DB_PATH"):
+        value = os.environ.get(key)
+        if value:
+            return value
+    return ""
+
+
+def _discord_id_for_licence(path: Path, licence_key: str) -> int:
+    """Look up the Discord account bound to a Pro licence key, else 0."""
+    if not licence_key:
+        return 0
+    conn = None
+    try:
+        conn = _connect(path)
+        row = conn.execute(
+            "SELECT discord_id FROM stripe_orders "
+            "WHERE licence_key=? AND discord_id IS NOT NULL AND status='fulfilled' "
+            "ORDER BY COALESCE(paid_at, 0) DESC LIMIT 1",
+            (licence_key,),
+        ).fetchone()
+        return int(row["discord_id"]) if row and row["discord_id"] else 0
+    except Exception:  # noqa: BLE001
+        return 0
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def _enqueue_career_rank(discord_id: int, from_rank: str, to_rank: str) -> bool:
+    """Queue a 'career_rank' action for the bot. Never raises."""
+    if not discord_id:
+        return False
+    path = _bot_db_path()
+    if not path or not os.path.isfile(path):
+        return False
+    payload = {
+        "discord_id": int(discord_id),
+        "from_rank": from_rank,
+        "to_rank": to_rank,
+    }
+    try:
+        conn = sqlite3.connect(path, timeout=10)
+        try:
+            conn.execute("PRAGMA busy_timeout=5000")
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(pending_actions)").fetchall()}
+            if not cols:
+                return False
+            conn.execute(
+                "INSERT INTO pending_actions (action_type, payload_json, status, created_at) "
+                "VALUES (?, ?, 'pending', ?)",
+                ("career_rank", json.dumps(payload), _now_iso()),
+            )
+            conn.commit()
+            return True
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return False
+
+
 # --------------------------------------------------------------------------- endpoints
 
 @router.get("/status")
@@ -370,7 +456,9 @@ async def sync_push(request: Request):
         )
 
     licence_id = str(lic["licence_id"])
+    licence_key = str(lic.get("licence_key") or "")
     results: list[dict] = []
+    rank_events: list[tuple[str, str]] = []
     path = _ensure_db()
     with _db_lock:
         conn = _connect(path)
@@ -381,6 +469,9 @@ async def sync_push(request: Request):
                     "SELECT * FROM sync_records WHERE licence_id=? AND kind=? AND record_id=?",
                     (licence_id, rec["kind"], rec["id"]),
                 ).fetchone()
+                old_rank = None
+                if existing is not None and not existing["deleted"]:
+                    old_rank = _rank_from_payload(existing["payload_json"])
                 status = "accepted"
                 if existing is None:
                     conn.execute(
@@ -435,6 +526,15 @@ async def sync_push(request: Request):
                     "SELECT * FROM sync_records WHERE licence_id=? AND kind=? AND record_id=?",
                     (licence_id, rec["kind"], rec["id"]),
                 ).fetchone()
+                if (
+                    status in ("accepted", "replaced_remote")
+                    and rec["kind"] == "career"
+                    and rec["id"] == "profile"
+                    and not rec["deleted"]
+                ):
+                    new_rank = _rank_from_payload(rec["payload_json"])
+                    if old_rank and new_rank and (old_rank, new_rank) in CAREER_RANK_UP:
+                        rank_events.append((old_rank, new_rank))
                 results.append({"kind": rec["kind"], "id": rec["id"], "status": status, "record": _row_view(row)})
             conn.commit()
         except Exception:
@@ -442,6 +542,13 @@ async def sync_push(request: Request):
             raise
         finally:
             conn.close()
+
+    # Queue rank-up messages only after the sync batch is safely committed.
+    # No Discord binding or no bot DB means no event; sync itself still succeeds.
+    for from_rank, to_rank in rank_events:
+        discord_id = _discord_id_for_licence(path, licence_key)
+        if discord_id:
+            _enqueue_career_rank(discord_id, from_rank, to_rank)
 
     return JSONResponse(
         content={"ok": True, "results": results, "server_time": _server_time()},

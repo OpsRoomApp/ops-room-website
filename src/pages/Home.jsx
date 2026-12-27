@@ -5,11 +5,10 @@ import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
 import { shotWebp } from '../config/shots.js';
 import CommunityMap from '../components/CommunityMap.jsx';
-import FreeProTable from '../components/FreeProTable.jsx';
 import HeroGallery from '../components/HeroGallery.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
-import { PRICE_LINE, PRICE_TERMS } from '../data/proOffer.js';
+import { PRICE_LINE, PRO_LEADS, FREE_PACKS_LINE, PACKS_LOOK_LINE } from '../data/proOffer.js';
 import './home.css';
 
 // Modules by group. The full explorer with screenshots lives on /features.
@@ -146,23 +145,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Free and Pro: the one 8-row table and the price. Everything Pro lives on its pages. */}
+      {/* Free and Pro: short lines, same facts as the Pro page. */}
       <section className="section" id="free-pro">
         <div className="container">
           <Reveal className="section-head">
-            <h2>The core stays free. Pro adds voice, packs and career.</h2>
+            <h2>VATSIM features stay free forever.</h2>
           </Reveal>
-          <FreeProTable />
-          <div className="home-offer">
-            <div className="home-offer-price">
-              <p className="home-price-line">{PRICE_LINE}</p>
-              <p className="home-price-strip">{PRICE_TERMS.join(' · ')}</p>
-              <div className="home-offer-actions">
-                {proOn && (
-                  <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
-                )}
-                <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
-              </div>
+          <div className="home-pro-card">
+            <p className="home-price-line">{PRICE_LINE}</p>
+            <ul className="home-pro-list">
+              {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <p className="home-pro-line">{FREE_PACKS_LINE}</p>
+            <p className="home-pro-line">{PACKS_LOOK_LINE}</p>
+            <div className="home-offer-actions">
+              {proOn && (
+                <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
+              )}
+              <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
             </div>
           </div>
         </div>

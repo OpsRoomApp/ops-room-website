@@ -419,8 +419,12 @@ class MailTemplateTests(unittest.TestCase):
         self.assertEqual(subject, "Your OPS ROOM Pro licence key")
         self.assertIn(self.KEY, body)
         self.assertIn(self.KEY, text)
-        self.assertIn("You can activate this key on 6 PCs.", body)
-        self.assertIn("You can activate this key on 6 PCs.", text)
+        self.assertIn("Pro is €24.99 once. Not a subscription. Up to 6 PCs.", body)
+        self.assertIn("Pro is €24.99 once. Not a subscription. Up to 6 PCs.", text)
+        self.assertIn("To activate: open OPS ROOM, open Licence &amp; Pro, paste the key and press ACTIVATE.", body)
+        self.assertIn("To activate: open OPS ROOM, open Licence & Pro, paste the key and press ACTIVATE.", text)
+        self.assertIn("press DEACTIVATE THIS PC on the old PC first", body)
+        self.assertIn("press DEACTIVATE THIS PC on the old PC first", text)
 
     def test_html_fills_button_and_support_address(self):
         _, text, body = self._build()
@@ -485,8 +489,8 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertIn("Hi Anna,", text)
         self.assertNotIn("Mueller", body)
         self.assertNotIn("Mueller", text)
-        self.assertIn("Thanks for supporting OPS ROOM. Your Pro key is below.", body)
-        self.assertIn("Thanks for supporting OPS ROOM. Your Pro key is below.", text)
+        self.assertIn("Thanks for buying OPS ROOM Pro. Your licence key is below.", body)
+        self.assertIn("Thanks for buying OPS ROOM Pro. Your licence key is below.", text)
         for name in ("", "   ", "  "):
             _, t2, h2 = app_mail.build_key_email("OR-AAAA-BBBB-CCCC-DDDD", "cs_1", "https://opsroom.live", name)
             self.assertIn(">Hi,</p>", h2)
@@ -497,10 +501,11 @@ class MailPersonalAndSeatsTests(StripeTestCase):
     def test_pro_highlights_are_listed_in_html_and_text(self):
         _, text, body = app_mail.build_key_email("OR-K", "cs_2", "https://opsroom.live")
         expected = [
-            "Realistic first officer and cabin voices",
-            "Real airline announcements and backgrounds",
-            "Pilot career with real schedules, pay and rank",
-            "Cloud logbook and live page",
+            "First officer and cabin crew voices",
+            "Per-airline packs: 6 free, 140 more with Pro",
+            "Pilot career",
+            "Cloud logbook",
+            "Streamer kit",
         ]
         self.assertEqual(list(app_mail.PRO_HIGHLIGHTS), expected)
         for line in expected:
@@ -522,7 +527,7 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertIn("pro.theme_packs", st.PRO_FLAGS)
         # Nothing unproven is claimed.
         body_text = body.replace("<", " <")
-        for banned in ("GSX", "Black Box", "Streamer kit", "Early access", "Theme packs", "Roadmap", "Azure", "Google", "Amazon", "Microsoft"):
+        for banned in ("GSX", "Black Box", "Early access", "Theme packs", "Roadmap", "Azure", "Google", "Amazon", "Microsoft", "unlocks all"):
             self.assertNotIn(banned, " ".join(expected))
             self.assertNotIn(banned, body_text)
             self.assertNotIn(banned, text)
@@ -551,7 +556,7 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertEqual(len(sent), 1)
         self.assertIn("Hi Anna,", sent[0]["html"])
         self.assertIn("Hi Anna,", sent[0]["text"])
-        self.assertIn("on 6 PCs", sent[0]["html"])
+        self.assertIn("Up to 6 PCs", sent[0]["html"])
         claim = self.client.get("/api/stripe/order?session_id=cs_test_062").json()
         self.assertEqual(claim["licence_key"], lic["licence_key"])
 
@@ -586,8 +591,8 @@ class MailPersonalAndSeatsTests(StripeTestCase):
             self.app.dependency_overrides.clear()
         self.assertEqual(len(sent), 1)
         self.assertIn("Hi Bob,", sent[0]["html"])
-        self.assertIn("on 6 PCs", sent[0]["html"])
-        self.assertIn("Real airline announcements and backgrounds", sent[0]["html"])
+        self.assertIn("Up to 6 PCs", sent[0]["html"])
+        self.assertIn("Per-airline packs: 6 free, 140 more with Pro", sent[0]["html"])
         self.assertNotIn("Azure", sent[0]["html"])
         self.assertIn("opsroom-mail-mark-dark.png", sent[0]["html"])
 

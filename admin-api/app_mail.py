@@ -68,10 +68,11 @@ def _first_name(customer_name: str | None) -> str:
 #   pro.career                                                 -> pilot career
 #   pro.cloud_logbook + pro.streamer_kit                       -> cloud logbook and live page
 PRO_HIGHLIGHTS: tuple[str, ...] = (
-    "Realistic first officer and cabin voices",
-    "Real airline announcements and backgrounds",
-    "Pilot career with real schedules, pay and rank",
-    "Cloud logbook and live page",
+    "First officer and cabin crew voices",
+    "Per-airline packs: 6 free, 140 more with Pro",
+    "Pilot career",
+    "Cloud logbook",
+    "Streamer kit",
 )
 
 # Fresh filename for the hosted mail logo: the dark-ink version of the flat mark
@@ -96,9 +97,11 @@ def build_key_email(
     subject = "Your OPS ROOM Pro licence key"
     first = _first_name(customer_name)
     greeting = f"Hi {first}," if first else "Hi,"
-    intro = "Thanks for supporting OPS ROOM. Your Pro key is below."
-    seats_line = "You can activate this key on 6 PCs."
-    note_line = "The page shows your key and the steps. Keep this key safe."
+    intro = "Thanks for buying OPS ROOM Pro. Your licence key is below."
+    price_line = "Pro is €24.99 once. Not a subscription. Up to 6 PCs."
+    activate_line = "To activate: open OPS ROOM, open Licence & Pro, paste the key and press ACTIVATE."
+    move_line = "To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate the key on the new one."
+    note_line = "Keep this key safe."
     text = "\n".join(
         [
             greeting,
@@ -108,7 +111,10 @@ def build_key_email(
             "Licence key",
             licence_key,
             "",
-            seats_line,
+            price_line,
+            "",
+            activate_line,
+            move_line,
             "",
             *PRO_HIGHLIGHTS,
             "",
@@ -126,19 +132,13 @@ def build_key_email(
     safe_support = html.escape(SUPPORT_ADDRESS, quote=True)
     safe_greeting = html.escape(greeting)
     font = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif;"
-    cell = f"{font}padding:13px 0;font-size:14px;line-height:1.5;color:#374151;"
+    cell = f"{font}padding:11px 0;font-size:14px;line-height:1.5;color:#374151;"
     div_line = "border-bottom:1px solid #e5e7eb;"
-    div_col = "border-left:1px solid #e5e7eb;"
-    highlights_grid = f"""                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                    <tr>
-                      <td width="50%" valign="top" style="{cell}padding-right:18px;{div_line}">{html.escape(PRO_HIGHLIGHTS[0])}</td>
-                      <td width="50%" valign="top" style="{cell}padding-left:18px;{div_line}{div_col}">{html.escape(PRO_HIGHLIGHTS[1])}</td>
-                    </tr>
-                    <tr>
-                      <td width="50%" valign="top" style="{cell}padding-right:18px;">{html.escape(PRO_HIGHLIGHTS[2])}</td>
-                      <td width="50%" valign="top" style="{cell}padding-left:18px;{div_col}">{html.escape(PRO_HIGHLIGHTS[3])}</td>
-                    </tr>
-                  </table>"""
+    highlight_lines = []
+    for i, line in enumerate(PRO_HIGHLIGHTS):
+        border = div_line if i < len(PRO_HIGHLIGHTS) - 1 else ""
+        highlight_lines.append(f'                    <tr><td valign="top" style="{cell}{border}">{html.escape(line)}</td></tr>')
+    highlights_grid = '                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">\n' + '\n'.join(highlight_lines) + '\n                  </table>'
     body_html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -172,11 +172,17 @@ def build_key_email(
                   <td style="padding:11px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:16px;line-height:1.4;letter-spacing:0.6px;color:#111827;word-break:break-all;">{safe_key}</td>
                 </tr>
               </table>
-              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#4b5563;">{seats_line}</p>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#4b5563;">{price_line}</p>
             </td>
           </tr>
           <tr>
-            <td style="padding:22px 36px 0 36px;">
+            <td style="padding:18px 36px 0 36px;{font}font-size:13.5px;line-height:1.55;color:#374151;">
+              <p style="margin:0 0 4px;">{html.escape(activate_line)}</p>
+              <p style="margin:0;">{move_line}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 36px 0 36px;">
 {highlights_grid}
             </td>
           </tr>

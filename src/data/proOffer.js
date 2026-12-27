@@ -1,61 +1,69 @@
 /*
- * Approved Free vs Pro offer copy (round 0.67.0).
- * Keep it short: the comparison table is capped at 8 rows.
- * Every line here is approved wording. Do not add numbers or claims.
+ * OPS ROOM Free and Pro copy (round 4, one voice).
+ * Approved facts only:
+ *   6 free announcement packs: DLH, BAW, UAE, BWA, QXE, VOZ.
+ *   140 more packs come with Pro.
+ *   Every pack looks like the real airline, with its own EFB background and announcements.
+ *   Pro is 24.99 EUR once, not a subscription, for up to 6 PCs.
+ *   VATSIM features stay free forever.
+ *   Pro leads with: first officer and cabin crew voices, per-airline packs,
+ *   pilot career, cloud logbook, streamer kit.
  */
 
 import { PACK_COUNT } from './packs.js';
 
 export { PACK_COUNT };
-export const PRICE_EUR = '24.99';
-export const PRICE_LINE = '€24.99 once. No subscription.';
-export const PRICE_TERMS = ['One payment', 'Up to 6 PCs', 'Yours to keep'];
-export const LOGBOOK_LINE =
-  'Your logbook follows you. Pro keeps your career and cloud logbook with you, so your hours, rank and flights are there on every PC you fly from.';
-export const EVERY_AIRLINE_LINE =
-  `Free gives the default announcements. Pro unlocks all ${PACK_COUNT} airline announcement packs and airline backgrounds for the tablet.`;
 
-/* Free vs Pro summary: 8 rows, max. Free column = what stays free forever.
-   Pro column = what Pro adds. Matches the app tier list and site copy. */
+export const FREE_PACKS = ['DLH', 'BAW', 'UAE', 'BWA', 'QXE', 'VOZ'];
+export const PRO_PACK_COUNT = PACK_COUNT - FREE_PACKS.length; // 140
+export const PRICE_EUR = '24.99';
+export const PRICE_LINE = '€24.99 once. Not a subscription. Up to 6 PCs.';
+export const VATSIM_LINE = 'VATSIM features stay free forever.';
+export const PRO_LEADS = [
+  'First officer and cabin crew voices',
+  'Per-airline packs',
+  'Pilot career',
+  'Cloud logbook',
+  'Streamer kit',
+];
+export const PRO_LEADS_LINE =
+  'First officer and cabin crew voices, per-airline packs, pilot career, cloud logbook and streamer kit.';
+export const FREE_PACKS_LINE =
+  `6 announcement packs are free: ${FREE_PACKS.join(', ')}. 140 more with Pro.`;
+export const PACKS_LOOK_LINE =
+  'Every pack looks like the real airline, with its own EFB background and announcements.';
+export const EVERY_AIRLINE_LINE = `${PACKS_LOOK_LINE} 6 are free: ${FREE_PACKS.join(', ')}. 140 more with Pro.`;
+
+/* Short Free vs Pro table rows (data used by FreeProTable if a page shows it). */
 export const COMPARE_ROWS = [
   {
-    label: 'VATSIM features: FIDS, Network, Live Map, Datalink, Ground Control, Runway Awareness',
-    free: 'Included',
-    pro: 'Included',
-  },
-  {
-    label: 'Dispatch, Briefing, Procedures, Kneeboard, Status',
-    free: 'Included',
-    pro: 'Included',
-  },
-  {
-    label: 'Black Box recorder, replay and export',
-    free: 'Included',
-    pro: 'Included',
-  },
-  {
-    label: 'EFB home and MSFS 2024 EFB app',
-    free: 'Included',
-    pro: 'Included',
+    label: 'VATSIM features',
+    free: 'Free forever',
+    pro: 'Free forever',
   },
   {
     label: 'Announcer voices',
     free: 'Default announcements and local voices',
-    pro: 'Cloud neural voices and cabin crew voice packs',
+    pro: 'First officer and cabin crew voices',
   },
   {
-    label: 'Airline announcement packs and backgrounds',
-    free: 'Default announcements and one airline background',
-    pro: `${PACK_COUNT} airline packs and airline backgrounds for the tablet`,
+    label: 'Airline packs and EFB backgrounds',
+    free: '6 free packs: DLH, BAW, UAE, BWA, QXE, VOZ',
+    pro: '140 more with Pro',
   },
   {
     label: 'Pilot career',
     free: 'Not included',
-    pro: 'Real schedules, pay and rank',
+    pro: 'Included',
   },
   {
-    label: 'Logbook and live page',
-    free: 'Local logbook and PIREP filing',
-    pro: 'Cloud logbook, PDF export and live flight page',
+    label: 'Cloud logbook',
+    free: 'Local logbook',
+    pro: 'Included',
+  },
+  {
+    label: 'Streamer kit',
+    free: 'Not included',
+    pro: 'Included',
   },
 ];

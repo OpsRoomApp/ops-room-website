@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import { PACK_COUNT } from '../data/packs.js';
 import './secondary-a.css';
 
 const FAQS = [
@@ -75,7 +74,7 @@ const FAQS = [
   },
   {
     q: 'Is OPS ROOM free?',
-    a: `OPS ROOM is free in public beta. Every VATSIM feature, Black Box, the EFB home and the local announcer voices stay free. An optional one-time Pro licence adds cloud voices, all ${PACK_COUNT} airline announcement packs, a pilot career and the cloud logbook.`
+    a: `OPS ROOM is free in public beta. VATSIM features stay free forever. 6 announcement packs are free: DLH, BAW, UAE, BWA, QXE, VOZ. Pro is €24.99 once, not a subscription, for up to 6 PCs, and adds first officer and cabin crew voices, 140 more packs, pilot career, cloud logbook and streamer kit.`
   }
 ];
 

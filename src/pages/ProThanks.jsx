@@ -144,7 +144,7 @@ function ThanksPage() {
                   {copied ? 'Copied' : 'Copy key'}
                 </button>
               </div>
-              <p className="thanks-small">Up to 6 PCs. To move Pro to a new PC, deactivate the key on the old PC first.</p>
+              <p className="thanks-small">€24.99 once. Not a subscription. Up to 6 PCs. To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate the key on the new one.</p>
 
               <p className="thanks-delivery">
                 {order.delivery === 'sent'
@@ -153,9 +153,9 @@ function ThanksPage() {
               </p>
 
               <ol className="steps thanks-steps">
-                <li>Keep this key safe. It is the only thing you need to unlock Pro.</li>
-                <li>Open OPS ROOM and go to Licence.</li>
-                <li>Paste the key and press Activate. Pro unlocks at once.</li>
+                <li>Keep this key safe. You need it to activate Pro.</li>
+                <li>Open OPS ROOM and go to Licence &amp; Pro.</li>
+                <li>Paste the key and press ACTIVATE.</li>
               </ol>
 
               <p className="thanks-ref">
