@@ -37,7 +37,7 @@ export function AppRoutes() {
         <Route index element={<Home />} />
         <Route path="features" element={<Features />} />
         <Route path="flight" element={<FlightStory />} />
-        <Route path="packs" element={<Packs />} />
+        <Route path="airline-packs" element={<Packs />} />
         <Route path="screenshots" element={<Screenshots />} />
         <Route path="demo" element={<Demo />} />
         <Route path="getting-started" element={<GettingStarted />} />

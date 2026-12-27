@@ -32,7 +32,7 @@ const ROUTES = [
   '/',
   '/features',
   '/flight',
-  '/packs',
+  '/airline-packs',
   '/screenshots',
   '/demo',
   '/getting-started',

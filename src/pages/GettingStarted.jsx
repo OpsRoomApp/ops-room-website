@@ -446,7 +446,7 @@ export default function GettingStarted() {
                     <div className="gs-next-links">
                       <Link to="/documentation" className="text-link">Reference guides</Link>
                       <Link to="/flight" className="text-link">One flight, start to finish</Link>
-                      <Link to="/packs" className="text-link">Airline packs</Link>
+                      <Link to="/airline-packs" className="text-link">Airline packs</Link>
                     </div>
                     <Link to="/download" className="btn btn-primary">Download for Windows</Link>
                   </div>

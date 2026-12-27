@@ -189,7 +189,7 @@ export default function Home() {
                 ) : (
                   <span className="small faint">Available as an optional one-time licence in the app.</span>
                 )}
-                <Link to="/packs" className="text-link">Hear the airline packs</Link>
+                <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
               </div>
             </div>
             <p className="home-logbook-line">{LOGBOOK_LINE}</p>

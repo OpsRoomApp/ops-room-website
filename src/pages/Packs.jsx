@@ -49,7 +49,7 @@ export default function Packs() {
       <SEO
         title="Airline announcement packs: hear real clips | OPS ROOM"
         description={`OPS ROOM airline announcement packs: ${PACK_COUNT} packs in the library. Hear four real clips from British Airways, Lufthansa, Ryanair and Emirates, and see how packs work in the app.`}
-        path="/packs"
+        path="/airline-packs"
         keywords="OPS ROOM airline announcement packs, airline cabin announcements, British Airways announcements, Lufthansa announcements, Ryanair announcements, Emirates announcements, MSFS cabin crew"
       />
 

@@ -8,7 +8,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 const NAV_LINKS = [
   { to: '/features', label: 'Modules' },
   { to: '/flight', label: 'Flight story' },
-  { to: '/packs', label: 'Airline packs' },
+  { to: '/airline-packs', label: 'Airline packs' },
   { to: '/getting-started', label: 'Setup' },
   { to: '/demo', label: 'Live demo' },
 ];

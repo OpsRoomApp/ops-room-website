@@ -35,7 +35,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/features">Modules</Link></li>
               <li><Link to="/flight">Flight story</Link></li>
-              <li><Link to="/packs">Airline packs</Link></li>
+              <li><Link to="/airline-packs">Airline packs</Link></li>
               <li><Link to="/getting-started">Setup Guide</Link></li>
               <li><Link to="/screenshots">Screenshots</Link></li>
               <li><Link to="/demo">Live Demo</Link></li>

@@ -461,7 +461,7 @@ export default function Features() {
               on one flight, read the flight story.
             </p>
             <div className="mx-close-links">
-              <Link to="/packs" className="text-link">Hear the airline packs <Arrow /></Link>
+              <Link to="/airline-packs" className="text-link">Hear the airline packs <Arrow /></Link>
               <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
               <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
             </div>

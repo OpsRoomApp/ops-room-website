@@ -310,7 +310,7 @@ export default function FlightStory() {
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
               <Link to="/getting-started" className="btn btn-secondary">Set it up</Link>
               <Link to="/features" className="btn btn-ghost">See the modules</Link>
-              <Link to="/packs" className="btn btn-ghost">Hear the airline packs</Link>
+              <Link to="/airline-packs" className="btn btn-ghost">Hear the airline packs</Link>
             </div>
           </Reveal>
         </div>

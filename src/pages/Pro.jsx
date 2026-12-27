@@ -48,7 +48,7 @@ const CHAPTERS = [
       EVERY_AIRLINE_LINE,
       'Packs download on their own when the airline in your SimBrief plan matches, and update without a new installer.',
     ],
-    link: { to: '/packs', label: 'Hear four real clips' },
+    link: { to: '/airline-packs', label: 'Hear four real clips' },
     shot: 'packs.png',
     alt: 'OPS ROOM theme and airline packs screen',
     caption: 'Theme and airline packs. Real OPS ROOM screen.',
