@@ -6,12 +6,16 @@ import './reveal.css';
  *
  * - Nothing is hidden at load. First paint, crawlers, link previews, print and
  *   full-height screenshots always see the real page.
- * - The first scroll intent (wheel, touch, a scroll key, or a later scroll)
- *   arms only short blocks that sit fully below the fold. A block taller than
- *   the viewport is never armed, so a whole section never disappears.
- * - Armed blocks reveal on first intersection and disarm on pageshow
+ * - One observer per block notes the first time the block is in view. A block
+ *   that was seen once is never hidden again (for example when the visitor
+ *   scrolls back to the top).
+ * - A block that is still below the fold and not seen is armed only after
+ *   scroll intent (wheel, touch, a scroll key, or a later scroll), only when it
+ *   is shorter than 90% of the viewport, and never when the whole page fits
+ *   the window (full-height capture) or in print.
+ * - An armed block reveals on first intersection. It also disarms on pageshow
  *   (back-forward cache), before print, and when the window covers the page.
- * - A 1.6 s safety timer shows any armed block even if the observer never fires.
+ * - A 1.6 s safety timer shows any armed block even if it is scrolled past.
  *
  * Use it on inner parts (a heading block, a row), not on a tall section.
  */
@@ -34,13 +38,18 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
     let timer = 0;
     let hidden = false;
     let finished = false;
+    let seen = false;
+
+    const stopObserving = () => {
+      if (io) io.disconnect();
+      io = null;
+    };
 
     const reveal = () => {
       if (finished || !hidden) return;
       finished = true;
       clearTimeout(timer);
-      if (io) io.disconnect();
-      io = null;
+      stopObserving();
       // Drop the armed class in the same render so a revealed block is never
       // left with the hidden state. .rv--in carries the transition.
       setArmed(false);
@@ -50,8 +59,7 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
     // Back to the plain, always-visible state with no transition.
     const disarm = () => {
       clearTimeout(timer);
-      if (io) io.disconnect();
-      io = null;
+      stopObserving();
       finished = true;
       hidden = false;
       setArmed(false);
@@ -70,18 +78,25 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
       return r.top >= window.innerHeight * 0.96;
     };
 
+    // One observer for the life of the block. The first time the block enters
+    // the view it counts as seen (never hidden again), and if it was armed it
+    // reveals now.
+    io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen = true;
+        if (hidden) reveal();
+        else stopObserving();
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.05 }
+    );
+    io.observe(el);
+
     const maybeArm = () => {
-      if (hidden || finished) return;
+      if (hidden || finished || seen) return;
       if (!canHide()) return;
       hidden = true;
       setArmed(true);
-      io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) reveal();
-        },
-        { rootMargin: '0px 0px -4% 0px', threshold: 0.05 }
-      );
-      io.observe(el);
       timer = window.setTimeout(reveal, SAFETY_MS);
     };
 
@@ -105,7 +120,7 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
 
     return () => {
       clearTimeout(timer);
-      if (io) io.disconnect();
+      stopObserving();
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('touchmove', onTouch);
       window.removeEventListener('keydown', onKey);
