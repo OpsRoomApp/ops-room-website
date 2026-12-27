@@ -439,10 +439,14 @@ class MailTemplateTests(unittest.TestCase):
         _, text, body = self._build()
         self.assertTrue(body.startswith("<!doctype html>"))
         self.assertIn('<table role="presentation"', body)
-        self.assertIn('bgcolor="#111317"', body)
-        # Site tokens (public website src/index.css).
-        for token in ("#0a0b0d", "#111317", "#232830", "#1a212a", "#0d1014", "#f1f5f9", "#b8c0cc", "#7a8290", "#9aa3af"):
+        self.assertIn('bgcolor="#ffffff"', body)
+        self.assertIn('bgcolor="#f3f4f6"', body)
+        # Light mail tokens: pale page, white card, dark text, dark button.
+        for token in ("#f3f4f6", "#ffffff", "#e1e5eb", "#111827", "#374151", "#4b5563", "#6b7280", "#f7f8fa", "#d6dbe2", "#e5e7eb"):
             self.assertIn(token, body)
+        self.assertIn("max-width:600px", body)
+        self.assertNotIn("#0a0b0d", body)
+        self.assertNotIn("color-scheme", body)
         # No external stylesheet / font / script.
         self.assertNotIn("<link", body)
         self.assertNotIn("@import", body)
@@ -453,8 +457,8 @@ class MailTemplateTests(unittest.TestCase):
         self.assertIn("font-family:'Courier New',Courier,Consolas,monospace", body)
         # One small logo from our own site, no tracking pixel.
         self.assertEqual(body.count("<img "), 1)
-        self.assertIn('src="https://opsroom.live/opsroom-mail-mark.png"', body)
-        self.assertIn('width="32" height="32" alt="OPS ROOM"', body)
+        self.assertIn('src="https://opsroom.live/opsroom-mail-mark-dark.png"', body)
+        self.assertIn('width="40" height="40" alt="OPS ROOM"', body)
         self.assertNotIn("opsroom-mark-128", body)
         self.assertNotIn("opsroom-mark-128", text)
         # Calm layout: no caps tags, no letter-spaced labels, no bullet list, no bright fill.
@@ -585,7 +589,7 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertIn("on 6 PCs", sent[0]["html"])
         self.assertIn("Real airline announcements and backgrounds", sent[0]["html"])
         self.assertNotIn("Azure", sent[0]["html"])
-        self.assertIn("opsroom-mail-mark.png", sent[0]["html"])
+        self.assertIn("opsroom-mail-mark-dark.png", sent[0]["html"])
 
 
 class RateLimitTests(StripeTestCase):

@@ -74,9 +74,9 @@ PRO_HIGHLIGHTS: tuple[str, ...] = (
     "Cloud logbook and live page",
 )
 
-# Fresh filename for the hosted mail logo (round 0.63.0): the old opsroom-mark-128.png
-# URL kept showing the cached old mark in mail clients and browsers.
-MAIL_LOGO_FILE = "opsroom-mail-mark.png"
+# Fresh filename for the hosted mail logo: the dark-ink version of the flat mark
+# used on the light card. A new URL also stops mail clients showing the old cached logo.
+MAIL_LOGO_FILE = "opsroom-mail-mark-dark.png"
 
 
 def build_key_email(
@@ -84,11 +84,11 @@ def build_key_email(
 ) -> tuple[str, str, str]:
     """Return (subject, plain text, HTML) for the licence key mail.
 
-    Round 0.63.0 mail pass: calm receipt-like layout. Dark background, one small
-    logo, plain sans text, a compact key box with a small label, four quiet
-    highlights in a 2x2 grid with thin dividers, one restrained button, support
-    footer. No provider names, no hype, no caps labels. Table-based HTML with
-    inline CSS and a plain text fallback that carries the same content.
+    Round 0.64.0 mail pass: light layout. Very pale page, one white card about
+    600 px wide with a thin border, dark text, dark-ink logo, compact key box,
+    four quiet highlights in a 2x2 grid with thin dividers, one dark button,
+    support footer. No provider names, no hype, no caps labels. Table-based
+    HTML with inline CSS and a plain text fallback that carries the same content.
     """
     base = _base(base_url)
     thanks_url = f"{base}/pro/thanks?session_id={session_id}"
@@ -126,9 +126,9 @@ def build_key_email(
     safe_support = html.escape(SUPPORT_ADDRESS, quote=True)
     safe_greeting = html.escape(greeting)
     font = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif;"
-    cell = f'{font}padding:13px 0;font-size:13.5px;line-height:1.5;color:#cfd6df;'
-    div_line = "border-bottom:1px solid #232830;"
-    div_col = "border-left:1px solid #232830;"
+    cell = f"{font}padding:13px 0;font-size:14px;line-height:1.5;color:#374151;"
+    div_line = "border-bottom:1px solid #e5e7eb;"
+    div_col = "border-left:1px solid #e5e7eb;"
     highlights_grid = f"""                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                     <tr>
                       <td width="50%" valign="top" style="{cell}padding-right:18px;{div_line}">{html.escape(PRO_HIGHLIGHTS[0])}</td>
@@ -144,64 +144,62 @@ def build_key_email(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="supported-color-schemes" content="dark">
   <title>{subject}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#0a0b0d;color:#e2e8f0;">
-  <div style="display:none;max-height:0;height:0;overflow:hidden;opacity:0;color:#0a0b0d;font-size:1px;line-height:1px;">Your OPS ROOM Pro licence key and activation link.</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0b0d" style="background-color:#0a0b0d;width:100%;">
+<body style="margin:0;padding:0;background-color:#f3f4f6;color:#111827;">
+  <div style="display:none;max-height:0;height:0;overflow:hidden;opacity:0;color:#f3f4f6;font-size:1px;line-height:1px;">Your OPS ROOM Pro licence key and activation link.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f4f6" style="background-color:#f3f4f6;width:100%;">
     <tr>
-      <td align="center" style="padding:40px 16px;">
-        <table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" bgcolor="#111317" style="width:520px;max-width:520px;background-color:#111317;border:1px solid #232830;border-radius:10px;">
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e1e5eb;border-radius:8px;">
           <tr>
-            <td style="padding:36px 40px 0 40px;">
-              <img src="{safe_logo}" width="32" height="32" alt="OPS ROOM" style="display:block;border:0;outline:none;width:32px;height:32px;" />
+            <td style="padding:32px 36px 0 36px;">
+              <img src="{safe_logo}" width="40" height="40" alt="OPS ROOM" style="display:block;border:0;outline:none;width:40px;height:40px;" />
             </td>
           </tr>
           <tr>
-            <td style="padding:26px 40px 0 40px;{font}">
-              <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#9aa3af;">{safe_greeting}</p>
-              <h1 style="margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:600;color:#f1f5f9;">Your Pro licence key</h1>
-              <p style="margin:0;font-size:14px;line-height:1.55;color:#b8c0cc;">{intro}</p>
+            <td style="padding:20px 36px 0 36px;{font}">
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.5;color:#6b7280;">{safe_greeting}</p>
+              <h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:600;color:#111827;">Your Pro licence key</h1>
+              <p style="margin:0;font-size:15px;line-height:1.55;color:#374151;">{intro}</p>
             </td>
           </tr>
           <tr>
-            <td style="padding:26px 40px 0 40px;{font}">
-              <p style="margin:0 0 7px;font-size:12px;line-height:1.4;color:#7a8290;">Licence key</p>
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d1014" style="background-color:#0d1014;border:1px solid #2a3038;border-radius:6px;">
+            <td style="padding:22px 36px 0 36px;{font}">
+              <p style="margin:0 0 7px;font-size:12.5px;line-height:1.4;color:#6b7280;">Licence key</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f8fa" style="background-color:#f7f8fa;border:1px solid #d6dbe2;border-radius:6px;">
                 <tr>
-                  <td style="padding:10px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:15px;line-height:1.4;letter-spacing:0.6px;color:#f1f5f9;word-break:break-all;">{safe_key}</td>
+                  <td style="padding:11px 14px;font-family:'Courier New',Courier,Consolas,monospace;font-size:16px;line-height:1.4;letter-spacing:0.6px;color:#111827;word-break:break-all;">{safe_key}</td>
                 </tr>
               </table>
-              <p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#8b94a1;">{seats_line}</p>
+              <p style="margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#4b5563;">{seats_line}</p>
             </td>
           </tr>
           <tr>
-            <td style="padding:24px 40px 0 40px;">
+            <td style="padding:22px 36px 0 36px;">
 {highlights_grid}
             </td>
           </tr>
           <tr>
-            <td style="padding:28px 40px 0 40px;{font}">
+            <td style="padding:26px 36px 0 36px;{font}">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="center" bgcolor="#1a212a" style="background-color:#1a212a;border:1px solid #323c48;border-radius:6px;">
-                    <a href="{safe_thanks}" target="_blank" style="display:inline-block;padding:10px 18px;{font}font-size:13.5px;font-weight:600;color:#e6edf5;text-decoration:none;border-radius:6px;">Open your Pro page</a>
+                  <td align="center" bgcolor="#111827" style="background-color:#111827;border-radius:6px;">
+                    <a href="{safe_thanks}" target="_blank" style="display:inline-block;padding:12px 22px;{font}font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:6px;">Open your Pro page</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td style="padding:14px 40px 0 40px;{font}font-size:12.5px;line-height:1.55;color:#7a8290;">{note_line}</td>
+            <td style="padding:14px 36px 0 36px;{font}font-size:13px;line-height:1.55;color:#6b7280;">{note_line}</td>
           </tr>
           <tr>
-            <td style="padding:28px 40px 34px 40px;{font}">
+            <td style="padding:24px 36px 30px 36px;{font}">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="border-top:1px solid #232830;padding-top:16px;font-size:12.5px;line-height:1.55;color:#7a8290;">
-                    Questions or a lost key: <a href="mailto:{safe_support}" style="color:#9aa3af;text-decoration:underline;">{safe_support}</a>
+                  <td style="border-top:1px solid #e5e7eb;padding-top:16px;font-size:13px;line-height:1.55;color:#6b7280;">
+                    Questions or a lost key: <a href="mailto:{safe_support}" style="color:#374151;text-decoration:underline;">{safe_support}</a>
                   </td>
                 </tr>
               </table>

@@ -393,14 +393,6 @@ h3 { font-size: 1rem; }
   margin-bottom: 1.75rem;
 }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.hero-side { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
-.hero-mark {
-  margin: 0;
-  border: 1px solid var(--line);
-  background: #161d25;
-  overflow: hidden;
-}
-.hero-mark img { display: block; width: 100%; height: auto; }
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0,1fr));
