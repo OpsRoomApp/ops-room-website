@@ -33,6 +33,7 @@
 /* Player column */
 .pk-listen { min-width: 0; }
 .pk-listen .ann-player { max-width: none; }
+.pk-listen-note { margin-top: 0.85rem; color: var(--text-faint); font-size: 0.875rem; }
 
 /* ---------- How packs work ---------- */
 .pk-how-grid {

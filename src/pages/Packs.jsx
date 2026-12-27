@@ -72,6 +72,7 @@ export default function Packs() {
 
           <div className="pk-listen">
             <AnnouncementPlayer />
+            <p className="pk-listen-note">Real recordings from the airline packs.</p>
           </div>
         </div>
       </section>
