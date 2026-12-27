@@ -97,19 +97,6 @@
 .home-proof-row:hover .home-proof-go { color: var(--acc); transform: translateX(3px); }
 .home-proof-row:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 8px; }
 
-/* ---------- Hear it: copy left, player right ---------- */
-.home-hear-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
-}
-.home-hear-copy h2 { margin-bottom: 0.9rem; max-width: 12ch; }
-.home-hear-lead { color: var(--text-dim); font-size: 1.0625rem; line-height: 1.6; max-width: 38ch; text-wrap: pretty; }
-.home-hear-note { color: var(--text); font-size: 0.9375rem; margin-top: 1rem; }
-.home-hear-player { min-width: 0; }
-.home-hear-player .ann-player { max-width: none; }
-
 /* ---------- Free and Pro: table, then price once + logbook line ---------- */
 .home-offer {
   display: grid;
@@ -123,7 +110,10 @@
 .home-offer-price { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
 .home-price-line { color: var(--text); font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
 .home-price-strip { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; }
-.home-offer-price .small, .home-offer-link { margin-top: 0.45rem; }
+.home-offer-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem;
+  margin-top: 0.55rem;
+}
 .home-logbook-line {
   color: var(--text-dim); font-size: 0.95rem; line-height: 1.65;
   max-width: 48ch;
@@ -131,27 +121,28 @@
   border-left: 1px solid var(--border);
 }
 
-/* ---------- Modules ---------- */
-.home-modules {
-  list-style: none;
+/* ---------- Modules: six groups, one line each ---------- */
+.home-groups { list-style: none; border-top: 1px solid var(--border); }
+.home-groups li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--border);
-}
-.home-modules li {
-  display: grid;
-  grid-template-columns: minmax(130px, 0.55fr) minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: 0.5rem 1.5rem;
   align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border);
 }
-.home-module-title { color: var(--text); font-size: 0.9375rem; font-weight: 500; }
-.home-module-brief { color: var(--text-dim); font-size: 0.875rem; line-height: 1.5; }
-.home-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
-/* Keep the ghost button text on the same left edge as the other links. */
-.home-more .btn-ghost { margin-left: -12px; padding-left: 12px; padding-right: 12px; }
+.home-group-name { color: var(--text); font-size: 0.9375rem; font-weight: 500; }
+.home-group-list { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; }
+.home-group-count {
+  justify-self: end;
+  color: var(--text-faint);
+  font-family: var(--font-mono); font-size: 0.75rem; font-variant-numeric: tabular-nums;
+}
+
+.home-more {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+  margin-top: 1.5rem;
+}
 
 /* ---------- Live network ---------- */
 .home-live {
@@ -235,14 +226,6 @@
   font-size: 0.8125rem;
 }
 
-/* ---------- Pro band (flag on only) ---------- */
-.home-pro-band { background: var(--bg-elev); }
-.home-pro-panel {
-  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-}
-.home-pro-panel h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 0.6rem; }
-.home-pro-panel p { max-width: 58ch; font-size: 0.9375rem; }
-
 @media (max-width: 980px) {
   .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .home-hero-copy h1 { max-width: none; }
@@ -250,11 +233,9 @@
   .home-proof-head { position: static; }
   .home-proof-head h2, .home-proof-head p { max-width: none; }
   .home-proof-links { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.1rem; }
-  .home-hear-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .home-hear-copy h2, .home-hear-lead { max-width: none; }
   .home-live { grid-template-columns: minmax(0, 1fr); }
   .home-live .community-map-stage { min-height: 320px; }
-  .home-modules { grid-template-columns: 1fr; }
+  .home-groups li { grid-template-columns: 112px minmax(0, 1fr) auto; gap: 0.4rem 1rem; }
 }
 
 @media (max-width: 700px) {
@@ -271,6 +252,8 @@
   /* Wrapped hero actions share one width: side by side when they fit, full
      width on a phone. */
   .home-hero .btn-row .btn { flex: 1 1 0; }
-  .home-modules li { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.8rem 0; }
-  .home-pro-panel { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .home-groups li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding: 0.85rem 0; }
+  .home-group-name { grid-column: 1; }
+  .home-group-count { grid-column: 2; grid-row: 1; }
+  .home-group-list { grid-column: 1 / -1; font-size: 0.85rem; }
 }

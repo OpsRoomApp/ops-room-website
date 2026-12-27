@@ -1,0 +1,147 @@
+/* Airline packs page (round 0.69.0). Tokens come from src/index.css. */
+
+/* ---------- Hero: copy left, real clips right ---------- */
+.pk-hero { padding: clamp(2.5rem, 5.5vw, 4.5rem) 0 clamp(2.75rem, 5.5vw, 4.5rem); }
+.pk-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+.pk-hero-copy { min-width: 0; }
+.pk-hero-copy h1 { margin-bottom: 1.25rem; max-width: 13ch; }
+.pk-hero-copy .lead { max-width: 42ch; }
+
+/* Count: small label beside the figure, then the quiet clip line */
+.pk-count {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.6rem);
+  border-top: 1px solid var(--border);
+  max-width: 32rem;
+}
+.pk-count-main { display: flex; align-items: baseline; gap: 0.6rem; }
+.pk-count-num {
+  color: var(--text);
+  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.pk-count-label { color: var(--text); font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+.pk-count-sub { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.55; margin-top: 0.45rem; }
+
+/* Player column */
+.pk-listen { min-width: 0; }
+.pk-listen-head { margin-bottom: 0.9rem; }
+.pk-kicker {
+  display: block;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+.pk-listen-line { color: var(--text); font-size: 0.9375rem; line-height: 1.5; }
+.pk-listen .ann-player { max-width: none; }
+.pk-listen-note {
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin-top: 0.75rem;
+  max-width: 46ch;
+}
+
+/* ---------- How packs work ---------- */
+.pk-how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+.pk-how-copy { min-width: 0; }
+.pk-how-copy h2 { margin-bottom: 0.75rem; max-width: 13ch; }
+.pk-how-lead {
+  color: var(--text-dim);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.pk-facts { list-style: none; margin-top: clamp(1.25rem, 2.5vw, 1.75rem); border-top: 1px solid var(--border); }
+.pk-facts li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.pk-fact-num {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pk-facts p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
+.pk-facts strong { color: var(--text); font-weight: 500; }
+.pk-shot { margin: 0; min-width: 0; align-self: center; }
+.pk-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ---------- Free and Pro ---------- */
+.pk-freepro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+.pk-freepro-head h2 { max-width: 14ch; }
+.pk-freepro-body { min-width: 0; padding-top: 0.15rem; }
+.pk-freepro-body > p:first-child {
+  color: var(--text);
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+.pk-freepro-note { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; margin-top: 0.6rem; }
+.pk-freepro-actions { margin-top: 1.35rem; }
+
+/* ---------- End note ---------- */
+.pk-end {
+  border-top: 1px solid var(--border);
+  padding: clamp(1.5rem, 3vw, 2rem) 0 clamp(2.75rem, 5vw, 4.5rem);
+}
+.pk-end-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.pk-end-row p { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.55; max-width: 48ch; }
+.pk-end-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+@media (max-width: 1060px) {
+  .pk-hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 2.25rem); }
+  .pk-hero-copy h1 { max-width: none; }
+  .pk-hero-copy .lead { max-width: 56ch; }
+}
+
+@media (max-width: 900px) {
+  .pk-how-grid,
+  .pk-freepro-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 2rem); }
+  .pk-how-copy h2,
+  .pk-how-lead,
+  .pk-freepro-head h2 { max-width: none; }
+  .pk-freepro-body { padding-top: 0; }
+}
+
+@media (max-width: 620px) {
+  .pk-hero { padding-top: 2rem; }
+  .pk-count-main { flex-wrap: wrap; gap: 0.35rem 0.6rem; }
+  .pk-end-row { flex-direction: column; align-items: flex-start; }
+}

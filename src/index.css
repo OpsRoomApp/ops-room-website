@@ -243,6 +243,34 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .site-link:active { color: var(--text); background: rgba(255, 255, 255, 0.09); }
 .site-link.active { color: var(--text); background: rgba(255, 255, 255, 0.07); }
 
+.site-link--mobile { display: none; }
+.site-mobile-more { display: none; }
+
+/* "More" menu: the secondary links stay one click away, not in the bar. */
+.site-more { position: relative; }
+.site-more-btn { display: inline-flex; align-items: center; gap: 0.3rem; }
+.site-more-btn svg { transition: transform 0.15s ease; }
+.site-more-btn[aria-expanded="true"] { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.site-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.more-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 120;
+  display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 0.2rem 1.5rem;
+  min-width: 340px; padding: 0.9rem 0.9rem 0.95rem;
+  background: var(--bg-elev); border: 1px solid var(--border-strong);
+  border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+}
+.more-col { display: flex; flex-direction: column; gap: 0.05rem; }
+.more-col-label {
+  display: block; margin: 0 0 0.3rem 0.55rem;
+  color: var(--text-faint); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.more-link {
+  display: block; padding: 0.42rem 0.55rem; border-radius: 6px;
+  color: var(--text-dim); font-size: 0.875rem; font-weight: 500; line-height: 1.4;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.more-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
 .site-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 .menu-toggle {
   display: none; width: 40px; height: 40px; border-radius: 8px;
@@ -271,7 +299,18 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   .site-link { padding: 0.8rem 0.5rem; font-size: 0.95rem; border-radius: 6px; }
   .menu-toggle { display: inline-flex; }
   .site-actions .site-nav-download { display: none; }
-  .site-links .site-link--download { display: none; }
+  .site-more { display: none; }
+  .site-link--mobile { display: block; }
+  .site-mobile-more {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--border);
+  }
+  .site-mobile-more > div { display: flex; flex-direction: column; }
+  .site-mobile-more .site-link { padding: 0.55rem 0.5rem; }
+  .site-mlinks-label {
+    display: block; margin: 0.55rem 0.5rem 0.15rem;
+    color: var(--text-faint); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+  }
 }
 
 /* ---------- Site footer ---------- */

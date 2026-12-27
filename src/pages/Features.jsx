@@ -1,14 +1,27 @@
-import { useState, useEffect } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import { PACK_COUNT } from '../data/packs.js';
 import './features.css';
+
+/*
+ * Modules explorer (round 0.69.0).
+ * Every module that ships in the app, grouped as a system. Pick a module to
+ * see its real screen (when one is published), what it reads from the sim and
+ * what the pilot sees. No module is invented, no screenshot is mocked.
+ */
 
 const MODULES = [
   {
     code: 'FIDS', group: 'Operations', title: 'VATSIM FIDS',
     brief: 'Live airport departures and arrivals from the VATSIM network.',
+    shot: { file: 'fids-board.png' },
+    reads: ['VATSIM network feed (not the simulator).'],
+    shows: [
+      'Departures, arrivals and prefiles for any ICAO.',
+      'ATIS summary and METAR in the same view.',
+      'Everything updates as the VATSIM feed refreshes.',
+    ],
     bullets: [
       'Search any ICAO to read departures, arrivals and prefiles.',
       'ATIS summary and METAR in the same view.',
@@ -18,6 +31,13 @@ const MODULES = [
   {
     code: 'DSP', group: 'Operations', title: 'Dispatch',
     brief: 'Pre-flight route selection, fuel planning and a signed OFP.',
+    shot: { file: 'dispatch.png' },
+    reads: ['Your SimBrief pilot ID and latest OFP.', 'Aircraft type and planned route.'],
+    shows: [
+      'Routes scored against your aircraft type and ATC.',
+      'Fuel, alternates and ATC cross-checks.',
+      'A signed OFP that downstream modules work from.',
+    ],
     bullets: [
       'Routes are scored against your aircraft type and ATC.',
       'Pulls from your SimBrief identifiers.',
@@ -27,6 +47,13 @@ const MODULES = [
   {
     code: 'BRF', group: 'Operations', title: 'Briefing',
     brief: 'Signed flight briefing: charts, weather pack, route, METAR and TAF.',
+    shot: { file: 'briefing.png' },
+    reads: ['SimBrief OFP (HTML and text variants).', 'ChartFox and Navigraph chart catalogues.'],
+    shows: [
+      'Charts, weather pack, route, METAR and TAF in one view.',
+      'A status pill when the briefing is signed.',
+      'Charts open in the local PDF viewer.',
+    ],
     bullets: [
       'Reads SimBrief OFP HTML and text variants.',
       'ChartFox and Navigraph catalogues open inside OPS ROOM.',
@@ -36,6 +63,13 @@ const MODULES = [
   {
     code: 'GND', group: 'Operations', title: 'Ground Control',
     brief: 'GSX Pro coordination for boarding, fueling and pushback.',
+    shot: null,
+    reads: ['GSX Pro running on the same PC (local COM bridge).'],
+    shows: [
+      'Boarding, fueling and pushback controls inside OPS ROOM.',
+      'Boarding, fueling and pushback times logged against ETD.',
+      'OFP ETD updated with the real ground time.',
+    ],
     bullets: [
       'Runs GSX Pro menus from inside OPS ROOM.',
       'Logs boarding, fueling and pushback time against ETD.',
@@ -45,6 +79,16 @@ const MODULES = [
   {
     code: 'AOC', group: 'Operations', title: 'Announcer',
     brief: 'Cabin-style voice announcements from sim events.',
+    shot: { file: 'voice-setup.png' },
+    reads: [
+      'Sim events: boarding, safety, taxi, takeoff, after takeoff, descent, arrival.',
+      'Camera distance, so PA cues follow the view.',
+    ],
+    shows: [
+      'Cabin-style announcements from the bundled default set.',
+      'Pro adds cloud neural voices and cabin crew voice packs.',
+      'On/off in Settings; no per-aircraft setup.',
+    ],
     bullets: [
       'Boarding, safety, taxi, takeoff, after takeoff, descent and arrival.',
       'Volume follows the camera distance, so PA cues sound like the cabin.',
@@ -54,6 +98,13 @@ const MODULES = [
   {
     code: 'WTC', group: 'Watch', title: 'Flight Watch',
     brief: 'Live aircraft telemetry over WebSocket, phase changes and uplink state.',
+    shot: { file: 'flight-watch.png' },
+    reads: ['Live aircraft telemetry over WebSocket.', 'Planned and actual fuel burn.'],
+    shows: [
+      'Phase changes: STD, TAXOUT, RWY, CRZ, DSC, ARR.',
+      'Planned vs actual fuel comparison.',
+      'Unstable approaches flagged on the same tick.',
+    ],
     bullets: [
       'Reports phase changes STD, TAXOUT, RWY, CRZ, DSC and ARR.',
       'Compares planned and actual fuel burn.',
@@ -63,6 +114,12 @@ const MODULES = [
   {
     code: 'RAAS', group: 'Watch', title: 'Runway Awareness',
     brief: 'Aural warnings for runway incursion and approach hazards.',
+    shot: null,
+    reads: ['Runway state from the simulator.'],
+    shows: [
+      'Aural cues for approaching, on runway, hold short, opposite-direction traffic.',
+      'The same RAAS cues used on real airliners.',
+    ],
     bullets: [
       'Reads runway state from the simulator.',
       'Plays the same RAAS cues used on real airliners.',
@@ -72,6 +129,16 @@ const MODULES = [
   {
     code: 'MAP', group: 'Watch', title: 'Live Map',
     brief: 'Ownship, VATSIM traffic, navaids, airways and airspaces.',
+    shot: { file: 'live-map.png' },
+    reads: [
+      'Ownship position.',
+      'VATSIM traffic, navaids, airways, airspaces and airport surface data.',
+    ],
+    shows: [
+      'Layer toggles for traffic, navaids, airways and airspaces.',
+      'Click a traffic flight to target it with the in-sim camera.',
+      'Your route drawn against the active OFP.',
+    ],
     bullets: [
       'Layer toggles for traffic, navaids, airways and airspaces.',
       'Click a traffic flight to target it with the in-sim camera.',
@@ -81,6 +148,13 @@ const MODULES = [
   {
     code: 'BBX', group: 'Recording', title: 'Black Box',
     brief: 'Continuous flight recorder with scrubbable replay.',
+    shot: { file: 'black-box.png' },
+    reads: ['60+ simulator parameters every cycle.'],
+    shows: [
+      'Continuous recording with scrubbable replay.',
+      'Hard-landing and overspeed markers on the timeline.',
+      'Export a portable .opsroom bundle, plus CSV, GPX and KML.',
+    ],
     bullets: [
       'Captures 60+ parameters every cycle.',
       'Hard-landing markers and overspeed flags on the timeline.',
@@ -90,6 +164,13 @@ const MODULES = [
   {
     code: 'LOC', group: 'Recording', title: 'Logbook',
     brief: 'Automatic flight logbook with stats and PDF export.',
+    shot: { file: 'logbook.png' },
+    reads: ['Each flight from the automatic recorder: route, aircraft, time, fuel, landings and PIREP data.'],
+    shows: [
+      'Stats per aircraft type, per month and per destination.',
+      'Per-flight PDF and CSV export.',
+      'Pro adds cloud sync, PDF export and a live flight page.',
+    ],
     bullets: [
       'Every flight: route, aircraft, time, fuel, landings and PIREP.',
       'Stats roll up per type, per month and per destination.',
@@ -99,6 +180,16 @@ const MODULES = [
   {
     code: 'ANL', group: 'Analysis', title: 'Flight Analysis',
     brief: 'Landing grade, taxi time, fuel efficiency and active PIREP filing.',
+    shot: null,
+    reads: [
+      'Touchdown telemetry and the stabilised gate at 1000 ft.',
+      'Planned vs actual fuel burn.',
+    ],
+    shows: [
+      'Landing grade: vertical speed, G-force and centreline.',
+      'Structured PIREPs submitted to VATSIM.',
+      'Fuel efficiency and taxi time per flight.',
+    ],
     bullets: [
       'Grades touchdown vertical speed, G-force and centreline.',
       'Compares planned and actual fuel burn.',
@@ -108,6 +199,12 @@ const MODULES = [
   {
     code: 'OBS', group: 'Analysis', title: 'OBS Tools',
     brief: 'Streaming overlays and brand artwork for cockpit recording.',
+    shot: { file: 'obs-overlay.png' },
+    reads: ['Your airline branding from your SimBrief identifier.'],
+    shows: [
+      'Custom logo, airline branding and status badges.',
+      'A side-pinned overlay that stays clear of sim controls.',
+    ],
     bullets: [
       'Custom logo, airline branding and status badges.',
       'Pulls your airline branding from your SimBrief identifier.',
@@ -117,6 +214,12 @@ const MODULES = [
   {
     code: 'DAT', group: 'Comms', title: 'CPDLC Datalink',
     brief: 'Controller-pilot data link over the Hoppie network.',
+    shot: null,
+    reads: ['Hoppie logon code and your live callsign.', 'ACARS uplink and downlink messages.'],
+    shows: [
+      'A terminal-style history of every exchange.',
+      'The upstream return code when a message fails.',
+    ],
     bullets: [
       'Uplink and downlink messages on the live callsign.',
       'A history of every exchange in the terminal style.',
@@ -126,6 +229,13 @@ const MODULES = [
   {
     code: 'NET', group: 'Comms', title: 'Network / Comms',
     brief: 'Discrete ATC frequencies, swap and squawk state.',
+    shot: null,
+    reads: ['Active and standby frequencies and the transponder squawk.'],
+    shows: [
+      'The same labels and order as the in-sim panel.',
+      'Active squawk checked against the transponder.',
+      'One click swaps to the next frequency when ATC asks.',
+    ],
     bullets: [
       'Same labels and order as the in-sim panel.',
       'Active squawk is checked against the transponder.',
@@ -135,6 +245,12 @@ const MODULES = [
   {
     code: 'SP', group: 'Briefing', title: 'Kneeboard',
     brief: 'ATIS letters, gate, altimeter and transponder in flight.',
+    shot: null,
+    reads: ['ATIS letters, gate, altimeter and transponder.'],
+    shows: [
+      'A quick-reference scratchpad pinned while you fly.',
+      'Items reorder freely; notes persist for each flight.',
+    ],
     bullets: [
       'Quick reference scratchpad pinned while you fly.',
       'Reorder items freely. Notes persist for each flight.',
@@ -144,6 +260,12 @@ const MODULES = [
   {
     code: 'PRC', group: 'Briefing', title: 'Procedures',
     brief: 'Normal and non-normal checklists and SOPs.',
+    shot: null,
+    reads: ['The active aircraft checklist index.'],
+    shows: [
+      'Normal and non-normal checklists and QRH items.',
+      'Tracks which steps are complete.',
+    ],
     bullets: [
       'Checklists indexed to the active aircraft.',
       'QRH items for non-normal conditions.',
@@ -154,180 +276,196 @@ const MODULES = [
 
 const GROUPS = ['Operations', 'Watch', 'Recording', 'Analysis', 'Comms', 'Briefing'];
 
-const METAR_AIRPORTS = [
-  { icao: 'EGLL', name: 'London Heathrow' },
-  { icao: 'KORD', name: "Chicago O'Hare" },
-  { icao: 'EHAM', name: 'Amsterdam Schiphol' },
-  { icao: 'RJTT', name: 'Tokyo Haneda' },
-];
-
-function MetarStrip() {
-  const [metars, setMetars] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let alive = true;
-    const load = () => {
-      Promise.all(
-        METAR_AIRPORTS.map((a) =>
-          fetch(`https://metar.vatsim.net/metar.php?id=${a.icao}`)
-            .then((res) => (res.ok ? res.text() : null))
-            .catch(() => null)
-        )
-      ).then((results) => {
-        if (!alive) return;
-        const next = {};
-        METAR_AIRPORTS.forEach((a, i) => {
-          const raw = (results[i] || '').trim();
-          next[a.icao] = raw || null;
-        });
-        setMetars(next);
-        setLoading(false);
-      }).catch((err) => {
-        if (!alive) return;
-        setError(err.message);
-        setLoading(false);
-      });
-    };
-    load();
-    const id = setInterval(load, 300000);
-    return () => { alive = false; clearInterval(id); };
-  }, []);
-
+function Arrow() {
   return (
-    <div className="metar-strip">
-      {METAR_AIRPORTS.map((a) => (
-        <div key={a.icao} className="metar-row">
-          <div className="metar-head">
-            <span className="metar-icao">{a.icao}</span>
-            <span className="metar-name">{a.name}</span>
-          </div>
-          <code className="metar-text">
-            {loading ? 'Loading METAR…' : error ? 'Unavailable' : metars[a.icao] || 'No METAR'}
-          </code>
-        </div>
-      ))}
-    </div>
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
-function ProBlock() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch('/api/pro-page.json', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (alive) setOn(Boolean(d && d.enabled === true)); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, []);
-  if (!on) return null;
+function Points({ items }) {
   return (
-    <aside className="modules-pro">
-      <div>
-        <h3>OPS ROOM Pro</h3>
-        <p>
-          Pro adds realistic first officer and cabin voices, {PACK_COUNT} airline announcement packs,
-          a pilot career with schedules, pay and rank, and a cloud logbook with a live page.
-          The free app stays free.
-        </p>
-      </div>
-      <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro adds</Link>
-    </aside>
+    <ul>
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
   );
 }
 
 export default function Features() {
+  const [active, setActive] = useState(MODULES[0].code);
+  const tabRefs = useRef({});
+  const detailRef = useRef(null);
+  const baseId = useId();
+  const mod = MODULES.find((m) => m.code === active) || MODULES[0];
+  const tabId = (code) => `${baseId}-tab-${code.toLowerCase()}`;
+  const panelId = `${baseId}-panel`;
+
+  const select = (code, { focus = false, scroll = false } = {}) => {
+    setActive(code);
+    if (focus) tabRefs.current[code]?.focus();
+    if (scroll && typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
+      window.requestAnimationFrame(() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        detailRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  };
+
+  const onKeyDown = (e) => {
+    const codes = MODULES.map((m) => m.code);
+    const i = codes.indexOf(active);
+    let next = null;
+    if (e.key === 'ArrowDown') next = codes[(i + 1) % codes.length];
+    else if (e.key === 'ArrowUp') next = codes[(i - 1 + codes.length) % codes.length];
+    else if (e.key === 'Home') next = codes[0];
+    else if (e.key === 'End') next = codes[codes.length - 1];
+    if (next === null) return;
+    e.preventDefault();
+    select(next, { focus: true });
+  };
+
   return (
     <>
       <SEO
         title={PAGE_TITLES.features}
-        description="Free cockpit ops suite for MSFS 2020 and 2024: VATSIM FIDS, Dispatch, Flight Watch, Black Box replay, RAAS, Ground Control and 16 modules in one app."
+        description="Free cockpit ops suite for MSFS 2020 and 2024: VATSIM FIDS, Dispatch, Flight Watch, Black Box replay, RAAS, Ground Control and 16 modules in one app. Explore what each module reads and shows."
         path="/features"
       />
 
-      <section className="page page--tight features-head">
+      <section className="page page--tight mx-page">
         <div className="container">
           <div className="page-head">
             <span className="eyebrow">Modules</span>
             <h1>Sixteen modules. One app on your PC.</h1>
             <p className="lead">
-              Everything for dispatch, flight watch, recording and ground work runs in one
-              OPS ROOM process. The modules share telemetry, the dispatch board and the local
-              flight database. Every VATSIM module is free.
+              One OPS ROOM process shares telemetry, the dispatch board and the local flight
+              database across every module. Pick a module to see what it reads and what the
+              pilot sees.
             </p>
           </div>
 
-          <div className="modules-at-a-glance">
-            {GROUPS.map((g) => (
-              <a key={g} href={`#${g.toLowerCase()}`} className="modules-jump">
-                <span>{g}</span>
-                <span className="modules-jump-count">
-                  {MODULES.filter((m) => m.group === g).length}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="mx-explorer">
+            <nav
+              className="mx-rail"
+              aria-label="Module list"
+              role="tablist"
+              aria-orientation="vertical"
+              onKeyDown={onKeyDown}
+            >
+              <p className="mx-rail-hint">Pick a module. Its panel and details open below.</p>
+              {GROUPS.map((group) => {
+                const items = MODULES.filter((m) => m.group === group);
+                return (
+                  <div key={group} className="mx-group">
+                    <div className="mx-group-head">
+                      <span>{group}</span>
+                      <span className="mx-group-count">{items.length}</span>
+                    </div>
+                    <div className="mx-group-items">
+                      {items.map((m) => (
+                        <button
+                          key={m.code}
+                          ref={(el) => { tabRefs.current[m.code] = el; }}
+                          id={tabId(m.code)}
+                          type="button"
+                          role="tab"
+                          aria-selected={m.code === active}
+                          aria-controls={panelId}
+                          tabIndex={m.code === active ? 0 : -1}
+                          className={`mx-tab${m.code === active ? ' is-active' : ''}`}
+                          onClick={() => select(m.code, { scroll: true })}
+                        >
+                          <span className="mx-tab-code">{m.code}</span>
+                          <span className="mx-tab-title">{m.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </nav>
 
-      <section className="section section--flush modules-index">
-        <div className="container">
-          <div className="modules-layout">
-            {GROUPS.map((group) => (
-              <div key={group} id={group.toLowerCase()} className="modules-group">
-                <h2 className="modules-group-title">{group}</h2>
-                <div className="modules-rows">
-                  {MODULES.filter((m) => m.group === group).map((m) => (
-                    <article key={m.code} className="module-row">
-                      <div className="module-row-id">
-                        <span className="module-code">{m.code}</span>
-                      </div>
-                      <div className="module-row-main">
-                        <h3>{m.title}</h3>
-                        <p className="module-row-brief">{m.brief}</p>
-                        <ul className="module-bullets">
-                          {m.bullets.map((b) => <li key={b}>{b}</li>)}
-                        </ul>
-                      </div>
-                    </article>
-                  ))}
+            <div
+              ref={detailRef}
+              id={panelId}
+              className="mx-detail"
+              role="tabpanel"
+              aria-labelledby={tabId(mod.code)}
+              tabIndex={-1}
+            >
+              <div className="mx-detail-head">
+                <div className="mx-kicker">
+                  <span className="mx-kicker-code">{mod.code}</span>
+                  <span>{mod.group}</span>
+                  <span className="pill pill--ok">Free</span>
                 </div>
+                <h2>{mod.title}</h2>
+                <p className="mx-brief">{mod.brief}</p>
               </div>
-            ))}
+
+              {mod.shot ? (
+                <>
+                  <figure className="mx-figure">
+                    <img
+                      src={`/screenshots/${mod.shot.file}`}
+                      alt={`OPS ROOM ${mod.title} panel`}
+                      width="1600"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{mod.title} panel. Real OPS ROOM screen.</figcaption>
+                  </figure>
+                  <div className="mx-facts">
+                    <div>
+                      <h3>Reads from the sim</h3>
+                      <Points items={mod.reads} />
+                    </div>
+                    <div>
+                      <h3>What the pilot sees</h3>
+                      <Points items={mod.shows} />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="mx-signal">
+                  <div className="mx-signal-grid">
+                    <div>
+                      <p className="mx-signal-label">Reads</p>
+                      <Points items={mod.reads} />
+                    </div>
+                    <div>
+                      <p className="mx-signal-label">Shows</p>
+                      <Points items={mod.shows} />
+                    </div>
+                  </div>
+                  <p className="mx-signal-note">No public screen capture of this panel yet.</p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="split modules-pro-split">
-            <div>
-              <span className="eyebrow">Free and Pro</span>
-              <h2>The free app is not a trial.</h2>
-            </div>
-            <div className="prose">
-              <p>
-                Every VATSIM feature, every flight recording tool and the local announcer voices
-                stay free. Pro is one optional licence for the extras: realistic officer and
-                cabin voices, {PACK_COUNT} airline announcement packs, a pilot career, and a cloud
-                logbook with a live page.
-              </p>
+      <section className="section mx-close">
+        <div className="container mx-close-grid">
+          <div>
+            <span className="eyebrow">Free</span>
+            <h2>All sixteen modules are free.</h2>
+          </div>
+          <div>
+            <p>
+              Every module on this page ships with the free app. Airline announcement packs and
+              the Pro extras are on the Airline packs page. To see how the modules work together
+              on one flight, read the flight story.
+            </p>
+            <div className="mx-close-links">
+              <Link to="/packs" className="text-link">Hear the airline packs <Arrow /></Link>
+              <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
+              <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
             </div>
           </div>
-          <ProBlock />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Live METAR</span>
-            <h2>Current METAR at four airports.</h2>
-            <p>Live data from VATSIM. It refreshes every 5 minutes.</p>
-          </div>
-          <MetarStrip />
         </div>
       </section>
     </>

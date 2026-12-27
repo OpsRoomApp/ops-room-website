@@ -1,201 +1,319 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import useLatestVersion from '../hooks/useLatestVersion.js';
 import './getting-started.css';
 
 /*
- * Setup Guide: four steps that mirror the OPS ROOM desktop app, including a
- * walk-through replica of the first-run wizard (the same 6-step flow the app
- * shows new users).
+ * Setup Guide: six steps from download to a live Status Board on Windows.
+ * Every step uses real labels from the installer, the first-run page, the
+ * Host status console and the app. Screens are real captures; steps with no
+ * public capture show a plain spec or path panel instead.
  */
 
-const WIZARD_STEPS = 6;
-const STEP_TITLES = ['Welcome', 'Flight planning', 'Datalink', 'Audio', 'Community', 'Preferences'];
-
-function OnbField({ label, optional, children }) {
-  return (
-    <label className="gs-onb-field">
-      <span className="gs-onb-label">{label}{optional && <span className="gs-onb-opt">Optional</span>}</span>
-      {children}
-    </label>
-  );
-}
-
-function OnboardingWizard() {
-  const [step, setStep] = useState(0);
-  const [done, setDone] = useState(false);
-  const last = WIZARD_STEPS - 1;
-
-  const statusRows = [
-    ['Simulator', 'Not detected'],
-    ['SimBrief', 'Not set'],
-    ['VATSIM', 'Not set'],
-    ['Hoppie', 'Not set'],
-    ['Discord', 'Not connected'],
-    ['Announcements', 'Not set'],
-  ];
-
-  if (done) {
-    return (
-      <div className="gs-onb gs-onb--done">
-        <div className="gs-onb-body">
-          <h3>Setup is complete.</h3>
-          <p className="gs-onb-sub">
-            In the app, OPS ROOM saves these answers and opens the Status Board. You can change
-            every value later in Host Setup.
-          </p>
-          <div className="btn-row" style={{ marginTop: '1.25rem' }}>
-            <button className="btn btn-secondary btn-sm" type="button" onClick={() => { setDone(false); setStep(0); }}>
-              Walk through it again
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="gs-onb" role="group" aria-label="First-run setup walk-through">
-      <header className="gs-onb-head">
-        <div className="gs-onb-title">
-          <span className="gs-onb-stepnum">Step {step + 1} of {WIZARD_STEPS}</span>
-          <strong>{STEP_TITLES[step]}</strong>
-        </div>
-        <div className="gs-onb-dots" role="tablist" aria-label="Wizard steps">
-          {Array.from({ length: WIZARD_STEPS }).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={i === step}
-              aria-label={`Step ${i + 1}: ${STEP_TITLES[i]}`}
-              className={`gs-onb-dot${i === step ? ' active' : ''}`}
-              onClick={() => setStep(i)}
-            />
-          ))}
-        </div>
-      </header>
-
-      <div className="gs-onb-body">
-        {step === 0 && (
-          <div className="gs-onb-step">
-            <p className="gs-onb-sub">
-              Link flight planning and audio in a few steps, or skip and fly now. Everything can
-              be changed later in Host Setup.
-            </p>
-            <h4>Current setup</h4>
-            <div className="gs-onb-status">
-              {statusRows.map(([name, val]) => (
-                <div className="gs-onb-status-row" key={name}>
-                  <span className="gs-onb-dotmark" aria-hidden="true" />
-                  <span>{name}</span>
-                  <small>{val}</small>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {step === 1 && (
-          <div className="gs-onb-step">
-            <p className="gs-onb-sub">SimBrief loads your flight plan and fills the Performance page automatically.</p>
-            <OnbField label="SimBrief pilot ID or username">
-              <input placeholder="Pilot ID or username" />
-            </OnbField>
-            <OnbField label="VATSIM CID" optional>
-              <input placeholder="1234567" inputMode="numeric" />
-            </OnbField>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="gs-onb-step">
-            <p className="gs-onb-sub">
-              Hoppie adds CPDLC and PDC clearances. Request a free logon code at{' '}
-              <a href="https://www.hoppie.nl/acars/system/register.html" target="_blank" rel="noopener noreferrer">hoppie.nl</a>.
-            </p>
-            <OnbField label="Hoppie logon code" optional>
-              <input type="password" placeholder="Leave blank to skip" />
-            </OnbField>
-          </div>
-        )}
-
-        {step === 3 && (
-          <div className="gs-onb-step">
-            <p className="gs-onb-sub">Point OPS ROOM at your announcements and RAAS voice packs.</p>
-            <OnbField label="Announcements folder">
-              <input placeholder="Path to announcements" />
-            </OnbField>
-            <OnbField label="RAAS voice pack folder">
-              <input placeholder="Path to RAAS voice pack" />
-            </OnbField>
-          </div>
-        )}
-
-        {step === 4 && (
-          <div className="gs-onb-step">
-            <p className="gs-onb-sub">
-              Connect Discord to post takeoff and landing events and appear on the leaderboard.
-              Flight data only, always opt-in. The connect button appears here in the app.
-            </p>
-            <div className="gs-onb-inline">
-              <span className="pill"><span className="dot" style={{ color: 'var(--amber)' }} />Not connected</span>
-              <span className="muted small">Optional. You can skip this and connect later.</span>
-            </div>
-          </div>
-        )}
-
-        {step === 5 && (
-          <div className="gs-onb-step">
-            <OnbField label="Weight unit">
-              <select defaultValue="kg">
-                <option value="kg">Kilograms (kg)</option>
-                <option value="lb">Pounds (lb)</option>
-              </select>
-            </OnbField>
-            <label className="gs-onb-check">
-              <input type="checkbox" defaultChecked /> Allow LAN and tablet access
-            </label>
-          </div>
-        )}
-      </div>
-
-      <footer className="gs-onb-foot">
-        <button className="btn btn-ghost btn-sm" type="button" onClick={() => setDone(true)}>Skip all</button>
-        <span className="gs-onb-spacer" />
-        {step > 0 && (
-          <button className="btn btn-secondary btn-sm" type="button" onClick={() => setStep(step - 1)}>Back</button>
-        )}
-        <button
-          className="btn btn-primary btn-sm"
-          type="button"
-          onClick={() => (step === last ? setDone(true) : setStep(step + 1))}
-        >
-          {step === last ? 'Finish' : 'Continue'}
-        </button>
-      </footer>
-    </div>
-  );
-}
-
-const CONNECTIONS = [
-  'FSUIPC 7',
-  'SimConnect',
-  'vPilot 3.0',
-  'SimBrief OFP',
-  'Hoppie CPDLC',
-  'GSX Pro',
+const STEPS = [
+  {
+    id: 'check',
+    rail: 'Check the PC',
+    title: 'Check the PC first.',
+    intro:
+      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator on the same PC. A standard user account is enough. You do not need administrator rights.',
+    card: {
+      heading: 'What you need',
+      rows: [
+        ['Windows', 'Windows 10 (1909 or newer) or Windows 11'],
+        ['Simulator', 'Microsoft Flight Simulator 2020 or 2024, on the same PC'],
+        ['Telemetry', 'FSUIPC 7 or 8. SimConnect works as a fallback for basic data'],
+        ['Memory', 'About 4 GB free RAM'],
+        ['Disk', 'About 350 MB for the install, plus room for Black Box recordings'],
+        ['Account', 'A standard user account'],
+      ],
+    },
+    actionsLabel: 'Do this first',
+    actions: [
+      <>Install <strong>FSUIPC 7 or 8</strong> in MSFS before your first flight.</>,
+      <>Check your Windows version in <strong>Settings › System › About</strong>.</>,
+      'Keep at least 350 MB free on the drive.',
+    ],
+    note: (
+      <>
+        <strong>Sim and FSUIPC:</strong> FSUIPC 7 or 8 gives full telemetry and aircraft
+        data. SimConnect gives basic data only.
+      </>
+    ),
+    fixes: [
+      {
+        p: 'FSUIPC does not show up.',
+        f: 'Confirm it is installed in your sim folder and that it runs with MSFS before you start OPS ROOM.',
+      },
+    ],
+  },
+  {
+    id: 'download',
+    rail: 'Download and verify',
+    title: 'Download and verify.',
+    intro:
+      'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer. The Downloads page shows the SHA-256 of the current build.',
+    card: {
+      heading: 'Which file',
+      rows: [
+        ['Installer', 'OPS_ROOM_Setup_<version>.exe. Recommended.'],
+        ['Portable ZIP', 'Unzip it anywhere you can write to. No installation.'],
+        ['Verify', 'The SHA-256 hash is shown on the Downloads page.'],
+      ],
+    },
+    actionsLabel: 'What to click',
+    actions: [
+      <><Link to="/download">Open the Downloads page</Link> and download the installer.</>,
+      'Compare the SHA-256 on the page with the file before you run it.',
+    ],
+    fixes: [
+      {
+        p: 'Hash mismatch.',
+        f: 'Download the file again from opsroom.live/download.',
+      },
+      {
+        p: 'No admin rights.',
+        f: 'Use the portable ZIP. It needs no installation.',
+      },
+    ],
+  },
+  {
+    id: 'install',
+    rail: 'Run the installer',
+    title: 'Run the installer.',
+    intro:
+      'Run the EXE as a standard user. No admin prompt appears. The installer copies OPS ROOM into your user profile and adds the shortcuts.',
+    card: {
+      heading: 'The installer window',
+      rows: [
+        ['Install', 'Copies OPS ROOM and adds the shortcuts.'],
+        ['Uninstall', 'Removes OPS ROOM.'],
+        ['Launch OPS ROOM', 'Starts OPS ROOM when the install is done.'],
+        ['Close', 'Closes the installer window.'],
+      ],
+    },
+    actionsLabel: 'What to click',
+    actions: [
+      <>Double-click <strong>OPS_ROOM_Setup_&lt;version&gt;.exe</strong>.</>,
+      <>Press <strong>Install</strong> and wait for it to finish.</>,
+      <>Press <strong>Launch OPS ROOM</strong>, or use the new OPS ROOM shortcut.</>,
+      'To remove OPS ROOM later, use Windows Settings › Apps, or run unins.exe.',
+    ],
+    files: {
+      heading: 'Where files go',
+      items: [
+        {
+          path: '%LOCALAPPDATA%\\Programs\\OPS ROOM',
+          note: 'The installed app. About 4,500 files.',
+        },
+        {
+          path: 'Desktop and Start Menu',
+          note: 'Shortcuts named OPS ROOM. They start OpsRoom.Launcher.exe.',
+        },
+        {
+          path: '%LOCALAPPDATA%\\Ops Room',
+          note: 'Your settings.json, logs and WebView2 data.',
+        },
+      ],
+    },
+    fixes: [
+      {
+        p: 'Windows warns about an unknown app.',
+        f: 'Check the file hash against the SHA-256 on the Downloads page. The source code is public at github.com/OpsRoomApp.',
+      },
+      {
+        p: 'WebView2 is missing.',
+        f: 'The installer adds it automatically. Without WebView2, OPS ROOM opens in your default browser.',
+      },
+    ],
+  },
+  {
+    id: 'first-run',
+    rail: 'First-run setup',
+    title: 'First run: choose how OPS ROOM starts.',
+    intro:
+      'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app. You can change it later in Settings › Startup & windows.',
+    figure: {
+      src: '/screenshots/setup-first-run.png',
+      alt: 'OPS ROOM first-run setup: How should OPS ROOM start?',
+      caption: 'The first-run setup screen, shown once on a fresh install.',
+      w: 1100,
+      h: 1040,
+      narrow: true,
+    },
+    actionsLabel: 'What to click',
+    actions: [
+      <><strong>App window</strong> (Recommended) opens OPS ROOM in its own desktop window. <strong>Browser</strong> opens it in your default browser. <strong>Notification area (tray)</strong> keeps it in the tray.</>,
+      <><strong>Start OPS ROOM with the simulator</strong> is optional. When on, OPS ROOM starts in the tray with MSFS 2024 and adds one entry to EXE.xml. Other add-ons stay unchanged.</>,
+      <>Press <strong>SAVE AND CONTINUE</strong>, then <strong>OPEN OPS ROOM</strong>.</>,
+    ],
+    extras: [
+      'Optional: Take the tour. A one-minute look at the main app and the floating bubble.',
+      'Optional: Voice profile. Set a push-to-talk key and read 24 sentences to tune speech on this PC.',
+    ],
+    figure2: {
+      src: '/screenshots/setup-startup-windows.png',
+      alt: 'OPS ROOM Settings, Startup and windows section with the start mode and simulator toggle',
+      caption: 'Settings › Startup & windows. Change the start mode or the simulator toggle here later.',
+      w: 1500,
+      h: 1000,
+    },
+    fixes: [
+      {
+        p: 'The app window does not open.',
+        f: 'Install the WebView2 runtime, or pick Browser mode.',
+      },
+      {
+        p: 'The simulator folder is not found.',
+        f: 'Check that MSFS is installed, or leave the simulator toggle off and start OPS ROOM yourself.',
+      },
+    ],
+  },
+  {
+    id: 'connect',
+    rail: 'Connect apps',
+    title: 'Connect apps and the host console.',
+    intro:
+      'The Host status console reports the local service and every connection. Accounts, integrations and LAN access are set in Settings. The console only reports status.',
+    figure: {
+      src: '/screenshots/setup-host-console.png',
+      alt: 'OPS ROOM Host status console with system connections and tablet and LAN access',
+      caption: 'The Host status console: local service, system connections and the tablet and LAN address.',
+      w: 1400,
+      h: 900,
+    },
+    card: {
+      heading: 'What the host console shows',
+      rows: [
+        ['Local service', 'RUNNING'],
+        ['System connections', 'MSFS / Telemetry, Telemetry source, VATSIM identity, SimBrief, vPilot, Hoppie, GSX Pro'],
+        ['Tablet and LAN access', 'Preferred address and a QR code for devices on the same network'],
+      ],
+    },
+    actionsLabel: 'What to click',
+    actions: [
+      <>Open <strong>Settings</strong> in OPS ROOM and enter your SimBrief pilot ID or username (Settings › Integrations).</>,
+      <>Add your <strong>VATSIM CID</strong> and password in Settings if you fly on VATSIM.</>,
+      <>Add your <strong>Hoppie logon code</strong> in Settings for CPDLC. It is free at <a href="https://www.hoppie.nl/acars/system/register.html" target="_blank" rel="noopener noreferrer">hoppie.nl</a>.</>,
+      <>For GSX Pro, keep <strong>GSX Pro</strong> running on the same PC.</>,
+      <>For ChartFox charts, open <strong>Briefing › Charts</strong> and press <strong>CONNECT</strong>.</>,
+      <>For a tablet or second screen on the same network, scan the QR code in the host console or press <strong>Copy LAN address</strong>.</>,
+    ],
+    note: (
+      <>
+        <strong>Sim and FSUIPC:</strong> the console shows MSFS / Telemetry and Telemetry
+        source. Standby is normal until MSFS is running.
+      </>
+    ),
+    fixes: [
+      {
+        p: 'The tablet cannot connect.',
+        f: 'Use the same network, turn on LAN and tablet access in Settings, and use the address the host console shows.',
+      },
+      {
+        p: 'CPDLC logon failing.',
+        f: 'Hoppie logon codes rotate. Put the current code in Settings.',
+      },
+      {
+        p: 'Charts missing.',
+        f: 'Reconnect in Briefing › Charts and check the connection in Settings › Diagnostics.',
+      },
+    ],
+  },
+  {
+    id: 'fly',
+    rail: 'Start MSFS',
+    title: 'Start MSFS and check telemetry.',
+    intro:
+      'Start MSFS and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch shows WAITING FOR MSFS.',
+    figure: {
+      src: '/screenshots/flight-deck.png',
+      alt: 'OPS ROOM Status Board with an active flight, aircraft position and advisories',
+      caption: 'The Status Board: active flight, aircraft position and advisories.',
+      w: 2880,
+      h: 1800,
+    },
+    actionsLabel: 'What to click',
+    actions: [
+      'Start Microsoft Flight Simulator 2020 or 2024 and load into a flight.',
+      <>Open <strong>Status Board</strong> to see the aircraft, airport and phase.</>,
+      <>Open <strong>Flight Watch</strong> to see live telemetry and phase changes.</>,
+      'Nothing else to start. The telemetry connection and the Black Box recorder are already running.',
+    ],
+    fixes: [
+      {
+        p: 'Simulator not detected.',
+        f: 'Confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. Start OPS ROOM after MSFS is in a flight.',
+      },
+      {
+        p: 'Telemetry rate is low.',
+        f: 'OPS ROOM prefers exclusive FSUIPC access. Close other tools that share the offset table.',
+      },
+      {
+        p: 'Fenix adapter is silent.',
+        f: 'Turn telemetry export on in the Fenix settings, then restart OPS ROOM.',
+      },
+      {
+        p: 'PMDG 777 adapter is silent.',
+        f: 'Accept the 777 SDK EULA once.',
+      },
+      {
+        p: 'FIDS or Live Map is empty.',
+        f: 'Set your VATSIM credentials in Settings. The other modules work offline.',
+      },
+    ],
+    next: true,
+  },
 ];
 
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Figure({ src, alt, caption, w, h, narrow }) {
+  return (
+    <figure className={`feature-shot gs-figure${narrow ? ' gs-figure--narrow' : ''}`}>
+      <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function GettingStarted() {
-  const version = useLatestVersion();
+  const [step, setStep] = useState(0);
+  const [visited, setVisited] = useState(() => new Set([0]));
+  const layoutRef = useRef(null);
+  const total = STEPS.length;
+  const active = STEPS[step];
+  const last = total - 1;
+
+  const go = (i) => {
+    if (i < 0 || i >= total || i === step) return;
+    setVisited((prev) => {
+      const next = new Set(prev);
+      next.add(step);
+      next.add(i);
+      return next;
+    });
+    setStep(i);
+    const reduce = Boolean(
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+    window.requestAnimationFrame(() => {
+      layoutRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  };
+
   return (
     <>
       <SEO
         title={PAGE_TITLES.gettingStarted}
-        description="Install and set up OPS ROOM in four steps: download, first launch, first-run setup and your first flight."
+        description="Install and set up OPS ROOM in six steps: check the PC, download and verify, run the installer, first-run setup, connect apps and start MSFS."
         path="/getting-started"
       />
 
@@ -203,94 +321,152 @@ export default function GettingStarted() {
         <div className="container">
           <div className="page-head">
             <span className="eyebrow">Setup Guide</span>
-            <h1>Set up OPS ROOM in four steps.</h1>
-            <p className="lead">The same screens you will see in the app, in order.</p>
+            <h1>Set up OPS ROOM.</h1>
+            <p className="lead">
+              Six steps from download to a live Status Board on Windows 10 or 11.
+            </p>
           </div>
 
-          <div className="gs-layout">
-            <aside className="gs-rail" aria-label="Steps">
-              <ol>
-                <li><a href="#download">1. Download</a></li>
-                <li><a href="#first-launch">2. First launch</a></li>
-                <li><a href="#setup">3. First-run setup</a></li>
-                <li><a href="#done">4. Start MSFS and fly</a></li>
+          <div className="gs-layout" ref={layoutRef}>
+            <aside className="gs-rail" aria-label="Setup progress">
+              <div className="gs-progress">
+                <span className="gs-progress-label">Setup progress</span>
+                <div className="gs-progress-meta">
+                  <span>Step {step + 1} of {total}</span>
+                  <span>{visited.size} / {total} seen</span>
+                </div>
+                <div
+                  className="gs-bar"
+                  role="progressbar"
+                  aria-label="Steps seen"
+                  aria-valuemin={0}
+                  aria-valuemax={total}
+                  aria-valuenow={visited.size}
+                >
+                  <span className="gs-bar-fill" style={{ width: `${(visited.size / total) * 100}%` }} />
+                </div>
+              </div>
+
+              <ol className="gs-rail-list">
+                {STEPS.map((s, i) => {
+                  const isCurrent = i === step;
+                  const isDone = visited.has(i) && !isCurrent;
+                  const cls = `gs-rail-item${isCurrent ? ' is-current' : ''}${isDone ? ' is-done' : ''}`;
+                  return (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        className={cls}
+                        aria-label={`Step ${i + 1}: ${s.rail}`}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        onClick={() => go(i)}
+                      >
+                        <span className="gs-marker" aria-hidden="true">
+                          {isDone ? <CheckIcon /> : i + 1}
+                        </span>
+                        <span className="gs-rail-title">{s.rail}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
             </aside>
 
-            <div className="gs-steps">
-              {/* 1 download */}
-              <section className="gs-step" id="download">
-                <span className="eyebrow">Step 1 · Download</span>
-                <h2>One installer, no admin rights.</h2>
-                <p className="gs-p">
-                  Runs as a standard user, installs into your profile, and updates itself on
-                  startup. Grab it from the <Link to="/download">Downloads</Link> page.
-                </p>
-                <ul className="check-list gs-list">
-                  <li>SHA-256-verified before install</li>
-                  <li>Installs WebView2 automatically if missing</li>
-                  <li>All data stays on your machine</li>
-                </ul>
-              </section>
+            <div className="gs-panel" role="region" aria-label={`Step ${step + 1} of ${total}: ${active.rail}`}>
+              <article key={active.id} className="gs-step" aria-labelledby="gs-step-title">
+                <span className="eyebrow">Step {step + 1} of {total}</span>
+                <h2 id="gs-step-title">{active.title}</h2>
+                <p className="gs-intro">{active.intro}</p>
 
-              {/* 2 first launch */}
-              <section className="gs-step" id="first-launch">
-                <span className="eyebrow">Step 2 · First launch</span>
-                <h2>The host console opens.</h2>
-                <p className="gs-p">
-                  One screen manages every connection. From here you also reach the app on a
-                  tablet, iPad or another computer on the same network.
-                </p>
-                <div className="surface surface-pad gs-host">
-                  <div className="gs-host-col">
-                    <h3>What it checks</h3>
-                    <ul className="gs-host-list">
-                      {CONNECTIONS.map((name) => (
-                        <li key={name}><span className="dot" style={{ color: 'var(--green)' }} />{name}</li>
+                {active.figure && <Figure {...active.figure} />}
+
+                {active.card && (
+                  <div className="gs-card">
+                    <h3>{active.card.heading}</h3>
+                    <dl className="gs-kv">
+                      {active.card.rows.map(([label, value]) => (
+                        <div key={label} className="gs-kv-row">
+                          <dt>{label}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+
+                {active.actions && (
+                  <section className="gs-block">
+                    <h3>{active.actionsLabel || 'What to click'}</h3>
+                    <ol className="gs-actions">
+                      {active.actions.map((a, i) => <li key={i}>{a}</li>)}
+                    </ol>
+                  </section>
+                )}
+
+                {active.extras && (
+                  <section className="gs-block">
+                    <h3>Optional after you save</h3>
+                    <ul className="gs-extras">
+                      {active.extras.map((e) => <li key={e}>{e}</li>)}
+                    </ul>
+                  </section>
+                )}
+
+                {active.files && (
+                  <div className="gs-card gs-card--paths">
+                    <h3>{active.files.heading}</h3>
+                    <ul className="gs-paths">
+                      {active.files.items.map((f) => (
+                        <li key={f.path}>
+                          <code className="gs-path">{f.path}</code>
+                          <span className="gs-path-note">{f.note}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="gs-host-col">
-                    <h3>Tablet and LAN access</h3>
-                    <p className="muted small">
-                      The host console shows the address and a QR code. Scan it from any device on
-                      the same network to open the tablet view.
-                    </p>
-                    <p className="faint small mono">Current build: v{version}</p>
+                )}
+
+                {active.note && <p className="gs-note">{active.note}</p>}
+
+                {active.figure2 && <Figure {...active.figure2} />}
+
+                {active.fixes && (
+                  <section className="gs-fixes">
+                    <h3>If it does not work</h3>
+                    <ul>
+                      {active.fixes.map((f) => (
+                        <li key={f.p}><strong>{f.p}</strong> {f.f}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {active.next && (
+                  <div className="gs-next">
+                    <div className="gs-next-links">
+                      <Link to="/documentation" className="text-link">Reference guides</Link>
+                      <Link to="/flight" className="text-link">One flight, start to finish</Link>
+                      <Link to="/packs" className="text-link">Airline packs</Link>
+                    </div>
+                    <Link to="/download" className="btn btn-primary">Download for Windows</Link>
                   </div>
-                </div>
-              </section>
+                )}
 
-              {/* 3 first-run setup */}
-              <section className="gs-step" id="setup">
-                <span className="eyebrow">Step 3 · First-run setup</span>
-                <h2>Six screens, one time.</h2>
-                <p className="gs-p">
-                  On first launch the app walks you through setup one screen at a time. Walk
-                  through the same screens below.
-                </p>
-                <OnboardingWizard />
-              </section>
-
-              {/* 4 done */}
-              <section className="gs-step" id="done">
-                <span className="eyebrow">Step 4 · You're set</span>
-                <h2>Start MSFS and fly.</h2>
-                <p className="gs-p">
-                  Load into a flight and the Status Board lights up on its own: telemetry, FIDS
-                  and the Live Map.
-                </p>
-                <figure className="feature-shot gs-shot">
-                  <img src="/screenshots/efb-home.png" alt="OPS ROOM home screen in the EFB layout" loading="lazy" />
-                  <figcaption>The OPS ROOM home screen in the EFB layout.</figcaption>
-                </figure>
-                <div className="callout gs-next">
-                  From here, the full workflow lives in the{' '}
-                  <Link to="/documentation#first-flight">first flight walkthrough</Link>. Stuck at
-                  any point? <Link to="/support">Support</Link> or{' '}
-                  <Link to="/discord">Discord</Link>.
+                <div className="gs-nav">
+                  {step > 0 ? (
+                    <button type="button" className="btn btn-secondary" onClick={() => go(step - 1)}>
+                      Back
+                    </button>
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                  {!last && (
+                    <button type="button" className="btn btn-primary" onClick={() => go(step + 1)}>
+                      Next step
+                    </button>
+                  )}
                 </div>
-              </section>
+              </article>
             </div>
           </div>
         </div>

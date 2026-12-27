@@ -171,27 +171,25 @@ export default function Download() {
 
             <aside className="dl-aside">
               <div className="callout">
-                <strong>New here?</strong> Follow the <Link to="/getting-started">Install and Setup Guide</Link>.
-                It walks through every screen from download to first flight.
+                <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> walks through
+                the install, first-run setup and first flight in six steps. It lists what to click,
+                where files go and the fix when a step does not work.
               </div>
 
               <div className="dl-side">
-                <h3>Before you install</h3>
-                <ul className="check-list">
-                  <li>Runs as a standard user. No admin rights are needed.</li>
-                  <li>Installs into your user profile and updates itself on startup.</li>
-                  <li>The installer checks the SHA-256 hash before install.</li>
-                  <li>WebView2 is installed automatically if it is missing.</li>
-                  <li>All your data stays on your PC.</li>
+                <h3>After the download</h3>
+                <ul className="dl-links">
+                  <li><Link to="/getting-started">Setup Guide</Link><span>Install to a live Status Board</span></li>
+                  <li><Link to="/flight">Flight story</Link><span>One flight, cold and dark to shutdown</span></li>
+                  <li><Link to="/documentation">Documentation</Link><span>Aircraft, integrations, charts, troubleshooting</span></li>
                 </ul>
               </div>
 
               <div className="dl-side">
                 <h3>Need help?</h3>
                 <p className="muted small">
-                  Installer problems, telemetry issues, or aircraft adapter questions:
-                  see <Link to="/support">Support</Link>, the <Link to="/getting-started">Setup Guide</Link>,
-                  or <Link to="/documentation">Documentation</Link>.
+                  Installer problems, telemetry issues or aircraft adapter questions:
+                  see <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
                 </p>
               </div>
             </aside>

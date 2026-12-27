@@ -5,80 +5,8 @@ import './docs.css';
 
 const GUIDES = [
   {
-    id: 'install',
-    number: '01',
-    title: 'Install OPS ROOM',
-    summary: 'From the installer on disk to a running OPS ROOM with MSFS connected.',
-    steps: [
-      {
-        h: 'Step 0 · Verify the PC can run it',
-        body: 'OPS ROOM is built for Windows 10 (1909+) and Windows 11. You need at least 4 GB of free RAM and 350 MB of disk space for the install, more for Black Box recordings. Microsoft Flight Simulator 2020 or 2024 must be installed before launch. Administrator rights are not required for the portable build.',
-      },
-      {
-        h: 'Step 1 · Download the installer',
-        body: 'Get the build from the Downloads page. The installer file is a single OPS ROOM.exe; the portable build is a .zip. Pick the installer if you can, and the portable build if your work account does not allow admin elevation.',
-      },
-      {
-        h: 'Step 2 · Install (or unzip)',
-        body: 'Run the installer as a standard user. The default install location is in your user profile, not in Program Files, so no admin elevation is needed. For the portable build, unzip it anywhere you can write to and double-click OPS ROOM.exe.',
-      },
-      {
-        h: 'Step 3 · First launch',
-        body: 'The first launch creates a local data directory under your user profile and offers to install Microsoft WebView2 if it is not already on the PC. Go through the prompts; they only run once.',
-      },
-      {
-        h: 'Step 4 · Open Settings and enter your identifiers',
-        body: 'From the OPS ROOM sidebar, open Settings and fill in your SimBrief Pilot ID, your VATSIM credentials (if you fly on the network) and your Hoppie logon code. Each value is stored locally and is not sent to a third party.',
-      },
-      {
-        h: 'Step 5 · Start MSFS and verify telemetry',
-        body: 'Launch Microsoft Flight Simulator and load into a flight. OPS ROOM detects the running simulator and shows telemetry state in the Status Board module. A green 24 Hz telemetry indicator means everything is connected.',
-      },
-    ],
-  },
-  {
-    id: 'first-flight',
-    number: '02',
-    title: 'Your first flight',
-    summary: 'A pre-flight to debrief walkthrough of the OPS ROOM workflow.',
-    steps: [
-      {
-        h: 'Step 1 · Import your OFP',
-        body: 'Open Dispatch and click LATEST OFP. OPS ROOM pulls the most recent SimBrief plan for the identifier stored in Settings. The plan fills Briefing, Fuel Watch and the Kneeboard at the same time.',
-      },
-      {
-        h: 'Step 2 · Sign the briefing',
-        body: 'In Briefing, review the route, weather pack, charts and alternate. Click SIGN BRIEFING. The dispatch record is locked. Downstream modules work against a stable plan and cannot drift.',
-      },
-      {
-        h: 'Step 3 · Walk through GSX ground services',
-        body: 'Open Ground Control. OPS ROOM drives the GSX Pro menu integration. Toggle boarding, fueling and pushback, and the timestamps are logged against your dispatch ETD.',
-      },
-      {
-        h: 'Step 4 · Engine start, pushback and taxi',
-        body: 'Watch Flight Watch react to phase changes live. The status pill changes from STD to TAXOUT to RWY at the right moments without manual input. The Black Box is already recording.',
-      },
-      {
-        h: 'Step 5 · Taxi, takeoff and climb',
-        body: 'Runway Awareness gives you aural cues if you cross a hold-short without clearance. Datalink streams uplink messages over Hoppie. Black Box captures every parameter at 24 Hz.',
-      },
-      {
-        h: 'Step 6 · Cruise and descent',
-        body: 'Flight Watch continues to compare planned and actual fuel burn. The Live Map shows your ownship, nearby traffic and the route over navaids. CPDLC Datalink exchanges messages with ATC via Hoppie.',
-      },
-      {
-        h: 'Step 7 · Landing',
-        body: 'On touchdown, Flight Analysis grades vertical speed, G-force, centreline deviation and the stabilised gate of 1000 ft. The logbook entry is finalised automatically with a hash and route.',
-      },
-      {
-        h: 'Step 8 · Debrief',
-        body: 'Open Black Box → Replay and scrub the captured flight. Hard-landing markers and overspeed flags appear on the timeline at the exact sample where they occurred. Export the .opsroom bundle for later use.',
-      },
-    ],
-  },
-  {
     id: 'aircraft',
-    number: '03',
+    number: '01',
     title: 'Aircraft setup',
     summary: 'Per-aircraft adapter hooks in OPS ROOM. Native for the four used in production, generic SimConnect for everything else.',
     steps: [
@@ -106,7 +34,7 @@ const GUIDES = [
   },
   {
     id: 'integrations',
-    number: '04',
+    number: '02',
     title: 'Integrations',
     summary: 'Each integration is opt-in. Tokens live in your local OPS ROOM profile.',
     steps: [
@@ -138,7 +66,7 @@ const GUIDES = [
   },
   {
     id: 'charts',
-    number: '05',
+    number: '03',
     title: 'Charts and procedures',
     summary: 'How OPS ROOM serves charts and indexed procedures.',
     steps: [
@@ -154,7 +82,7 @@ const GUIDES = [
   },
   {
     id: 'troubleshoot',
-    number: '06',
+    number: '04',
     title: 'Troubleshooting',
     summary: 'The fastest paths to a working OPS ROOM when something is off.',
     steps: [
@@ -182,6 +110,7 @@ const GUIDES = [
   },
 ];
 
+
 export default function Documentation() {
   return (
     <section className="page page--tight">
@@ -193,11 +122,11 @@ export default function Documentation() {
       <div className="container">
         <div className="page-head">
           <span className="eyebrow">Documentation</span>
-          <h1>Guides for the whole flight.</h1>
+          <h1>Reference guides.</h1>
           <p className="lead">
-            Six guides cover setup, your first flight, aircraft adapters, integrations, charts and
-            troubleshooting. The <Link to="/getting-started">Setup Guide</Link> shows every screen
-            with pictures.
+            Four reference guides cover aircraft adapters, integrations, charts and troubleshooting.
+            For install and first-run steps, start with the <Link to="/getting-started">Setup Guide</Link>.
+            For how the modules work together, read the <Link to="/flight">flight story</Link>.
           </p>
         </div>
 

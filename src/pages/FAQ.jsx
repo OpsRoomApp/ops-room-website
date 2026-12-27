@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { PACK_COUNT } from '../data/packs.js';
 import './secondary-a.css';
 
 const FAQS = [
   {
     q: 'Do I need FSUIPC to run OPS ROOM?',
-    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data. OPS ROOM reads FSUIPC offsets at up to 60 Hz. SimConnect is available as a fallback for basic data, but FSUIPC provides the full feature set including Fenix, PMDG, iniBuilds, and FBW aircraft bindings.'
+    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data. SimConnect is available as a fallback for basic data, but FSUIPC provides the full feature set including Fenix, PMDG, iniBuilds and FBW aircraft bindings.'
   },
   {
     q: 'Which aircraft are supported?',
@@ -18,7 +19,7 @@ const FAQS = [
   },
   {
     q: 'Why does Windows Defender flag the installer?',
-    a: 'OPS ROOM is built with PyInstaller, which bundles a Python interpreter and dependencies into a single executable. This is a known false positive common to PyInstaller-packaged applications. The source code is public on GitHub. Submit the file to Microsoft for analysis if you prefer, or use the portable build which does not require installation.'
+    a: 'Security tools sometimes warn about new or unsigned apps. Before you run the installer, check that its hash matches the SHA-256 shown on the Downloads page. The source code is published at github.com/OpsRoomApp. The portable ZIP needs no installation.'
   },
   {
     q: 'How do I connect SimBrief?',
@@ -26,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'How does the Black Box recorder work?',
-    a: 'The Black Box continuously records telemetry at the configured sample rate. Recordings are stored as local SQLite databases. You can replay any recorded flight from the Flight Analysis module with a scrubbable timeline. Black Box data is never uploaded anywhere.'
+    a: 'The Black Box continuously records telemetry at the configured sample rate. Recordings are stored as a local SQLite database on your PC. You can replay any recorded flight in Black Box with a scrubbable timeline. Black Box data is never uploaded anywhere.'
   },
   {
     q: 'Can I use OPS ROOM without VATSIM?',
@@ -42,7 +43,7 @@ const FAQS = [
   },
   {
     q: 'Where are my flight records stored?',
-    a: 'All data is stored locally in the OPS ROOM application data folder: %APPDATA%/OPS ROOM/. This includes flight recordings, logbook entries, PIREPs, financial data, configuration, and cached charts. Nothing is synced to any cloud service.'
+    a: 'All app data stays local. Settings, logs and WebView2 data live in %LOCALAPPDATA%\\Ops Room\\, and Black Box recordings and your logbook stay on your PC. Nothing is synced to a cloud service unless you turn on the Pro cloud logbook or opt in to public visibility.'
   },
   {
     q: 'How do I report a bug?',
@@ -66,7 +67,7 @@ const FAQS = [
   },
   {
     q: 'Is OPS ROOM free?',
-    a: 'OPS ROOM is currently available as a free public release. Future licensing is under consideration. All current features will remain available to existing users.'
+    a: `OPS ROOM is free in public beta. Every VATSIM feature, Black Box, the EFB home and the local announcer voices stay free. An optional one-time Pro licence adds cloud voices, all ${PACK_COUNT} airline announcement packs, a pilot career and the cloud logbook.`
   }
 ];
 

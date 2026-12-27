@@ -1,7 +1,7 @@
 /* OPS ROOM Pro page and thank-you page.
    Uses the design tokens from index.css (same as the admin panel and Home).
-   Round 0.68.0: matches the Home rhythm. Hairline section rules, editorial
-   two-column blocks, and the price line as the anchor of the price card. */
+   Round 0.69.0: walkthrough page. Hairline section rules, four chapter rows
+   with a real screen, a short free band, activation and a compact Buy button. */
 
 .pro-page { padding-top: clamp(2.25rem, 4.5vw, 3.75rem); }
 
@@ -20,7 +20,7 @@
   margin-bottom: 1.25rem;
   text-wrap: balance;
 }
-.pro-hero-list { margin-top: 1.9rem; max-width: 60ch; }
+.pro-hero-copy .lead { max-width: 42ch; }
 
 .pro-price-card {
   align-self: center;
@@ -80,74 +80,117 @@
 .pro-block:last-child { padding-bottom: 0; }
 .pro-block .section-head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 
-/* ---------- Hear it: copy left, player right ---------- */
-.pro-hear-grid {
+/* ---------- Walkthrough chapters ---------- */
+.pro-chapter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
 }
-.pro-hear-copy h2 { margin-bottom: 0.85rem; }
-.pro-hear-copy p {
+.pro-chapter-copy { min-width: 0; }
+.pro-chapter-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+.pro-chapter-meta .eyebrow { margin-bottom: 0; }
+.pro-chapter-num {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pro-chapter-copy h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.1;
+  margin-bottom: 0.9rem;
+  max-width: 16ch;
+}
+.pro-chapter-copy p {
   color: var(--text-dim);
   font-size: 1.0625rem;
-  max-width: 44ch;
+  line-height: 1.6;
+  max-width: 46ch;
   text-wrap: pretty;
 }
-.pro-hear-copy .pro-hear-note {
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
-}
-.pro-hear-player { min-width: 0; }
-.pro-hear-player .ann-player { max-width: none; }
+.pro-chapter-copy p + p { margin-top: 0.75rem; }
+.pro-chapter-link { display: inline-block; margin-top: 1.1rem; }
 
-/* ---------- Logbook follows you: quiet editorial band ---------- */
-.pro-logbook-grid {
+.pro-shot {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-md);
+}
+.pro-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.pro-shot figcaption {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* ---------- Free stays free: quiet editorial band ---------- */
+.pro-free-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
 }
-.pro-logbook-lead h2 { margin-bottom: 0; }
-.pro-logbook-body {
+.pro-free-grid h2 { margin-bottom: 0; max-width: 14ch; }
+.pro-free-body p {
   color: var(--text-dim);
   font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
   line-height: 1.55;
   max-width: 46ch;
-  padding-top: 0.3rem;
   text-wrap: pretty;
 }
-
-/* ---------- Pack shelf ---------- */
-.shelf { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--border); max-width: 860px; }
-.shelf-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 0.25rem;
-  border-bottom: 1px solid var(--border);
+.pro-free-body .text-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
 }
-.shelf-icon {
-  flex: 0 0 auto;
-  width: 30px; height: 30px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text-faint);
-}
-.shelf-row--locked .shelf-icon { color: var(--amber); background: rgba(245, 166, 35, 0.06); border-color: rgba(245, 166, 35, 0.22); }
-.shelf-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
-.shelf-text strong { color: var(--text); font-weight: 500; font-size: 0.95rem; display: block; overflow-wrap: anywhere; }
-.shelf-text span { color: var(--text-dim); font-size: 0.875rem; }
-.shelf-row .pill { flex: 0 0 auto; white-space: nowrap; }
 
-/* ---------- Steps and support ---------- */
-.pro-steps { max-width: 720px; gap: 1.25rem; }
+/* ---------- Activation and the compact CTA card ---------- */
+.pro-activate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.pro-steps { max-width: 640px; gap: 1.25rem; }
 .pro-steps > li { color: var(--text-dim); font-size: 0.95rem; }
 .pro-support { color: var(--text-faint); font-size: 0.875rem; margin-top: 1.5rem; }
 .pro-support a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
 .pro-support a:hover { color: var(--text); }
+
+.pro-cta-card {
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--acc);
+  border-radius: var(--r-md);
+}
+.pro-cta-line {
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+.pro-cta-card .buy-block { margin-top: 0; }
 
 /* ---------- Thank-you page ---------- */
 .thanks-title { font-size: clamp(2rem, 4vw, 2.85rem); margin-bottom: 2rem; }
@@ -191,12 +234,14 @@
 @media (max-width: 980px) {
   .pro-hero { grid-template-columns: 1fr; }
   .pro-price-card { position: static; align-self: auto; }
-  .pro-hear-grid,
-  .pro-logbook-grid { grid-template-columns: 1fr; }
-  .pro-hear-copy p { max-width: 60ch; }
-  .pro-logbook-body { max-width: 60ch; padding-top: 0; }
-}
-@media (max-width: 680px) {
-  .shelf-row { flex-wrap: wrap; gap: 0.75rem; }
-  .shelf-row .pill { margin-left: calc(30px + 1rem); }
+  .pro-hero-copy .lead { max-width: 60ch; }
+  .pro-chapter-grid,
+  .pro-free-grid,
+  .pro-activate-grid { grid-template-columns: 1fr; }
+  .pro-chapter-grid { gap: 1.75rem; }
+  .pro-chapter-copy h2 { max-width: none; }
+  .pro-chapter-copy p,
+  .pro-free-body p { max-width: 60ch; }
+  .pro-free-grid { gap: 1.1rem; }
+  .pro-free-grid h2 { max-width: none; }
 }

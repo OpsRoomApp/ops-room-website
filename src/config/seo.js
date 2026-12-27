@@ -17,6 +17,8 @@ export const SITE = {
 export const PAGE_KEYWORDS = {
   home: 'OPS ROOM, free MSFS flight tracker, MSFS flight recorder, MSFS EFB app, MSFS dispatch, cockpit ops suite, MSFS 2024 EFB, MSFS 2020 tools, VATSIM FIDS, GSX automation, flight operations software',
   features: 'MSFS flight recorder, MSFS EFB app, MSFS dispatch tool, Black Box replay, RAAS MSFS, VATSIM FIDS, GSX automation, CPDLC datalink, MSFS cockpit modules, flight operations suite',
+  flight: 'OPS ROOM flight story, MSFS flight workflow, cold and dark to shutdown, MSFS dispatch briefing landing analysis, VATSIM flight operations',
+  packs: 'MSFS airline announcements, cabin announcement packs, cabin crew voices, OPS ROOM Pro packs, British Airways Lufthansa Ryanair Emirates announcements',
   technology: 'SimConnect, FSUIPC, GSX Pro integration, Fenix A320, PMDG 737, iniBuilds, FlyByWire, MSFS aircraft telemetry, MSFS addon integration',
   download: 'download OPS ROOM, free MSFS flight recorder download, MSFS EFB app free, MSFS ops suite Windows, MSFS 2024 addon free',
   gettingStarted: 'OPS ROOM install, MSFS setup guide, FSUIPC setup, SimBrief connect, MSFS EFB setup, OPS ROOM onboarding',

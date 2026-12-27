@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import NotFound from './NotFound.jsx';
-import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
-import FreeProTable from '../components/FreeProTable.jsx';
 import {
-  PACK_COUNT,
   PRICE_EUR,
   PRICE_LINE,
   PRICE_TERMS,
@@ -21,29 +19,61 @@ import './pro.css';
  * While the flag is on the page still sends noindex, nofollow.
  * The page never renders a Buy button unless /api/stripe/status says checkout is enabled.
  * Price: 24.99 EUR one-time. No launch discount, no timers.
+ *
+ * Round 0.69.0: walkthrough page. Four chapters (voices, packs, career,
+ * cloud logbook), one short free band, activation and a second Buy button.
+ * The audio player lives on /packs and the Free vs Pro table lives on Home.
  */
 
-/* Pack shelf. Only claims that are true today.
-   Docs: docs/CONTENT_PACKS.md. The count comes from src/data/packs.js
-   (owner count, Dec 2026: Announcements folder minus Default). */
-const PACKS = [
+const CHAPTERS = [
   {
-    name: `${PACK_COUNT} airline announcement packs`,
-    detail: 'One pack for each airline in the library. Downloads when your SimBrief airline matches.',
-    state: 'Pro',
-    locked: true,
+    id: 'voices',
+    num: '01',
+    label: 'Voices',
+    title: 'Realistic first officer and cabin voices.',
+    body: [
+      'First officer and cabin crew voices for the Announcer and cabin calls.',
+      'The bundled default announcer and local voices stay free.',
+    ],
+    shot: 'voice-setup.png',
+    alt: 'OPS ROOM Announcer and audio settings',
+    caption: 'Announcer settings. Real OPS ROOM screen.',
   },
   {
-    name: 'Airline backgrounds',
-    detail: 'Tablet backgrounds for your airline. Pro unlocks the full set.',
-    state: 'Pro',
-    locked: true,
+    id: 'packs',
+    num: '02',
+    label: 'Airline packs',
+    title: 'Every airline, its own crew.',
+    body: [
+      EVERY_AIRLINE_LINE,
+      'Packs download on their own when the airline in your SimBrief plan matches, and update without a new installer.',
+    ],
+    link: { to: '/packs', label: 'Hear four real clips' },
+    shot: 'packs.png',
+    alt: 'OPS ROOM theme and airline packs screen',
+    caption: 'Theme and airline packs. Real OPS ROOM screen.',
   },
   {
-    name: 'Default announcements',
-    detail: 'The bundled cabin PA set. Ships with the free app.',
-    state: 'Included free',
-    locked: false,
+    id: 'career',
+    num: '03',
+    label: 'Career',
+    title: 'A career, not just a log.',
+    body: [
+      'Real schedules, pay and rank. Rank, pay, reputation, contract and type ratings grow flight by flight.',
+    ],
+    shot: 'career.png',
+    alt: 'OPS ROOM career and finances screen',
+    caption: 'Career and finances. Real OPS ROOM screen.',
+  },
+  {
+    id: 'logbook',
+    num: '04',
+    label: 'Cloud logbook',
+    title: 'Every hour, rank and flight on every PC.',
+    body: [LOGBOOK_LINE],
+    shot: 'logbook.png',
+    alt: 'OPS ROOM logbook screen',
+    caption: 'Logbook. Real OPS ROOM screen.',
   },
 ];
 
@@ -54,20 +84,7 @@ const ACTIVATION_STEPS = [
   'To move Pro to another PC, deactivate the key on the old PC first, then activate it on the new one.',
 ];
 
-/* The shared logbook line starts with the section heading. Drop that first
-   sentence in the body so the page does not say it twice. */
-const LOGBOOK_BODY = LOGBOOK_LINE.replace(/^Your logbook follows you\.\s*/i, '');
-
-function LockIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BuyButton({ status, buyState, buyError, onBuy }) {
+function BuyButton({ status, buyState, buyError, onBuy, compact = false }) {
   const disabled = buyState === 'opening' || !status.enabled;
   return (
     <div className="buy-block">
@@ -84,9 +101,11 @@ function BuyButton({ status, buyState, buyError, onBuy }) {
         <p className="buy-note">Checkout is not open yet.</p>
       )}
       {buyError && <p className="buy-note buy-note--error" role="status">{buyError}</p>}
-      <p className="buy-note">
-        Secure checkout by Stripe. No account needed.
-      </p>
+      {!compact && (
+        <p className="buy-note">
+          Secure checkout by Stripe. No account needed.
+        </p>
+      )}
     </div>
   );
 }
@@ -135,6 +154,8 @@ function ProPage() {
     setBuyState('idle');
   };
 
+  const buyProps = { status, buyState, buyError, onBuy: handleBuy };
+
   return (
     <>
       <Helmet>
@@ -146,111 +167,96 @@ function ProPage() {
       <section className="page pro-page">
         <div className="container">
 
-          {/* Hero: pitch on the left, price and the one Buy button on the right */}
+          {/* Hero: short promise on the left, price and the one Buy button on the right */}
           <div className="pro-hero">
             <div className="pro-hero-copy">
               <span className="eyebrow">OPS ROOM Pro</span>
               <h1>Pro adds the voices, the packs and the career.</h1>
               <p className="lead">
-                OPS ROOM stays free. Every VATSIM module, dispatch, briefing, the logbook and
-                Black Box core stay free, with no account and no server. Pro is an optional
-                one-time licence for the extras on top.
+                OPS ROOM stays free. Pro is an optional one-time licence for the extras on top.
               </p>
-              <ul className="check-list pro-hero-list">
-                <li><strong>Realistic first officer and cabin voices.</strong> The default announcer and local voices stay free.</li>
-                <li><strong>{PACK_COUNT} airline announcement packs.</strong> The app fetches the pack for the airline in your SimBrief plan.</li>
-                <li><strong>Pilot career.</strong> Real schedules, pay and rank.</li>
-                <li><strong>Cloud logbook and live page.</strong> Sync, PDF export, a live flight page and streamer overlays.</li>
-              </ul>
             </div>
 
             <aside className="surface pro-price-card" aria-label="Pro price">
               <span className="pro-price-label">One-time licence</span>
               <p className="pro-price-line">{PRICE_LINE}</p>
               <p className="pro-price-terms">{PRICE_TERMS.join(' · ')}</p>
-              <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
+              <BuyButton {...buyProps} />
               <p className="pro-price-after">
                 The key appears on the thank-you page and arrives by email right after payment.
               </p>
             </aside>
           </div>
 
-          {/* Hear it: real clips from the airline packs. Copy left, player right. */}
-          <section className="pro-block pro-hear" aria-labelledby="hear-title">
-            <div className="pro-hear-grid">
-              <div className="pro-hear-copy">
-                <span className="eyebrow">Hear it</span>
-                <h2 id="hear-title">Every airline, its own crew.</h2>
-                <p>{EVERY_AIRLINE_LINE}</p>
-                <p className="pro-hear-note">Real announcements from the airline packs. Press play.</p>
+          {/* Walkthrough: four chapters, real screen on the right of every row */}
+          {CHAPTERS.map((ch) => (
+            <section key={ch.id} className="pro-block pro-chapter" aria-labelledby={`ch-${ch.id}`}>
+              <div className="pro-chapter-grid">
+                <div className="pro-chapter-copy">
+                  <div className="pro-chapter-meta">
+                    <span className="pro-chapter-num" aria-hidden="true">{ch.num}</span>
+                    <span className="eyebrow">{ch.label}</span>
+                  </div>
+                  <h2 id={`ch-${ch.id}`}>{ch.title}</h2>
+                  {ch.body.map((line) => <p key={line}>{line}</p>)}
+                  {ch.link && (
+                    <Link to={ch.link.to} className="text-link pro-chapter-link">{ch.link.label}</Link>
+                  )}
+                </div>
+                <figure className="pro-shot">
+                  <img
+                    src={`/screenshots/${ch.shot}`}
+                    alt={ch.alt}
+                    width="2880"
+                    height="1800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{ch.caption}</figcaption>
+                </figure>
               </div>
-              <div className="pro-hear-player">
-                <AnnouncementPlayer />
+            </section>
+          ))}
+
+          {/* Free stays free: one line, then a pointer to the Home table */}
+          <section className="pro-block pro-free" aria-labelledby="free-title">
+            <div className="pro-free-grid">
+              <div>
+                <span className="eyebrow">Free stays free</span>
+                <h2 id="free-title">The free app is not a trial.</h2>
+              </div>
+              <div className="pro-free-body">
+                <p>
+                  Every VATSIM module, dispatch, briefing, Black Box and the EFB home stay free.
+                  Pro never takes a free feature away.
+                </p>
+                <a href="/#free-pro" className="text-link">Compare Free and Pro</a>
               </div>
             </div>
           </section>
 
-          {/* Free vs Pro */}
-          <section className="pro-block" aria-labelledby="cmp-title">
-            <div className="section-head">
-              <span className="eyebrow">Free and Pro</span>
-              <h2 id="cmp-title">Free and Pro, side by side</h2>
-              <p>Free is complete on its own. Pro never takes a free feature away.</p>
-            </div>
-            <FreeProTable ariaLabel="Free and Pro comparison" />
-          </section>
-
-          {/* Logbook follows you. Quiet editorial band: heading left, sentence right. */}
-          <section className="pro-block pro-logbook" aria-labelledby="logbook-title">
-            <div className="pro-logbook-grid">
-              <div className="pro-logbook-lead">
-                <span className="eyebrow">Logbook</span>
-                <h2 id="logbook-title">Your logbook follows you.</h2>
+          {/* Activation: four steps, then a compact second Buy button */}
+          <section className="pro-block pro-activate" aria-labelledby="steps-title">
+            <div className="pro-activate-grid">
+              <div>
+                <div className="section-head">
+                  <span className="eyebrow">Activation</span>
+                  <h2 id="steps-title">How activation works</h2>
+                </div>
+                <ol className="steps pro-steps">
+                  {ACTIVATION_STEPS.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ol>
+                <p className="pro-support">
+                  Questions or a lost key: <a href="mailto:support@opsroom.live">support@opsroom.live</a>
+                </p>
               </div>
-              <p className="pro-logbook-body">{LOGBOOK_BODY}</p>
+              <aside className="pro-cta-card" aria-label="Get Pro">
+                <p className="pro-cta-line">Add Pro to this PC.</p>
+                <BuyButton {...buyProps} compact />
+              </aside>
             </div>
-          </section>
-
-          {/* Pack shelf */}
-          <section className="pro-block" aria-labelledby="packs-title">
-            <div className="section-head">
-              <span className="eyebrow">Pack library</span>
-              <h2 id="packs-title">Airline packs</h2>
-              <p>
-                Packs download on their own inside the app. It reads the airline in your SimBrief
-                plan and fetches the matching pack.
-              </p>
-            </div>
-            <ul className="shelf">
-              {PACKS.map((pack) => (
-                <li key={pack.name} className={`shelf-row ${pack.locked ? 'shelf-row--locked' : ''}`}>
-                  <span className="shelf-icon" aria-hidden="true">
-                    {pack.locked ? <LockIcon /> : <span className="dot" style={{ color: 'var(--green)' }} />}
-                  </span>
-                  <span className="shelf-text">
-                    <strong>{pack.name}</strong>
-                    <span>{pack.detail}</span>
-                  </span>
-                  <span className={`pill ${pack.locked ? 'pill--warn' : 'pill--ok'}`}>{pack.state}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Activation */}
-          <section className="pro-block" aria-labelledby="steps-title">
-            <div className="section-head">
-              <span className="eyebrow">Activation</span>
-              <h2 id="steps-title">How activation works</h2>
-            </div>
-            <ol className="steps pro-steps">
-              {ACTIVATION_STEPS.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ol>
-            <p className="pro-support">
-              Questions or a lost key: <a href="mailto:support@opsroom.live">support@opsroom.live</a>
-            </p>
           </section>
         </div>
       </section>

@@ -1,37 +1,84 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
+/*
+ * Short primary nav (5 links) + one "More" menu + one Download button.
+ * The mobile drawer holds the same links plus the More links, grouped.
+ */
 const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
   { to: '/features', label: 'Modules' },
-  { to: '/demo', label: 'Live Demo' },
-  { to: '/download', label: 'Downloads' },
-  { to: '/getting-started', label: 'Setup Guide' },
-  { to: '/documentation', label: 'Docs' },
-  { to: '/support', label: 'Support' },
-  { to: '/discord', label: 'Discord' },
+  { to: '/flight', label: 'Flight story' },
+  { to: '/packs', label: 'Airline packs' },
+  { to: '/getting-started', label: 'Setup' },
+  { to: '/demo', label: 'Live demo' },
+];
+
+const MORE_GROUPS = [
+  {
+    label: 'Resources',
+    links: [
+      { to: '/documentation', label: 'Documentation' },
+      { to: '/screenshots', label: 'Screenshots' },
+      { to: '/faq', label: 'FAQ' },
+      { to: '/changelog', label: 'Changelog' },
+    ],
+  },
+  {
+    label: 'Help',
+    links: [
+      { to: '/support', label: 'Support' },
+      { to: '/discord', label: 'Discord' },
+      { to: '/leaderboard', label: 'Leaderboard' },
+      { to: '/press', label: 'Press' },
+    ],
+  },
 ];
 
 const MOBILE_NAVBAR_BREAKPOINT = 1080;
 
+function Chevron() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true" focusable="false">
+      <path d="M4 6.25 8 10.25l4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const toggleRef = useRef(null);
+  const moreRef = useRef(null);
+  const moreBtnRef = useRef(null);
 
-  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => { setOpen(false); setMoreOpen(false); }, [location.pathname]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open && !moreOpen) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key !== 'Escape') return;
+      if (moreOpen) {
+        setMoreOpen(false);
+        moreBtnRef.current?.focus();
+      } else {
         setOpen(false);
-        if (toggleRef.current) toggleRef.current.focus();
+        toggleRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [open, moreOpen]);
+
+  useEffect(() => {
+    if (!moreOpen && !open) return undefined;
+    const onDown = (e) => {
+      if (moreOpen && moreRef.current && !moreRef.current.contains(e.target)) setMoreOpen(false);
+      if (open && !e.target.closest('.site-header')) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [open, moreOpen]);
 
   useEffect(() => {
     const closeIfDesktop = () => {
@@ -53,15 +100,49 @@ export default function Header() {
             <NavLink
               key={l.to}
               to={l.to}
-              end={l.end}
               className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
             >
               {l.label}
             </NavLink>
           ))}
+          <Link to="/download" className="site-link site-link--mobile">Download</Link>
+          <div className="site-mobile-more">
+            {MORE_GROUPS.map((g) => (
+              <div key={g.label}>
+                <span className="site-mlinks-label">{g.label}</span>
+                {g.links.map((l) => (
+                  <Link key={l.to} to={l.to} className="site-link">{l.label}</Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </nav>
         <div className="site-actions">
-          <Link to="/download" className="btn btn-primary btn-sm site-nav-download">Download free</Link>
+          <div className="site-more" ref={moreRef}>
+            <button
+              ref={moreBtnRef}
+              type="button"
+              className="site-link site-more-btn"
+              aria-expanded={moreOpen}
+              aria-controls="more-menu"
+              onClick={() => setMoreOpen((v) => !v)}
+            >
+              More <Chevron />
+            </button>
+            {moreOpen && (
+              <div id="more-menu" className="more-menu">
+                {MORE_GROUPS.map((g) => (
+                  <div key={g.label} className="more-col">
+                    <span className="more-col-label">{g.label}</span>
+                    {g.links.map((l) => (
+                      <Link key={l.to} to={l.to} className="more-link">{l.label}</Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <Link to="/download" className="btn btn-primary btn-sm site-nav-download">Download</Link>
           <button
             ref={toggleRef}
             type="button"

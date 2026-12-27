@@ -34,13 +34,13 @@ export default function Footer() {
             <h4>Product</h4>
             <ul>
               <li><Link to="/features">Modules</Link></li>
-              <li><Link to="/demo">Live Demo</Link></li>
-              <li><Link to="/screenshots">Screenshots</Link></li>
+              <li><Link to="/flight">Flight story</Link></li>
+              <li><Link to="/packs">Airline packs</Link></li>
               <li><Link to="/getting-started">Setup Guide</Link></li>
+              <li><Link to="/screenshots">Screenshots</Link></li>
+              <li><Link to="/demo">Live Demo</Link></li>
               <li><Link to="/download">Downloads</Link></li>
               <li><Link to="/changelog">Changelog</Link></li>
-              <li><Link to="/leaderboard">Leaderboard</Link></li>
-              <li><Link to="/efb-apps">EFB Apps Guide</Link></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -49,6 +49,7 @@ export default function Footer() {
               <li><Link to="/documentation">Documentation</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/support">Support</Link></li>
+              <li><Link to="/efb-apps">EFB Apps Guide</Link></li>
               <li><Link to="/privacy">Privacy</Link></li>
               <li><Link to="/press">Press</Link></li>
             </ul>
@@ -57,6 +58,7 @@ export default function Footer() {
             <h4>Community</h4>
             <ul>
               <li><Link to="/discord">Discord</Link></li>
+              <li><Link to="/leaderboard">Leaderboard</Link></li>
               <li><a href="https://github.com/OpsRoomApp" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="mailto:support@opsroom.live">support@opsroom.live</a></li>
             </ul>

@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Features from './pages/Features.jsx';
+import FlightStory from './pages/FlightStory.jsx';
+import Packs from './pages/Packs.jsx';
 import Screenshots from './pages/Screenshots.jsx';
 import Demo from './pages/Demo.jsx';
 import Download from './pages/Download.jsx';
@@ -34,6 +36,8 @@ export function AppRoutes() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="features" element={<Features />} />
+        <Route path="flight" element={<FlightStory />} />
+        <Route path="packs" element={<Packs />} />
         <Route path="screenshots" element={<Screenshots />} />
         <Route path="demo" element={<Demo />} />
         <Route path="getting-started" element={<GettingStarted />} />

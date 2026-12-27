@@ -31,6 +31,8 @@ const tmpOut = join(root, '.prerender-ssr');
 const ROUTES = [
   '/',
   '/features',
+  '/flight',
+  '/packs',
   '/screenshots',
   '/demo',
   '/getting-started',

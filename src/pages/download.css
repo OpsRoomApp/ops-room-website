@@ -52,3 +52,9 @@
   .dl-skel-btn { width: 100%; }
   .dl-skel-ghost { display: none; }
 }
+
+/* Short link list in the Download aside */
+.dl-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.dl-links li { display: flex; flex-direction: column; gap: 0.1rem; }
+.dl-links a { font-size: 0.9rem; font-weight: 500; }
+.dl-links span { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.45; }
