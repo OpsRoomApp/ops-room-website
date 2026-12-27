@@ -1,12 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import './reveal.css';
 
-/**
- * Calm scroll reveal. Content renders visible (SSR and no-JS safe). Only an
- * element that sits below the fold at mount is armed (hidden) and then shown
- * with one short fade and lift when it comes into view. Transform and opacity
- * only, so there is no layout shift. Reduced motion skips it entirely.
+/*
+ * Calm scroll reveal that can never leave content hidden.
+ *
+ * - Nothing is hidden at load. First paint, crawlers, link previews, print and
+ *   full-height screenshots always see the real page.
+ * - The first scroll intent (wheel, touch, a scroll key, or a later scroll)
+ *   arms only short blocks that sit fully below the fold. A block taller than
+ *   the viewport is never armed, so a whole section never disappears.
+ * - Armed blocks reveal on first intersection and disarm on pageshow
+ *   (back-forward cache), before print, and when the window covers the page.
+ * - A 1.6 s safety timer shows any armed block even if the observer never fires.
+ *
+ * Use it on inner parts (a heading block, a row), not on a tall section.
  */
+const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ']);
+const SAFETY_MS = 1600;
+
 export default function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
   const ref = useRef(null);
   const [armed, setArmed] = useState(false);
@@ -17,20 +28,93 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
     if (!el) return undefined;
     if (typeof IntersectionObserver === 'undefined') return undefined;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.94) return undefined;
 
-    setArmed(true);
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const mountedAt = Date.now();
+    let io = null;
+    let timer = 0;
+    let hidden = false;
+    let finished = false;
+
+    const reveal = () => {
+      if (finished || !hidden) return;
+      finished = true;
+      clearTimeout(timer);
+      if (io) io.disconnect();
+      io = null;
+      // Drop the armed class in the same render so a revealed block is never
+      // left with the hidden state. .rv--in carries the transition.
+      setArmed(false);
+      setShown(true);
+    };
+
+    // Back to the plain, always-visible state with no transition.
+    const disarm = () => {
+      clearTimeout(timer);
+      if (io) io.disconnect();
+      io = null;
+      finished = true;
+      hidden = false;
+      setArmed(false);
+      setShown(false);
+    };
+
+    const canHide = () => {
+      const doc = document.documentElement;
+      // Whole page fits the window (full-height capture) or print: stay visible.
+      if (doc.scrollHeight <= window.innerHeight + 8) return false;
+      if (window.matchMedia && window.matchMedia('print').matches) return false;
+      const r = el.getBoundingClientRect();
+      // Never hide a block tall enough to be a whole section.
+      if (r.height > window.innerHeight * 0.9) return false;
+      // Only blocks fully below the fold.
+      return r.top >= window.innerHeight * 0.96;
+    };
+
+    const maybeArm = () => {
+      if (hidden || finished) return;
+      if (!canHide()) return;
+      hidden = true;
+      setArmed(true);
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) reveal();
+        },
+        { rootMargin: '0px 0px -4% 0px', threshold: 0.05 }
+      );
+      io.observe(el);
+      timer = window.setTimeout(reveal, SAFETY_MS);
+    };
+
+    const onWheel = () => maybeArm();
+    const onTouch = () => maybeArm();
+    const onKey = (e) => { if (SCROLL_KEYS.has(e.key)) maybeArm(); };
+    // Ignore the instant scroll-to-top that follows a client-side route change.
+    const onScroll = () => { if (Date.now() - mountedAt > 350) maybeArm(); };
+    const onResize = () => { if (hidden && !finished && !canHide()) disarm(); };
+    const onPrint = () => { if (hidden) disarm(); };
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('pageshow', onPrint);
+    window.addEventListener('beforeprint', onPrint);
+    const printMq = window.matchMedia ? window.matchMedia('print') : null;
+    if (printMq && printMq.addEventListener) printMq.addEventListener('change', onPrint);
+
+    return () => {
+      clearTimeout(timer);
+      if (io) io.disconnect();
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('pageshow', onPrint);
+      window.removeEventListener('beforeprint', onPrint);
+      if (printMq && printMq.removeEventListener) printMq.removeEventListener('change', onPrint);
+    };
   }, []);
 
   const cls = ['rv', armed ? 'rv--armed' : '', shown ? 'rv--in' : '', className].filter(Boolean).join(' ');

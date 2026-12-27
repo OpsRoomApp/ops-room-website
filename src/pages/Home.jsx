@@ -9,7 +9,6 @@ import FreeProTable from '../components/FreeProTable.jsx';
 import HeroGallery from '../components/HeroGallery.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
-import { PACK_COUNT } from '../data/packs.js';
 import { LOGBOOK_LINE, PRICE_LINE, PRICE_TERMS } from '../data/proOffer.js';
 import './home.css';
 
@@ -106,9 +105,7 @@ export default function Home() {
             <h1>Run the whole flight, from dispatch to debrief.</h1>
             <p className="lead">
               OPS ROOM is a free desktop suite for pilots on VATSIM. It covers dispatch,
-              briefing, Black Box replay, flight watch and your logbook. Pro adds
-              realistic first officer and cabin voices, {PACK_COUNT} airline announcement packs,
-              a pilot career and a cloud logbook.
+              briefing, Black Box replay, flight watch and your logbook.
             </p>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
@@ -125,22 +122,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Inside the app: real panels as an index, one idea per row */}
-      <Reveal as="section" className="section">
-        <div className="container home-proof-grid">
-          <div className="home-proof-head">
+      {/* Inside the app: heading spans, real panels as an index, links under */}
+      <section className="section">
+        <div className="container">
+          <Reveal className="section-head home-proof-head">
             <span className="eyebrow">Inside the app</span>
             <h2>One app for every phase of the flight.</h2>
             <p>Every screen here is a real OPS ROOM panel from the current build.</p>
-            <div className="home-proof-links">
-              <Link to="/flight" className="text-link">One flight, start to finish</Link>
-              <Link to="/features" className="text-link">Explore all {MODULE_TOTAL} modules</Link>
-              <Link to="/screenshots" className="text-link">All 13 screenshots</Link>
-            </div>
-          </div>
+          </Reveal>
           <ol className="home-proof-list">
             {PROOF_SHOTS.map((s, i) => (
-              <li key={s.file}>
+              <Reveal as="li" key={s.file} delay={i * 60}>
                 <Link to="/screenshots" className="home-proof-row" aria-label={`${s.label}. Open all screenshots`}>
                   <span className="home-proof-thumb">
                     <img
@@ -148,7 +140,6 @@ export default function Home() {
                       alt={`OPS ROOM ${s.label} panel`}
                       width="2880"
                       height="1800"
-                      loading="lazy"
                       decoding="async"
                     />
                   </span>
@@ -161,23 +152,25 @@ export default function Home() {
                   </span>
                   <span className="home-proof-go"><Chevron /></span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ol>
+          <div className="home-proof-links">
+            <Link to="/flight" className="text-link">One flight, start to finish</Link>
+            <Link to="/features" className="text-link">Explore all {MODULE_TOTAL} modules</Link>
+            <Link to="/screenshots" className="text-link">All 13 screenshots</Link>
+          </div>
         </div>
-      </Reveal>
+      </section>
 
       {/* Free and Pro: the one 8-row table and the price. Everything Pro lives on its pages. */}
-      <Reveal as="section" className="section" id="free-pro">
+      <section className="section" id="free-pro">
         <div className="container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <span className="eyebrow">Free and Pro</span>
             <h2>The core stays free. Pro adds voice, packs and career.</h2>
-            <p>
-              Free keeps every VATSIM module, dispatch, briefing, Black Box and the EFB home.
-              Pro adds the airline packs, cloud voices, career and cloud logbook.
-            </p>
-          </div>
+            <p>Every free feature, and what changes with Pro.</p>
+          </Reveal>
           <FreeProTable />
           <div className="home-offer">
             <div className="home-offer-price">
@@ -195,23 +188,23 @@ export default function Home() {
             <p className="home-logbook-line">{LOGBOOK_LINE}</p>
           </div>
         </div>
-      </Reveal>
+      </section>
 
       {/* Modules overview: six groups, the whole system in one screen */}
-      <Reveal as="section" className="section">
+      <section className="section">
         <div className="container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <span className="eyebrow">Modules</span>
             <h2>Sixteen modules that share one data source.</h2>
             <p>They run in one process on your PC and read the same live telemetry, flight plan and logbook.</p>
-          </div>
+          </Reveal>
           <ul className="home-groups">
-            {MODULE_GROUPS.map((g) => (
-              <li key={g.group}>
+            {MODULE_GROUPS.map((g, i) => (
+              <Reveal as="li" key={g.group} delay={i * 45}>
                 <span className="home-group-name">{g.group}</span>
                 <span className="home-group-list">{g.names.join(' · ')}</span>
                 <span className="home-group-count" aria-label={`${g.names.length} modules`}>{g.names.length}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
           <div className="home-more">
@@ -219,22 +212,22 @@ export default function Home() {
             <Link to="/flight" className="btn btn-ghost">Read one flight</Link>
           </div>
         </div>
-      </Reveal>
+      </section>
 
       {/* Live network */}
-      <Reveal as="section" className="section">
+      <section className="section">
         <div className="container">
-          <div className="section-head">
+          <Reveal className="section-head">
             <span className="eyebrow">Live network</span>
             <h2>See what other OPS ROOM pilots are flying right now.</h2>
             <p>Every flight here is shared on purpose. Nothing leaves your sim without your consent.</p>
-          </div>
+          </Reveal>
           <div className="home-live">
             <CommunityMap />
             <HomeLeaderboard />
           </div>
         </div>
-      </Reveal>
+      </section>
     </div>
   );
 }

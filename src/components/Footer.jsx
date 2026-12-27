@@ -37,18 +37,17 @@ export default function Footer() {
               <li><Link to="/flight">Flight story</Link></li>
               <li><Link to="/airline-packs">Airline packs</Link></li>
               <li><Link to="/getting-started">Setup Guide</Link></li>
-              <li><Link to="/screenshots">Screenshots</Link></li>
               <li><Link to="/demo">Live Demo</Link></li>
               <li><Link to="/download">Downloads</Link></li>
-              <li><Link to="/changelog">Changelog</Link></li>
             </ul>
           </div>
           <div className="footer-col">
             <h4>Resources</h4>
             <ul>
               <li><Link to="/documentation">Documentation</Link></li>
+              <li><Link to="/screenshots">Screenshots</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
-              <li><Link to="/support">Support</Link></li>
+              <li><Link to="/changelog">Changelog</Link></li>
               <li><Link to="/efb-apps">EFB Apps Guide</Link></li>
               <li><Link to="/privacy">Privacy</Link></li>
               <li><Link to="/press">Press</Link></li>

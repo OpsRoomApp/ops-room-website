@@ -1,11 +1,14 @@
-/* Scroll reveal (round 0.68.0). Armed only after mount, only below the fold. */
+/* Scroll reveal (round 0.69.0 review). Nothing is hidden at load; only short
+   inner blocks that are below the fold can be armed, and only after the
+   visitor starts to scroll. Print always shows everything. */
 
 .rv--armed {
   opacity: 0;
   transform: translateY(14px);
 }
 
-.rv--armed.rv--in {
+/* Applied when a block reveals (the armed class is removed at the same time). */
+.rv--in {
   opacity: 1;
   transform: none;
   transition:
@@ -14,5 +17,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv--armed { opacity: 1; transform: none; transition: none; }
+  .rv--armed { opacity: 1; transform: none; }
+  .rv--in { transition: none; }
+}
+
+@media print {
+  .rv--armed { opacity: 1 !important; transform: none !important; }
 }

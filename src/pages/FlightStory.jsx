@@ -20,6 +20,8 @@ const SHOT = {
   'black-box.png': { w: 2880, h: 1800, alt: 'OPS ROOM Black Box recorder controls and recorded flight graphs' },
   'logbook.png': { w: 2880, h: 1800, alt: 'OPS ROOM Logbook with flights, landing rate and totals' },
   'career.png': { w: 2880, h: 1800, alt: 'OPS ROOM Career and finances with rank, pay and contract' },
+  'cabin-sim.png': { w: 2880, h: 1800, alt: 'OPS ROOM Cabin motion with cabin stage tabs and the seat plan' },
+  'performance.png': { w: 2880, h: 1800, alt: 'OPS ROOM Performance takeoff and landing calculator with live weather' },
 };
 
 const PHASES = [
@@ -117,7 +119,10 @@ const PHASES = [
     hear: 'The descent announcement and RAAS approach cues.',
     see: 'Checklist steps and approach flags.',
     modules: ['Announcer', 'Flight Watch', 'Procedures', 'Runway Awareness'],
-    images: [],
+    images: [
+      { file: 'cabin-sim.png', caption: 'Cabin motion: cabin stage, seat plan and door state.' },
+      { file: 'performance.png', caption: 'Performance: takeoff and landing calculator with live weather.' },
+    ],
   },
   {
     n: 7,
@@ -147,7 +152,10 @@ const PHASES = [
     hear: null,
     see: 'A closed logbook entry and a complete recording.',
     modules: ['Logbook', 'Black Box'],
-    images: [],
+    images: [
+      { file: 'logbook.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
+      { file: 'black-box.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
+    ],
   },
   {
     n: 9,
@@ -239,80 +247,84 @@ export default function FlightStory() {
 
             <div className="fs-body" ref={bodyRef}>
               {PHASES.map((p) => (
-                <Reveal
-                  as="section"
+                <section
                   key={p.n}
                   id={`phase-${p.n}`}
                   data-phase={p.n}
                   className="fs-phase"
                   aria-labelledby={`phase-${p.n}-title`}
                 >
-                  <div className="fs-meta">
-                    <span className="fs-num" aria-hidden="true">{String(p.n).padStart(2, '0')}</span>
-                    <span className="fs-tag">{p.tag}</span>
-                  </div>
-                  <h2 id={`phase-${p.n}-title`}>{p.title}</h2>
-                  {p.paras.map((text) => (
-                    <p key={text} className="fs-p">{text}</p>
-                  ))}
-                  {p.aside && <p className="fs-aside">{p.aside}</p>}
-
-                  <div className="fs-notes">
-                    {p.hear && (
-                      <div className="fs-note">
-                        <span className="fs-note-label">You hear</span>
-                        <p>{p.hear}</p>
-                      </div>
-                    )}
-                    <div className="fs-note">
-                      <span className="fs-note-label">You see</span>
-                      <p>{p.see}</p>
+                  {/* Left cell: the copy. Reveal sits on this short block only. */}
+                  <Reveal className="fs-copy">
+                    <div className="fs-meta">
+                      <span className="fs-num" aria-hidden="true">{String(p.n).padStart(2, '0')}</span>
+                      <span className="fs-tag">{p.tag}</span>
                     </div>
-                  </div>
-
-                  <div className="fs-mods">
-                    <span className="fs-mods-label">Modules in action</span>
-                    {p.modules.map((name) => (
-                      <Link key={name} to="/features" className="fs-mod" title="Open the module explorer">
-                        {name}
-                      </Link>
+                    <h2 id={`phase-${p.n}-title`}>{p.title}</h2>
+                    {p.paras.map((text) => (
+                      <p key={text} className="fs-p">{text}</p>
                     ))}
-                  </div>
+                    {p.aside && <p className="fs-aside">{p.aside}</p>}
 
-                  {p.images.map((img) => {
-                    const meta = SHOT[img.file];
-                    return (
-                      <figure key={img.file} className="feature-shot fs-shot">
-                        <img
-                          src={`/screenshots/${img.file}`}
-                          alt={meta.alt}
-                          width={meta.w}
-                          height={meta.h}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <figcaption>Real OPS ROOM screen. {img.caption}</figcaption>
-                      </figure>
-                    );
-                  })}
-                </Reveal>
+                    <div className="fs-notes">
+                      {p.hear && (
+                        <div className="fs-note">
+                          <span className="fs-note-label">You hear</span>
+                          <p>{p.hear}</p>
+                        </div>
+                      )}
+                      <div className="fs-note">
+                        <span className="fs-note-label">You see</span>
+                        <p>{p.see}</p>
+                      </div>
+                    </div>
+
+                    <div className="fs-mods">
+                      <span className="fs-mods-label">Modules in action</span>
+                      {p.modules.map((name) => (
+                        <Link key={name} to="/features" className="fs-mod" title="Open the module explorer">
+                          {name}
+                        </Link>
+                      ))}
+                    </div>
+                  </Reveal>
+
+                  {/* Right cell: real screens. Never hidden. */}
+                  <div className="fs-media">
+                    {p.images.map((img) => {
+                      const meta = SHOT[img.file];
+                      return (
+                        <figure key={img.file} className="feature-shot fs-shot">
+                          <img
+                            src={`/screenshots/${img.file}`}
+                            alt={meta.alt}
+                            width={meta.w}
+                            height={meta.h}
+                            decoding="async"
+                          />
+                          <figcaption>Real OPS ROOM screen. {img.caption}</figcaption>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                </section>
               ))}
             </div>
           </div>
 
-          <Reveal as="section" className="fs-next" aria-labelledby="fs-next-title">
-            <div>
+          <section className="fs-next" aria-labelledby="fs-next-title">
+            <Reveal>
               <span className="eyebrow">Next</span>
               <h2 id="fs-next-title">Fly it yourself.</h2>
               <p>Install OPS ROOM, open the module explorer, or hear the airline packs first.</p>
-            </div>
+            </Reveal>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
               <Link to="/getting-started" className="btn btn-secondary">Set it up</Link>
               <Link to="/features" className="btn btn-ghost">See the modules</Link>
               <Link to="/airline-packs" className="btn btn-ghost">Hear the airline packs</Link>
             </div>
-          </Reveal>
+          </section>
         </div>
       </section>
     </div>

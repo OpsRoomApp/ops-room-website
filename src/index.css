@@ -314,7 +314,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 }
 
 /* ---------- Site footer ---------- */
-.site-footer { border-top: 1px solid var(--border); background: var(--bg-elev); padding: 3rem 0 1.5rem; }
+.site-footer { border-top: 1px solid var(--border); background: var(--bg); padding: 3rem 0 1.5rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .footer-brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
 .footer-brand img { width: 28px; height: 28px; border-radius: 6px; }

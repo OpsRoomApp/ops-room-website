@@ -11,6 +11,7 @@ import './packs.css';
  * Airline packs page (round 0.69.0).
  * Only real content: four real clips, the pack count from src/data/packs.js,
  * one real screenshot. No airline names beyond the four with audio.
+ * The one Pro sentence on this page is the hero lead (EVERY_AIRLINE_LINE).
  */
 
 const HOW_FACTS = [
@@ -86,9 +87,9 @@ export default function Packs() {
       </section>
 
       {/* How packs work: three facts and one real screen */}
-      <Reveal as="section" className="section" aria-labelledby="pk-how-title">
+      <section className="section pk-how" aria-labelledby="pk-how-title">
         <div className="container pk-how-grid">
-          <div className="pk-how-copy">
+          <Reveal className="pk-how-copy">
             <span className="eyebrow">How packs work</span>
             <h2 id="pk-how-title">Packs download on their own.</h2>
             <p className="pk-how-lead">
@@ -104,49 +105,37 @@ export default function Packs() {
                 </li>
               ))}
             </ol>
-          </div>
+          </Reveal>
           <figure className="feature-shot pk-shot">
             <img
               src="/screenshots/packs.png"
               alt="OPS ROOM Theme and airline packs screen"
               width="2880"
               height="1800"
-              loading="lazy"
               decoding="async"
             />
             <figcaption>Theme and airline packs. Real OPS ROOM screen.</figcaption>
           </figure>
         </div>
-      </Reveal>
+      </section>
 
-      {/* Free and Pro: no price, no table, no seat copy here */}
-      <Reveal as="section" className="section" aria-labelledby="pk-freepro-title">
-        <div className="container pk-freepro-grid">
-          <div className="pk-freepro-head">
-            <span className="eyebrow">Free and Pro</span>
-            <h2 id="pk-freepro-title">The default set is free. Pro opens the library.</h2>
-          </div>
-          <div className="pk-freepro-body">
-            <p>
-              The bundled default announcements and one airline background stay free. Pro unlocks
-              all {PACK_COUNT} airline packs and the full set of airline backgrounds for the tablet.
+      {/* Closing call to action. No price, no table, no second Pro sentence. */}
+      <section className="section pk-close" aria-labelledby="pk-close-title">
+        <div className="container pk-close-grid">
+          <Reveal className="pk-close-copy">
+            <span className="eyebrow">Get OPS ROOM</span>
+            <h2 id="pk-close-title">The full library lives in the app.</h2>
+            <p className="pk-close-line">
+              This page plays four real clips. The full library of {PACK_COUNT} airline packs lives in the app.
             </p>
-            <p className="pk-freepro-note">Available as an optional one-time licence in the app.</p>
-            <div className="btn-row pk-freepro-actions">
+            <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download free</Link>
               {proOn && (
                 <Link to="/pro" className="btn btn-secondary">See what Pro includes</Link>
               )}
             </div>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* Quiet end note */}
-      <section className="pk-end" aria-label="More about OPS ROOM">
-        <div className="container pk-end-row">
-          <p>This page plays four real clips. The full library lives in the app.</p>
-          <div className="pk-end-links">
+          </Reveal>
+          <div className="pk-close-links">
             <Link to="/features" className="text-link">See the modules</Link>
             <Link to="/flight" className="text-link">Read the flight story</Link>
           </div>

@@ -10,8 +10,8 @@
 
 .fs-layout {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -50,14 +50,25 @@
 }
 .fs-rail-link.active .fs-rail-num { color: var(--acc); }
 
-/* ---------- Phases ---------- */
-.fs-body { min-width: 0; max-width: 760px; }
+/* ---------- Phases: copy left, real screens right, one top baseline ---------- */
+.fs-body { min-width: 0; }
 .fs-phase {
-  padding: clamp(1.9rem, 3.6vw, 2.9rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+  padding: clamp(2rem, 3.8vw, 3.1rem) 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: 92px;
 }
 .fs-phase:first-child { border-top: 0; padding-top: 0; }
+.fs-copy { min-width: 0; }
+.fs-media {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
 
 .fs-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem; }
 .fs-num {
@@ -86,7 +97,6 @@
   color: var(--text-dim);
   font-size: 1.0625rem;
   line-height: 1.72;
-  max-width: 62ch;
   text-wrap: pretty;
 }
 .fs-p + .fs-p { margin-top: 0.85rem; }
@@ -98,18 +108,16 @@
   color: var(--text);
   font-size: 0.9375rem;
   line-height: 1.6;
-  max-width: 56ch;
 }
 
 /* Hear / See */
 .fs-notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.9rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem 1.5rem;
   margin-top: 1.4rem;
   padding-top: 1.1rem;
   border-top: 1px solid var(--border);
-  max-width: 62ch;
 }
 .fs-note-label {
   display: block;
@@ -157,9 +165,9 @@
   background: var(--surface-2);
 }
 
-.fs-shot { margin-top: 1.6rem; }
+.fs-shot { margin-top: 0; }
 .fs-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.fs-shot + .fs-shot { margin-top: 1.1rem; }
+.fs-media .fs-shot + .fs-shot { margin-top: 0; }
 
 /* ---------- Closing band ---------- */
 .fs-next {
@@ -201,7 +209,13 @@
     border-color: rgba(0, 188, 212, 0.5);
     background: var(--acc-soft);
   }
+  .fs-phase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 5vw, 2.5rem) 0;
+  }
   .fs-phase:first-child { padding-top: 0.5rem; }
+  .fs-shot { margin-top: 0; }
 }
 
 @media (max-width: 620px) {
