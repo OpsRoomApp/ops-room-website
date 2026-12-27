@@ -257,4 +257,6 @@
 @media (max-width: 640px) {
   .fs-badge { min-height: 40px; padding: 0.5rem 0.8rem; }
   .home-live .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+  /* 44px hit area around the 22px plane; the icon stays centred on the aircraft position. */
+  .home-live .community-flight-plane { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }

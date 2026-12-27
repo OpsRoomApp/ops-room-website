@@ -132,5 +132,6 @@
 @media (max-width: 640px) {
   .lb-tab { min-height: 44px; padding: 0.5rem 0.95rem; }
   .lb-sort { min-height: 44px; padding: 0.4rem 0; }
+  .lb-pilot a { display: inline-flex; align-items: center; min-height: 44px; }
   .efb-table td.efb-name a { display: inline-flex; align-items: center; min-height: 44px; }
 }
