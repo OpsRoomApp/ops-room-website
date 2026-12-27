@@ -40,6 +40,7 @@ import app_voice  # round 0.49.0: cloud neural voice for the first officer and c
 import app_provotes  # round 0.55.0: Pro roadmap vote (one vote per licence, revocable)
 import app_packs  # round 0.58.0: content packs manifest + signed Pro download URLs
 import app_stripe  # round 0.58.0: Stripe Checkout for Pro + licence key delivery mail
+import app_gifts  # round 5: gift Pro licences to current Discord members (prepared)
 
 app = FastAPI(title="OPS ROOM Admin API")
 
@@ -143,6 +144,7 @@ app.include_router(app_voice.router)
 app.include_router(app_provotes.router)
 app.include_router(app_packs.router)
 app.include_router(app_stripe.router)
+app.include_router(app_gifts.router)
 
 
 @app.get("/api/ping")

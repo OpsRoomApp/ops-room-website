@@ -146,6 +146,13 @@ CREATE TABLE IF NOT EXISTS stripe_orders (
     stripe_verified_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_stripe_orders_claim ON stripe_orders(claim_token);
+CREATE TABLE IF NOT EXISTS pro_gifts (
+    discord_id   INTEGER PRIMARY KEY,
+    licence_key  TEXT NOT NULL UNIQUE,
+    licence_id   TEXT NOT NULL UNIQUE,
+    source       TEXT NOT NULL,
+    created_at   INTEGER NOT NULL
+);
 """
 
 router = APIRouter(prefix="/api/stripe", tags=["stripe"])
@@ -1184,11 +1191,32 @@ async def discord_pro_status(request: Request, discord_id: int = 0):
             conn.close()
     except sqlite3.Error:
         return _err(503, "unavailable")
+    if row is not None:
+        return _json({
+            "ok": True,
+            "discord_id": discord_id,
+            "pro": True,
+            "since": int(row["paid_at"]) if row["paid_at"] is not None else None,
+        })
+    # Gift licences are linked in pro_gifts, not in stripe_orders.
+    try:
+        conn = _connect()
+        try:
+            gift = conn.execute(
+                "SELECT g.created_at FROM pro_gifts g "
+                "JOIN licences l ON l.licence_key = g.licence_key "
+                "WHERE g.discord_id = ? AND l.status = 'active' AND l.expires_at > ? LIMIT 1",
+                (discord_id, _now()),
+            ).fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return _err(503, "unavailable")
     return _json({
         "ok": True,
         "discord_id": discord_id,
-        "pro": row is not None,
-        "since": int(row["paid_at"]) if row is not None and row["paid_at"] is not None else None,
+        "pro": gift is not None,
+        "since": int(gift["created_at"]) if gift is not None else None,
     })
 
 
@@ -1202,14 +1230,21 @@ async def discord_pro_members(request: Request):
         try:
             rows = conn.execute(
                 """
-                SELECT DISTINCT o.discord_id AS discord_id FROM stripe_orders o
-                JOIN licences l ON l.licence_key = o.licence_key
-                WHERE o.discord_id IS NOT NULL
-                  AND o.status = 'fulfilled'
-                  AND o.licence_key IS NOT NULL AND o.licence_key <> ''
-                  AND o.revoked_at IS NULL
-                  AND l.status = 'active'
-                ORDER BY o.discord_id ASC
+                SELECT DISTINCT discord_id FROM (
+                    SELECT o.discord_id AS discord_id FROM stripe_orders o
+                    JOIN licences l ON l.licence_key = o.licence_key
+                    WHERE o.discord_id IS NOT NULL
+                      AND o.status = 'fulfilled'
+                      AND o.licence_key IS NOT NULL AND o.licence_key <> ''
+                      AND o.revoked_at IS NULL
+                      AND l.status = 'active'
+                    UNION
+                    SELECT g.discord_id AS discord_id FROM pro_gifts g
+                    JOIN licences l ON l.licence_key = g.licence_key
+                    WHERE g.discord_id IS NOT NULL
+                      AND l.status = 'active'
+                )
+                ORDER BY discord_id ASC
                 """
             ).fetchall()
         finally:
