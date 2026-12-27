@@ -64,7 +64,6 @@ class ServerAdminTests(unittest.TestCase):
             "# keep this comment\n"
             "AZURE_SPEECH_KEY=azure-old-secret-abcdef\n"
             "ASSEMBLYAI_API_KEY=abcd\n"
-            "FO_LLM_BASE_URL=http://127.0.0.1:3001/v1\n"
             "RESEND_API_KEY=re_old_resend_secret_9876\n"
         )
         self.env_file.write_text(self.old_text, encoding="utf-8")

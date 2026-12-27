@@ -227,6 +227,47 @@ async def _read_limited_body(request: Request, limit: int) -> bytes | None:
     return b"".join(chunks)
 
 
+def _mounted_env_value(name: str) -> str | None:
+    """Read a value from the Server-page edited host .env, if present.
+
+    Docker restart keeps the old container env, so the mounted file is the
+    source of truth for the FO relay key/base URL after an admin edit.
+    """
+    path = os.environ.get("FO_RELAY_ENV_FILE") or os.environ.get("SERVER_ENV_FILE") or "/host-opsroom/.env"
+    try:
+        if not os.path.isfile(path):
+            return None
+        with open(path, "r", encoding="utf-8") as handle:
+            for raw in handle:
+                line = raw.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if line.startswith("export "):
+                    line = line[7:].strip()
+                if "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                if key.strip() != name:
+                    continue
+                value = value.strip()
+                if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                    quote = value[0]
+                    value = value[1:-1]
+                    if quote == '"':
+                        value = value.replace('\\"', '"').replace("\\\\", "\\")
+                return value
+    except Exception:
+        return None
+    return None
+
+
+def _runtime_value(name: str, default: str = "") -> str:
+    mounted = _mounted_env_value(name)
+    if mounted is not None and mounted.strip() != "":
+        return mounted.strip()
+    return os.environ.get(name, default).strip()
+
+
 def _env_bool(name: str) -> bool:
     return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
 
@@ -240,9 +281,9 @@ def _env_int(name: str, default: int, low: int, high: int) -> int:
 
 
 def _config() -> dict[str, Any]:
-    key = os.environ.get("FO_LLM_API_KEY", "").strip()
+    key = _runtime_value("FO_LLM_API_KEY")
     mock = _env_bool("FO_LLM_MOCK")
-    base_url = os.environ.get("FO_LLM_BASE_URL", DEFAULT_BASE_URL).strip().rstrip("/") or DEFAULT_BASE_URL
+    base_url = _runtime_value("FO_LLM_BASE_URL", DEFAULT_BASE_URL).rstrip("/") or DEFAULT_BASE_URL
     model = os.environ.get("FO_LLM_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     public_keys = _relay_public_keys()
     cfg: dict[str, Any] = {

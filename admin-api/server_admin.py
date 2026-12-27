@@ -174,6 +174,10 @@ def _key_restart_needed(name: str, file_values: dict[str, str]) -> bool:
     # the container may still get a compose default, which needs no restart.
     if name not in file_values:
         return False
+    # The FO relay reads its key and base URL from the mounted .env on each
+    # request, so edits apply without recreating the container.
+    if name in ("FO_LLM_API_KEY", "FO_LLM_BASE_URL"):
+        return False
     return file_values[name] != os.environ.get(name, "")
 
 
@@ -416,7 +420,9 @@ def _restart_one(name: str) -> tuple[dict[str, Any], bool]:
 
 
 def _free_llm_base() -> str:
-    raw = (os.environ.get("FO_LLM_BASE_URL") or DEFAULT_FREE_LLM_BASE_URL).strip()
+    # File value wins: the Server page edits the mounted host .env, and Docker
+    # restart does not refresh container env. Fall back to process env.
+    raw = (_effective_value("FO_LLM_BASE_URL", _file_values()) or DEFAULT_FREE_LLM_BASE_URL).strip()
     raw = raw.rstrip("/")
     if raw.endswith("/chat/completions"):
         raw = raw[: -len("/chat/completions")]
@@ -441,7 +447,7 @@ async def _http_get_json(url: str, key: str, timeout: float = USAGE_TIMEOUT_SECO
 
 
 async def _usage_payload() -> dict[str, Any]:
-    key = (os.environ.get("FO_LLM_API_KEY") or "").strip()
+    key = (_effective_value("FO_LLM_API_KEY", _file_values()) or "").strip()
     base = _free_llm_base()
     if not key:
         return {

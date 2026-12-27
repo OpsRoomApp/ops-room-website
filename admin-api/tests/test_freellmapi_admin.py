@@ -307,7 +307,7 @@ class FreeLLMAdminTests(unittest.TestCase):
         for key in self.saved_env:
             os.environ.pop(key, None)
         self.env_file.write_text(
-            "# test env\nSTRIPE_SECRET_KEY=sk_test_OLD_SECRET_1234567890\nFO_LLM_BASE_URL=http://127.0.0.1:1/v1\n",
+            "# test env\nSTRIPE_SECRET_KEY=sk_test_OLD_SECRET_1234567890\n",
             encoding="utf-8",
         )
         os.environ.update({
@@ -538,6 +538,14 @@ class FreeLLMAdminTests(unittest.TestCase):
         schedule.assert_called_once()
         env_text = self.env_file.read_text(encoding="utf-8")
         self.assertIn("FO_LLM_API_KEY=" + UNIFIED_KEY, env_text)
+        # The relay/usage read the mounted env file, so the key is active even
+        # though Docker restart kept the old container env.
+        import fo_relay  # noqa: E402
+        cfg = fo_relay._config()
+        self.assertEqual(UNIFIED_KEY, cfg["key"])
+        self.assertTrue(cfg["configured"])
+        self.assertFalse(sa._key_restart_needed("FO_LLM_API_KEY", sa._parse_env_text(env_text)))
+        self.assertEqual(UNIFIED_KEY, sa._effective_value("FO_LLM_API_KEY", sa._file_values()))
         self.assertEqual(1, len(list(self.backup_dir.glob(".env.bak.*"))))
         if os.name != "nt":
             self.assertEqual(0o600, stat.S_IMODE(os.stat(self.env_file).st_mode))
