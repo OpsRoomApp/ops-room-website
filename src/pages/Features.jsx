@@ -331,7 +331,7 @@ export default function Features() {
                 <p className="mx-brief">{mod.brief}</p>
               </div>
 
-              <div className="mx-detail-body">
+              <div className={mod.shot ? 'mx-detail-body' : 'mx-detail-body mx-detail-body--no-shot'}>
                 <div className="mx-facts">
                   <div>
                     <h3>Reads</h3>
@@ -343,7 +343,7 @@ export default function Features() {
                   </div>
                 </div>
 
-                {mod.shot ? (
+                {mod.shot && (
                   <figure className="mx-figure">
                     <img
                       src={shotWebp(mod.shot.file, 800)}
@@ -356,11 +356,6 @@ export default function Features() {
                       decoding="async"
                     />
                   </figure>
-                ) : (
-                  <div className="mx-signal">
-                    <p className="mx-signal-title">{mod.title}</p>
-                    <p className="mx-signal-note">No public screen capture of this panel yet.</p>
-                  </div>
                 )}
               </div>
             </div>

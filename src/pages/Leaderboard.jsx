@@ -143,18 +143,18 @@ export default function Leaderboard() {
                 <tbody>
                   {rows.map((row, i) => (
                     <tr key={row.username || i}>
-                      <td className="lb-rank">{i + 1}</td>
-                      <td className="lb-pilot">
+                      <td className="lb-rank" data-label="Rank">{i + 1}</td>
+                      <td className="lb-pilot" data-label="Pilot">
                         {row.username ? (
                           <Link to={`/profile/${encodeURIComponent(row.username)}`}>{row.username}</Link>
                         ) : (
                           'pilot'
                         )}
                       </td>
-                      <td className="lb-num">{row.flights}</td>
-                      <td className="lb-num">{row.hours.toFixed(1)}</td>
-                      <td className="lb-num">{fmtRate(row.avg_landing_rate_fpm)}</td>
-                      <td className="lb-num">{fmtRate(row.best_landing_rate_fpm)}</td>
+                      <td className="lb-num" data-label="Flights">{row.flights}</td>
+                      <td className="lb-num" data-label="Hours">{row.hours.toFixed(1)}</td>
+                      <td className="lb-num" data-label="Avg landing">{fmtRate(row.avg_landing_rate_fpm)}</td>
+                      <td className="lb-num" data-label="Best landing">{fmtRate(row.best_landing_rate_fpm)}</td>
                     </tr>
                   ))}
                 </tbody>

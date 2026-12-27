@@ -124,4 +124,53 @@
   .lb-sort { min-height: 44px; padding: 0.4rem 0; }
   .lb-pilot a, .lb-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .efb-table td.efb-name a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* Leaderboard: stacked rows, no horizontal scroll. Desktop keeps the table. */
+  .lb-panel { overflow-x: visible; }
+  .lb-table { display: block; min-width: 0; }
+  .lb-table thead { display: block; padding: 0.4rem 1rem 0.75rem; border-bottom: 1px solid var(--border); }
+  .lb-table thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; }
+  .lb-table thead th { display: block; padding: 0; border: 0; text-align: left; }
+  .lb-table thead th:nth-child(1), .lb-table thead th:nth-child(2) { display: none; }
+  .lb-table tbody { display: block; }
+  .lb-table tbody tr {
+    display: grid; grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.4rem; row-gap: 0.25rem; align-items: baseline;
+    padding: 0.8rem 1rem 0.9rem; border-bottom: 1px solid var(--border);
+  }
+  .lb-table tbody tr:last-child { border-bottom: 0; }
+  .lb-table tbody td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .lb-table tbody tr:hover td { background: transparent; }
+  .lb-table td.lb-rank { grid-column: 1; width: auto; font-size: 0.8rem; }
+  .lb-table td.lb-rank::before { content: '#'; margin-right: 0.05rem; }
+  .lb-table td.lb-pilot { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+  .lb-table td.lb-pilot a { min-height: 44px; }
+  .lb-table td.lb-num {
+    grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  }
+  .lb-table td.lb-num::before {
+    content: attr(data-label); color: var(--text-faint);
+    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+  }
+
+  /* EFB apps guide: stacked rows, no horizontal scroll. Desktop keeps the table. */
+  .efb-table-wrap { overflow-x: visible; }
+  .efb-table { display: block; min-width: 0; }
+  .efb-table thead { display: none; }
+  .efb-table tbody { display: block; }
+  .efb-table tbody tr { display: block; padding: 0.95rem 1rem 1rem; border-bottom: 1px solid var(--border); }
+  .efb-table tbody tr:last-child { border-bottom: 0; }
+  .efb-table tbody td {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    padding: 0.2rem 0; border: 0; text-align: right;
+  }
+  .efb-table tbody td::before {
+    content: attr(data-label); color: var(--text-faint); flex: 0 0 auto;
+    font-size: 0.78rem; font-weight: 500; text-align: left;
+  }
+  .efb-table tbody td.efb-name {
+    display: block; padding: 0 0 0.4rem; white-space: normal;
+    font-size: 1rem; text-align: left;
+  }
+  .efb-table tbody td.efb-name::before { display: none; }
 }

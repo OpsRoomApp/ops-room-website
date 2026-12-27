@@ -25,10 +25,10 @@ const MODULE_TOTAL = MODULE_GROUPS.reduce((n, g) => n + g.names.length, 0);
 
 // Real panels not shown in the hero gallery.
 const PROOF_SHOTS = [
-  { file: 'black-box.png', label: 'Black Box' },
-  { file: 'live-map.png', label: 'Live map' },
-  { file: 'dispatch.png', label: 'Dispatch' },
-  { file: 'logbook.png', label: 'Logbook' },
+  { file: 'black-box.png', label: 'Black Box', desc: 'Records every flight and replays it with landing analysis.' },
+  { file: 'live-map.png', label: 'Live map', desc: 'Ownship, VATSIM traffic and your route in one view.' },
+  { file: 'dispatch.png', label: 'Dispatch', desc: 'SimBrief OFP, route, fuel and loadsheet before departure.' },
+  { file: 'logbook.png', label: 'Logbook', desc: 'Every flight logged with stats, PDF and CSV export.' },
 ];
 
 function useProFlag() {
@@ -132,6 +132,7 @@ export default function Home() {
                   </span>
                   <span className="home-proof-text">
                     <span className="home-proof-label">{s.label}</span>
+                    <span className="home-proof-desc">{s.desc}</span>
                   </span>
                 </Link>
               </Reveal>

@@ -156,6 +156,42 @@ export default function CommunityMap() {
     selectedIdRef.current = selectedId;
   }, [selectedId]);
 
+  // Hit testing. Markers sit at their true position, so planes that are close
+  // on screen have overlapping buttons. One test on the map picks the nearest
+  // plane; a click on the same spot again cycles through the planes under the
+  // pointer, so every one of them can be selected.
+  const hitTest = (map, point) => {
+    const coarse =
+      typeof window !== 'undefined' &&
+      (window.innerWidth <= 640 || window.matchMedia('(pointer: coarse)').matches);
+    const radius = coarse ? 28 : 20;
+    const hits = [];
+    for (const [id, entry] of Object.entries(markersRef.current)) {
+      const p = map.project(entry.marker.getLngLat());
+      const distance = Math.hypot(p.x - point.x, p.y - point.y);
+      if (distance <= radius) hits.push({ id, distance });
+    }
+    hits.sort((a, b) => a.distance - b.distance || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return hits;
+  };
+
+  const selectById = (id) => {
+    selectedIdRef.current = id;
+    setSelectedId(id);
+  };
+
+  const selectAt = (map, point) => {
+    const hits = hitTest(map, point);
+    if (hits.length === 0) {
+      selectById(null);
+      return;
+    }
+    const current = selectedIdRef.current;
+    const index = hits.findIndex((hit) => hit.id === current);
+    const next = index >= 0 && hits.length > 1 ? hits[(index + 1) % hits.length] : hits[0];
+    selectById(next.id);
+  };
+
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return undefined;
     let disposed = false;
@@ -191,7 +227,7 @@ export default function CommunityMap() {
           installRouteLayer(map, routeDataRef.current);
           setMapReady(true);
         });
-        map.on('click', () => setSelectedId(null));
+        map.on('click', (event) => selectAt(map, event.point));
         map.on('error', () => {
           if (!styleLoaded) {
             setMapError('The vector basemap could not be loaded. Refresh the page or try again shortly.');
@@ -248,12 +284,17 @@ export default function CommunityMap() {
         }).setHTML(tooltipHtml(flight));
         const marker = new maplibregl.Marker({ element, anchor: 'center' })
           .setLngLat([lon, lat])
-          .setPopup(popup)
           .addTo(map);
 
         element.addEventListener('click', (event) => {
           event.stopPropagation();
-          setSelectedId(id);
+          // Keyboard activation (Enter or Space) has no pointer coordinates.
+          if (event.detail === 0 || (event.clientX === 0 && event.clientY === 0)) {
+            selectById(id);
+            return;
+          }
+          const rect = map.getContainer().getBoundingClientRect();
+          selectAt(map, { x: event.clientX - rect.left, y: event.clientY - rect.top });
         });
         element.addEventListener('mouseenter', () => {
           if (!popup.isOpen()) tooltip.setLngLat(marker.getLngLat()).addTo(map);
@@ -267,9 +308,22 @@ export default function CommunityMap() {
     for (const id of Object.keys(markersRef.current)) {
       if (live.has(id)) continue;
       markersRef.current[id].tooltip.remove();
+      markersRef.current[id].popup.remove();
       markersRef.current[id].marker.remove();
       delete markersRef.current[id];
       if (id === selectedIdRef.current) setSelectedId(null);
+    }
+
+    // Only the selected flight keeps an open popup. A click on overlapping
+    // planes moves it to the plane that was picked.
+    for (const [id, entry] of Object.entries(markersRef.current)) {
+      if (id !== selectedId) entry.popup.remove();
+    }
+    const selectedEntry = selectedId ? markersRef.current[selectedId] : null;
+    if (selectedEntry) {
+      selectedEntry.tooltip.remove();
+      selectedEntry.popup.setLngLat(selectedEntry.marker.getLngLat());
+      if (!selectedEntry.popup.isOpen()) selectedEntry.popup.addTo(map);
     }
 
     const selectedFlight = flights.find((flight) => String(flight.discord_id) === selectedId);

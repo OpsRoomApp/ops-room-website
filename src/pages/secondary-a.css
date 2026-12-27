@@ -28,8 +28,14 @@
 }
 .faq-chevron::after { transform: rotate(90deg); }
 .faq-item[open] .faq-chevron::after { transform: rotate(0deg); }
-.faq-a { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.65; padding: 0 2.25rem 1.4rem 0; max-width: 68ch; }
+.faq-q > span:first-child { min-width: 0; overflow-wrap: break-word; }
+.faq-a { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.65; padding: 0 2.25rem 1.4rem 0; max-width: 68ch; overflow-wrap: break-word; }
 .faq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
+@media (max-width: 640px) {
+  /* Phone: the answer uses the full column width; no reserved chevron gap. */
+  .faq-q { gap: 1rem; }
+  .faq-a { padding: 0 0 1.3rem; }
+}
 
 /* ---------- Changelog ---------- */
 .cl-list { border-top: 1px solid var(--border); }

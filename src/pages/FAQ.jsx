@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: 'How do I connect SimBrief?',
-    a: 'Go to Settings > Integrations > SimBrief and enter your SimBrief username or numeric pilot ID. OPS ROOM will fetch your latest OFP, weather, and NOTAMs. You can also import a specific flight by OFP ID from the Dispatch module.'
+    a: 'Go to Settings › Integrations › SimBrief and enter your SimBrief username or numeric pilot ID. OPS ROOM will fetch your latest OFP, weather, and NOTAMs. You can also import a specific flight by OFP ID from the Dispatch module.'
   },
   {
     q: 'How does the Black Box recorder work?',

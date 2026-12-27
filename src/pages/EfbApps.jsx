@@ -80,13 +80,13 @@ export default function EfbApps() {
               <tbody>
                 {ROWS.map((r) => (
                   <tr key={r.name}>
-                    <td className="efb-name">
+                    <td className="efb-name" data-label="App">
                       {r.name === 'OPS ROOM' ? <Link to="/download">{r.name}</Link> : r.name}
                     </td>
-                    <td>{r.best}</td>
-                    <td>{r.price}</td>
-                    <td>{r.efb2024}</td>
-                    <td>{r.platform}</td>
+                    <td data-label="Best for">{r.best}</td>
+                    <td data-label="Price">{r.price}</td>
+                    <td data-label="MSFS 2024 EFB">{r.efb2024}</td>
+                    <td data-label="Platform">{r.platform}</td>
                   </tr>
                 ))}
               </tbody>
