@@ -222,3 +222,12 @@
 @media (prefers-reduced-motion: reduce) {
   .mx-tab, .mx-close-links .text-link svg { transition: none; }
 }
+
+/* Header count line */
+.mx-count {
+  margin: -0.2rem 0 0.9rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}

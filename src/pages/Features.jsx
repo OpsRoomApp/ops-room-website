@@ -338,6 +338,7 @@ export default function Features() {
           <div className="page-head">
             <span className="eyebrow">Modules</span>
             <h1>Sixteen modules. One app on your PC.</h1>
+            <p className="mx-count">16 modules · 6 groups · 9 real screens</p>
             <p className="lead">
               One OPS ROOM process shares telemetry, the dispatch board and the local flight
               database across every module. Pick a module to see what it reads and what the

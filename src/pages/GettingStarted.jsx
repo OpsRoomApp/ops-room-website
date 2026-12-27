@@ -290,7 +290,7 @@ export default function GettingStarted() {
   const layoutRef = useRef(null);
   const total = STEPS.length;
   const active = STEPS[step];
-  const last = total - 1;
+  const lastIndex = total - 1;
 
   const go = (i) => {
     if (i < 0 || i >= total || i === step) return;
@@ -460,7 +460,7 @@ export default function GettingStarted() {
                   ) : (
                     <span aria-hidden="true" />
                   )}
-                  {!last && (
+                  {step < lastIndex && (
                     <button type="button" className="btn btn-primary" onClick={() => go(step + 1)}>
                       Next step
                     </button>
