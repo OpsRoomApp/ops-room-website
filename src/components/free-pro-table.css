@@ -1,0 +1,89 @@
+/* Free vs Pro table (round 0.67.0). Tokens come from src/index.css. */
+
+.fpt-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.fpt {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fpt th,
+.fpt td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.fpt thead th {
+  border-top: 0;
+  background: var(--bg-elev);
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.fpt thead th:first-child { width: 38%; }
+.fpt-pro-col { color: var(--acc); }
+
+.fpt-label {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.fpt-cell { color: var(--text-dim); }
+.fpt-cell--pro { color: var(--text); }
+.fpt-none { color: var(--text-faint); }
+.fpt-tag { display: none; font-style: normal; }
+
+@media (max-width: 760px) {
+  .fpt { display: block; table-layout: auto; }
+  .fpt thead { display: none; }
+  .fpt tbody { display: block; }
+
+  .fpt tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem 1.125rem;
+    border-top: 1px solid var(--border);
+  }
+  .fpt tbody tr:first-child { border-top: 0; }
+
+  .fpt th,
+  .fpt td {
+    display: grid;
+    grid-template-columns: 2.9rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+    width: auto;
+  }
+
+  .fpt th.fpt-label {
+    display: block;
+    width: auto;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+
+  .fpt-tag {
+    display: inline;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .fpt-cell--pro .fpt-tag { color: var(--acc); }
+}

@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import NotFound from './NotFound.jsx';
+import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
+import FreeProTable from '../components/FreeProTable.jsx';
+import {
+  PACK_COUNT,
+  PRICE_EUR,
+  PRICE_LINE,
+  PRICE_TERMS,
+  LOGBOOK_LINE,
+  EVERY_AIRLINE_LINE,
+} from '../data/proOffer.js';
 import './pro.css';
 
 /*
@@ -13,96 +23,21 @@ import './pro.css';
  * Price: 24.99 EUR one-time. No launch discount, no timers.
  */
 
-const PRICE_EUR = '24.99';
-const PRICE_LABEL = '24.99 EUR';
-
-/* Plain, true Free vs Pro rows built from the real tier list
-   (app: Security/TierCatalog.cs) and what each side really does. */
-const COMPARE = [
-  {
-    label: 'VATSIM modules: FIDS, Network, Live Map, Datalink, Ground Control, Runway Awareness',
-    free: 'Included',
-    pro: 'Included',
-  },
-  {
-    label: 'Dispatch, Briefing, Procedures, Scratchpad, Status, Logbook',
-    free: 'Included',
-    pro: 'Included',
-  },
-  {
-    label: 'Black Box recording, replay and export',
-    free: 'Core: record, list, replay, CSV, GPX, KML, .opsbb',
-    pro: 'Included, plus long recordings and extended exports',
-  },
-  {
-    label: 'Announcer voices',
-    free: 'Default announcements and local Phonon voices',
-    pro: 'Realistic first officer and cabin voices',
-  },
-  {
-    label: 'Airline announcement packs',
-    free: 'Default announcements included',
-    pro: '77 airline announcement packs. The app fetches the pack for your SimBrief airline.',
-  },
-  {
-    label: 'Pilot career',
-    free: 'Not included',
-    pro: 'Real schedules, pay and rank',
-  },
-  {
-    label: 'Logbook and live page',
-    free: 'Local logbook and PIREPs',
-    pro: 'Cloud logbook with PDF export, live flight page and streamer kit',
-  },
-  {
-    label: 'Cabin simulation',
-    free: 'Not included',
-    pro: 'Full cabin with passenger experience and PA quality',
-  },
-  {
-    label: 'GSX',
-    free: 'GSX panel',
-    pro: 'One-press GSX automation',
-  },
-  {
-    label: 'Themes and backgrounds',
-    free: 'One airline background',
-    pro: 'Extra theme and airline packs',
-  },
-  {
-    label: 'Early access and roadmap vote',
-    free: 'Not included',
-    pro: 'Unfinished features first, and a vote on what comes next',
-  },
-];
-
-/* Pack shelf. Only names that exist in the repo docs / tier list.
+/* Pack shelf. Only claims that are true today.
    Docs: docs/CONTENT_PACKS.md. The airline library has 77 announcement packs
    (owner count, Dec 2026: Announcements folder minus Default). */
 const PACKS = [
   {
-    name: 'BAW announcements',
-    detail: 'Speedbird cabin PA pack. Downloads when your SimBrief airline is BAW.',
-    state: 'Pro',
-    locked: true,
-  },
-  {
-    name: 'Cabin crew voice packs',
-    detail: 'Cabin crew voices for the announcement system.',
-    state: 'Pro',
-    locked: true,
-  },
-  {
-    name: '77 airline announcement packs',
+    name: `${PACK_COUNT} airline announcement packs`,
     detail: 'One pack for each airline in the library. Downloads when your SimBrief airline matches.',
     state: 'Pro',
     locked: true,
   },
   {
-    name: 'Lufthansa backgrounds',
-    detail: 'Airline tablet background images for DLH.',
-    state: 'Free',
-    locked: false,
+    name: 'Airline backgrounds',
+    detail: 'Tablet backgrounds for your airline. Pro unlocks the full set.',
+    state: 'Pro',
+    locked: true,
   },
   {
     name: 'Default announcements',
@@ -118,6 +53,10 @@ const ACTIVATION_STEPS = [
   'Open OPS ROOM and go to Licence. Paste the key and press Activate. Pro unlocks at once.',
   'To move Pro to another PC, deactivate the key on the old PC first, then activate it on the new one.',
 ];
+
+/* The shared logbook line starts with the section heading. Drop that first
+   sentence in the body so the page does not say it twice. */
+const LOGBOOK_BODY = LOGBOOK_LINE.replace(/^Your logbook follows you\.\s*/i, '');
 
 function LockIcon() {
   return (
@@ -146,7 +85,7 @@ function BuyButton({ status, buyState, buyError, onBuy }) {
       )}
       {buyError && <p className="buy-note buy-note--error" role="status">{buyError}</p>}
       <p className="buy-note">
-        Secure checkout by Stripe. Pay once, keep the licence. No subscription, no account.
+        Secure checkout by Stripe. No account needed.
       </p>
     </div>
   );
@@ -219,7 +158,7 @@ function ProPage() {
               </p>
               <ul className="check-list pro-hero-list">
                 <li><strong>Realistic first officer and cabin voices.</strong> The default announcer and local voices stay free.</li>
-                <li><strong>77 airline announcement packs.</strong> The app fetches the pack for the airline in your SimBrief plan.</li>
+                <li><strong>{PACK_COUNT} airline announcement packs.</strong> The app fetches the pack for the airline in your SimBrief plan.</li>
                 <li><strong>Pilot career.</strong> Real schedules, pay and rank.</li>
                 <li><strong>Cloud logbook and live page.</strong> Sync, PDF export, a live flight page and streamer overlays.</li>
               </ul>
@@ -231,8 +170,8 @@ function ProPage() {
                 <span className="pro-price-value">€{PRICE_EUR}</span>
                 <span className="pro-price-unit">EUR</span>
               </div>
-              <p className="pro-price-sub">One payment. The licence does not expire.</p>
-              <p className="pro-price-small">Up to 6 PCs</p>
+              <p className="pro-price-sub">{PRICE_LINE}</p>
+              <p className="pro-price-terms">{PRICE_TERMS.join(' · ')}</p>
               <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
               <p className="pro-price-after">
                 The key appears on the thank-you page and arrives by email right after payment.
@@ -240,58 +179,34 @@ function ProPage() {
             </aside>
           </div>
 
+          {/* Hear it: real clips from the airline packs */}
+          <section className="pro-block pro-hear" aria-labelledby="hear-title">
+            <div className="section-head">
+              <span className="eyebrow">Hear it</span>
+              <h2 id="hear-title">Every airline, its own crew.</h2>
+              <p>{EVERY_AIRLINE_LINE}</p>
+            </div>
+            <p className="pro-hear-note">Real announcements from the airline packs. Press play.</p>
+            <div className="pro-hear-player">
+              <AnnouncementPlayer />
+            </div>
+          </section>
+
           {/* Free vs Pro */}
           <section className="pro-block" aria-labelledby="cmp-title">
             <div className="section-head">
               <h2 id="cmp-title">Free and Pro, side by side</h2>
               <p>Free is complete on its own. Pro never takes a free feature away.</p>
             </div>
-            <div className="cmp" role="table" aria-label="Free and Pro comparison">
-              <div className="cmp-row cmp-head" role="row">
-                <span role="columnheader">Feature</span>
-                <span role="columnheader">Free</span>
-                <span role="columnheader" className="cmp-pro-col">Pro</span>
-              </div>
-              {COMPARE.map((row) => (
-                <div className="cmp-row" role="row" key={row.label}>
-                  <span className="cmp-label" role="cell">{row.label}</span>
-                  <span className="cmp-cell" role="cell" data-col="Free">
-                    <em className="cmp-col-tag">Free</em>
-                    <span className={row.free === 'Not included' ? 'cmp-none' : ''}>{row.free}</span>
-                  </span>
-                  <span className="cmp-cell cmp-cell--pro" role="cell" data-col="Pro">
-                    <em className="cmp-col-tag">Pro</em>
-                    <span className={row.pro === 'Not included' ? 'cmp-none' : ''}>{row.pro}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
+            <FreeProTable ariaLabel="Free and Pro comparison" />
           </section>
 
-          {/* Price anchor with real competitor prices */}
-          <section className="pro-block" aria-labelledby="anchor-title">
+          {/* Logbook follows you */}
+          <section className="pro-block pro-logbook" aria-labelledby="logbook-title">
             <div className="section-head">
-              <h2 id="anchor-title">One price for all of it</h2>
-              <p>Other sim add-ons sell these extras one at a time.</p>
+              <h2 id="logbook-title">Your logbook follows you.</h2>
+              <p>{LOGBOOK_BODY}</p>
             </div>
-            <div className="anchor">
-              <div className="anchor-row">
-                <span>Cabin add-on</span>
-                <span className="anchor-price">about £26.99</span>
-              </div>
-              <div className="anchor-row">
-                <span>First officer add-on</span>
-                <span className="anchor-price">about €34.99</span>
-              </div>
-              <div className="anchor-row anchor-row--ours">
-                <span><strong>OPS ROOM Pro</strong> — 24.99 EUR one-time, for all of it</span>
-                <span className="anchor-price"><strong>€{PRICE_EUR}</strong></span>
-              </div>
-            </div>
-            <p className="pro-fineprint">
-              Other add-on prices are typical prices at the time of writing and can change. They are
-              separate products, sold by other shops. OPS ROOM Pro is one licence from us.
-            </p>
           </section>
 
           {/* Pack shelf */}
@@ -300,8 +215,7 @@ function ProPage() {
               <h2 id="packs-title">Airline packs</h2>
               <p>
                 Packs download on their own inside the app. It reads the airline in your SimBrief
-                plan and fetches the matching pack. The library has 77 airline announcement
-                packs. Pro packs need a licence.
+                plan and fetches the matching pack.
               </p>
             </div>
             <ul className="shelf">

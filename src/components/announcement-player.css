@@ -1,0 +1,152 @@
+/* Airline announcement player (round 0.67.0).
+   Calm rows on the shared surface tokens. One tap plays a real clip in place. */
+
+.ann-player { max-width: 860px; }
+
+.ann-list {
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ann-item + .ann-item { border-top: 1px solid var(--border); }
+
+.ann-row {
+  display: grid;
+  grid-template-columns: 40px minmax(150px, 1fr) minmax(150px, 1.25fr) 5.4rem;
+  grid-template-areas: 'icon info wave time';
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.ann-row:hover { background: rgba(255, 255, 255, 0.035); }
+.ann-row:active { background: rgba(255, 255, 255, 0.06); }
+.ann-row:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 0; }
+.ann-row.is-active { background: var(--acc-soft); }
+.ann-row.is-active:hover { background: rgba(0, 188, 212, 0.16); }
+
+.ann-icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+.ann-row:hover .ann-icon { border-color: rgba(255, 255, 255, 0.24); }
+.ann-row.is-active .ann-icon {
+  color: var(--acc);
+  border-color: rgba(0, 188, 212, 0.5);
+  background: rgba(10, 11, 13, 0.35);
+}
+
+.ann-info {
+  grid-area: info;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.ann-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.ann-code {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.ann-title {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.ann-wave {
+  grid-area: wave;
+  position: relative;
+  display: block;
+  height: 28px;
+  min-width: 0;
+  overflow: hidden;
+}
+.ann-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.ann-bars i {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.17);
+  transition: background-color 0.14s ease;
+}
+.ann-bars-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.ann-bars--fill i { background: var(--acc); }
+.ann-row:hover .ann-bars i { background: rgba(255, 255, 255, 0.24); }
+.ann-row:hover .ann-bars--fill i { background: var(--acc); }
+
+.ann-time {
+  grid-area: time;
+  justify-self: end;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.14s ease;
+}
+.ann-row.is-active .ann-time { color: var(--text-dim); }
+
+.ann-error {
+  margin-top: 0.6rem;
+  color: var(--amber);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+  .ann-row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon info time'
+      'icon wave wave';
+    gap: 0.4rem 0.75rem;
+    padding: 0.8rem 0.85rem;
+  }
+  .ann-icon { align-self: center; }
+  .ann-time { font-size: 0.72rem; }
+  .ann-row.is-active .ann-time { min-width: 5.6rem; }
+  .ann-wave { height: 22px; }
+}

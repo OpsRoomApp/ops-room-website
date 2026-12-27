@@ -5,7 +5,15 @@ import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
 import CommunityMap from '../components/CommunityMap.jsx';
 import FlightsimBadge from '../components/FlightsimBadge.jsx';
+import FreeProTable from '../components/FreeProTable.jsx';
+import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
+import {
+  EVERY_AIRLINE_LINE,
+  LOGBOOK_LINE,
+  PRICE_LINE,
+  PRICE_TERMS,
+} from '../data/proOffer.js';
 import './home.css';
 
 const MODULES = [
@@ -25,20 +33,6 @@ const MODULES = [
   { title: 'Logbook', brief: 'Automatic flight logbook with PDF export.' },
   { title: 'Announcer', brief: 'Cabin-style voice announcements from sim events.' },
   { title: 'OBS Tools', brief: 'Streaming overlays and brand artwork.' },
-];
-
-const FREE_POINTS = [
-  'All 16 modules, including VATSIM FIDS, dispatch, briefing, Black Box, flight watch, analysis, live map and logbook.',
-  'Default cabin announcements with the local Phonon voices.',
-  'GSX Pro control, runway awareness and Hoppie CPDLC.',
-  'Flight logbook with PDF and CSV export, local to your PC.',
-];
-
-const PRO_POINTS = [
-  'Realistic first officer and cabin voices, including cloud neural voices and cabin crew voice packs.',
-  '77 real airline announcement packs and extra airline backgrounds for the tablet.',
-  'Pilot career with real schedules, pay and rank.',
-  'Cloud pilot logbook and a shareable live page for your stream.',
 ];
 
 const PROOF_SHOTS = [
@@ -165,32 +159,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Free vs Pro: short editorial split */}
+      {/* Free and Pro: short table, one price line, one price terms strip */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Free and Pro</span>
             <h2>The core stays free. Pro adds voice, packs and career.</h2>
+            <p>
+              Free keeps every VATSIM module, dispatch, briefing, Black Box and the EFB home.
+              Pro adds the airline packs, cloud voices, career and cloud logbook.
+            </p>
           </div>
-          <div className="split home-plans">
-            <div>
-              <h3 className="home-plan-title">Free, forever</h3>
-              <ul className="check-list home-free-list">
-                {FREE_POINTS.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-              <Link to="/download" className="text-link">Download free</Link>
-            </div>
-            <div>
-              <h3 className="home-plan-title">OPS ROOM Pro</h3>
-              <ul className="check-list home-pro-list">
-                {PRO_POINTS.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-              {proOn ? (
-                <Link to="/pro" className="text-link">See what Pro includes</Link>
-              ) : (
-                <span className="small faint">Available as an optional one-time licence in the app.</span>
-              )}
-            </div>
+          <FreeProTable />
+          <div className="home-terms">
+            <p className="home-price-line">{PRICE_LINE}</p>
+            <p className="home-price-strip">{PRICE_TERMS.join(' · ')}</p>
+            {proOn ? (
+              <Link to="/pro" className="text-link">See what Pro includes</Link>
+            ) : (
+              <span className="small faint">Available as an optional one-time licence in the app.</span>
+            )}
+          </div>
+          <p className="home-logbook-line">{LOGBOOK_LINE}</p>
+        </div>
+      </section>
+
+      {/* Hear it: real clips from the airline packs, press play */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head home-hear-head">
+            <span className="eyebrow">Hear it</span>
+            <h2>Every airline, its own crew.</h2>
+            <p>{EVERY_AIRLINE_LINE}</p>
+          </div>
+          <p className="home-hear-note">Real announcements from the airline packs. Press play.</p>
+          <div className="home-hear-player">
+            <AnnouncementPlayer />
           </div>
         </div>
       </section>
@@ -243,8 +247,7 @@ export default function Home() {
                 <h2>More voice, more airline, more career.</h2>
                 <p className="muted">
                   Realistic first officer and cabin voices, 77 airline announcement packs,
-                  a pilot career with schedules, pay and rank, and a cloud logbook. One-time
-                  licence, 24.99 EUR. Up to 6 PCs.
+                  a pilot career with schedules, pay and rank, and a cloud logbook.
                 </p>
               </div>
               <Link to="/pro" className="btn btn-secondary">See OPS ROOM Pro</Link>
