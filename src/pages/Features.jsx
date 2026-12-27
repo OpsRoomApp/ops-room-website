@@ -269,7 +269,7 @@ export default function Features() {
     <>
       <SEO
         title={PAGE_TITLES.features}
-        description="Free cockpit ops suite for MSFS 2020 and 2024: VATSIM FIDS, Dispatch, Flight Watch, Black Box replay, RAAS, Ground Control and 16 modules in one app. Explore what each module reads and shows."
+        description="Free cockpit ops suite for Microsoft Flight Simulator 2020 and 2024 and X-Plane 12: VATSIM FIDS, Dispatch, Flight Watch, Black Box replay, RAAS, Ground Control and 16 modules in one app. Explore what each module reads and shows."
         path="/features"
       />
 

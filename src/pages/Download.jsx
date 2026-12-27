@@ -68,7 +68,7 @@ export default function Download() {
     <>
       <SEO
         title={PAGE_TITLES.download}
-        description="Download the latest version of OPS ROOM for Windows. Single-click installer with automatic updates."
+        description="Download the latest version of OPS ROOM for Windows. Works with Microsoft Flight Simulator 2020 and 2024 and X-Plane 12. Single-click installer with automatic updates."
         path="/download"
       />
 
@@ -76,7 +76,7 @@ export default function Download() {
         <div className="container">
           <div className="page-head">
             <h1>OPS ROOM for Windows.</h1>
-            <p className="lead">Free for Microsoft Flight Simulator 2020 and 2024.</p>
+            <p className="lead">Free for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.</p>
           </div>
 
           {error && (

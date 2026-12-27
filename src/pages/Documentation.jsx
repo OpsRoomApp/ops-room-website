@@ -7,7 +7,7 @@ const GUIDES = [
   {
     id: 'aircraft',
     title: 'Aircraft setup',
-    summary: 'Native adapters for the four aircraft used in production. SimConnect for everything else.',
+    summary: 'Native MSFS adapters for the four aircraft used in production. SimConnect for other MSFS aircraft. X-Plane 12 reads standard datarefs.',
     steps: [
       {
         h: 'Fenix A320',
@@ -29,6 +29,10 @@ const GUIDES = [
         h: 'Generic (any MSFS aircraft)',
         body: 'SimConnect basics always work. You give up the per-aircraft MCP and sidestick bindings, but keep position, attitude, airspeed, vertical speed, heading, altitude and fuel state.',
       },
+      {
+        h: 'X-Plane 12',
+        body: 'Choose X-Plane 12 (12.1.1 or later) in Settings › Simulator. OPS ROOM reads standard X-Plane 12 datarefs through its local API on port 8086. No FSUIPC or aircraft adapter is needed. Load a flight and allow local traffic in the X-Plane Network settings.',
+      },
     ],
   },
   {
@@ -46,7 +50,7 @@ const GUIDES = [
       },
       {
         h: 'GSX Pro',
-        body: 'GSX Pro must be running on the same PC. OPS ROOM drives menu actions via its COM bridge. No login steps.',
+        body: 'GSX Pro works with MSFS only and must be running on the same PC. OPS ROOM drives menu actions via its COM bridge. No login steps.',
       },
       {
         h: 'Hoppie CPDLC',
@@ -84,7 +88,7 @@ const GUIDES = [
     steps: [
       {
         h: 'Simulator not detected',
-        body: 'Confirm FSUIPC 7 or 8 is installed and recognised in your Sim folder. Run OPS ROOM after the simulator is in a flight; the Status Board module tells you which telemetry layer is alive.',
+        body: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your Sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Run OPS ROOM after the simulator is in a flight; the Status Board module tells you which telemetry layer is alive.',
       },
       {
         h: 'Telemetry at single-digit Hz',

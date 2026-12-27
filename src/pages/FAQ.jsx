@@ -6,8 +6,16 @@ import './secondary-a.css';
 
 const FAQS = [
   {
+    q: 'Which simulators does OPS ROOM support?',
+    a: 'Microsoft Flight Simulator 2020 and 2024, and X-Plane 12 (12.1.1 or later). Pick your simulator in Settings › Simulator. MSFS uses FSUIPC 7 or 8, with SimConnect as a fallback. X-Plane 12 connects through its local API: load a flight and allow local traffic in the X-Plane Network settings.'
+  },
+  {
+    q: 'Which features are MSFS only?',
+    a: 'GSX Pro and Ground Control, the MSFS 2024 EFB app, the in-sim toolbar panel, the aircraft adapters (Fenix, PMDG, iniBuilds, FBW) and in-sim replay. On X-Plane 12 you get telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning.'
+  },
+  {
     q: 'Do I need FSUIPC to run OPS ROOM?',
-    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data. SimConnect is available as a fallback for basic data, but FSUIPC provides the full feature set including Fenix, PMDG, iniBuilds and FBW aircraft bindings.'
+    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data in Microsoft Flight Simulator. SimConnect works as a fallback for basic MSFS data, but FSUIPC provides the full feature set including Fenix, PMDG, iniBuilds and FBW aircraft bindings. X-Plane 12 needs no FSUIPC: it uses the X-Plane local API.'
   },
   {
     q: 'Which aircraft are supported?',
@@ -15,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'Does OPS ROOM work on Xbox or cloud streaming?',
-    a: 'No. OPS ROOM is a Windows desktop application that requires FSUIPC or SimConnect running on the same machine as Microsoft Flight Simulator. Xbox, cloud streaming, and remote installations are not supported.'
+    a: 'No. OPS ROOM is a Windows desktop application. Microsoft Flight Simulator (with FSUIPC or SimConnect) or X-Plane 12 must run on the same machine. Xbox, cloud streaming, and remote installations are not supported.'
   },
   {
     q: 'Why does Windows Defender flag the installer?',
@@ -51,7 +59,7 @@ const FAQS = [
   },
   {
     q: 'How do I get a flight recorder and landing replay in MSFS?',
-    a: 'MSFS has no built-in flight replay tool, so the common solution is a third-party flight recorder. OPS ROOM Black Box continuously records every flight as a local SQLite database and replays it in the Flight Analysis module with a scrubbable timeline, landing analysis, G-loading and CSV, GPX and KML export. It works with MSFS 2020 and MSFS 2024.'
+    a: 'MSFS has no built-in flight replay tool, so the common solution is a third-party flight recorder. OPS ROOM Black Box continuously records every flight as a local SQLite database and replays it in the Flight Analysis module with a scrubbable timeline, landing analysis, G-loading and CSV, GPX and KML export. It works with Microsoft Flight Simulator 2020 and 2024 and with X-Plane 12.'
   },
   {
     q: 'Is there a free MSFS flight tracker?',
@@ -63,7 +71,7 @@ const FAQS = [
   },
   {
     q: 'What is the best MSFS 2024 EFB app?',
-    a: 'For a full cockpit ops suite, OPS ROOM runs as a native app inside the MSFS 2024 EFB and as a toolbar panel in both MSFS 2020 and 2024. It covers dispatch, FIDS, Black Box, RAAS, announcements and GSX automation. See the best MSFS 2024 EFB apps guide on this site for a comparison with Navigraph, Sky4Sim and the others.'
+    a: 'For a full cockpit ops suite, OPS ROOM runs as a native app inside the MSFS 2024 EFB and as a toolbar panel in both MSFS 2020 and 2024. It covers dispatch, FIDS, Black Box, RAAS, announcements and GSX automation. The EFB app and the toolbar panel are MSFS only. On X-Plane 12, OPS ROOM runs in the desktop app, a browser or a tablet. See the best MSFS 2024 EFB apps guide on this site for a comparison with Navigraph, Sky4Sim and the others.'
   },
   {
     q: 'Is OPS ROOM free?',

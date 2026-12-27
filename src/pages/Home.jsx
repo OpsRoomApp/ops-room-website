@@ -93,7 +93,7 @@ export default function Home() {
           <div className="home-hero-copy">
             <h1>Run the whole flight, from dispatch to debrief.</h1>
             <p className="lead">
-              A free desktop suite for Microsoft Flight Simulator 2020 and 2024.
+              A free desktop suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
               Dispatch, briefing, Black Box replay, flight watch and your logbook in one app.
             </p>
             <div className="btn-row">

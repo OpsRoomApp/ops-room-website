@@ -26,7 +26,7 @@ export default function Footer() {
               <span>OPS ROOM</span>
             </div>
             <p className="footer-about">
-              A free flight operations suite for Microsoft Flight Simulator 2020 and 2024.
+              A free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
             </p>
           </div>
           <div className="footer-col">

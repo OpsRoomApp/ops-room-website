@@ -17,13 +17,13 @@ const STEPS = [
     rail: 'Check the PC',
     title: 'Check the PC first.',
     intro:
-      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator on the same PC. A standard user account is enough. No administrator rights needed.',
+      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, on the same PC. A standard user account is enough. No administrator rights needed.',
     card: {
       heading: 'What you need',
       rows: [
         ['Windows', 'Windows 10 (1909 or newer) or Windows 11'],
-        ['Simulator', 'Microsoft Flight Simulator 2020 or 2024, on the same PC'],
-        ['Telemetry', 'FSUIPC 7 or 8. SimConnect works as a fallback for basic data'],
+        ['Simulator', 'Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, on the same PC'],
+        ['Telemetry', 'FSUIPC 7 or 8 for MSFS, with SimConnect as a fallback. X-Plane 12 uses its local API'],
         ['Memory', 'About 4 GB free RAM'],
         ['Disk', 'About 350 MB for the install, plus room for Black Box recordings'],
         ['Account', 'A standard user account'],
@@ -31,12 +31,13 @@ const STEPS = [
     },
     actionsLabel: 'Do this first',
     actions: [
-      <>Install <strong>FSUIPC 7 or 8</strong> in MSFS before your first flight.</>,
+      <>For MSFS, install <strong>FSUIPC 7 or 8</strong> before your first flight.</>,
+      <>For X-Plane 12, pick <strong>X-Plane 12</strong> in Settings &rsaquo; Simulator and allow local traffic in the X-Plane Network settings.</>,
     ],
     fixes: [
       {
         p: 'FSUIPC does not show up.',
-        f: 'Confirm it is installed in your sim folder and that it runs with MSFS before you start OPS ROOM.',
+        f: 'In MSFS, confirm it is installed in your sim folder and that it runs with MSFS before you start OPS ROOM.',
       },
     ],
   },
@@ -118,7 +119,7 @@ const STEPS = [
     actionsLabel: 'What to click',
     actions: [
       <><strong>App window</strong> (Recommended) opens OPS ROOM in its own desktop window. <strong>Browser</strong> opens it in your default browser. <strong>Notification area (tray)</strong> keeps it in the tray.</>,
-      <><strong>Start OPS ROOM with the simulator</strong> is optional. When on, OPS ROOM starts in the tray with MSFS 2024 and adds one entry to EXE.xml. Other add-ons stay unchanged.</>,
+      <><strong>Start OPS ROOM with the simulator</strong> is optional and MSFS 2024 only. When on, OPS ROOM starts in the tray with MSFS 2024 and adds one entry to EXE.xml. Other add-ons stay unchanged.</>,
       <>Press <strong>SAVE AND CONTINUE</strong>, then <strong>OPEN OPS ROOM</strong>.</>,
     ],
     figure2: {
@@ -156,7 +157,7 @@ const STEPS = [
       <>Open <strong>Settings › Integrations</strong> and enter your SimBrief pilot ID or username.</>,
       <>Add your <strong>VATSIM CID</strong> and password in Settings if you fly on VATSIM.</>,
       <>Add your <strong>Hoppie logon code</strong> in Settings for CPDLC. It is free at <a href="https://www.hoppie.nl/acars/system/register.html" target="_blank" rel="noopener noreferrer">hoppie.nl</a>.</>,
-      <>For GSX Pro, keep <strong>GSX Pro</strong> running on the same PC. For ChartFox charts, open <strong>Briefing › Charts</strong> and press <strong>CONNECT</strong>.</>,
+      <>For GSX Pro (MSFS only), keep <strong>GSX Pro</strong> running on the same PC. For ChartFox charts, open <strong>Briefing › Charts</strong> and press <strong>CONNECT</strong>.</>,
       <>For a tablet or second screen on the same network, scan the QR code in the host console or press <strong>Copy LAN address</strong>.</>,
     ],
     fixes: [
@@ -176,10 +177,10 @@ const STEPS = [
   },
   {
     id: 'fly',
-    rail: 'Start MSFS',
-    title: 'Start MSFS and check telemetry.',
+    rail: 'Start the simulator',
+    title: 'Start the simulator and check telemetry.',
     intro:
-      'Start MSFS and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch shows WAITING FOR MSFS.',
+      'Start Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch stays in a waiting state.',
     figure: {
       src: '/screenshots/flight-deck.png',
       alt: 'OPS ROOM Status Board with an active flight, aircraft position and advisories',
@@ -188,13 +189,13 @@ const STEPS = [
     },
     actionsLabel: 'What to click',
     actions: [
-      'Start Microsoft Flight Simulator 2020 or 2024 and load into a flight.',
+      'Start Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, and load into a flight.',
       <>Open <strong>Status Board</strong> for the aircraft, airport and phase, or <strong>Flight Watch</strong> for live telemetry.</>,
     ],
     fixes: [
       {
         p: 'Simulator not detected.',
-        f: 'Confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. Start OPS ROOM after MSFS is in a flight.',
+        f: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Start OPS ROOM after the simulator is in a flight.',
       },
       {
         p: 'Telemetry rate is low.',
@@ -284,7 +285,7 @@ export default function GettingStarted() {
     <>
       <SEO
         title={PAGE_TITLES.gettingStarted}
-        description="Install and set up OPS ROOM in six steps: check the PC, download and verify, run the installer, first-run setup, connect apps and start MSFS."
+        description="Install and set up OPS ROOM for Microsoft Flight Simulator 2020 and 2024 and X-Plane 12 in six steps: check the PC, download and verify, run the installer, first-run setup, connect apps and start the simulator."
         path="/getting-started"
       />
 
