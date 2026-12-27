@@ -1,0 +1,106 @@
+/* Modules page */
+.modules-at-a-glance {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+.modules-jump {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border-right: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.875rem; font-weight: 500;
+}
+.modules-jump:last-child { border-right: 0; }
+.modules-jump:hover { background: var(--surface-hover); color: var(--text); }
+.modules-jump-count { color: var(--text-faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+
+.modules-index { padding-top: 1rem; border-top: 0; }
+.modules-layout { display: flex; flex-direction: column; gap: 3.25rem; }
+.modules-group { scroll-margin-top: 90px; }
+.modules-group-title {
+  font-size: 0.875rem; font-weight: 600; color: var(--text-dim);
+  padding-bottom: 0.75rem; margin-bottom: 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+.module-row {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.module-row:last-child { border-bottom: 0; }
+.module-row-id { padding-top: 0.15rem; }
+.module-code {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+  color: var(--text-faint);
+  display: inline-block; padding: 2px 7px;
+  border: 1px solid var(--border); border-radius: 5px;
+}
+.module-row-main h3 { font-size: 1.2rem; margin-bottom: 0.35rem; letter-spacing: -0.015em; }
+.module-row-brief { color: var(--text); font-size: 0.9875rem; margin-bottom: 0.75rem; }
+.module-bullets {
+  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1.75rem;
+}
+.module-bullets li {
+  position: relative; padding-left: 0.95rem;
+  color: var(--text-dim); font-size: 0.875rem; line-height: 1.5;
+}
+.module-bullets li::before {
+  content: ''; position: absolute; left: 0; top: 0.58em;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint);
+}
+
+.modules-pro-split { margin-bottom: 1.75rem; }
+.modules-pro {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: 1.35rem 1.5rem;
+}
+.modules-pro h3 { margin-bottom: 0.35rem; }
+.modules-pro p { color: var(--text-dim); font-size: 0.9375rem; max-width: 66ch; }
+
+.metar-strip {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+.metar-row {
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.25rem; align-items: baseline;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.metar-row:last-child { border-bottom: 0; }
+.metar-head { display: flex; align-items: baseline; gap: 0.65rem; }
+.metar-icao { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.metar-name { color: var(--text-faint); font-size: 0.8125rem; }
+.metar-text {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim);
+  word-break: break-word; background: transparent; padding: 0;
+}
+
+@media (max-width: 900px) {
+  .modules-at-a-glance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .modules-jump:nth-child(3) { border-right: 0; }
+  .modules-jump:nth-child(-n+3) { border-bottom: 1px solid var(--border); }
+  .module-bullets { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+@media (max-width: 640px) {
+  .modules-at-a-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modules-jump { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .modules-jump:nth-child(2n) { border-right: 0; }
+  .modules-jump:nth-child(3) { border-right: 1px solid var(--border); }
+  .modules-jump:nth-last-child(-n+2) { border-bottom: 0; }
+  .module-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.35rem 0; }
+  .module-row-id { padding-top: 0; }
+  .modules-pro { flex-direction: column; align-items: flex-start; }
+  .metar-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.85rem 1rem; }
+}

@@ -1,0 +1,123 @@
+/* Secondary pages B: Leaderboard, Pilot profile, EFB apps guide, Appeal, Transcript */
+
+/* ---------- Leaderboard ---------- */
+.lb-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-elev); }
+.lb-tab { padding: 0.42rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-dim); }
+.lb-tab:hover { color: var(--text); }
+.lb-tab.active { background: var(--surface-2); color: var(--text); box-shadow: var(--shadow-sm); }
+.lb-panel { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; }
+.lb-state { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.9375rem; }
+.lb-state strong { color: var(--text); }
+.lb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+.lb-table th { text-align: left; font-weight: 500; font-size: 0.78rem; color: var(--text-faint); padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.lb-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+.lb-table tr:last-child td { border-bottom: 0; }
+.lb-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.lb-table td.lb-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
+.lb-rank { font-family: var(--font-mono); color: var(--text-faint); width: 56px; }
+.lb-pilot { color: var(--text); font-weight: 500; }
+.lb-pilot a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.lb-pilot a:hover { color: var(--acc); text-decoration-color: rgba(0, 188, 212, 0.5); }
+.lb-sort { display: inline-flex; align-items: center; gap: 0.25rem; color: inherit; font: inherit; padding: 0; }
+.lb-sort:hover { color: var(--text); }
+.lb-sort.active { color: var(--text); }
+.lb-arrow { font-size: 0.65rem; color: var(--acc); }
+.lb-foot { margin-top: 1.75rem; font-size: 0.9rem; color: var(--text-dim); }
+.lb-foot a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.lb-foot a:hover { color: var(--acc); }
+
+/* ---------- Pilot profile ---------- */
+.pf-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow: hidden; margin-bottom: 2rem; }
+.pf-stat { padding: 1.15rem 1.25rem; border-right: 1px solid var(--border); }
+.pf-stat:last-child { border-right: 0; }
+.pf-stat-label { font-size: 0.78rem; color: var(--text-faint); margin-bottom: 0.35rem; }
+.pf-stat-value { font-family: var(--font-mono); font-size: 1.2rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.pf-table-wrap { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; }
+.pf-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 760px; }
+.pf-table th { text-align: left; font-weight: 500; font-size: 0.78rem; color: var(--text-faint); padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.pf-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+.pf-table tr:last-child td { border-bottom: 0; }
+.pf-table td.pf-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
+.pf-actions { margin-top: 2rem; }
+.pf-empty { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-dim); font-size: 0.95rem; }
+.pf-empty .btn { margin-top: 1.25rem; }
+@media (max-width: 760px) {
+  .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-stat { border-bottom: 1px solid var(--border); }
+  .pf-stat:nth-child(2n) { border-right: 0; }
+  .pf-stat:nth-last-child(-n+1) { border-bottom: 0; }
+}
+
+/* ---------- EFB apps guide ---------- */
+.efb-table-wrap { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; margin-bottom: 2.5rem; }
+.efb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+.efb-table th { text-align: left; font-weight: 500; font-size: 0.78rem; color: var(--text-faint); padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+.efb-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: top; }
+.efb-table tr:last-child td { border-bottom: 0; }
+.efb-table td.efb-name { color: var(--text); font-weight: 500; white-space: nowrap; }
+.efb-table td.efb-name a { color: var(--acc); }
+.efb-notes { max-width: 760px; border-top: 1px solid var(--border); }
+.efb-note { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+.efb-note h2 { font-size: 1rem; margin-bottom: 0.3rem; }
+.efb-note p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.65; max-width: 68ch; }
+.efb-note .btn { margin-top: 0.85rem; }
+.efb-choose { margin-top: clamp(2.5rem, 5vw, 3.5rem); max-width: 760px; }
+.efb-choose h2 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: 1rem; }
+.efb-choose p { color: var(--text-dim); font-size: 0.9875rem; line-height: 1.7; max-width: 68ch; }
+.efb-choose p + p { margin-top: 1rem; }
+.efb-choose .btn { margin-top: 1.5rem; }
+
+/* ---------- Forms: Appeal and Support-style fields ---------- */
+.form-stack { display: flex; flex-direction: column; gap: 1.25rem; max-width: 640px; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+.field-hint { font-size: 0.8125rem; color: var(--text-faint); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.8rem;
+  transition: border-color 0.15s ease;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--text-faint); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--acc); outline: none; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field-error { font-size: 0.8125rem; color: var(--red); }
+.form-error {
+  padding: 0.8rem 1rem; border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 77, 106, 0.35); background: rgba(255, 77, 106, 0.08);
+  color: #ff9aa9; font-size: 0.875rem;
+}
+.form-done { border: 1px solid rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.06); border-radius: var(--r-md); padding: 1.5rem; max-width: 640px; }
+.form-done h2 { font-size: 1.0625rem; margin-bottom: 0.4rem; }
+.form-done p { color: var(--text-dim); font-size: 0.9375rem; }
+.appeal-form { padding: clamp(1.25rem, 2.5vw, 2rem); }
+.appeal-form .btn { align-self: flex-start; }
+
+/* ---------- Transcript ---------- */
+.tr-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; }
+.tr-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.1rem 1.5rem; padding: 1.25rem 1.35rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); margin-bottom: 1.75rem; }
+.tr-meta-item { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.tr-meta-label { font-size: 0.78rem; color: var(--text-faint); }
+.tr-meta-value { font-size: 0.9rem; color: var(--text); overflow-wrap: anywhere; }
+.tr-messages { display: flex; flex-direction: column; gap: 0.75rem; }
+.tr-msg { display: flex; gap: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.tr-msg-head { min-width: 150px; flex-shrink: 0; }
+.tr-msg-author { font-size: 0.85rem; font-weight: 600; color: var(--acc); }
+.tr-msg-time { font-size: 0.75rem; color: var(--text-faint); margin-top: 0.15rem; font-family: var(--font-mono); }
+.tr-msg-body { flex: 1; min-width: 0; color: var(--text); font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-msg-body .muted { font-style: italic; }
+.tr-msg-body a { color: var(--acc); overflow-wrap: anywhere; }
+.tr-attach { margin-top: 0.35rem; font-size: 0.875rem; }
+.tr-embed { border-left: 2px solid var(--acc); padding-left: 0.7rem; margin-top: 0.5rem; color: var(--text-dim); font-size: 0.9rem; }
+.tr-embed strong { color: var(--text); }
+.tr-foot { margin-top: 1.75rem; }
+@media (max-width: 600px) {
+  .tr-msg { flex-direction: column; gap: 0.45rem; }
+  .tr-msg-head { min-width: 0; display: flex; align-items: baseline; gap: 0.65rem; }
+  .tr-msg-time { margin-top: 0; }
+}

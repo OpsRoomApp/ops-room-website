@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
+import './secondary-b.css';
 
 function fmtRate(value) {
   if (value === null || value === undefined) return '-';
@@ -42,93 +43,80 @@ export default function PilotProfile() {
         description={`${username || 'Pilot'}'s public flight log: hours flown, landings and landing rate, tracked by the OPS ROOM community.`}
         path={`profile/${encodeURIComponent(username || '')}`}
       />
-      <section className="section" style={{ minHeight: '70vh' }}>
-        <div className="container" style={{ maxWidth: '980px' }}>
-          <span className="section-eyebrow" style={{ display: 'flex', justifyContent: 'center' }}>
-            / PUBLIC FLIGHT PROFILE
-          </span>
-          <h1 style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', margin: '1rem 0 .5rem' }}>
-            {username || 'PILOT'}
-          </h1>
-          <p style={{ textAlign: 'center', color: 'var(--fg-soft)', margin: '0 0 2rem' }}>
-            Flights shared publicly with the OPS ROOM community. Only public-visibility
-            flights appear here.
-          </p>
+      <section className="page">
+        <div className="container">
+          <div className="page-head">
+            <span className="eyebrow">Public flight profile</span>
+            <h1>{username || 'Pilot'}</h1>
+            <p className="lead">
+              Flights shared publicly with the OPS ROOM community. Only public-visibility
+              flights appear here.
+            </p>
+          </div>
 
-          {state.loading && <div style={{ textAlign: 'center', color: 'var(--fg-soft)' }}>LOADING PROFILE...</div>}
+          {state.loading && <div className="lb-state">Loading profile…</div>}
 
           {state.error && !state.loading && (
-            <div style={{ textAlign: 'center', color: 'var(--fg-soft)' }}>
-              <p>This profile could not be loaded. The pilot may not have shared any public flights yet.</p>
-              <Link to="/leaderboard" className="btn btn-primary" style={{ marginTop: '1rem' }}>Back to Leaderboard</Link>
+            <div className="surface surface-pad" style={{ maxWidth: '640px' }}>
+              <p className="muted" style={{ marginBottom: '1rem' }}>
+                This profile could not be loaded. The pilot may not have shared any public flights yet.
+              </p>
+              <Link to="/leaderboard" className="btn btn-secondary">Back to leaderboard</Link>
             </div>
           )}
 
           {!state.loading && !state.error && (
             <>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-                  gap: '0.75rem',
-                  marginBottom: '2rem',
-                }}
-              >
+              <div className="pf-stats">
                 {[
-                  ['FLIGHTS', String(stats.flights ?? 0)],
-                  ['HOURS', String(stats.hours ?? 0)],
-                  ['AVG LANDING', fmtRate(stats.average_landing_rate_fpm)],
-                  ['BEST LANDING', fmtRate(stats.best_landing_rate_fpm)],
-                  ['AIRFRAMES', String((stats.aircraft || []).length || '-')],
+                  ['Flights', String(stats.flights ?? 0)],
+                  ['Hours', String(stats.hours ?? 0)],
+                  ['Avg landing', fmtRate(stats.average_landing_rate_fpm)],
+                  ['Best landing', fmtRate(stats.best_landing_rate_fpm)],
+                  ['Airframes', String((stats.aircraft || []).length || '-')],
                 ].map(([label, value]) => (
-                  <div key={label} style={{ border: '1px solid var(--line)', padding: '1rem', textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.72rem', letterSpacing: '.14em', color: 'var(--fg-soft)', marginBottom: '.4rem' }}>
-                      {label}
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.15rem', fontWeight: 700 }}>{value}</div>
+                  <div key={label} className="pf-stat">
+                    <div className="pf-stat-label">{label}</div>
+                    <div className="pf-stat-value">{value}</div>
                   </div>
                 ))}
               </div>
 
               {flights.length === 0 ? (
-                <div style={{ textAlign: 'center', color: 'var(--fg-soft)', padding: '3rem 0' }}>
-                  No public flights yet. Fly with OPS ROOM and choose Public visibility in the app to build this log.
-                  <div style={{ marginTop: '1.25rem' }}>
-                    <Link to="/download" className="btn btn-primary">Get OPS ROOM</Link>
+                <div className="surface">
+                  <div className="pf-empty">
+                    No public flights yet. Fly with OPS ROOM and choose Public visibility in the app to build this log.
+                    <div>
+                      <Link to="/download" className="btn btn-primary">Get OPS ROOM</Link>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <div style={{ overflow: 'auto', border: '1px solid var(--line)' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <div className="pf-table-wrap">
+                  <table className="pf-table">
                     <thead>
-                      <tr style={{ textAlign: 'left', color: 'var(--fg-soft)', fontSize: '0.7rem', letterSpacing: '.12em' }}>
-                        <th style={{ padding: '.7rem .9rem' }}>DATE</th>
-                        <th style={{ padding: '.7rem .9rem' }}>CALLSIGN</th>
-                        <th style={{ padding: '.7rem .9rem' }}>ROUTE</th>
-                        <th style={{ padding: '.7rem .9rem' }}>AIRCRAFT</th>
-                        <th style={{ padding: '.7rem .9rem' }}>HOURS</th>
-                        <th style={{ padding: '.7rem .9rem' }}>LANDING</th>
-                        <th style={{ padding: '.7rem .9rem' }}>G</th>
-                        <th style={{ padding: '.7rem .9rem' }}>SCORE</th>
+                      <tr>
+                        <th>Date</th>
+                        <th>Callsign</th>
+                        <th>Route</th>
+                        <th>Aircraft</th>
+                        <th>Hours</th>
+                        <th>Landing</th>
+                        <th>G</th>
+                        <th>Score</th>
                       </tr>
                     </thead>
                     <tbody>
                       {flights.map((f, i) => (
-                        <tr key={i} style={{ borderTop: '1px solid var(--line-soft)' }}>
-                          <td style={{ padding: '.7rem .9rem', whiteSpace: 'nowrap' }}>{fmtDate(f.submitted_at)}</td>
-                          <td style={{ padding: '.7rem .9rem', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{f.callsign || '-'}</td>
-                          <td style={{ padding: '.7rem .9rem', fontFamily: 'var(--font-mono)' }}>
-                            {f.departure || '----'} → {f.arrival || '----'}
-                          </td>
-                          <td style={{ padding: '.7rem .9rem' }}>{f.aircraft || '-'}{f.registration ? ` · ${f.registration}` : ''}</td>
-                          <td style={{ padding: '.7rem .9rem' }}>
-                            {f.duration_min != null ? (f.duration_min / 60).toFixed(1) : '-'}
-                          </td>
-                          <td style={{ padding: '.7rem .9rem', fontFamily: 'var(--font-mono)' }}>{fmtRate(f.landing_rate_fpm)}</td>
-                          <td style={{ padding: '.7rem .9rem', fontFamily: 'var(--font-mono)' }}>
-                            {f.touchdown_g != null ? Number(f.touchdown_g).toFixed(2) : '-'}
-                          </td>
-                          <td style={{ padding: '.7rem .9rem', fontFamily: 'var(--font-mono)' }}>{f.score != null ? Math.round(f.score) : '-'}</td>
+                        <tr key={i}>
+                          <td>{fmtDate(f.submitted_at)}</td>
+                          <td className="pf-mono">{f.callsign || '-'}</td>
+                          <td className="pf-mono">{f.departure || '----'} to {f.arrival || '----'}</td>
+                          <td>{f.aircraft || '-'}{f.registration ? ` · ${f.registration}` : ''}</td>
+                          <td className="pf-mono">{f.duration_min != null ? (f.duration_min / 60).toFixed(1) : '-'}</td>
+                          <td className="pf-mono">{fmtRate(f.landing_rate_fpm)}</td>
+                          <td className="pf-mono">{f.touchdown_g != null ? Number(f.touchdown_g).toFixed(2) : '-'}</td>
+                          <td className="pf-mono">{f.score != null ? Math.round(f.score) : '-'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -136,8 +124,8 @@ export default function PilotProfile() {
                 </div>
               )}
 
-              <div style={{ textAlign: 'center', margin: '2rem 0' }}>
-                <Link to="/leaderboard" className="btn">Back to Leaderboard</Link>
+              <div className="pf-actions">
+                <Link to="/leaderboard" className="btn btn-secondary">Back to leaderboard</Link>
               </div>
             </>
           )}

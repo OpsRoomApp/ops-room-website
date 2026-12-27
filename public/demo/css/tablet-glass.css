@@ -1,0 +1,1319 @@
+/* ==========================================================================
+   OPS ROOM · 0.49.0 "tablet + glass" look layer (spec: docs/UI_SYSTEM.md).
+   Loaded AFTER ui-system.css. It changes the surface look only: the tablet
+   shell (frame, bezel, screen, status strip), the three glass tiers and the
+   airline background. Type scale, spacing, row heights, icons and data stay
+   as the 0.31.0/0.37.0 law. FIDS (#page-fids) is excluded from every rule.
+   Every rule is scoped under #tabletScreen so it wins over the flat layer.
+   ========================================================================== */
+
+:root {
+  /* --- tablet shell ------------------------------------------------------ */
+  --desk: #04060a;
+  --tab-desk: 10px;                 /* desk gap around the tablet body */
+  --tab-bezel: 16px;                /* bezel thickness */
+  --tab-radius: 46px;               /* outer tablet corner */
+  --tab-screen-radius: 30px;        /* = radius - bezel (concentric) */
+  --tab-screen-inset: calc(var(--tab-desk) + var(--tab-bezel));
+
+  /* --- glass tiers (measured in docs/evidence/round_0_39_0/README.md) ---- */
+  /* A: chrome bars   B: panels   C: floating surfaces   T: launcher tiles   */
+  --glass-chrome: rgba(8, 12, 17, .70);
+  --glass-panel: rgba(9, 13, 18, .72);
+  --glass-head: rgba(22, 30, 40, .42);   /* panel header tint over the panel  */
+  --glass-tile: rgba(9, 13, 18, .60);
+  --glass-tile-hi: rgba(30, 42, 56, .66);
+  --glass-float: rgba(9, 13, 18, .82);
+  --glass-float-2: rgba(20, 28, 38, .72);
+  --glass-line: rgba(255, 255, 255, .10);
+  --glass-line-2: rgba(255, 255, 255, .16);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .08);
+  --glass-hi-2: inset 0 1px 0 rgba(255, 255, 255, .13);
+  --glass-blur-chrome: blur(28px) saturate(1.55);
+  --glass-blur-panel: blur(20px) saturate(1.45);
+  --glass-blur-tile: blur(16px) saturate(1.4);
+  --glass-blur-float: blur(34px) saturate(1.6);
+  --glass-shadow-panel: 0 12px 30px rgba(0, 0, 0, .30), 0 1px 2px rgba(0, 0, 0, .40);
+  --glass-shadow-tile: 0 6px 16px rgba(0, 0, 0, .24);
+  --glass-shadow-float: 0 28px 70px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .40);
+
+  /* --- radii (rounded device, not pill soup) ----------------------------- */
+  --r-panel: 12px;
+  --r-tile: 10px;
+  --r-ctl: 6px;
+  --r-float: 18px;
+}
+
+/* ---------- desk, tablet body, screen ------------------------------------- */
+
+html { background: var(--desk) !important; }
+
+html body,
+html body.efb-module-open,
+html body.airline-theme-full {
+  background: var(--desk) !important;
+  background-image: none !important;
+  padding: var(--tab-desk) !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.tablet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--tab-bezel);
+  border-radius: var(--tab-radius);
+  /* black glass bezel with a thin cool rim light, no colour */
+  background: linear-gradient(152deg, #1b2129 0%, #0a0d12 12%, #04060a 52%, #090c11 86%, #171c23 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 0 0 1px rgba(255, 255, 255, .05),
+    0 0 0 1px #000,
+    0 26px 70px rgba(0, 0, 0, .70);
+}
+
+/* front camera in the top bezel */
+.tablet::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--tab-bezel) / 2 - 3px);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3644 0%, #05070a 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tablet-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--tab-screen-radius);
+  overflow: hidden;
+  /* the screen is the containing block for every fixed child (dialogs,
+     toasts, #efbHome, the module bar) and clips them to the rounded glass */
+  transform: translateZ(0);
+  isolation: isolate;
+  background-color: #07090c;
+  /* neutral fallback: clean dark, no image */
+  background-image: radial-gradient(120% 90% at 50% -10%, #131a23 0%, #0b1016 48%, #07090c 100%);
+  background-size: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .9), 0 0 0 2px rgba(255, 255, 255, .06);
+}
+
+/* airline background: the SimBrief callsign airline's bg.png under a dim scrim.
+   --airline-dim-a/b come from the theme intensity (opsroom.js applyAirlineTheme). */
+html body.airline-theme-full .tablet-screen {
+  background-color: #07090c;
+  background-image:
+    linear-gradient(180deg, rgba(4, 7, 11, var(--airline-dim-a, .58)) 0%, rgba(4, 7, 11, var(--airline-dim-b, .66)) 100%),
+    var(--airline-bg-image);
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* the flat layer painted the image straight on <body>; the screen owns it now */
+html body.airline-theme-full #efbHome { background: transparent !important; }
+
+/* ---------- app shell inside the screen ----------------------------------- */
+
+html body #tabletScreen > .app-shell,
+html body #tabletScreen > .app-shell.efb-module-open-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+html body #tabletScreen main.workspace { background: transparent; }
+
+/* ---------- glass tier A: chrome bars -------------------------------------- */
+
+html body #tabletScreen .app-shell > .masthead,
+html body #tabletScreen .app-shell > .rail,
+html body #tabletScreen .app-shell > .status-strip,
+html body #tabletScreen #sharedVoice,
+html body #tabletScreen #efbHome .efb-header,
+html body #tabletScreen #efbHome .efb-dock,
+html body #tabletScreen #efbModuleBar.efb-module-bar {
+  -webkit-backdrop-filter: var(--glass-blur-chrome) !important;
+  backdrop-filter: var(--glass-blur-chrome) !important;
+  box-shadow: var(--glass-hi) !important;
+}
+
+html body #tabletScreen .app-shell > .masthead,
+html body #tabletScreen #efbHome .efb-header,
+html body #tabletScreen #efbModuleBar.efb-module-bar {
+  background: var(--glass-chrome) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--glass-line) !important;
+  box-shadow: var(--glass-hi) !important;
+}
+
+html body #tabletScreen .app-shell > .rail {
+  background: rgba(8, 12, 17, .64) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--glass-line) !important;
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, .28) !important;
+}
+
+html body #tabletScreen .app-shell > .status-strip {
+  background: var(--glass-chrome) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--glass-line) !important;
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, .30) !important;
+}
+
+/* inset the last status item from the rounded screen corners */
+html body #tabletScreen .app-shell > .status-strip { padding-left: 10px !important; padding-right: 14px !important; }
+
+html body #tabletScreen #sharedVoice {
+  background: var(--glass-chrome) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--glass-line) !important;
+}
+
+/* EFB home: tablet status strip (clock / date / battery) + dock */
+html body #tabletScreen #efbHome .efb-statusbar {
+  background: rgba(5, 8, 12, .50) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+  backdrop-filter: blur(22px) saturate(1.5) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .07) !important;
+  box-shadow: none !important;
+  padding: 0 16px !important;
+}
+
+html body #tabletScreen #efbHome .efb-dock {
+  background: var(--glass-chrome) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--glass-line) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- glass tier B: the panel component ------------------------------ */
+
+html body #tabletScreen .app-shell .panel:not(#page-fids *),
+html body #tabletScreen .app-shell .map-display-panel,
+html body #tabletScreen .app-shell .map-information-panel,
+html body #tabletScreen .app-shell #settingsContent .settings-section,
+html body #tabletScreen .app-shell #unifiedSettings .settings-section {
+  background: var(--glass-panel) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi), var(--glass-shadow-panel) !important;
+}
+
+/* the panel header is a tint band on the same glass, never a second blur */
+html body #tabletScreen .app-shell .panel:not(#page-fids *) > header,
+html body #tabletScreen .app-shell .map-display-panel > header,
+html body #tabletScreen .app-shell .map-information-panel > header {
+  background: var(--glass-head) !important;
+  border-bottom: 1px solid var(--glass-line) !important;
+  box-shadow: none !important;
+}
+
+/* nested boxes inside a panel are tinted squares, not opaque sheets */
+html body #tabletScreen .app-shell .panel:not(#page-fids *) :is(.maintenance-box, .form-panel, .host-unit-grid > *, .onb-status-list, .network-identity-panel .panel) {
+  background: rgba(255, 255, 255, .035) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* row hover on glass: lighten the tint, never the blur */
+html body #tabletScreen .app-shell tbody tr:hover td { background: rgba(255, 255, 255, .05) !important; }
+
+/* ---------- controls on glass ---------------------------------------------- */
+
+html body #tabletScreen .control-button:not(#page-fids *),
+html body #tabletScreen button.primary-control:not(#page-fids *),
+html body #tabletScreen #efbModuleBar .efb-module-actions button,
+html body #tabletScreen #efbModuleBar .efb-module-home {
+  border-radius: var(--r-ctl) !important;
+}
+
+/* Secondary buttons only: an enabled primary (.primary-control / .primary /
+   #perfCalculate) and the two on/off controls keep the accent or n3 fill and
+   their ink from ui-system.css. Before this exclusion the glass fill replaced
+   the accent fill under the dark on-accent ink (measured 1.09-1.22:1). */
+html body #tabletScreen .control-button:not(#page-fids *):not(.primary-control):not(.primary):not(#perfCalculate),
+html body #tabletScreen .control-button:not(#page-fids *):not(.primary-control):not(.primary):not(#perfCalculate):hover,
+html body #tabletScreen .control-button:not(#page-fids *):not(.primary-control):not(.primary):not(#perfCalculate):active {
+  background: rgba(255, 255, 255, .055) !important;
+  border-color: var(--glass-line-2) !important;
+}
+
+html body #tabletScreen .control-button:not(#page-fids *):not(.primary-control):not(.primary):not(#perfCalculate):hover {
+  background: rgba(255, 255, 255, .11) !important;
+}
+
+html body #tabletScreen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not(#page-fids *),
+html body #tabletScreen select:not(#page-fids *),
+html body #tabletScreen textarea:not(#page-fids *) {
+  background-color: rgba(4, 7, 11, .58) !important;
+  border-radius: var(--r-ctl) !important;
+}
+
+/* ---------- launcher tiles (home + EFB launcher) --------------------------- */
+
+html body #tabletScreen #moduleGrid .module-tile,
+html body #tabletScreen #efbHome .efb-app {
+  background: var(--glass-tile) !important;
+  -webkit-backdrop-filter: var(--glass-blur-tile) !important;
+  backdrop-filter: var(--glass-blur-tile) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-tile) !important;
+  box-shadow: var(--glass-hi), var(--glass-shadow-tile) !important;
+}
+
+html body #tabletScreen #moduleGrid .module-tile:hover,
+html body #tabletScreen #efbHome .efb-app:hover,
+html body #tabletScreen #moduleGrid .module-tile:focus-visible,
+html body #tabletScreen #efbHome .efb-app:focus-visible {
+  background: var(--glass-tile-hi) !important;
+  border-color: var(--glass-line-2) !important;
+}
+
+html body #tabletScreen #efbHome .efb-launchpad { gap: 8px !important; padding-top: 14px !important; }
+html body #tabletScreen #moduleGrid { gap: 8px !important; }
+
+/* launcher tiles: a tablet app grid, still 4 px-scale dense */
+html body #tabletScreen #efbHome .efb-app { min-height: 54px !important; height: 54px !important; padding: 0 12px !important; gap: 12px !important; }
+html body #tabletScreen #efbHome .efb-app .efb-icon,
+html body #tabletScreen #efbHome .efb-app .efb-icon img { width: 26px !important; height: 26px !important; flex-basis: 26px !important; }
+html body #tabletScreen #moduleGrid .module-tile { min-height: 48px !important; height: 48px !important; }
+html body #tabletScreen #moduleGrid .module-tile .module-icon,
+html body #tabletScreen #moduleGrid .module-tile .module-icon img { width: 24px !important; height: 24px !important; flex-basis: 24px !important; }
+
+/* page heading + tab bars float as a glass strip over the airline image */
+html body #tabletScreen .app-shell .page:not(#page-fids) > .page-heading {
+  background: var(--glass-chrome) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi) !important;
+  padding: 0 10px !important;
+  margin-bottom: 8px !important;
+}
+html body #tabletScreen .app-shell .page:not(#page-fids) > .page-heading h1 { font-size: 16px !important; }
+
+html body #tabletScreen .app-shell .dispatch-tab-bar,
+html body #tabletScreen .app-shell .procedure-view-tabs,
+html body #tabletScreen .app-shell .scratchpad-toolbar,
+html body #tabletScreen .app-shell .blackbox-view-tabs {
+  background: var(--glass-chrome) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi) !important;
+  padding: 0 6px !important;
+}
+
+/* settings navigation column: a glass card like the rest of the surface */
+html body #tabletScreen .app-shell #unifiedSettings .settings-navigation {
+  background: var(--glass-panel) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi), var(--glass-shadow-panel) !important;
+  padding: 8px !important;
+}
+html body #tabletScreen .app-shell #unifiedSettings .settings-navigation nav button { border-radius: 8px !important; }
+
+/* ---------- glass tier C: floating surfaces -------------------------------- */
+
+html body #tabletScreen :is(.onboarding-dialog, .bug-report-modal, .printer-preview-dialog,
+  .logbook-scoring-dialog, .spoken-briefing-dialog, .pmdg-sdk-eula-dialog, .ui-confirm-dialog,
+  .opsn-panel, .notification-drawer, .ops-toast, .landing-toast) {
+  background: var(--glass-float) !important;
+  -webkit-backdrop-filter: var(--glass-blur-float) !important;
+  backdrop-filter: var(--glass-blur-float) !important;
+  border: 1px solid var(--glass-line-2) !important;
+  border-radius: var(--r-float) !important;
+  box-shadow: var(--glass-hi-2), var(--glass-shadow-float) !important;
+}
+
+html body #tabletScreen :is(.ops-toast, .landing-toast) {
+  border-radius: 12px !important;
+  border-left: 3px solid var(--accent) !important;
+}
+
+html body #tabletScreen :is(.onboarding-dialog, .bug-report-modal, .printer-preview-dialog,
+  .logbook-scoring-dialog, .spoken-briefing-dialog, .pmdg-sdk-eula-dialog, .ui-confirm-dialog,
+  .opsn-panel) :is(header, .onboarding-header, .printer-preview-header, .opsn-head) {
+  background: var(--glass-float-2) !important;
+  border-bottom: 1px solid var(--glass-line) !important;
+}
+
+html body #tabletScreen .opsn-panel .opsn-item.is-unread { background: rgba(255, 255, 255, .05) !important; }
+
+/* scrims behind floating surfaces: a soft dim with 3 px blur */
+html body #tabletScreen :is(.onboarding-overlay, .bug-report-overlay, #printerPreviewModal,
+  .printer-preview-modal, .printer-preview-overlay, .opsn-scrim) {
+  background: rgba(2, 4, 7, .56) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}
+
+/* top-layer dialogs (showModal) are placed on the screen rectangle */
+html body dialog.ui-confirm-dialog,
+html body dialog.spoken-briefing-dialog,
+html body dialog.pmdg-sdk-eula-dialog,
+html body dialog.logbook-scoring-dialog {
+  position: fixed;
+  inset: var(--tab-screen-inset);
+  margin: auto;
+  max-width: calc(100vw - 2 * var(--tab-screen-inset));
+  max-height: calc(100dvh - 2 * var(--tab-screen-inset));
+}
+
+html body dialog::backdrop {
+  background: rgba(2, 4, 7, .58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* guided tour (tour.js appends its root to <body>, so it sits on the screen) */
+body > .tour-root {
+  inset: var(--tab-screen-inset) !important;
+  border-radius: var(--tab-screen-radius) !important;
+  overflow: hidden !important;
+}
+
+.tour-root .tour-card {
+  background: var(--glass-float) !important;
+  -webkit-backdrop-filter: var(--glass-blur-float) !important;
+  backdrop-filter: var(--glass-blur-float) !important;
+  border: 1px solid var(--glass-line-2) !important;
+  border-radius: var(--r-float) !important;
+  box-shadow: var(--glass-hi-2), var(--glass-shadow-float) !important;
+}
+
+.tour-root .tour-card .tour-foot { border-top-color: var(--glass-line) !important; }
+.tour-root .tour-card .tour-visual { border-radius: 10px !important; border-color: var(--glass-line) !important; }
+
+/* text sitting directly on the wallpaper gets a text shadow-free darker chip:
+   the module bar, rail, status strip and dock already carry their own glass */
+html body #tabletScreen .app-shell .panel p,
+html body #tabletScreen .app-shell .panel small { text-shadow: none; }
+
+/* ---------- FIDS: read-only page, keep its own surface --------------------- */
+
+html body #tabletScreen #page-fids { background: #090c10; }
+
+/* ---------- fallback: no backdrop-filter -> denser fills ------------------- */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #tabletScreen .app-shell .panel:not(#page-fids *),
+  html body #tabletScreen .app-shell .map-display-panel,
+  html body #tabletScreen .app-shell .map-information-panel,
+  html body #tabletScreen .app-shell #settingsContent .settings-section,
+  html body #tabletScreen .app-shell #unifiedSettings .settings-section { background: rgba(9, 13, 18, .90) !important; }
+  html body #tabletScreen .app-shell > .masthead,
+  html body #tabletScreen .app-shell > .rail,
+  html body #tabletScreen .app-shell > .status-strip,
+  html body #tabletScreen #sharedVoice,
+  html body #tabletScreen #efbHome .efb-header,
+  html body #tabletScreen #efbHome .efb-dock,
+  html body #tabletScreen #efbModuleBar.efb-module-bar { background: rgba(8, 12, 17, .90) !important; }
+  html body #tabletScreen #moduleGrid .module-tile,
+  html body #tabletScreen #efbHome .efb-app { background: rgba(9, 13, 18, .86) !important; }
+  html body #tabletScreen :is(.onboarding-dialog, .bug-report-modal, .printer-preview-dialog,
+    .logbook-scoring-dialog, .spoken-briefing-dialog, .pmdg-sdk-eula-dialog, .ui-confirm-dialog,
+    .opsn-panel, .notification-drawer, .ops-toast, .landing-toast) { background: rgba(9, 13, 18, .96) !important; }
+}
+
+/* ---------- smaller windows (150 % on a 1440-wide display, narrow) ---------- */
+
+@media (max-width: 1100px) {
+  :root {
+    --tab-desk: 6px;
+    --tab-bezel: 11px;
+    --tab-radius: 30px;
+    --tab-screen-radius: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --tab-desk: 4px;
+    --tab-bezel: 8px;
+    --tab-radius: 24px;
+    --tab-screen-radius: 17px;
+  }
+}
+
+/* ==========================================================================
+   First-run setup (/first-run) in the same tablet shell
+   ========================================================================== */
+
+html body #tabletScreen > .setup-shell {
+  height: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 20px 20px;
+  overflow: auto;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+html body #tabletScreen .setup-head,
+html body #tabletScreen .choice-grid,
+html body #tabletScreen .sim-card,
+html body #tabletScreen .setup-foot,
+html body #tabletScreen .result-card {
+  background: var(--glass-panel) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi), var(--glass-shadow-panel) !important;
+}
+
+html body #tabletScreen .setup-head { padding: 10px 12px !important; }
+html body #tabletScreen .choice-grid { overflow: hidden; }
+html body #tabletScreen .choice-grid::before { background: var(--glass-head) !important; border-bottom-color: var(--glass-line) !important; }
+html body #tabletScreen .choice { background: transparent !important; border-top-color: var(--glass-line) !important; }
+html body #tabletScreen .choice:hover { background: rgba(255, 255, 255, .05) !important; }
+html body #tabletScreen .choice:has(input:checked) { background: rgba(255, 255, 255, .07) !important; box-shadow: inset 2px 0 0 var(--accent) !important; }
+html body #tabletScreen .sim-card { padding: 10px 12px !important; }
+html body #tabletScreen .setup-foot { padding: 8px 12px !important; }
+html body #tabletScreen .result-card { padding: 10px 12px !important; }
+html body #tabletScreen .save-button { border-radius: var(--r-ctl) !important; }
+html body #tabletScreen .sim-card code { background: rgba(4, 7, 11, .58) !important; border-radius: 5px !important; }
+html body #tabletScreen .switch-track { border-radius: 999px !important; background: rgba(4, 7, 11, .6) !important; }
+html body #tabletScreen .switch-knob { border-radius: 50% !important; }
+html body #tabletScreen .badge { border-radius: var(--r-ctl) !important; }
+html body #tabletScreen .tour-root { inset: 0 !important; border-radius: var(--tab-screen-radius) !important; }
+
+/* ==========================================================================
+   Standalone windows (/cabin, /notifications, /host): same shell, own sheet
+   ========================================================================== */
+
+html body #tabletScreen > .cabin-shell,
+html body #tabletScreen > .opsn-page,
+html body #tabletScreen > .host-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  background: transparent !important;
+}
+
+html body #tabletScreen > .opsn-page,
+html body #tabletScreen > .host-shell { padding: 12px 16px 16px !important; }
+
+html body #tabletScreen .cabin-head,
+html body #tabletScreen .stage-rail,
+html body #tabletScreen .phase-card,
+html body #tabletScreen .cabin-foot,
+html body #tabletScreen .cabin-panel,
+html body #tabletScreen .cabin-shell > section,
+html body #tabletScreen .host-masthead,
+html body #tabletScreen .host-banner,
+html body #tabletScreen .host-panel,
+html body #tabletScreen .host-tabs,
+html body #tabletScreen .host-page > section,
+html body #tabletScreen .opsn-page-head,
+html body #tabletScreen .opsn-page-intro {
+  background: var(--glass-panel) !important;
+  -webkit-backdrop-filter: var(--glass-blur-panel) !important;
+  backdrop-filter: var(--glass-blur-panel) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: var(--glass-hi), var(--glass-shadow-panel) !important;
+}
+
+html body #tabletScreen .opsn-page-head { padding: 8px 10px !important; margin-bottom: 8px; }
+html body #tabletScreen .opsn-page-intro { padding: 10px 12px !important; margin-bottom: 8px; }
+html body #tabletScreen .opsn-page-panel { background: var(--glass-panel) !important; }
+html body #tabletScreen .host-tabs { padding: 4px !important; }
+
+/* ==========================================================================
+   0.43.0 readability fixes found by tools/ui/contrast_038.py
+   ========================================================================== */
+
+/* The dimmest functional label is one step lighter so it clears 4.5:1 on the
+   lightest glass-over-wallpaper pixel measured across all 24 screens. */
+:root { --t3: #93a0ae; }
+
+/* Disabled controls: before 0.40.0 a disabled primary kept the dark ink
+   (--on-accent #061120) on the dark disabled fill #0e1318 = 1.2:1, and other
+   disabled controls used #66727f = 3.2:1. Disabled is now "dimmed, readable":
+   --t3 text on a recessed glass well, 5.6:1 at worst, clearly dimmer than
+   the enabled --t1 label. */
+html body #tabletScreen :is(.control-button, .ops-primary, .btn-primary, .save-button, .primary-control):disabled:not(#page-fids *),
+html body #tabletScreen .control-button.primary-control:not(#page-fids *):disabled,
+html body #tabletScreen .control-button.primary:not(#page-fids *):disabled {
+  background: rgba(4, 7, 11, .40) !important;
+  border-color: var(--glass-line) !important;
+  color: var(--t3) !important;
+  -webkit-text-fill-color: var(--t3) !important;
+  opacity: 1 !important;
+  cursor: default;
+}
+html body #tabletScreen .save-button:disabled { filter: none !important; }
+
+/* first-run sheet keeps its own --text-3 token */
+html body #tabletScreen { --text-3: #93a0ae; }
+
+/* Live map: the LAYERS block can sit over the brightest part of the wallpaper.
+   Its labels get a recessed well and --t2 text (measured 2.72:1 before). */
+html body #tabletScreen .app-shell #page-map .map-layers {
+  margin: 6px 8px 8px;
+  padding: 8px 10px 10px !important;
+  background: rgba(4, 7, 11, .76) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 8px !important;
+}
+html body #tabletScreen .app-shell #page-map .map-layers-title { color: var(--t2) !important; }
+html body #tabletScreen .app-shell #page-map .map-layer-grid label { color: var(--t2) !important; }
+
+/* ===== 0.39.0 Live map side panel: the LAYERS block is always whole ======
+   Cause of the 0.38 clip: the panel scrolled (overflow-y:auto, height fixed by
+   .map-layout), the ground-route planner (about 470-485 px) sat above LAYERS
+   and the global 44 px checkbox-label rule made the 7 grid rows 44 px each
+   (361 px block). Panel 588/424 px client vs 1091/1108 px content.
+   Fix: panel = header + LAYERS (never scrolls) + one scroll zone holding the
+   planner, SELECTED, AVIATION and ONLINE CONTROLLERS.  The scroll zone stops
+   4 px inside the panel's right edge and 6 px above its bottom edge with no
+   corner radius of its own, so a classic 17 px scrollbar is still fully inside
+   the panel's 12 px rounded corner and is never cut.  At 1100 px and narrower
+   the page is one column in normal flow. */
+html body #tabletScreen .app-shell #page-map .map-information-panel {
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+html body #tabletScreen .app-shell #page-map .map-layers {
+  flex: 0 0 auto !important;
+  margin: 6px 8px 8px !important;
+}
+html body #tabletScreen .app-shell #page-map .map-layer-grid {
+  gap: 2px 8px !important;
+}
+html body #tabletScreen .app-shell #page-map .map-layer-grid label {
+  min-height: 1.625rem !important;
+  height: 1.625rem !important;
+  line-height: 1.2 !important;
+  align-items: center !important;
+  cursor: pointer;
+}
+html body #tabletScreen .app-shell #page-map .map-side-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  margin: 0 4px 6px 4px;
+  padding: 0 4px 0 4px;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(147, 160, 174, .55) transparent;
+}
+@media (max-width: 1100px) {
+  html body #tabletScreen .app-shell #page-map .map-layout {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body #tabletScreen .app-shell #page-map .map-information-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html body #tabletScreen .app-shell #page-map .map-side-scroll {
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  html body #tabletScreen .app-shell #page-map .map-viewport {
+    min-height: 24rem !important;
+  }
+}
+
+/* ===== 0.39.0 Embedded frames: app panel colour before load, while loading,
+   and on load failure =====================================================
+   --panel-solid (#0a0e13, defined once in opsroom.css :root) is the solid
+   equivalent of the 0.38 glass panel rgba(9,13,18,.72) over the neutral screen.
+   Every app iframe paints it until its document is ready, so no frame can flash
+   white.  #obsPreview keeps its checkerboard: that page is a transparent OBS
+   overlay preview.  0.43.0: the rules use var(--panel-solid), no repeated literal. */
+html body #tabletScreen .app-shell iframe:not(#obsPreview) {
+  background-color: var(--panel-solid) !important;
+  color-scheme: dark;
+}
+html body #tabletScreen .app-shell .cf-embed-wrap { background-color: var(--panel-solid) !important; }
+html body #tabletScreen .app-shell .cf-embed-frame[hidden],
+html body #tabletScreen .app-shell .cf-preview-iframe[hidden] { display: none !important; }
+/* GSX panel: the hidden frame keeps its height (visibility, not display) and the
+   dark placeholder covers the stage, so loading and failure are a full-height
+   dark panel with a message, and the panel does not jump when the frame loads. */
+html body #tabletScreen .app-shell .gsx-official-stage {
+  position: relative !important;
+  background: var(--panel-solid) !important;
+}
+html body #tabletScreen .app-shell #gsxOfficialFrame[hidden] {
+  display: block !important;
+  visibility: hidden !important;
+}
+html body #tabletScreen .app-shell .gsx-official-stage > #gsxOfficialPlaceholder {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 1.2rem !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: var(--panel-solid) !important;
+  color: var(--t2) !important;
+  font: 600 .74rem var(--terminal) !important;
+  letter-spacing: .05em !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+}
+html body #tabletScreen .app-shell .gsx-official-stage > #gsxOfficialPlaceholder[hidden] { display: none !important; }
+
+/* ===== 0.43.0 Error-path notes ============================================
+   One dark inline note under the OFP card and in the briefing Load and aircraft
+   panel when the SimBrief OFP names an aircraft type the app does not know. */
+.aircraft-unknown-note {
+  margin: .6rem 0 0;
+  padding: .45rem .6rem;
+  border-left: 3px solid var(--opsn-gold, #5fa8f5);
+  background: rgba(95, 168, 245, .08);
+  color: var(--t1, #e9edf1);
+  font: 600 .7rem var(--terminal);
+  letter-spacing: .04em;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Round 0.43.0 — one window frame + iPadOS-style glass home grid
+   Loaded last, so these rules win over ui-system.css. FIDS never loads this
+   sheet (#page-fids is excluded from every rule below).
+   ========================================================================== */
+
+/* ---------- app window: the OS window is the only frame --------------------
+   The WPF launcher's WebView2 adds .opsroom-app-window to <html> before the
+   page parses. The browser tablet shell (desk gap, bezel, camera dot, rounded
+   screen) is removed in the app window: the page starts at the window edge
+   and the launcher's own title strip carries the brand. Browser/tablet views
+   keep the tablet shell exactly as before. */
+html.opsroom-app-window {
+  --tab-screen-inset: 0px !important;
+  background: #07090c !important;
+}
+html.opsroom-app-window body,
+html.opsroom-app-window body.efb-module-open,
+html.opsroom-app-window body.airline-theme-full {
+  padding: 0 !important;
+  background: #07090c !important;
+  background-image: none !important;
+}
+html.opsroom-app-window .tablet {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: #07090c !important;
+  box-shadow: none !important;
+}
+html.opsroom-app-window .tablet::before {
+  content: none !important;
+  display: none !important;
+}
+html.opsroom-app-window .tablet-screen {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* the title strip has the brand; the page masthead is the nav + status row */
+html.opsroom-app-window .app-shell > .masthead .wordmark {
+  display: none !important;
+}
+
+/* ---------- home: iPadOS-style centred grid of squircle glass tiles ---------- */
+html body #tabletScreen #page-home > .page-heading {
+  display: none !important;
+}
+html body #tabletScreen #page-home #moduleGrid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-content: flex-start !important;
+  gap: 1.1rem 0 !important;
+  width: 100% !important;
+  max-width: 52rem !important;
+  margin: 0 auto !important;
+  padding: .25rem 0 .4rem !important;
+  grid-template-columns: none !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile {
+  position: relative !important;
+  flex: 0 0 20% !important;
+  width: 20% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: .55rem !important;
+  margin: 0 !important;
+  padding: .2rem .3rem .1rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  text-align: center !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform .14s ease;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:hover,
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible,
+html body #tabletScreen #page-home #moduleGrid .module-tile:active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+/* the squircle glass tile: thin translucent material, a soft inner highlight
+   edge and a gentle blur of the real page / airline background behind it.
+   The owner's icon sits inside untouched (no filter, no redraw, true colours). */
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 5.9rem !important;
+  height: 5.9rem !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .11) !important;
+  border-radius: 27% !important;
+  background:
+    radial-gradient(115% 85% at 30% 6%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, .065) 0%, rgba(255, 255, 255, .028) 100%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+  backdrop-filter: blur(20px) saturate(1.4) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .20),
+    inset 0 -1px 0 rgba(255, 255, 255, .04),
+    inset 0 0 0 1px rgba(255, 255, 255, .03),
+    0 10px 22px rgba(0, 0, 0, .32) !important;
+  overflow: hidden !important;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon img {
+  width: 84% !important;
+  height: 84% !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:hover .module-icon,
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible .module-icon {
+  border-color: rgba(255, 255, 255, .20) !important;
+  background:
+    radial-gradient(115% 85% at 30% 6%, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .045) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 -1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px rgba(255, 255, 255, .04),
+    0 14px 28px rgba(0, 0, 0, .38) !important;
+  transform: translateY(-2px);
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:active .module-icon {
+  transform: translateY(0) scale(.97);
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible {
+  outline: none !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible .module-icon {
+  outline: 2px solid #9ccbf0 !important;
+  outline-offset: 3px;
+}
+
+/* label under the tile: calm, readable, two lines at most */
+html body #tabletScreen #page-home #moduleGrid .module-tile b {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  max-width: 8.4rem !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  font-family: var(--ui) !important;
+  font-size: .76rem !important;
+  font-weight: 500 !important;
+  line-height: 1.28 !important;
+  letter-spacing: .005em !important;
+  color: #e9eef4 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  text-wrap: balance;
+}
+
+/* star pin: a quiet glass dot on the tile corner; gold when pinned */
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-pin {
+  position: absolute !important;
+  top: -.1rem !important;
+  right: calc(50% - 2.95rem - .35rem) !important;
+  left: auto !important;
+  transform: none !important;
+  width: 1.2rem !important;
+  height: 1.2rem !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  border-radius: 50% !important;
+  background: rgba(8, 12, 18, .55) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  color: #c3ccd8 !important;
+  opacity: .4 !important;
+  font-size: .56rem !important;
+  line-height: 1 !important;
+  z-index: 3 !important;
+  cursor: pointer;
+  transition: opacity .14s ease, color .14s ease, background-color .14s ease, border-color .14s ease;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:hover .module-pin,
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-within .module-pin {
+  opacity: .9 !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-pin:hover {
+  background: rgba(24, 32, 42, .92) !important;
+  border-color: rgba(255, 255, 255, .26) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile.pinned .module-icon {
+  border-color: rgba(236, 203, 141, .36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 0 0 1px rgba(236, 203, 141, .16),
+    0 10px 22px rgba(0, 0, 0, .32) !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile.pinned .module-pin {
+  opacity: 1 !important;
+  color: #f0c98a !important;
+  border-color: rgba(236, 203, 141, .40) !important;
+}
+
+/* reflow: 5 columns on a wide window, fewer as the window narrows */
+@media (max-width: 1180px) {
+  html body #tabletScreen #page-home #moduleGrid { max-width: 42.5rem !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile { flex-basis: 25% !important; width: 25% !important; }
+}
+@media (max-width: 900px) {
+  html body #tabletScreen #page-home #moduleGrid { max-width: 33rem !important; gap: 1.35rem 0 !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile { flex-basis: 33.3333% !important; width: 33.3333% !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon { width: 5.4rem !important; height: 5.4rem !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-pin { right: calc(50% - 2.7rem - .35rem) !important; }
+}
+@media (max-width: 620px) {
+  html body #tabletScreen #page-home #moduleGrid { max-width: 22rem !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile { flex-basis: 50% !important; width: 50% !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon { width: 5.2rem !important; height: 5.2rem !important; }
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-pin { right: calc(50% - 2.6rem - .35rem) !important; }
+}
+
+/* no backdrop-filter: denser glass so the tiles stay readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon {
+    background:
+      linear-gradient(180deg, rgba(34, 45, 58, .88) 0%, rgba(18, 26, 36, .88) 100%) !important;
+  }
+}
+
+/* the home page is exactly as tall as its tiles (no phantom scrollbar on a
+   normal window); a short window still scrolls the workspace quietly */
+html body #tabletScreen #page-home { min-height: 0 !important; padding-bottom: .2rem; }
+html.opsroom-app-window body.module-home-open main.workspace { padding-bottom: .55rem !important; }
+
+/* ==========================================================================
+   Round 0.44.0 — home screen rework: clean iPadOS-style grid that fills the
+   window, larger owner icon art, even label rhythm, a smooth quiet scroll,
+   no star badge on the tiles at rest; favourites live behind edit mode
+   (the Edit pill on the home screen or a long press on a tile).
+   Loaded last, so these rules win over the 0.44.0 grid. Home only; FIDS never
+   loads this sheet.
+   ========================================================================== */
+
+/* ---------- the home workspace scrolls quietly and fills the window --------- */
+html body.module-home-open main.workspace,
+html.opsroom-app-window body.module-home-open main.workspace {
+  padding: .35rem clamp(.5rem, 1.6vw, 1.5rem) .5rem !important;
+  scroll-behavior: smooth !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent !important;
+  -webkit-overflow-scrolling: touch;
+}
+html body.module-home-open main.workspace::-webkit-scrollbar { width: 8px; height: 8px; }
+html body.module-home-open main.workspace::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+html body.module-home-open main.workspace::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .3); }
+html body.module-home-open main.workspace::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- home page: toolbar row (Edit pill) + the grid below --------------- */
+html body #tabletScreen #page-home {
+  --home-tile: clamp(7rem, 5vw + 2.6rem, 10.5rem);
+  --home-col-gap: clamp(.5rem, 1.2vw, 2rem);
+  --home-row-gap: clamp(1rem, 2vh + .25rem, 2.4rem);
+  position: relative;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+html body #tabletScreen #page-home.active {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* the quiet Edit / Done pill in the top-right corner of the home screen */
+html body #tabletScreen #page-home .home-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .8rem;
+  min-height: 2rem;
+  padding: .15rem clamp(.4rem, 1.6vw, 1.5rem) 0;
+  flex: 0 0 auto;
+}
+html body #tabletScreen #page-home .home-toolbar .home-edit-hint {
+  color: #e3e9f0 !important;
+  font-family: var(--ui);
+  font-size: .8rem;
+  font-weight: 450;
+  letter-spacing: .005em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+html body #tabletScreen #page-home .home-toolbar .home-edit-hint[hidden] { display: none !important; }
+html body #tabletScreen #page-home .home-toolbar .home-edit-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.4rem;
+  min-height: 1.9rem;
+  padding: .32rem 1.05rem !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 999px !important;
+  background: rgba(18, 24, 32, .52) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 12px rgba(0, 0, 0, .22) !important;
+  color: #f2f5f8 !important;
+  font-family: var(--ui) !important;
+  font-size: .8rem !important;
+  font-weight: 550 !important;
+  letter-spacing: .01em !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+html body #tabletScreen #page-home .home-toolbar .home-edit-btn:hover {
+  background: rgba(12, 18, 26, .78) !important;
+  border-color: rgba(255, 255, 255, .34) !important;
+}
+html body #tabletScreen #page-home .home-toolbar .home-edit-btn:active { transform: scale(.97); }
+html body #tabletScreen #page-home .home-toolbar .home-edit-btn:focus-visible {
+  outline: 2px solid #9ccbf0 !important;
+  outline-offset: 2px;
+}
+html body #tabletScreen #page-home.home-editing .home-toolbar .home-edit-btn {
+  background: rgba(255, 255, 255, .2) !important;
+  border-color: rgba(255, 255, 255, .42) !important;
+}
+
+/* ---------- the grid: five even columns that span the window ---------------- */
+html body #tabletScreen #page-home #moduleGrid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
+  justify-items: center !important;
+  align-items: start !important;
+  align-content: start !important;
+  gap: var(--home-row-gap) var(--home-col-gap) !important;
+  width: 100% !important;
+  max-width: 96rem !important;
+  margin: 0 auto !important;
+  padding: .4rem clamp(.25rem, 1vw, 1rem) .75rem !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile {
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  max-width: calc(var(--home-tile) + 3rem) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  text-align: center !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform .16s ease;
+}
+
+/* ---------- the squircle glass tile (bigger art, same owner icons) ---------- */
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: var(--home-tile) !important;
+  height: var(--home-tile) !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 28% !important;
+  background:
+    radial-gradient(120% 90% at 28% 4%, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .03) 100%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.45) !important;
+  backdrop-filter: blur(22px) saturate(1.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px rgba(255, 255, 255, .03),
+    0 12px 26px rgba(0, 0, 0, .34) !important;
+  overflow: hidden !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon img {
+  width: 88% !important;
+  height: 88% !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:hover .module-icon,
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible .module-icon {
+  border-color: rgba(255, 255, 255, .22) !important;
+  background:
+    radial-gradient(120% 90% at 28% 4%, rgba(255, 255, 255, .19), rgba(255, 255, 255, 0) 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .05) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(255, 255, 255, .06),
+    inset 0 0 0 1px rgba(255, 255, 255, .04),
+    0 16px 30px rgba(0, 0, 0, .4) !important;
+  transform: translateY(-2px);
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:active .module-icon {
+  transform: translateY(0) scale(.97);
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible { outline: none !important; }
+html body #tabletScreen #page-home #moduleGrid .module-tile:focus-visible .module-icon {
+  outline: 2px solid #9ccbf0 !important;
+  outline-offset: 3px;
+}
+
+/* ---------- label under the tile: one calm rhythm, AA contrast -------------- */
+html body #tabletScreen #page-home #moduleGrid .module-tile b {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: .62rem 0 0 !important;
+  padding: 0 .1rem !important;
+  overflow: hidden !important;
+  font-family: var(--ui) !important;
+  font-size: clamp(.8rem, .18vw + .66rem, .95rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: .005em !important;
+  color: #eef2f7 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .62), 0 0 1px rgba(0, 0, 0, .5);
+}
+
+/* ---------- no star badge on the tiles: nothing sits on the tile at rest ---- */
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-pin {
+  display: none !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile.pinned .module-icon {
+  border-color: rgba(255, 255, 255, .12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px rgba(255, 255, 255, .03),
+    0 12px 26px rgba(0, 0, 0, .34) !important;
+}
+
+/* ---------- edit mode: glass star toggle, drag ghost, calm arrange state ---- */
+html body #tabletScreen #page-home.home-editing #moduleGrid .module-tile { cursor: grab; }
+html body #tabletScreen #page-home.home-editing #moduleGrid .module-tile:hover .module-icon,
+html body #tabletScreen #page-home.home-editing #moduleGrid .module-tile:active .module-icon {
+  transform: none;
+}
+html body #tabletScreen #page-home.home-editing #moduleGrid .module-tile.dragging { opacity: .26 !important; }
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-fav-toggle {
+  position: absolute !important;
+  top: -.42rem !important;
+  left: calc(50% + var(--home-tile) / 2 - .72rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .34) !important;
+  border-radius: 50% !important;
+  background: rgba(18, 24, 32, .86) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 10px rgba(0, 0, 0, .38) !important;
+  color: #f4f7fa !important;
+  font-family: var(--ui) !important;
+  font-size: .82rem !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  z-index: 4 !important;
+  cursor: pointer;
+  transition: background-color .14s ease, border-color .14s ease, transform .14s ease;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-fav-toggle:hover {
+  background: rgba(16, 24, 34, .96) !important;
+  border-color: rgba(255, 255, 255, .55) !important;
+  transform: scale(1.06);
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-fav-toggle:focus-visible {
+  outline: 2px solid #9ccbf0 !important;
+  outline-offset: 2px;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile .module-fav-toggle.active {
+  color: #f0c98a !important;
+  border-color: #f0c98a !important;
+}
+/* the tile lifted under the pointer while arranging stays inside the grid, out of flow */
+html body #tabletScreen #page-home #moduleGrid .module-tile.module-tile-ghost {
+  position: fixed !important;
+  z-index: 900 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  opacity: .96 !important;
+  transform: scale(1.06) !important;
+  transition: none !important;
+}
+html body #tabletScreen #page-home #moduleGrid .module-tile.module-tile-ghost .module-fav-toggle { display: none !important; }
+html body #tabletScreen #page-home #moduleGrid .module-tile.module-tile-ghost .module-icon {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    0 20px 40px rgba(0, 0, 0, .48) !important;
+}
+
+/* ---------- reflow: 5 columns on a wide window, fewer as it narrows ---------- */
+@media (max-width: 1180px) {
+  html body #tabletScreen #page-home #moduleGrid { max-width: 64rem !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 900px) {
+  html body #tabletScreen #page-home { --home-col-gap: .4rem; --home-row-gap: 1.1rem; }
+  html body #tabletScreen #page-home #moduleGrid { max-width: 44rem !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 620px) {
+  html body #tabletScreen #page-home #moduleGrid { max-width: 30rem !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* the home page is exactly as tall as its content: no phantom scrollbar on a
+   normal window; a short window scrolls the workspace quietly */
+html body #tabletScreen #page-home { min-height: 0 !important; }
+html body #tabletScreen #page-home > .page-heading { display: none !important; }
+
+/* no backdrop-filter: denser glass so the tiles stay readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon {
+    background:
+      linear-gradient(180deg, rgba(26, 36, 48, .9) 0%, rgba(12, 18, 26, .9) 100%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #tabletScreen #page-home #moduleGrid .module-tile,
+  html body #tabletScreen #page-home #moduleGrid .module-tile .module-icon,
+  html body #tabletScreen #page-home .home-toolbar .home-edit-btn { transition: none !important; }
+  html body.module-home-open main.workspace { scroll-behavior: auto !important; }
+}

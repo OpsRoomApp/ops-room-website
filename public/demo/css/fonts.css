@@ -1,0 +1,12 @@
+/* Round 0.44.0: self-hosted web fonts (SIL Open Font License families, latin subset).
+   They replace the fonts.googleapis.com stylesheet so the page makes no external
+   request on load; the Windows fallback stack in efb-design.css stays behind them. */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/barlow-400.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/barlow-500.woff2") format("woff2");}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/barlow-600.woff2") format("woff2");}
+@font-face{font-family:"Cascadia Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/cascadia-mono-400.woff2") format("woff2");}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/chakra-petch-500.woff2") format("woff2");}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/chakra-petch-600.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/saira-semi-condensed-400.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/saira-semi-condensed-500.woff2") format("woff2");}
+@font-face{font-family:"Saira Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/saira-semi-condensed-600.woff2") format("woff2");}

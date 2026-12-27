@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import './secondary-a.css';
 
 const PRESS = {
   en: {
@@ -142,6 +143,10 @@ export default function PressRelease() {
   }, [lang]);
 
   const c = PRESS[lang];
+  const labelFor = {
+    availability: lang === 'en' ? 'Availability' : 'Verfügbarkeit',
+    about: lang === 'en' ? 'About OPS ROOM' : 'Über OPS ROOM',
+  };
 
   return (
     <>
@@ -151,173 +156,73 @@ export default function PressRelease() {
         path="/press"
       />
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ PRESS</span>
-            <h1 className="section-title">Press release.</h1>
-            <p className="section-subtitle">
+      <section className="page">
+        <div className="container container--narrow">
+          <div className="page-head">
+            <span className="eyebrow">Press</span>
+            <h1>Press release.</h1>
+            <p className="lead">
               OPS ROOM is a free, all-in-one cockpit operations suite for Microsoft
               Flight Simulator 2020 and 2024. The full release is below, in English
               and German.
             </p>
-            <div
-              style={{
-                display: 'inline-flex',
-                marginTop: '1rem',
-                border: '1px solid var(--line)',
-                borderRadius: '6px',
-                overflow: 'hidden',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '12px',
-                letterSpacing: '0.08em',
-              }}
-              role="group"
-              aria-label="Press release language"
-            >
+            <div className="press-toggle" role="group" aria-label="Press release language">
               {['en', 'de'].map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  style={{
-                    padding: '0.5rem 1rem',
-                    background: lang === code ? 'var(--acc)' : 'transparent',
-                    color: lang === code ? '#fff' : 'var(--fg-muted)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    textTransform: 'uppercase',
-                    font: 'inherit',
-                  }}
+                  className={lang === code ? 'press-toggle-btn active' : 'press-toggle-btn'}
                 >
-                  {code === 'en' ? 'EN' : 'DE'}
+                  {code === 'en' ? 'English' : 'Deutsch'}
                 </button>
               ))}
             </div>
           </div>
 
-          <article
-            className="doc-section"
-            style={{ maxWidth: '760px', lineHeight: 1.7, color: 'var(--fg-soft)' }}
-          >
-            <p
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '12px',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: 'var(--fg-muted)',
-              }}
-            >
-              {c.release}
-            </p>
-
-            <h2
-              style={{
-                fontSize: '1.6rem',
-                lineHeight: 1.25,
-                margin: '1.25rem 0 1rem',
-                color: 'var(--fg)',
-              }}
-            >
-              {c.headline}
-            </h2>
-
-            <p
-              style={{
-                fontSize: '1.05rem',
-                fontWeight: 600,
-                color: 'var(--fg)',
-                marginBottom: '1.25rem',
-              }}
-            >
-              <Links text={c.lead} />
-            </p>
+          <article className="press-article">
+            <p className="press-release">{c.release}</p>
+            <h2 className="press-headline">{c.headline}</h2>
+            <p className="press-lead"><Links text={c.lead} /></p>
 
             {c.intro.map((p, i) => (
-              <p key={i} style={{ marginBottom: '1rem' }}>
-                <Links text={p} />
-              </p>
+              <p key={`intro-${i}`}><Links text={p} /></p>
             ))}
 
             {c.sections.map((section, si) => (
-              <div key={si}>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '13px',
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: 'var(--acc)',
-                    margin: '2rem 0 0.75rem',
-                  }}
-                >
-                  {section.title}
-                </h3>
+              <section key={`sec-${si}`} className="press-section">
+                <h3>{section.title}</h3>
                 {section.paragraphs.map((p, pi) => (
-                  <p key={pi} style={{ marginBottom: '1rem' }}>
-                    <Links text={p} />
-                  </p>
+                  <p key={pi}><Links text={p} /></p>
                 ))}
-              </div>
+              </section>
             ))}
 
-            <h3
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '13px',
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'var(--acc)',
-                margin: '2rem 0 0.75rem',
-              }}
-            >
-              {lang === 'en' ? 'Availability' : 'Verfügbarkeit'}
-            </h3>
-            {c.availability.map((p, i) => (
-              <p key={i} style={{ marginBottom: '1rem' }}>
-                <Links text={p} />
+            <section className="press-section">
+              <h3>{labelFor.availability}</h3>
+              {c.availability.map((p, i) => (
+                <p key={i}><Links text={p} /></p>
+              ))}
+            </section>
+
+            <section className="press-section">
+              <h3>{labelFor.about}</h3>
+              {c.about.map((p, i) => (
+                <p key={i}><Links text={p} /></p>
+              ))}
+            </section>
+
+            <section className="press-section press-contact">
+              <h3>{c.contact.heading}</h3>
+              <p>{c.contact.name}</p>
+              <p>{c.contact.discord}</p>
+              <p>
+                <a href={c.contact.url} target="_blank" rel="noopener noreferrer">
+                  {c.contact.url}
+                </a>
               </p>
-            ))}
-
-            <h3
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '13px',
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'var(--acc)',
-                margin: '2rem 0 0.75rem',
-              }}
-            >
-              {lang === 'en' ? 'About OPS ROOM' : 'Über OPS ROOM'}
-            </h3>
-            {c.about.map((p, i) => (
-              <p key={i} style={{ marginBottom: '1rem' }}>
-                <Links text={p} />
-              </p>
-            ))}
-
-            <h3
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '13px',
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'var(--acc)',
-                margin: '2rem 0 0.75rem',
-              }}
-            >
-              {c.contact.heading}
-            </h3>
-            <p style={{ marginBottom: '0.25rem' }}>{c.contact.name}</p>
-            <p style={{ marginBottom: '0.25rem' }}>{c.contact.discord}</p>
-            <p>
-              <a href={c.contact.url} target="_blank" rel="noopener noreferrer">
-                {c.contact.url}
-              </a>
-            </p>
+            </section>
           </article>
         </div>
       </section>

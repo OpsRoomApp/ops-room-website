@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPS ROOM First officer</title>
+<link rel="stylesheet" href="/demo/css/fonts.css">
+<link rel="stylesheet" href="/demo/css/first-officer.css">
+<style>html,body{margin:0;height:100%;background:#0b1016;overflow-y:auto;overflow-x:hidden}
+.fo-body{min-height:100%!important;height:auto!important;overflow:hidden}
+[data-ui="btn"],.fo-phase{cursor:default!important}
+.fo-phase:hover{border-color:var(--line)!important;color:inherit!important}
+.fo-bar{padding-top:10px!important;padding-bottom:10px!important}
+.fo-main{padding-top:14px!important;padding-bottom:22px!important}
+.fo-main>h1{font-size:26px!important;margin-bottom:2px!important}
+.fo-lead{margin-bottom:12px!important}
+.fo-hint,.fo-hint[data-ui],.fo-card p.fo-hint{display:none!important}
+.fo-select-static{display:flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.035);color:var(--text);font-size:13px}
+.fo-label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fo-form,.fo-chips,.fo-actions,.fo-brief .fo-stage,.fo-brief .fo-progress,.fo-brief .fo-item,.fo-brief .fo-wait,.fo-brief .fo-card-head+.fo-phases{display:none!important}
+.fo-brief .fo-card-head{margin-bottom:10px!important}
+.fo-brief .fo-phases{margin:0!important}
+.fo-brief::after{content:"Departure runway 27L, SID CPT4F, initial climb FL070, squawk 6241.";display:block;color:var(--text);font-size:13px;line-height:1.5;margin-top:12px}
+
+.fo-col:first-child .fo-card:nth-child(3){display:none!important}
+.fo-main{padding-top:10px!important}.fo-card{padding:16px 18px!important}.fo-main>h1{font-size:22px!important}
+.fo-lead{display:none!important}
+</style><style>.fo-card[aria-labelledby="h-packs"]{display:none!important}.fo-empty{display:none!important}.fo-brief-transcript{display:none!important}</style></head>
+<body class="fo-body">
+  <div class="fo-glow" aria-hidden="true"></div>
+  <header class="fo-bar">
+    <span class="fo-brand" href="/" aria-label="OPS ROOM home">
+      <img src="/demo/opsroom-brand-mark.svg" alt="" />
+      <span><b>OPS ROOM</b><small>FIRST OFFICER · SAMPLE</small></span>
+    </span>
+    <div class="fo-bar-right">
+      <span class="fo-state" id="foState" class="fo-state is-waiting" role="status" aria-live="polite">WAITING FOR YOU</span>
+      <span class="fo-back" href="/">OPS ROOM</span>
+    </div>
+  </header>
+
+  <main class="fo-main">
+    <h1>First officer</h1>
+    <p class="fo-lead">PRO VOICE — CHECKLISTS AND CALLOUTS</p>
+
+    <div class="fo-grid">
+      <div class="fo-col">
+        <!-- Checklist -->
+        <section class="fo-card" aria-labelledby="h-checklist">
+          <div class="fo-card-head">
+            <h2 id="h-checklist">Checklist</h2>
+            <span class="fo-tag">Pro first officer</span>
+          </div>
+          <p class="fo-hint">Tap a phase to start, or type a command below. The first officer reads each challenge and waits for your answer.</p>
+
+          <div class="fo-phases" role="group" aria-label="Start a checklist">
+            <span data-ui="btn" type="button" class="fo-phase is-active" data-phase="before_start">Before start</span>
+            <span data-ui="btn" type="button" class="fo-phase" data-phase="before_takeoff">Before takeoff</span>
+            <span data-ui="btn" type="button" class="fo-phase" data-phase="after_start">After start</span>
+            <span data-ui="btn" type="button" class="fo-phase" data-phase="approach">Approach</span>
+            <span data-ui="btn" type="button" class="fo-phase" data-phase="landing">After landing</span>
+          </div>
+
+          <div class="fo-stage">
+            <p class="fo-progress" id="foProgress">3 / 7 · BEFORE START</p>
+            <p class="fo-item" id="foItem" aria-live="polite">Battery master switch</p>
+            <p class="fo-wait is-waiting" id="foWait" aria-live="polite">Waiting for your answer</p>
+          </div>
+
+          
+          
+
+          
+        </section>
+
+        <!-- Spoken briefing (round 0.52.0: interactive, one item at a time) -->
+        <section class="fo-card fo-brief" aria-labelledby="h-brief">
+          <div class="fo-card-head">
+            <h2 id="h-brief">Spoken briefing</h2>
+            <span class="fo-tag" id="foBriefTag">One item at a time</span>
+          </div>
+          <p class="fo-hint">Start a briefing. The first officer asks one item at a time: hold the PTT key and speak, or answer below.</p>
+
+          <div class="fo-phases" role="group" aria-label="Start a spoken briefing">
+            <span data-ui="btn" type="button" class="fo-phase fo-brief-start" data-brief-kind="takeoff">Takeoff briefing</span>
+            <span data-ui="btn" type="button" class="fo-phase fo-brief-start" data-brief-kind="departure">Departure briefing</span>
+            <span data-ui="btn" type="button" class="fo-phase fo-brief-start" data-brief-kind="approach">Approach briefing</span>
+          </div>
+
+          <div class="fo-stage">
+            <p class="fo-progress" id="foBriefProgress">TAKEOFF BRIEFING · 1 / 4</p>
+            <p class="fo-item" id="foBriefPrompt" aria-live="polite">Departure runway 27L, SID CPT4F, initial climb FL070, squawk 6241.</p>
+            <p class="fo-wait" id="foBriefWait" aria-live="polite">The first officer waits for you after each item</p>
+          </div>
+
+          
+
+          <p class="fo-progress fo-brief-loghead">BRIEFING TRANSCRIPT</p>
+          <ul class="fo-log fo-brief-transcript" id="foBriefTranscript" aria-live="polite">
+            <li class="fo-empty">No briefing yet.</li>
+          </ul>
+        </section>
+
+        <!-- Callouts -->
+        <section class="fo-card" aria-labelledby="h-callouts">
+          <div class="fo-card-head">
+            <h2 id="h-callouts">Callouts</h2>
+            <span class="fo-tag">Taxi · takeoff · climb · descent · approach · landing</span>
+          </div>
+          <p class="fo-hint">Standard callouts follow the flight phase from the simulator.</p>
+          <ul class="fo-callouts" id="foCallouts">
+            <li class="fo-log-row is-callout"><span class="fo-who">CALLOUT</span><time>11:04</time><span class="fo-log-text">Takeoff thrust set</span></li>
+            <li class="fo-log-row is-callout"><span class="fo-who">CALLOUT</span><time>11:04</time><span class="fo-log-text">80 knots</span></li>
+            <li class="fo-log-row is-callout"><span class="fo-who">CALLOUT</span><time>11:04</time><span class="fo-log-text">V1 · Rotate · V2</span></li>
+            <li class="fo-log-row is-callout"><span class="fo-who">CALLOUT</span><time>11:05</time><span class="fo-log-text">Positive rate · Gear up</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="fo-col">
+        <!-- Voice -->
+        <section class="fo-card" aria-labelledby="h-voice">
+          <div class="fo-card-head">
+            <h2 id="h-voice">Voice</h2>
+            <span class="fo-tag" id="foVoiceTag">Voice</span>
+          </div>
+          <div class="field"><span class="fo-label">First officer voice</span><div class="fo-select fo-select-static">Captain · UK · Cloud</div></div>
+          <p class="fo-hint fo-voice-hint" id="foVoiceHint">Cloud voice: Captain, UK English. Local fallback: Microsoft Ryan.</p>
+          <p class="fo-last" id="foLastVoice">Last line: cloud · ElevenLabs · Captain · 1.4 s</p>
+        </section>
+
+        <!-- Cabin crew packs -->
+        <section class="fo-card" aria-labelledby="h-packs">
+          <div class="fo-card-head">
+            <h2 id="h-packs">Cabin crew packs</h2>
+            <span class="fo-tag">Pro voice</span>
+          </div>
+          <p class="fo-hint">The same announcement in more than one accent or airline style. The free default pack stays as it is.</p>
+          
+          
+        </section>
+
+        <!-- Conversation log -->
+        <section class="fo-card" aria-labelledby="h-log">
+          <div class="fo-card-head">
+            <h2 id="h-log">Conversation</h2>
+            <span class="fo-tag">Latest at the bottom</span>
+          </div>
+          <ul class="fo-log" id="foLog" aria-live="polite">
+            <li class="fo-log-row"><span class="fo-who is-fo">FO</span><time>11:02</time><span class="fo-log-text">Before start checklist. Battery master switch.</span></li>
+            <li class="fo-log-row"><span class="fo-who is-pilot">YOU</span><time>11:02</time><span class="fo-log-text">On.</span></li>
+            <li class="fo-log-row"><span class="fo-who is-fo">FO</span><time>11:02</time><span class="fo-log-text">Checked. APU fire test.</span></li>
+            <li class="fo-log-row"><span class="fo-who is-pilot">YOU</span><time>11:03</time><span class="fo-log-text">On.</span></li>
+            <li class="fo-log-row"><span class="fo-who is-fo">FO</span><time>11:03</time><span class="fo-log-text">Checked. Emergency lights.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  
+  
+
+</html>

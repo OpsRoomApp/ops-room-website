@@ -1,92 +1,97 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
-import VatsimFIDS from '../components/VatsimFIDS.jsx';
 import CommunityMap from '../components/CommunityMap.jsx';
 import FlightsimBadge from '../components/FlightsimBadge.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
+import './home.css';
 
-/* Module definitions drawn from `app/static/opsroom.js` PAGE_LABELS and the
-   /api/* endpoints in `app/main.py`. Codes match the source keys so support
-   references stay consistent with the desktop app. */
 const MODULES = [
-  { code: 'FIDS', title: 'VATSIM FIDS',   brief: 'Live airport departures and arrivals pulled from VATSIM.' },
-  { code: 'DSP',  title: 'Dispatch',      brief: 'Route selection, fuel planning and a signed OFP.' },
-  { code: 'BRF',  title: 'Briefing',      brief: 'Charts, weather pack, route, METAR / TAF, signed.' },
-  { code: 'WTC',  title: 'Flight Watch',  brief: 'Live telemetry, uplink state and route progress.' },
-  { code: 'BBX',  title: 'Black Box',     brief: 'Continuous recorder with scrubbable replay.' },
-  { code: 'ANL',  title: 'Flight Analysis', brief: 'Landing grade, fuel vs plan, PIREP filing.' },
-  { code: 'GND',  title: 'Ground Control', brief: 'GSX Pro coordination for boarding and pushback.' },
-  { code: 'RAAS', title: 'Runway Awareness', brief: 'Aural warnings for incursion and approach hazards.' },
-  { code: 'DAT',  title: 'CPDLC Datalink', brief: 'Controller-pilot data link over Hoppie.' },
-  { code: 'NET',  title: 'Network / Comms', brief: 'ATC frequencies, swap, squawk state.' },
-  { code: 'MAP',  title: 'Live Map',      brief: 'Ownship, traffic, navaids and route overlay.' },
-  { code: 'SP',   title: 'Kneeboard',     brief: 'ATIS letters, gate, altimeter, transponder.' },
-  { code: 'PRC',  title: 'Procedures',    brief: 'Normal and non-normal checklists and SOPs.' },
-  { code: 'LOC',  title: 'Logbook',       brief: 'Automatic flight logbook with PDF export.' },
-  { code: 'AOC',  title: 'Announcer',     brief: 'Cabin-style voice announcements from sim events.' },
-  { code: 'OBS',  title: 'OBS Tools',     brief: 'Streaming overlays and brand artwork.' },
+  { title: 'VATSIM FIDS', brief: 'Live airport departures and arrivals from VATSIM.' },
+  { title: 'Dispatch', brief: 'Route selection, fuel planning and a signed OFP.' },
+  { title: 'Briefing', brief: 'Charts, weather pack, route, METAR and TAF, signed.' },
+  { title: 'Flight Watch', brief: 'Live telemetry, uplink state and route progress.' },
+  { title: 'Black Box', brief: 'Continuous recorder with scrubbable replay.' },
+  { title: 'Flight Analysis', brief: 'Landing grade, fuel vs plan, PIREP filing.' },
+  { title: 'Ground Control', brief: 'GSX Pro coordination for boarding and pushback.' },
+  { title: 'Runway Awareness', brief: 'Aural warnings for incursion and approach hazards.' },
+  { title: 'CPDLC Datalink', brief: 'Controller-pilot data link over Hoppie.' },
+  { title: 'Network / Comms', brief: 'ATC frequencies, swap and squawk state.' },
+  { title: 'Live Map', brief: 'Ownship, traffic, navaids and route overlay.' },
+  { title: 'Kneeboard', brief: 'ATIS letters, gate, altimeter, transponder.' },
+  { title: 'Procedures', brief: 'Normal and non-normal checklists and SOPs.' },
+  { title: 'Logbook', brief: 'Automatic flight logbook with PDF export.' },
+  { title: 'Announcer', brief: 'Cabin-style voice announcements from sim events.' },
+  { title: 'OBS Tools', brief: 'Streaming overlays and brand artwork.' },
 ];
 
-const STRIP_LOOP = [
-  { file: 'vatsim-fids.png',         label: 'VATSIM FIDS' },
-  { file: 'live-map.png',            label: 'Live Map' },
-  { file: 'black-box-fdr.png',       label: 'Black Box' },
-  { file: 'briefing.png',            label: 'Briefing' },
-  { file: 'finances-and-career.png', label: 'Finances' },
-  { file: 'cpdlc-datalink.png',      label: 'CPDLC' },
-  { file: 'logbook.png',              label: 'Logbook' },
-  { file: 'runway-awareness.png',     label: 'RAAS' },
-  { file: 'announcer.png',            label: 'Announcer' },
-  { file: 'obs-overlay-studio.png',   label: 'OBS' },
+const FREE_POINTS = [
+  'All 16 modules, including VATSIM FIDS, dispatch, briefing, Black Box, flight watch, analysis, live map and logbook.',
+  'Default cabin announcements with the local Phonon voices.',
+  'GSX Pro control, runway awareness and Hoppie CPDLC.',
+  'Flight logbook with PDF and CSV export, local to your PC.',
 ];
+
+const PRO_POINTS = [
+  'Realistic first officer and cabin voices, including cloud neural voices and cabin crew voice packs.',
+  'Real airline announcement packs and extra airline backgrounds for the tablet.',
+  'Pilot career with real schedules, pay and rank.',
+  'Cloud pilot logbook and a shareable live page for your stream.',
+];
+
+const PROOF_SHOTS = [
+  { file: 'briefing.png', label: 'Briefing', text: 'OFP, charts, weather and route in one signed pack.' },
+  { file: 'cabin-sim.png', label: 'Cabin simulation', text: 'Board and serve the cabin, on the ground and in the air.' },
+  { file: 'career.png', label: 'Career', text: 'Real schedules, pay and rank across your airline.' },
+];
+
+function useProFlag() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/pro-page.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (alive) setOn(Boolean(data && data.enabled === true)); })
+      .catch(() => { if (alive) setOn(false); });
+    return () => { alive = false; };
+  }, []);
+  return on;
+}
 
 function HomeLeaderboard() {
   const { leaderboard, loading } = useCommunityLeaderboard('alltime');
   return (
-    <div className="community-live">
-      <div className="fids-topbar">
-        <div className="fids-eyebrow">
-          <span className="tag-dot" /> OPS ROOM / LEADERBOARD
-        </div>
+    <div className="surface home-board">
+      <div className="home-panel-head">
+        <span className="home-panel-title">Most active pilots</span>
+        <span className="small faint">All time</span>
       </div>
-      <div className="fids-airport">
-        <div className="fids-airport-flap">TOP</div>
-        <div className="fids-airport-name">ALL TIME</div>
-      </div>
-      <div className="fids-table-wrap community-live-table">
-        {loading ? (
-          <div className="community-empty">LOADING...</div>
-        ) : leaderboard.length === 0 ? (
-          <div className="community-empty">NO PUBLIC FLIGHTS YET</div>
-        ) : (
-          <table className="fids-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>PILOT</th>
-                <th>FLIGHTS</th>
-                <th>HOURS</th>
+      {loading ? (
+        <div className="home-board-empty muted">Loading...</div>
+      ) : leaderboard.length === 0 ? (
+        <div className="home-board-empty muted">No public flights yet.</div>
+      ) : (
+        <table className="data-table">
+          <thead>
+            <tr><th>#</th><th>Pilot</th><th>Flights</th><th>Hours</th></tr>
+          </thead>
+          <tbody>
+            {leaderboard.slice(0, 5).map((row, i) => (
+              <tr key={row.username || i}>
+                <td className="mono">{i + 1}</td>
+                <td>{row.username || 'pilot'}</td>
+                <td className="mono">{row.flights}</td>
+                <td className="mono">{row.hours.toFixed(1)}</td>
               </tr>
-            </thead>
-            <tbody>
-              {leaderboard.slice(0, 5).map((row, i) => (
-                <tr key={row.username || i}>
-                  <td className="mono-bold">{i + 1}</td>
-                  <td className="mono-bold">{row.username || 'pilot'}</td>
-                  <td>{row.flights}</td>
-                  <td>{row.hours.toFixed(1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-      <div className="fids-footer">
-        <Link to="/leaderboard">FULL LEADERBOARD &rarr;</Link>
-        <span className="muted">OPT-IN</span>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <div className="home-board-foot">
+        <Link to="/leaderboard" className="text-link">Full leaderboard</Link>
+        <span className="small faint">Opt-in only</span>
       </div>
     </div>
   );
@@ -94,161 +99,159 @@ function HomeLeaderboard() {
 
 export default function Home() {
   const version = useLatestVersion();
-  useEffect(() => {
-    const cards = document.querySelectorAll('.tilt-card');
-    const onMouseMove = (e) => {
-      const card = e.currentTarget;
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--tilt-x', String(x));
-      card.style.setProperty('--tilt-y', String(y));
-    };
-    const onMouseLeave = (e) => {
-      e.currentTarget.style.setProperty('--tilt-x', '0');
-      e.currentTarget.style.setProperty('--tilt-y', '0');
-    };
-    cards.forEach((card) => {
-      card.addEventListener('mousemove', onMouseMove);
-      card.addEventListener('mouseleave', onMouseLeave);
-    });
-    return () => {
-      cards.forEach((card) => {
-        card.removeEventListener('mousemove', onMouseMove);
-        card.removeEventListener('mouseleave', onMouseLeave);
-      });
-    };
-  }, []);
+  const proOn = useProFlag();
 
   return (
-    <>
+    <div className="home">
       <SEO title={PAGE_TITLES.home} description={SITE.description} path="/" />
 
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-meta">
-              <span className="tag"><span className="tag-dot" /> v{version} PUBLIC</span>
-              <span className="tag">STABLE CHANNEL</span>
-              <span className="tag">LOCAL · WINDOWS</span>
-            </div>
-            <h1 className="hero-headline">
-              A professional flight operations platform for <em>Microsoft Flight Simulator</em>.
-            </h1>
-            <p className="hero-lead">
-              OPS ROOM is a local-first desktop app that puts dispatch, flight watch,
-              Black Box recording, performance analysis, GSX and VATSIM in one
-              workspace.
+      {/* Hero: headline left, one real product screenshot right */}
+      <section className="home-hero">
+        <div className="container home-hero-grid">
+          <div className="home-hero-copy">
+            <span className="eyebrow">For Microsoft Flight Simulator 2020 and 2024</span>
+            <h1>Run the whole flight, from dispatch to debrief.</h1>
+            <p className="lead">
+              OPS ROOM is a free desktop suite for pilots on VATSIM. It covers dispatch,
+              briefing, Black Box replay, flight watch and your logbook. Pro adds
+              realistic first officer and cabin voices, real airline announcement packs,
+              a pilot career and a cloud logbook.
             </p>
-            <div className="hero-actions">
+            <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <Link to="/demo" className="btn btn-ghost">Interactive Demo</Link>
-              <Link to="/documentation" className="btn btn-ghost">Documentation</Link>
+              <Link to="/demo" className="btn btn-secondary">Open the live demo</Link>
             </div>
-            <div className="hero-badge-row">
+            <div className="home-hero-meta">
+              <span className="small faint">Version {version} · Free · Windows 10 and 11</span>
               <FlightsimBadge compact />
             </div>
           </div>
-          <div>
-            <VatsimFIDS defaultAirport="EGLL" compact />
+          <figure className="home-hero-shot feature-shot">
+            <img
+              src="/screenshots/flight-deck.png"
+              alt="OPS ROOM flight deck panel in Microsoft Flight Simulator"
+              width="1440"
+              height="900"
+            />
+          </figure>
+        </div>
+      </section>
+
+      {/* Product proof: real panels */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Inside the app</span>
+            <h2>One app for every phase of the flight.</h2>
+            <p>Every screen below is a real OPS ROOM panel from the current build.</p>
+          </div>
+          <div className="home-proof">
+            {PROOF_SHOTS.map((s) => (
+              <figure key={s.file} className="home-proof-item">
+                <div className="feature-shot">
+                  <img src={`/screenshots/${s.file}`} alt={`OPS ROOM ${s.label} panel`} loading="lazy" />
+                </div>
+                <figcaption>
+                  <h3>{s.label}</h3>
+                  <p>{s.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="home-more">
+            <Link to="/features" className="text-link">See all 16 modules</Link>
+            <Link to="/screenshots" className="text-link">All screenshots</Link>
           </div>
         </div>
       </section>
 
+      {/* Free vs Pro: short editorial split */}
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">/ LIVE NETWORK</span>
-            <h2 className="section-title">Who's flying OPS ROOM right now.</h2>
-            <p className="section-subtitle">
-              Live community flights and the all-time leaderboard. Every pilot
-              here explicitly opted into public visibility - nothing leaves the
-              sim without consent.
-            </p>
+            <span className="eyebrow">Free and Pro</span>
+            <h2>The core stays free. Pro adds voice, packs and career.</h2>
           </div>
-          <div className="community-grid">
+          <div className="split home-plans">
+            <div>
+              <h3 className="home-plan-title">Free, forever</h3>
+              <ul className="check-list home-free-list">
+                {FREE_POINTS.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+              <Link to="/download" className="text-link">Download free</Link>
+            </div>
+            <div>
+              <h3 className="home-plan-title">OPS ROOM Pro</h3>
+              <ul className="check-list home-pro-list">
+                {PRO_POINTS.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+              {proOn ? (
+                <Link to="/pro" className="text-link">See what Pro includes</Link>
+              ) : (
+                <span className="small faint">Available as an optional one-time licence in the app.</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modules overview */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Modules</span>
+            <h2>Sixteen modules that share one data source.</h2>
+            <p>They run in one process on your PC and read the same live telemetry, flight plan and logbook.</p>
+          </div>
+          <ul className="home-modules">
+            {MODULES.map((m) => (
+              <li key={m.title}>
+                <span className="home-module-title">{m.title}</span>
+                <span className="home-module-brief">{m.brief}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="home-more">
+            <Link to="/features" className="btn btn-secondary">Explore all modules</Link>
+            <Link to="/demo" className="btn btn-ghost">Try the live demo</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Live network */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Live network</span>
+            <h2>See what other OPS ROOM pilots are flying right now.</h2>
+            <p>Every flight here is shared on purpose. Nothing leaves your sim without your consent.</p>
+          </div>
+          <div className="home-live">
             <CommunityMap />
             <HomeLeaderboard />
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ SCREENSHOTS FROM THE LIVE BUILD</span>
-            <h2 className="section-title">What it looks like at full speed.</h2>
-            <p className="section-subtitle">
-              Real captures from the production OPS ROOM build. The strip cycles
-              continuously. Hover to pause.
-            </p>
-          </div>
-
-          <div className="strip-wrap">
-            <div className="strip-marquee">
-              {[...STRIP_LOOP, ...STRIP_LOOP].map((s, i) => (
-                <figure key={`${s.file}-${i}`} className="strip-card">
-                  <a href={`/screenshots/${s.file}`} target="_blank" rel="noreferrer" className="strip-link tilt-card">
-                    <img src={`/screenshots/${s.file}`} alt={`OPS ROOM ${s.label} module for MSFS 2020 and 2024`} loading="lazy" />
-                    <figcaption>{s.label}</figcaption>
-                  </a>
-                </figure>
-              ))}
+      {/* Pro block: only when the flag is on */}
+      {proOn && (
+        <section className="section home-pro-band">
+          <div className="container">
+            <div className="home-pro-panel surface surface-pad">
+              <div>
+                <span className="eyebrow">OPS ROOM Pro</span>
+                <h2>More voice, more airline, more career.</h2>
+                <p className="muted">
+                  Realistic first officer and cabin voices, real airline announcement packs,
+                  a pilot career with schedules, pay and rank, and a cloud logbook. One-time
+                  licence, 24.99 EUR. Up to 6 PCs.
+                </p>
+              </div>
+              <Link to="/pro" className="btn btn-secondary">See OPS ROOM Pro</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ MODULES</span>
-            <h2 className="section-title">Sixteen modules. One process. One workflow.</h2>
-            <p className="section-subtitle">
-              Every phase of flight is a module. They share telemetry, the dispatch
-              board and the local SQLite ledger.
-            </p>
-          </div>
-
-          <ul className="modules-brief">
-            {MODULES.map((m) => (
-              <li key={m.code} className="module-brief">
-                <span className="module-brief-code">MOD · {m.code}</span>
-                <span className="module-brief-title">{m.title}</span>
-                <span className="module-brief-text">{m.brief}</span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="more-link">
-            <Link to="/features" className="btn btn-ghost">Explore all 16 MSFS cockpit modules</Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="section section-tight">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ TELEMETRY SOURCES</span>
-            <h2 className="section-title">What the modules feed off.</h2>
-            <p className="section-subtitle">
-              Every integration listed here is opt-in. Nothing leaves the
-              OPS ROOM box without you opting in from Settings.
-            </p>
-          </div>
-          <div className="integration-grid">
-            <div className="integration"><span className="integration-code">FSUIPC</span><span className="integration-title">FSUIPC 7 / 8</span><span className="integration-desc">Direct offset reads, 60 Hz. Fenix / PMDG / iniBuilds / FBW bindings.</span></div>
-            <div className="integration"><span className="integration-code">SIMC</span><span className="integration-title">SimConnect</span><span className="integration-desc">Native MSFS interface and the fallback path.</span></div>
-            <div className="integration"><span className="integration-code">VATSIM</span><span className="integration-title">VATSIM Network</span><span className="integration-desc">Live callsign, position, ATC sector. Used by FIDS, Map and Flight Watch.</span></div>
-            <div className="integration"><span className="integration-code">SIMBRIEF</span><span className="integration-title">SimBrief</span><span className="integration-desc">OFP, weather and charts. Drives Dispatch and Briefing.</span></div>
-            <div className="integration"><span className="integration-code">GSX</span><span className="integration-title">GSX Pro</span><span className="integration-desc">Ground services menu control and turnaround timing.</span></div>
-            <div className="integration"><span className="integration-code">HOPPIE</span><span className="integration-title">Hoppie CPDLC</span><span className="integration-desc">CPDLC uplink / downlink over the Hoppie ACARS network.</span></div>
-            <div className="integration"><span className="integration-code">CHRT</span><span className="integration-title">ChartFox</span><span className="integration-desc">Optional OAuth. Chart catalogue renders inside OPS ROOM.</span></div>
-            <div className="integration"><span className="integration-code">NAV</span><span className="integration-title">Navigraph</span><span className="integration-desc">Optional. Jeppesen charts render alongside Briefing.</span></div>
-            <div className="integration"><span className="integration-code">VPIL</span><span className="integration-title">vPilot / simBridge</span><span className="integration-desc">Optional. Focus the in-sim camera on a target traffic flight.</span></div>
-          </div>
-        </div>
-      </section>
-    </>
+        </section>
+      )}
+    </div>
   );
 }

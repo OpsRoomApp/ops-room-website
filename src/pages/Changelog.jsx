@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import './secondary-a.css';
 
 function shortDate(iso) {
   if (!iso) return '';
@@ -13,6 +14,8 @@ function shortDate(iso) {
   const m = months[parseInt(parts[1], 10) - 1];
   return m ? `${m} ${parseInt(parts[2], 10)}, ${parts[0]}` : d;
 }
+
+const NOTES_MD = { h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5' };
 
 export default function Changelog() {
   const [releases, setReleases] = useState(null); // null = loading
@@ -39,32 +42,32 @@ export default function Changelog() {
     <>
       <SEO title={PAGE_TITLES.changelog} description="What's new in OPS ROOM - release notes for every version." path="/changelog" />
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ CHANGELOG</span>
-            <h1 className="section-title">What&apos;s new.</h1>
-            <p className="section-subtitle">
+      <section className="page">
+        <div className="container container--narrow">
+          <div className="page-head">
+            <span className="eyebrow">Changelog</span>
+            <h1>What&apos;s new.</h1>
+            <p className="lead">
               OPS ROOM is freeware for Windows and works alongside Microsoft Flight Simulator
               2020 and 2024 - from briefing to debrief, in one app.
             </p>
           </div>
 
-          <div className="changelog-list">
-            {error && <p className="changelog-message">{error}</p>}
-            {!error && releases === null && <p className="changelog-message">Loading release history…</p>}
+          <div className="cl-list">
+            {error && <p className="cl-message cl-message--error">{error}</p>}
+            {!error && releases === null && <p className="cl-message">Loading release history…</p>}
             {!error && releases !== null && releases.length === 0 && (
-              <p className="changelog-message">No releases published yet. Check back soon.</p>
+              <p className="cl-message">No releases published yet. Check back soon.</p>
             )}
             {releases &&
               releases.map((r) => (
-                <article key={r.version} className="changelog-entry">
-                  <div className="changelog-head">
-                    <span className="changelog-version">v{r.version}</span>
-                    <span className="changelog-date">{shortDate(r.published_at)}</span>
+                <article key={r.version} className="cl-entry">
+                  <div className="cl-meta">
+                    <span className="cl-version">v{r.version}</span>
+                    <span className="cl-date">{shortDate(r.published_at)}</span>
                   </div>
-                  <div className="changelog-body">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  <div className="cl-body prose">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={NOTES_MD}>
                       {r.notes || '*No release notes for this version.*'}
                     </ReactMarkdown>
                   </div>

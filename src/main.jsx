@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import './index.css';
-import './getting-started.css';
 import App from './App.jsx';
 
 // Self-hosted Umami analytics (v0.25.x): cookieless, GDPR-friendly. The

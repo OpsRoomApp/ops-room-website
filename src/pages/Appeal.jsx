@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import SEO from '../components/SEO.jsx';
+import './secondary-b.css';
 
 const ACTION_TYPES = [
   { value: '', label: 'Unknown / Other' },
@@ -55,22 +56,16 @@ export default function Appeal() {
     }
   };
 
-  const inputStyle = {
-    width: '100%', fontFamily: 'var(--font-mono)', fontSize: '14px', padding: '0.55rem 0.7rem',
-    background: 'var(--bg-inset, rgba(255,255,255,0.03))', border: '1px solid var(--line-strong)',
-    color: 'var(--fg)', borderRadius: '6px', letterSpacing: '0.03em',
-  };
-
   return (
     <>
       <SEO title="Appeal a Moderation Action" description="Submit an appeal if you believe a moderation action was applied in error." path="/appeal" />
 
-      <section className="section">
-        <div className="container" style={{ maxWidth: '720px' }}>
-          <div className="section-head">
-            <span className="section-eyebrow">/ APPEAL</span>
-            <h1 className="section-title">Appeal a moderation action.</h1>
-            <p className="section-subtitle">
+      <section className="page">
+        <div className="container container--narrow">
+          <div className="page-head">
+            <span className="eyebrow">Appeal</span>
+            <h1>Appeal a moderation action</h1>
+            <p className="lead">
               If you believe a warning, timeout, mute, or ban was applied in error, submit an appeal
               here. Our moderation team reviews every submission. Please include enough detail for us
               to investigate.
@@ -78,42 +73,31 @@ export default function Appeal() {
           </div>
 
           {result?.ok ? (
-            <div style={{
-              padding: '1.5rem', background: 'rgba(0,200,83,0.06)', border: '1px solid rgba(0,200,83,0.3)',
-              borderRadius: '8px', color: 'var(--fg)',
-            }}>
-              <b>Appeal submitted.</b>
-              <p style={{ marginTop: '0.5rem', color: 'var(--fg-soft)', fontSize: '13px' }}>
+            <div className="form-done">
+              <h2>Appeal submitted</h2>
+              <p>
                 {result.message || 'Staff will review it shortly. You will be contacted via Discord if more information is needed.'}
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {serverError && (
-                <div style={{ padding: '0.9rem 1rem', background: 'rgba(255,59,48,0.07)', border: '1px solid rgba(255,59,48,0.35)', borderRadius: '6px', color: '#ff8a80', fontSize: '13px' }}>
-                  {serverError}
-                </div>
-              )}
+            <form onSubmit={handleSubmit} className="form-stack surface surface-pad appeal-form">
+              {serverError && <div className="form-error">{serverError}</div>}
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <label style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', color: 'var(--fg-muted)', textTransform: 'uppercase' }}>
-                  Discord username or user ID
-                </label>
+              <div className="field">
+                <label htmlFor="appeal-identity">Discord username or user ID</label>
                 <input
-                  style={inputStyle}
+                  id="appeal-identity"
                   value={form.identity}
                   onChange={(e) => setForm({ ...form, identity: e.target.value })}
                   placeholder="e.g. pilot1234 or 123456789012345678"
                 />
-                {errors.identity && <span style={{ color: '#ff8a80', fontSize: '12px' }}>{errors.identity}</span>}
+                {errors.identity && <span className="field-error">{errors.identity}</span>}
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <label style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', color: 'var(--fg-muted)', textTransform: 'uppercase' }}>
-                  Action being appealed (if known)
-                </label>
+              <div className="field">
+                <label htmlFor="appeal-action">Action being appealed (if known)</label>
                 <select
-                  style={inputStyle}
+                  id="appeal-action"
                   value={form.action_type}
                   onChange={(e) => setForm({ ...form, action_type: e.target.value })}
                 >
@@ -121,24 +105,20 @@ export default function Appeal() {
                 </select>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <label style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', color: 'var(--fg-muted)', textTransform: 'uppercase' }}>
-                  Your statement
-                </label>
+              <div className="field">
+                <label htmlFor="appeal-statement">Your statement</label>
                 <textarea
-                  style={{ ...inputStyle, minHeight: '140px', resize: 'vertical', lineHeight: 1.5 }}
+                  id="appeal-statement"
                   value={form.statement}
                   onChange={(e) => setForm({ ...form, statement: e.target.value })}
                   placeholder="Explain what happened and why you believe the action was incorrect..."
                 />
-                {errors.statement && <span style={{ color: '#ff8a80', fontSize: '12px' }}>{errors.statement}</span>}
+                {errors.statement && <span className="field-error">{errors.statement}</span>}
               </div>
 
-              <div>
-                <button className="btn btn-primary" type="submit" disabled={submitting} style={{ width: '100%' }}>
-                  {submitting ? 'Submitting…' : 'Submit Appeal'}
-                </button>
-              </div>
+              <button className="btn btn-primary" type="submit" disabled={submitting}>
+                {submitting ? 'Submitting…' : 'Submit appeal'}
+              </button>
             </form>
           )}
         </div>

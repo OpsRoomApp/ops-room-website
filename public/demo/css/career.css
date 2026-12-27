@@ -1,0 +1,534 @@
+/* ==========================================================================
+   OPS ROOM · Round 0.45.0 — pilot career page (#page-finances)
+   Scope: #page-finances only. Glass panels reuse the tablet + glass tokens
+   (--glass-panel, --glass-line, --glass-line-2, --r-panel, --r-ctl, --mono,
+   --ui, --gold, --green, --red). Dense numbers, no images, no external URLs.
+   Loaded after efb-design.css; the selectors below win over the older
+   #page-finances rules without touching any other page.
+   ========================================================================== */
+
+html body #tabletScreen #page-finances .career-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: .72rem;
+  align-items: start;
+  padding-bottom: 1rem;
+}
+
+html body #tabletScreen #page-finances .career-layout > .panel {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+html body #tabletScreen #page-finances .career-hero-panel,
+html body #tabletScreen #page-finances .career-ladder-panel,
+html body #tabletScreen #page-finances .career-aircraft-panel,
+html body #tabletScreen #page-finances .career-ledger-panel { grid-column: 1 / -1; }
+html body #tabletScreen #page-finances .career-contract-panel { grid-column: span 7; }
+html body #tabletScreen #page-finances .career-ratings-panel { grid-column: span 5; }
+html body #tabletScreen #page-finances .career-cabin-panel { grid-column: span 5; }
+html body #tabletScreen #page-finances .career-estimate-panel { grid-column: span 7; }
+html body #tabletScreen #page-finances .career-setup-panel { grid-column: span 7; }
+html body #tabletScreen #page-finances .career-rates-panel { grid-column: span 5; }
+
+@media (max-width: 1080px) {
+  html body #tabletScreen #page-finances .career-layout > .panel { grid-column: 1 / -1 !important; }
+}
+
+/* ---------- shared type on this page --------------------------------------- */
+
+html body #tabletScreen #page-finances .career-label {
+  display: block;
+  font-family: var(--ui);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(206, 217, 231, .8);
+}
+
+html body #tabletScreen #page-finances .career-layout small {
+  display: block;
+  font-family: var(--ui);
+  font-size: .74rem;
+  line-height: 1.4;
+  color: rgba(198, 210, 224, .88);
+}
+
+html body #tabletScreen #page-finances .career-layout .num,
+html body #tabletScreen #page-finances .career-kpis b,
+html body #tabletScreen #page-finances .career-rep-value,
+html body #tabletScreen #page-finances .career-table td.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+html body #tabletScreen #page-finances .network-empty {
+  padding: .65rem .8rem;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: rgba(198, 210, 224, .88);
+}
+
+/* ---------- hero: rank, reputation, KPIs ----------------------------------- */
+
+html body #tabletScreen #page-finances .career-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: .6rem 1.2rem;
+  align-items: end;
+  padding: .7rem .85rem .55rem;
+}
+
+html body #tabletScreen #page-finances .career-rank { min-width: 0; }
+html body #tabletScreen #page-finances .career-rank-name {
+  display: block;
+  margin: .12rem 0 .2rem;
+  font-family: var(--ui);
+  font-size: clamp(1.08rem, .55vw + .86rem, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-rank small { margin: 0; }
+
+html body #tabletScreen #page-finances .career-rep { min-width: 0; }
+html body #tabletScreen #page-finances .career-rep-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+}
+html body #tabletScreen #page-finances .career-rep-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-rep-value small {
+  display: inline;
+  margin-left: .12rem;
+  font-size: .72rem;
+  font-weight: 500;
+  color: rgba(198, 210, 224, .8);
+}
+html body #tabletScreen #page-finances .career-rep > small { margin-top: .3rem; }
+
+html body #tabletScreen #page-finances .career-bar {
+  position: relative;
+  height: 6px;
+  margin: .32rem 0 .1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+html body #tabletScreen #page-finances .career-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold, #d9a758);
+  transition: width .25s ease;
+}
+
+html body #tabletScreen #page-finances .career-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.4rem, 1fr));
+  gap: 1px;
+  margin: 0 .55rem .6rem;
+  border: 1px solid var(--glass-line, rgba(255, 255, 255, .10));
+  border-radius: var(--r-ctl, 6px);
+  background: var(--glass-line, rgba(255, 255, 255, .10));
+  overflow: hidden;
+}
+html body #tabletScreen #page-finances .career-kpis > article {
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  min-width: 0;
+  padding: .5rem .62rem .52rem;
+  background: rgba(11, 16, 22, .78);
+}
+html body #tabletScreen #page-finances .career-kpis > article > span {
+  font-family: var(--ui);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: rgba(206, 217, 231, .8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body #tabletScreen #page-finances .career-kpis > article > b {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f4f7fb;
+  white-space: nowrap;
+}
+html body #tabletScreen #page-finances .career-kpis > article > small {
+  font-size: .68rem;
+  color: rgba(190, 203, 218, .82);
+}
+html body #tabletScreen #page-finances .career-kpis .network-empty { background: rgba(11, 16, 22, .78); }
+
+/* ---------- contract + offers ---------------------------------------------- */
+
+html body #tabletScreen #page-finances .career-contract { padding: .65rem .85rem .5rem; }
+html body #tabletScreen #page-finances .career-contract-head b {
+  display: block;
+  margin-top: .1rem;
+  font-family: var(--ui);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: .5rem .9rem;
+  margin: .55rem 0 .1rem;
+}
+html body #tabletScreen #page-finances .career-facts > div { min-width: 0; }
+html body #tabletScreen #page-finances .career-facts dt {
+  font-family: var(--ui);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: rgba(206, 217, 231, .8);
+}
+html body #tabletScreen #page-finances .career-facts dd {
+  margin: .14rem 0 0;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: #eef2f7;
+  overflow-wrap: anywhere;
+}
+html body #tabletScreen #page-finances .career-facts dd.num { font-size: .84rem; }
+
+html body #tabletScreen #page-finances .career-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+}
+html body #tabletScreen #page-finances .career-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .1rem .48rem;
+  border: 1px solid var(--glass-line-2, rgba(255, 255, 255, .16));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  font-family: var(--mono);
+  font-size: .72rem;
+  line-height: 1.45;
+  color: #eef2f7;
+  white-space: nowrap;
+}
+html body #tabletScreen #page-finances .career-chip.strong {
+  border-color: rgba(217, 167, 88, .55);
+  background: rgba(217, 167, 88, .14);
+  font-weight: 600;
+}
+html body #tabletScreen #page-finances .career-chip.muted { color: rgba(198, 210, 224, .7); }
+
+html body #tabletScreen #page-finances .career-offers {
+  display: grid;
+  gap: .5rem;
+  padding: 0 .85rem .7rem;
+}
+html body #tabletScreen #page-finances .career-offers:empty { padding: 0; }
+html body #tabletScreen #page-finances .career-offer {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: .55rem .65rem .6rem;
+  border: 1px solid var(--glass-line, rgba(255, 255, 255, .10));
+  border-radius: var(--r-ctl, 6px);
+  background: rgba(255, 255, 255, .035);
+}
+html body #tabletScreen #page-finances .career-offer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+}
+html body #tabletScreen #page-finances .career-offer-head b {
+  font-family: var(--ui);
+  font-size: .9rem;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-offer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+}
+html body #tabletScreen #page-finances .career-offer small { margin: 0; }
+html body #tabletScreen #page-finances .career-offer .career-btn { align-self: flex-start; margin-top: .15rem; }
+
+/* ---------- controls ------------------------------------------------------- */
+
+html body #tabletScreen #page-finances .career-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: .34rem .78rem;
+  border: 1px solid var(--glass-line-2, rgba(255, 255, 255, .16));
+  border-radius: var(--r-ctl, 6px);
+  background: rgba(255, 255, 255, .08);
+  font-family: var(--ui);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #f4f7fb;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+html body #tabletScreen #page-finances .career-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .15);
+  border-color: rgba(255, 255, 255, .28);
+}
+html body #tabletScreen #page-finances .career-btn:focus-visible {
+  outline: 2px solid var(--gold, #d9a758);
+  outline-offset: 2px;
+}
+html body #tabletScreen #page-finances .career-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* ---------- type ratings + training ---------------------------------------- */
+
+html body #tabletScreen #page-finances .career-ratings { padding: .6rem .85rem .45rem; }
+html body #tabletScreen #page-finances .career-training {
+  display: grid;
+  gap: .3rem;
+  padding: 0 .85rem .65rem;
+}
+html body #tabletScreen #page-finances .career-training:empty { padding: 0; }
+html body #tabletScreen #page-finances .career-train-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .38rem .55rem;
+  border: 1px solid var(--glass-line, rgba(255, 255, 255, .10));
+  border-radius: var(--r-ctl, 6px);
+  background: rgba(255, 255, 255, .03);
+}
+html body #tabletScreen #page-finances .career-train-row > div { min-width: 0; }
+html body #tabletScreen #page-finances .career-train-row b {
+  display: block;
+  font-family: var(--ui);
+  font-size: .84rem;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-train-row small { margin: 0; }
+html body #tabletScreen #page-finances .career-train-row .career-btn { flex: none; }
+
+/* ---------- cabin score ---------------------------------------------------- */
+
+html body #tabletScreen #page-finances .career-cabin {
+  display: grid;
+  gap: .45rem;
+  padding: .65rem .85rem .7rem;
+}
+html body #tabletScreen #page-finances .career-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+}
+html body #tabletScreen #page-finances .career-meter-head span {
+  font-family: var(--ui);
+  font-size: .78rem;
+  color: #e4eaf2;
+}
+html body #tabletScreen #page-finances .career-meter-head b {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #f4f7fb;
+}
+html body #tabletScreen #page-finances .career-cabin small { margin-top: .1rem; }
+
+/* ---------- tables: ladder, aircraft pay, ledger, rates -------------------- */
+
+html body #tabletScreen #page-finances .career-table-wrap {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .15rem .45rem .55rem;
+  scrollbar-width: thin;
+}
+html body #tabletScreen #page-finances #financeLedger.finance-ledger {
+  display: block !important;
+}
+html body #tabletScreen #page-finances .career-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ui);
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #e9eef5;
+}
+html body #tabletScreen #page-finances .career-table th {
+  padding: .45rem .5rem .35rem;
+  border-bottom: 1px solid var(--glass-line-2, rgba(255, 255, 255, .16));
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: rgba(206, 217, 231, .8);
+}
+html body #tabletScreen #page-finances .career-table td {
+  padding: .38rem .5rem;
+  border-bottom: 1px solid var(--glass-line, rgba(255, 255, 255, .10));
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+html body #tabletScreen #page-finances .career-table tbody tr:last-child td { border-bottom: 0; }
+html body #tabletScreen #page-finances .career-table tbody tr:hover td { background: rgba(255, 255, 255, .045); }
+html body #tabletScreen #page-finances .career-table th.num,
+html body #tabletScreen #page-finances .career-table td.num { text-align: right; white-space: nowrap; }
+html body #tabletScreen #page-finances .career-table td b { font-weight: 600; color: #f4f7fb; }
+html body #tabletScreen #page-finances .career-table td small {
+  display: block;
+  margin: 0;
+  font-size: .7rem;
+  color: rgba(190, 203, 218, .82);
+}
+html body #tabletScreen #page-finances .career-table td.num small { display: inline; }
+html body #tabletScreen #page-finances .career-table tr.career-row-current td {
+  background: rgba(217, 167, 88, .1);
+}
+html body #tabletScreen #page-finances .career-table tr.career-row-current td:first-child { box-shadow: inset 2px 0 0 var(--gold, #d9a758); }
+html body #tabletScreen #page-finances .career-tag {
+  display: inline-block;
+  margin-left: .3rem;
+  padding: .04rem .34rem;
+  border-radius: 999px;
+  background: rgba(217, 167, 88, .18);
+  border: 1px solid rgba(217, 167, 88, .5);
+  font-family: var(--ui);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: #f3d9a8;
+  vertical-align: middle;
+}
+
+/* profit / loss colours (the efb-design layer already pins --green / --red
+   for #page-finances; these keep the same meaning on the new tables) */
+html body #tabletScreen #page-finances .career-table .profit-positive,
+html body #tabletScreen #page-finances .career-kpis .profit-positive,
+html body #tabletScreen #page-finances .career-offer .profit-positive { color: var(--green, #3fbf85) !important; }
+html body #tabletScreen #page-finances .career-table .profit-negative,
+html body #tabletScreen #page-finances .career-kpis .profit-negative,
+html body #tabletScreen #page-finances .career-offer .profit-negative { color: var(--red, #f0655c) !important; }
+
+/* ---------- estimates (the preflight block keeps its generated markup) ----- */
+
+html body #tabletScreen #page-finances .career-estimate-panel #financeEstimate.finance-estimate {
+  padding: .5rem .6rem .6rem !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid {
+  gap: .5rem !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid b { color: #f4f7fb !important; }
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid small { color: rgba(198, 210, 224, .88) !important; }
+
+/* ---------- settings / setup panel ----------------------------------------- */
+
+html body #tabletScreen #page-finances .career-setup-panel .finance-setup-grid {
+  padding: .65rem .85rem .4rem !important;
+}
+html body #tabletScreen #page-finances .career-setup-panel .field-note {
+  padding: 0 .85rem .5rem !important;
+  font-size: .74rem !important;
+  line-height: 1.45;
+  color: rgba(198, 210, 224, .88) !important;
+}
+html body #tabletScreen #page-finances .career-setup-panel .inline-actions {
+  padding: 0 .85rem .75rem !important;
+  gap: .5rem;
+}
+
+/* ---------- rates and sources ---------------------------------------------- */
+
+html body #tabletScreen #page-finances .career-rates { padding: .35rem .5rem .5rem; }
+html body #tabletScreen #page-finances .career-rates > summary {
+  cursor: pointer;
+  padding: .35rem .35rem;
+  font-family: var(--ui);
+  font-size: .78rem;
+  font-weight: 600;
+  color: #e9eef5;
+  border-radius: var(--r-ctl, 6px);
+}
+html body #tabletScreen #page-finances .career-rates > summary:focus-visible {
+  outline: 2px solid var(--gold, #d9a758);
+  outline-offset: 2px;
+}
+html body #tabletScreen #page-finances .career-rates[open] > summary { margin-bottom: .2rem; }
+html body #tabletScreen #page-finances .career-rates .career-table { font-size: .74rem; }
+
+/* ---------- motion + small viewports --------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html body #tabletScreen #page-finances .career-bar > i,
+  html body #tabletScreen #page-finances .career-btn { transition: none !important; }
+}
+
+@media (max-width: 720px) {
+  html body #tabletScreen #page-finances .career-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  html body #tabletScreen #page-finances .career-kpis { grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr)); }
+}
+
+/* ---------- readability overrides for the reused estimate + setup markup ---
+   efb-design.css sized the old estimate and setup labels very small (.56-.62rem).
+   The career page keeps that markup but lifts the text to readable sizes. */
+
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid {
+  gap: 1px !important;
+  background: var(--glass-line, rgba(255, 255, 255, .10)) !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid article {
+  padding: .55rem .62rem !important;
+  background: rgba(11, 16, 22, .78) !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid span {
+  font-size: .68rem !important;
+  letter-spacing: .07em !important;
+  color: rgba(206, 217, 231, .8) !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid b {
+  font-size: .92rem !important;
+  color: #f4f7fb !important;
+}
+html body #tabletScreen #page-finances .career-estimate-panel .finance-statement-grid small {
+  font-size: .74rem !important;
+  color: rgba(198, 210, 224, .88) !important;
+}
+html body #tabletScreen #page-finances .career-setup-panel .finance-setup-grid label {
+  font-size: .72rem !important;
+  letter-spacing: .06em !important;
+  color: rgba(206, 217, 231, .8) !important;
+}
+html body #tabletScreen #page-finances .career-setup-panel .finance-setup-grid input,
+html body #tabletScreen #page-finances .career-setup-panel .finance-setup-grid select {
+  font-size: .82rem !important;
+}
+
+@media (max-width: 720px) {
+  html body #tabletScreen #page-finances .career-setup-panel .finance-setup-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}

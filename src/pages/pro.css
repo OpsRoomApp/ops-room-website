@@ -1,234 +1,208 @@
-/* Round 0.46.0: hidden Pro page (draft). Uses the site tokens from index.css:
-   flat panels, 1px dividers, sharp edges, mono labels, restrained accents. */
+/* OPS ROOM Pro page and thank-you page (round 0.65.0).
+   Uses the design tokens from index.css (same as the admin panel). */
 
-.pro-page { padding-top: 2.5rem; }
+.pro-page { padding-top: clamp(2rem, 4vw, 3.25rem); }
 
-.pro-draftbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1rem;
-  padding: 0.7rem 0.9rem;
-  margin-bottom: 1.75rem;
-  border: 1px dashed var(--line-strong);
-  background: var(--bg-inset);
+.pro-draft {
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  margin-bottom: 2rem;
 }
-.pro-draftbar-text {
-  font-size: 0.82rem;
-  color: var(--fg-muted);
-  flex: 1 1 320px;
-  min-width: 0;
-}
-.pro-tag-draft { border-color: rgba(255, 179, 0, 0.45); color: var(--caution); }
 
-.pro-callout { margin-bottom: 1.75rem; max-width: 860px; }
-
-.pro-columns {
+/* ---------- Hero ---------- */
+.pro-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--border);
 }
+.pro-hero-copy h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  margin-bottom: 1.15rem;
+}
+.pro-hero-list { margin-top: 1.75rem; max-width: 60ch; }
 
-.pro-col { min-width: 0; }
-.pro-col-free { border-top: 2px solid var(--nominal); }
-.pro-col-pro { border-top: 2px solid var(--acc); }
-
-.pro-col-head {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-soft);
-  margin-bottom: 0.4rem;
+.pro-price-card {
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 88px;
 }
-.pro-col-head-gap { margin-top: 1.35rem; }
-.pro-col-lead { font-size: 0.9rem; color: var(--fg-muted); margin-bottom: 0.9rem; max-width: 60ch; }
-.pro-col-note {
-  margin-top: 1rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.84rem;
-  color: var(--fg-muted);
-}
-
-.pro-list { list-style: none; display: flex; flex-direction: column; }
-.pro-item {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--line-inset);
-}
-.pro-item:last-child { border-bottom: 0; }
-.pro-code {
-  flex: 0 0 auto;
-  min-width: 3.2rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--acc);
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
-  padding: 0.18rem 0.3rem;
-  margin-top: 0.1rem;
-}
-.pro-col-free .pro-code { color: var(--nominal); }
-.pro-item-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-.pro-item-text b { font-weight: 500; font-size: 0.93rem; color: var(--fg); }
-.pro-item-text span { font-size: 0.85rem; color: var(--fg-muted); }
-
-.pro-price { margin-top: 1.25rem; }
-.pro-price-body { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: stretch; }
-.pro-price-slot {
-  flex: 1 1 320px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.1rem 1.15rem;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-inset);
-}
-.pro-price-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
+.pro-price-label { display: block; color: var(--text-dim); font-size: 0.875rem; margin-bottom: 0.6rem; }
+.pro-price-line { display: flex; align-items: baseline; gap: 0.5rem; }
 .pro-price-value {
-  font-family: var(--font-mono);
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  color: var(--fg);
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
 }
-.pro-price-text { font-size: 0.95rem; color: var(--fg-soft); }
-.pro-notes {
-  flex: 1 1 320px;
-  min-width: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.86rem;
-  color: var(--fg-muted);
-}
-.pro-notes b { color: var(--fg-soft); font-weight: 500; }
+.pro-price-unit { color: var(--text-dim); font-size: 1rem; font-weight: 500; }
+.pro-price-sub { color: var(--text-dim); font-size: 0.9375rem; margin-top: 0.75rem; }
+.pro-price-small { color: var(--text-faint); font-size: 0.8125rem; margin-top: 0.3rem; }
 
-.pro-foot {
-  margin-top: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--fg-faint);
-  max-width: 90ch;
-}
-
-/* Round 0.58.0: Buy button, activation steps and the thank-you page. */
-.pro-buy-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.9rem;
-  margin-top: 0.85rem;
-}
-.pro-buy-btn {
-  padding: 0.68rem 1.4rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-.pro-buy-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.pro-buy-hint {
-  font-size: 0.82rem;
-  color: var(--fg-muted);
-}
-.pro-buy-note {
-  margin-top: 0.55rem;
-  font-size: 0.82rem;
+.buy-block { margin-top: 1.5rem; }
+.buy-btn { width: 100%; height: 48px; font-size: 1rem; }
+.buy-note {
+  margin-top: 0.75rem;
+  color: var(--text-faint);
+  font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--fg-muted);
-  max-width: 62ch;
 }
-
-.pro-steps { margin-top: 1.25rem; }
-.pro-step-list {
-  margin: 0;
-  padding-left: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  color: var(--fg-soft);
-  max-width: 78ch;
-}
-.pro-step-list li::marker {
-  color: var(--acc);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-}
-
-.pro-thanks-card {
-  max-width: 760px;
+.buy-note--error { color: var(--amber); }
+.pro-price-after {
   margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
-.pro-thanks-text {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--fg-soft);
-  margin-bottom: 0.75rem;
-  max-width: 68ch;
+
+/* ---------- Sections ---------- */
+.pro-block { padding: clamp(3rem, 6vw, 4.5rem) 0 0; }
+.pro-block .section-head { margin-bottom: 1.75rem; }
+
+/* ---------- Free vs Pro comparison ---------- */
+.cmp {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
 }
-.pro-key-box {
+.cmp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cmp-row:first-child { border-top: 0; }
+.cmp-head {
+  background: var(--bg-elev);
+  color: var(--text-faint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.cmp-head .cmp-pro-col { color: var(--acc); }
+.cmp-label { color: var(--text); }
+.cmp-cell { color: var(--text-dim); }
+.cmp-cell--pro { color: var(--text); }
+.cmp-col-tag { display: none; font-style: normal; }
+.cmp-none { color: var(--text-faint); }
+
+/* ---------- Price anchor ---------- */
+.anchor {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+  max-width: 760px;
+}
+.anchor-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.1rem;
-  margin-bottom: 0.9rem;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-inset);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.95rem;
 }
-.pro-key {
-  flex: 1 1 260px;
+.anchor-row:first-child { border-top: 0; }
+.anchor-price { white-space: nowrap; color: var(--text-dim); }
+.anchor-row--ours { background: var(--bg-elev); color: var(--text); padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.anchor-row--ours .anchor-price { color: var(--acc); font-size: 1.125rem; }
+.pro-fineprint { margin-top: 0.85rem; color: var(--text-faint); font-size: 0.8125rem; max-width: 68ch; }
+
+/* ---------- Pack shelf ---------- */
+.shelf { list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--border); max-width: 860px; }
+.shelf-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.shelf-icon {
+  flex: 0 0 auto;
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-faint);
+}
+.shelf-row--locked .shelf-icon { color: var(--amber); background: rgba(245, 166, 35, 0.06); border-color: rgba(245, 166, 35, 0.22); }
+.shelf-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.shelf-text strong { color: var(--text); font-weight: 500; font-size: 0.95rem; }
+.shelf-text span { color: var(--text-dim); font-size: 0.875rem; }
+.shelf-row .pill { flex: 0 0 auto; }
+
+/* ---------- Steps and support ---------- */
+.pro-steps { max-width: 720px; gap: 1.25rem; }
+.pro-steps > li { color: var(--text-dim); font-size: 0.95rem; }
+.pro-support { color: var(--text-faint); font-size: 0.875rem; margin-top: 1.5rem; }
+.pro-support a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
+.pro-support a:hover { color: var(--text); }
+
+/* ---------- Thank-you page ---------- */
+.thanks-title { font-size: clamp(2rem, 4vw, 2.85rem); margin-bottom: 2rem; }
+.thanks-card { margin-top: 1.5rem; }
+.thanks-label { font-size: 1.05rem; margin-bottom: 1rem; }
+.key-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-elev);
+}
+.key {
+  flex: 1 1 240px;
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
-  letter-spacing: 0.06em;
-  color: var(--fg);
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
   overflow-wrap: anywhere;
   user-select: all;
 }
-.pro-copy { flex: 0 0 auto; }
-.pro-delivery {
-  padding: 0.6rem 0.75rem;
-  margin-bottom: 0.9rem;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
-  font-size: 0.85rem;
-  color: var(--fg-muted);
+.thanks-small { color: var(--text-faint); font-size: 0.8125rem; margin-top: 0.7rem; }
+.thanks-text { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; max-width: 62ch; }
+.thanks-delivery {
+  margin-top: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.875rem;
 }
-.pro-thanks-ref {
-  margin-top: 0.9rem;
-  font-size: 0.78rem;
-  color: var(--fg-faint);
-}
-.pro-thanks-ref .mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
+.thanks-steps { margin-top: 1.5rem; gap: 1rem; }
+.thanks-steps > li { color: var(--text-dim); font-size: 0.9375rem; }
+.thanks-ref { margin-top: 1.5rem; color: var(--text-faint); font-size: 0.8125rem; }
 
-@media (max-width: 860px) {
-  .pro-columns { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .pro-hero { grid-template-columns: 1fr; }
+  .pro-price-card { position: static; }
 }
-@media (max-width: 520px) {
-  .pro-draftbar { padding: 0.6rem 0.7rem; }
-  .pro-item { gap: 0.55rem; }
-  .pro-code { min-width: 2.9rem; }
-  .pro-price-body { gap: 0.9rem; }
-  .pro-item-text b { font-size: 0.9rem; }
-  .pro-item-text span { font-size: 0.82rem; }
+@media (max-width: 680px) {
+  .cmp-head { display: none; }
+  .cmp-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem 1.125rem; }
+  .cmp-cell { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.5rem; align-items: baseline; }
+  .cmp-col-tag { display: inline; color: var(--text-faint); font-size: 0.75rem; font-weight: 500; }
+  .cmp-cell--pro .cmp-col-tag { color: var(--acc); }
+  .shelf-row { flex-wrap: wrap; gap: 0.75rem; }
+  .shelf-row .pill { margin-left: calc(30px + 1rem); }
+  .anchor-row { padding: 0.9rem 1rem; font-size: 0.9rem; }
 }

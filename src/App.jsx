@@ -21,6 +21,7 @@ import PressRelease from './pages/PressRelease.jsx';
 import LandingCard from './pages/LandingCard.jsx';
 import Pro from './pages/Pro.jsx';
 import ProThanks from './pages/ProThanks.jsx';
+import Discord from './pages/Discord.jsx';
 
 /**
  * The route table, exported separately from the router wrapper so the SSR
@@ -41,6 +42,7 @@ export function AppRoutes() {
         <Route path="changelog" element={<Changelog />} />
         <Route path="/contact" element={<Support />} />
         <Route path="support" element={<Support />} />
+        <Route path="discord" element={<Discord />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="transcripts/:ticketId" element={<Transcript />} />

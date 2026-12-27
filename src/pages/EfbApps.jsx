@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import './secondary-b.css';
 
 const ROWS = [
   {
@@ -83,12 +84,12 @@ export default function EfbApps() {
         path="/efb-apps"
       />
 
-      <section className="section">
+      <section className="page">
         <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ GUIDES</span>
-            <h1 className="section-title">Best MSFS 2024 EFB apps in 2026.</h1>
-            <p className="section-subtitle">
+          <div className="page-head">
+            <span className="eyebrow">Guide</span>
+            <h1>Best MSFS 2024 EFB apps in 2026</h1>
+            <p className="lead">
               The MSFS 2024 EFB is a real tablet inside the cockpit, and a small but growing
               group of apps live inside it. Here is an honest rundown of what is available,
               what each one does, and what it costs. OPS ROOM is on this list too, so you can
@@ -96,8 +97,8 @@ export default function EfbApps() {
             </p>
           </div>
 
-          <div className="fids-table-wrap" style={{ marginTop: '1.25rem' }}>
-            <table className="spec-table">
+          <div className="efb-table-wrap">
+            <table className="efb-table">
               <thead>
                 <tr>
                   <th>App</th>
@@ -110,12 +111,8 @@ export default function EfbApps() {
               <tbody>
                 {ROWS.map((r) => (
                   <tr key={r.name}>
-                    <td className="spec-v">
-                      {r.name === 'OPS ROOM' ? (
-                        <Link to="/download" style={{ color: 'var(--acc)' }}>{r.name} ↓</Link>
-                      ) : (
-                        r.name
-                      )}
+                    <td className="efb-name">
+                      {r.name === 'OPS ROOM' ? <Link to="/download">{r.name}</Link> : r.name}
                     </td>
                     <td>{r.best}</td>
                     <td>{r.price}</td>
@@ -127,41 +124,33 @@ export default function EfbApps() {
             </table>
           </div>
 
-          <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1.1rem', maxWidth: '760px' }}>
+          <div className="efb-notes">
             {NOTES.map((n) => (
-              <div key={n.name}>
-                <h2 className="module-rich-h3" style={{ fontSize: '13px', marginBottom: '0.25rem' }}>{n.name}</h2>
-                <p style={{ color: 'var(--fg-soft)', lineHeight: 1.65, fontSize: '0.92rem', margin: 0 }}>{n.note}</p>
+              <div key={n.name} className="efb-note">
+                <h2>{n.name}</h2>
+                <p>{n.note}</p>
                 {n.name === 'OPS ROOM' && (
-                  <Link to="/download" className="btn btn-primary" style={{ marginTop: '0.75rem' }}>
-                    Download OPS ROOM
-                  </Link>
+                  <Link to="/download" className="btn btn-primary">Download OPS ROOM</Link>
                 )}
               </div>
             ))}
           </div>
 
-          <div className="section-head" style={{ marginTop: '2.75rem' }}>
-            <span className="section-eyebrow">/ HOW TO CHOOSE</span>
-            <h2 className="section-title">Which EFB app should you pick?</h2>
-          </div>
-
-          <div style={{ maxWidth: '760px', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-            <p style={{ color: 'var(--fg-soft)', lineHeight: 1.65, fontSize: '0.92rem', margin: 0 }}>
+          <div className="efb-choose">
+            <h2>Which EFB app should you pick?</h2>
+            <p>
               If you want the industry standard for charts and nav data, Navigraph is the safe
               choice. If you want a polished standalone tablet experience, Sky4Sim is strong.
               If you want a free companion screen on a device you already own, FlightNexus is
               the easy call. If all you need is a chart reader, VFRNAV does the job for free.
             </p>
-            <p style={{ color: 'var(--fg-soft)', lineHeight: 1.65, fontSize: '0.92rem', margin: 0 }}>
+            <p>
               OPS ROOM takes a different approach. Instead of doing one thing well, it is a
               full cockpit operations console that lives inside the MSFS 2024 EFB and in a
               browser on any screen. It is free during public beta. If you want an all-in-one
               cockpit suite rather than a single tool, download OPS ROOM and see for yourself.
             </p>
-            <div>
-              <Link to="/download" className="btn btn-primary">Get OPS ROOM free</Link>
-            </div>
+            <Link to="/download" className="btn btn-primary">Get OPS ROOM free</Link>
           </div>
         </div>
       </section>

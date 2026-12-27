@@ -3,14 +3,13 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
+import './secondary-b.css';
 
 const PERIODS = [
   { id: 'alltime', label: 'All time' },
   { id: 'month', label: '30 days' },
   { id: 'week', label: '7 days' },
 ];
-
-const MEDALS = ['🥇', '🥈', '🥉'];
 
 function fmtRate(value) {
   if (value === null || value === undefined) return '-';
@@ -23,10 +22,10 @@ function fmtRate(value) {
 // by absolute value: the default descending click shows the softest
 // touchdown first and any junk positive rates sink to the bottom.
 const SORT_COLUMNS = [
-  { key: 'flights', label: 'FLIGHTS', value: (r) => r.flights },
-  { key: 'hours', label: 'HOURS', value: (r) => r.hours },
-  { key: 'avg', label: 'AVG LANDING', value: (r) => r.avg_landing_rate_fpm, byAbs: true },
-  { key: 'best', label: 'BEST LANDING', value: (r) => r.best_landing_rate_fpm, byAbs: true },
+  { key: 'flights', label: 'Flights', value: (r) => r.flights },
+  { key: 'hours', label: 'Hours', value: (r) => r.hours },
+  { key: 'avg', label: 'Avg landing', value: (r) => r.avg_landing_rate_fpm, byAbs: true },
+  { key: 'best', label: 'Best landing', value: (r) => r.best_landing_rate_fpm, byAbs: true },
 ];
 
 function sortRows(rows, key, dir) {
@@ -81,62 +80,63 @@ export default function Leaderboard() {
         path="/leaderboard"
       />
 
-      <section className="section">
+      <section className="page">
         <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ COMMUNITY</span>
-            <h1 className="section-title">OPS ROOM community flight leaderboard</h1>
-            <p className="section-subtitle">
+          <div className="page-head">
+            <span className="eyebrow">Community</span>
+            <h1>Community flight leaderboard</h1>
+            <p className="lead">
               Ranked from flights logged by OPS ROOM pilots who opted into public
-              visibility. Landing rate is the softest touchdown - the higher
-              (closer to zero fpm), the better.
+              visibility. Landing rate is the softest touchdown. A rate closer to
+              zero is better.
             </p>
           </div>
 
-          <nav className="leaderboard-tabs" aria-label="Leaderboard period">
+          <div className="lb-tabs" role="tablist" aria-label="Leaderboard period">
             {PERIODS.map((p) => (
               <button
                 key={p.id}
                 type="button"
-                className={`fids-tab ${period === p.id ? 'active' : ''}`}
+                role="tab"
+                aria-selected={period === p.id}
+                className={`lb-tab ${period === p.id ? 'active' : ''}`}
                 onClick={() => setPeriod(p.id)}
               >
                 {p.label}
               </button>
             ))}
-          </nav>
+          </div>
 
-          <div className="community-panel">
+          <div className="lb-panel">
             {loading ? (
-              <div className="community-empty">LOADING LEADERBOARD...</div>
+              <div className="lb-state">Loading leaderboard…</div>
             ) : error ? (
-              <div className="community-empty">LEADERBOARD UNAVAILABLE</div>
+              <div className="lb-state">The leaderboard is not available right now. Try again in a moment.</div>
             ) : leaderboard.length === 0 ? (
-              <div className="community-empty">
+              <div className="lb-state">
                 No public flights yet. Link Discord in OPS ROOM and set visibility
                 to <strong>public</strong> to appear here.
               </div>
             ) : (
-              <table className="fids-table leaderboard-table">
+              <table className="lb-table">
                 <thead>
                   <tr>
-                    <th>RANK</th>
-                    <th>PILOT</th>
+                    <th>Rank</th>
+                    <th>Pilot</th>
                     {SORT_COLUMNS.map((col) => (
-                      <th key={col.key}>
+                      <th key={col.key} aria-sort={
+                        sortKey === col.key
+                          ? sortDir === 'asc' ? 'ascending' : 'descending'
+                          : 'none'
+                      }>
                         <button
                           type="button"
-                          className={`leaderboard-sort ${sortKey === col.key ? 'active' : ''}`}
+                          className={`lb-sort ${sortKey === col.key ? 'active' : ''}`}
                           onClick={() => toggleSort(col.key)}
-                          aria-sort={
-                            sortKey === col.key
-                              ? sortDir === 'asc' ? 'ascending' : 'descending'
-                              : 'none'
-                          }
                         >
                           {col.label}
-                          <span className="sort-arrow">
-                            {sortKey === col.key ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''}
+                          <span className="lb-arrow" aria-hidden="true">
+                            {sortKey === col.key ? (sortDir === 'asc' ? '▲' : '▼') : ''}
                           </span>
                         </button>
                       </th>
@@ -146,20 +146,18 @@ export default function Leaderboard() {
                 <tbody>
                   {rows.map((row, i) => (
                     <tr key={row.username || i}>
-                      <td className="mono-bold">{MEDALS[i] || `#${i + 1}`}</td>
-                      <td className="mono-bold">
+                      <td className="lb-rank">{i + 1}</td>
+                      <td className="lb-pilot">
                         {row.username ? (
-                          <Link to={`/profile/${encodeURIComponent(row.username)}`} style={{ color: 'inherit', textDecoration: 'underline dotted' }}>
-                            {row.username}
-                          </Link>
+                          <Link to={`/profile/${encodeURIComponent(row.username)}`}>{row.username}</Link>
                         ) : (
                           'pilot'
                         )}
                       </td>
-                      <td>{row.flights}</td>
-                      <td>{row.hours.toFixed(1)}</td>
-                      <td>{fmtRate(row.avg_landing_rate_fpm)}</td>
-                      <td>{fmtRate(row.best_landing_rate_fpm)}</td>
+                      <td className="lb-num">{row.flights}</td>
+                      <td className="lb-num">{row.hours.toFixed(1)}</td>
+                      <td className="lb-num">{fmtRate(row.avg_landing_rate_fpm)}</td>
+                      <td className="lb-num">{fmtRate(row.best_landing_rate_fpm)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -167,8 +165,9 @@ export default function Leaderboard() {
             )}
           </div>
 
-          <p className="more-link">
-            <Link to="/download" className="btn btn-ghost">Get OPS ROOM and join the leaderboard</Link>
+          <p className="lb-foot">
+            Flights appear here only when a pilot turns on public visibility.{' '}
+            <Link to="/download">Get OPS ROOM and join the leaderboard</Link>.
           </p>
         </div>
       </section>

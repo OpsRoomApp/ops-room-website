@@ -1,0 +1,64 @@
+.sup-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+.sup-channel h3 { font-size: 1rem; margin-bottom: 0.45rem; }
+.sup-channel p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.75rem; }
+.sup-channel a { font-size: 0.9rem; font-weight: 500; }
+
+.sup-form-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.sup-form-intro h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.sup-form-intro p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.65; margin-bottom: 0.9rem; max-width: 42ch; }
+
+.sup-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.sup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sup-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.sup-field label { color: var(--text-dim); font-size: 0.8125rem; font-weight: 500; }
+.sup-field input,
+.sup-field textarea {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 0.9375rem;
+  padding: 0.65rem 0.8rem;
+  line-height: 1.5;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.sup-field textarea { resize: vertical; min-height: 140px; }
+.sup-field input::placeholder,
+.sup-field textarea::placeholder { color: var(--text-faint); }
+.sup-field input:hover,
+.sup-field textarea:hover { border-color: var(--border-strong); }
+.sup-field input:focus,
+.sup-field textarea:focus { border-color: var(--acc); background: var(--surface); outline: none; }
+
+.sup-status {
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.sup-status--ok { color: var(--green); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.07); }
+.sup-status--err { color: var(--red); border-color: rgba(255, 77, 106, 0.35); background: rgba(255, 77, 106, 0.07); }
+
+.sup-actions { display: flex; align-items: center; gap: 1rem; padding-top: 0.25rem; }
+
+@media (max-width: 900px) {
+  .sup-channels { grid-template-columns: 1fr; gap: 1.5rem; }
+  .sup-form-wrap { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+@media (max-width: 560px) {
+  .sup-row { grid-template-columns: 1fr; }
+}

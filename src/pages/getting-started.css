@@ -1,0 +1,107 @@
+/* Setup Guide (GettingStarted.jsx). Prefix gs- to avoid the old legacy sheet. */
+
+.gs-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  max-width: 1020px;
+}
+.gs-rail { position: sticky; top: 96px; }
+.gs-rail ol { list-style: none; display: flex; flex-direction: column; gap: 0.2rem; border-left: 1px solid var(--border); }
+.gs-rail a {
+  display: block; padding: 0.4rem 0 0.4rem 1rem; color: var(--text-dim);
+  font-size: 0.875rem; line-height: 1.4; margin-left: -1px; border-left: 2px solid transparent;
+}
+.gs-rail a:hover { color: var(--text); border-left-color: var(--acc); }
+
+.gs-steps { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 4.5rem); }
+.gs-step { scroll-margin-top: 96px; }
+.gs-step h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.85rem; }
+.gs-p { color: var(--text-dim); font-size: 1.03rem; line-height: 1.65; max-width: 62ch; margin-bottom: 1.25rem; }
+.gs-list { max-width: 540px; }
+
+.gs-host { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.gs-host h3 { font-size: 0.9375rem; margin-bottom: 0.8rem; }
+.gs-host-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; }
+.gs-host-list li { display: flex; align-items: center; gap: 0.5rem; color: var(--text-dim); font-size: 0.875rem; }
+.gs-host-col p { margin-bottom: 0.6rem; line-height: 1.6; }
+
+/* First-run wizard walk-through */
+.gs-onb {
+  max-width: 620px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+.gs-onb-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.gs-onb-title { display: flex; flex-direction: column; gap: 0.15rem; }
+.gs-onb-stepnum { color: var(--text-faint); font-size: 0.75rem; }
+.gs-onb-title strong { font-size: 0.95rem; font-weight: 600; }
+.gs-onb-dots { display: flex; gap: 0.4rem; }
+.gs-onb-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--surface-hover); border: 1px solid var(--border-strong);
+  padding: 0;
+}
+.gs-onb-dot.active { background: var(--acc); border-color: var(--acc); }
+
+.gs-onb-body { padding: 1.5rem 1.35rem 1.6rem; min-height: 212px; }
+.gs-onb-step { display: flex; flex-direction: column; gap: 1rem; }
+.gs-onb-body h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
+.gs-onb-body h4 { font-size: 0.8125rem; font-weight: 500; color: var(--text-dim); margin-top: 0.25rem; }
+.gs-onb-sub { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+.gs-onb-sub a { text-decoration: underline; text-underline-offset: 3px; }
+
+.gs-onb-status { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+.gs-onb-status-row {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.5rem 0.75rem; font-size: 0.85rem; color: var(--text);
+  border-bottom: 1px solid var(--border); background: var(--bg-elev);
+}
+.gs-onb-status-row:last-child { border-bottom: 0; }
+.gs-onb-dotmark { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
+.gs-onb-status-row small { margin-left: auto; color: var(--text-faint); font-size: 0.75rem; }
+
+.gs-onb-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.gs-onb-label { display: flex; align-items: center; gap: 0.5rem; color: var(--text-dim); font-size: 0.8125rem; font-weight: 500; }
+.gs-onb-opt { color: var(--text-faint); font-size: 0.72rem; font-weight: 400; }
+.gs-onb-field input,
+.gs-onb-field select {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--r-sm); color: var(--text); font-size: 0.9rem; padding: 0.6rem 0.75rem;
+}
+.gs-onb-field input::placeholder { color: var(--text-faint); }
+.gs-onb-field input:focus,
+.gs-onb-field select:focus { outline: none; border-color: var(--acc); }
+.gs-onb-inline { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.gs-onb-check { display: flex; align-items: center; gap: 0.55rem; font-size: 0.875rem; color: var(--text-dim); }
+.gs-onb-check input { accent-color: var(--acc); }
+
+.gs-onb-foot {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 1.35rem; border-top: 1px solid var(--border); background: var(--bg-elev);
+}
+.gs-onb-spacer { flex: 1; }
+
+.gs-shot { margin: 1.5rem 0; max-width: 720px; }
+.gs-next { max-width: 720px; margin-top: 0.5rem; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .gs-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .gs-rail { position: static; }
+  .gs-rail ol { flex-direction: row; flex-wrap: wrap; border-left: 0; gap: 0.25rem; }
+  .gs-rail a { border-left: 0; border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.7rem; margin: 0; font-size: 0.8rem; }
+  .gs-host { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .gs-onb-head { flex-direction: column; align-items: flex-start; }
+  .gs-onb-body { min-height: 0; padding: 1.25rem 1rem 1.35rem; }
+  .gs-host-list { grid-template-columns: 1fr; }
+}

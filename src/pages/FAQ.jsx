@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import './secondary-a.css';
 
 const FAQS = [
   {
@@ -89,25 +90,36 @@ export default function FAQ() {
         }}
       />
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ FAQ</span>
-            <h1 className="section-title">Frequently asked questions.</h1>
-            <p className="section-subtitle">
-              Common questions from OPS ROOM operators. If you do not find what you need here, check the <Link to="/documentation">Documentation</Link> or join the <a href="https://discord.gg/Dv6fNAjhAt" target="_blank" rel="noopener noreferrer">Discord</a>.
+      <section className="page">
+        <div className="container container--narrow">
+          <div className="page-head">
+            <span className="eyebrow">FAQ</span>
+            <h1>Frequently asked questions.</h1>
+            <p className="lead">
+              Common questions from OPS ROOM operators. If you do not find what you need here, check the{' '}
+              <Link to="/documentation">Documentation</Link> or join the{' '}
+              <a href="https://discord.gg/Dv6fNAjhAt" target="_blank" rel="noopener noreferrer">Discord</a>.
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+          <div className="faq-list">
             {FAQS.map((item, i) => (
-              <details key={i} className="doc-section" style={{ marginBottom: '0', borderBottom: i < FAQS.length - 1 ? 'none' : undefined }}>
-                <summary style={{ cursor: 'pointer', fontFamily: 'var(--font-mono)', fontSize: '13px', letterSpacing: '0.06em', color: 'var(--fg)', padding: '0.25rem 0' }}>
-                  {item.q}
+              <details key={i} className="faq-item">
+                <summary className="faq-q">
+                  <span>{item.q}</span>
+                  <span className="faq-chevron" aria-hidden="true" />
                 </summary>
-                <p style={{ marginTop: '0.75rem', color: 'var(--fg-soft)', lineHeight: 1.6 }}>{item.a}</p>
+                <p className="faq-a">{item.a}</p>
               </details>
             ))}
+          </div>
+
+          <div className="faq-foot">
+            <p className="muted">Still need help?</p>
+            <div className="btn-row">
+              <Link to="/support" className="btn btn-secondary btn-sm">Contact support</Link>
+              <Link to="/discord" className="btn btn-ghost btn-sm">Join the Discord</Link>
+            </div>
           </div>
         </div>
       </section>

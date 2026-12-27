@@ -1,0 +1,1272 @@
+/* ============================================================================
+   OPS ROOM — EFB v0.52 design language ("Instrument Case").
+   Final-word sheet: loaded after opsroom.css / ui-refinement.css /
+   cockpit-controls.css / operations-upgrade.css / voice-settings.css
+   (index.html) and after host.css (host.html), so it wins the cascade.
+   FIDS (traffic_board.html) does not load this sheet at all.
+
+   Direction: a real airline operations tablet, not a webpage.
+   - type drawn from the drafting-grid tradition (Chakra Petch annunciators,
+     Barlow interface, Saira Semi Condensed numerals; Bahnschrift offline)
+   - graphite instrument-case surfaces, warm ink, ONE restrained gold accent
+   - cyan is reserved for live inbound data — never decoration
+   - flat lamps, hairline rules, tight paddings, hard corners
+   ============================================================================ */
+
+/* ── 1. tokens ──────────────────────────────────────────────────────────── */
+:root{
+  --display:"Chakra Petch","Bahnschrift","Bahnschrift SemiCondensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --ui:"Barlow","Segoe UI Variable Text","Segoe UI","Helvetica Neue",sans-serif;
+  --num:"Saira Semi Condensed","Bahnschrift SemiCondensed","Bahnschrift","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --mono:"Cascadia Mono","Consolas",Menlo,monospace;
+
+  /* the legacy font tokens map into the new system */
+  --data:var(--mono);--mcdu:var(--num);--sans:var(--ui);--condensed:var(--num);
+
+  --bg:#141719;
+  --bg-raised:#181c1f;
+  --panel:#1d2124;
+  --panel-deep:#171b1e;
+  --panel-hi:#23282c;
+
+  --line:#2b3134;
+  --line-soft:#242a2d;
+  --line-bright:#3a4145;
+
+  --text:#e9e6df;
+  --muted:#b2afa8;
+  --dim:#8e938e;
+
+  --gold:#d9a758;
+  --gold-hi:#eecb8d;
+  --gold-soft:rgba(217,167,88,.13);
+  --green:#7cb88f;
+  --green-soft:rgba(124,184,143,.13);
+  --red:#dd7767;
+  --red-soft:rgba(221,119,103,.14);
+  --cyan:#8fc2d4;
+  --cyan-soft:rgba(143,194,212,.12);
+  --warn-soft:rgba(217,167,88,.13);
+  --ok-soft:var(--green-soft);
+  --bad-soft:var(--red-soft);
+  --amber:var(--gold);
+  --amber-pale:var(--gold-hi);
+
+  --rail:15.5rem;
+  --header:3.4rem;
+  --footer:2.7rem;
+  --radius:.28rem;
+  --radius-lg:.4rem;
+  --focus-ring:0 0 0 2px rgba(217,167,88,.35);
+
+  color-scheme:dark;
+}
+
+/* ── 2. base ────────────────────────────────────────────────────────────── */
+*::-webkit-scrollbar-track{background:transparent!important}
+*::-webkit-scrollbar-thumb{background:#2c3235!important;border:2px solid transparent!important;background-clip:padding-box!important;border-radius:.35rem!important}
+*::-webkit-scrollbar-thumb:hover{background:#3a4145!important}
+*{scrollbar-width:thin;scrollbar-color:#2c3235 transparent!important}
+
+body{font-family:var(--ui)!important;background:var(--bg)!important;color:var(--text)!important;letter-spacing:normal!important;font-size:.88rem;line-height:1.55!important}
+button,input,select,textarea{font-family:var(--ui)!important}
+h1,h2,h3,h4{color:var(--text)!important;text-shadow:none!important;letter-spacing:normal!important}
+b,strong{font-weight:600}
+p,li{letter-spacing:normal}
+
+a{color:var(--gold-hi)}
+a:hover{color:var(--gold)}
+
+/* ── 3. shell ───────────────────────────────────────────────────────────── */
+.masthead{background:var(--bg-raised)!important;border-bottom:1px solid var(--line-soft)!important;box-shadow:none!important;gap:1rem}
+.app-brand-mark,.efb-brand img,.efb-module-title img{filter:brightness(.96) saturate(.85)!important}
+.wordmark img{width:1.35rem!important;height:1.35rem!important}
+.wordmark strong{font-family:var(--display)!important;font-size:1.02rem!important;font-weight:600!important;letter-spacing:.035em!important;color:var(--text)!important}
+.wordmark span{font-family:var(--ui)!important;font-size:0.63rem!important;font-weight:500!important;letter-spacing:0.06em!important;color:var(--dim)!important}
+.masthead-status{gap:.55rem!important;font-family:var(--ui)!important}
+.masthead-status strong{font-family:var(--num)!important;font-size:.8rem!important;font-weight:550!important;font-variant-numeric:tabular-nums!important;letter-spacing:.03em!important;color:var(--text)!important}
+.masthead-status #dateLine{font-size:0.66rem!important;letter-spacing:0.045em!important;color:var(--dim)!important}
+.module-button{min-height:2.25rem!important;font-size:.74rem!important;font-weight:500!important;letter-spacing:.04em!important;border-radius:var(--radius)!important;color:var(--muted)!important}
+.module-button:hover{color:var(--text)!important}
+
+.rail{background:var(--bg-raised)!important;border-right:1px solid var(--line-soft)!important;box-shadow:none!important}
+.rail nav{padding:.5rem .45rem!important}
+.nav-item{position:relative!important;border:0!important;border-radius:var(--radius)!important;background:transparent!important;color:var(--muted)!important;font-family:var(--ui)!important;font-weight:500!important;font-size:.8rem!important;letter-spacing:.015em!important;text-transform:none!important;min-height:2.1rem!important;padding:0 .6rem!important;gap:.6rem!important}
+.nav-item span{color:var(--dim)!important;font-size:.66rem!important;font-weight:500!important}
+.nav-item:hover{background:var(--panel)!important;color:var(--text)!important}
+.nav-item.active{background:transparent!important;color:var(--gold-hi)!important}
+.nav-item.active::before{content:"";position:absolute;left:-.45rem;top:.5rem;bottom:.5rem;width:2px;background:var(--gold)!important;border-radius:1px}
+.rail-footer{font-size:0.62rem!important;color:var(--dim)!important;padding:.7rem .8rem!important;border-top:1px solid var(--line-soft)!important}
+.workspace{padding:1rem 1.15rem 1.4rem!important}
+
+.page-heading{border-bottom:1px solid var(--line-soft)!important;padding-bottom:.6rem!important;margin-bottom:.8rem!important;gap:.75rem}
+.page-heading h1{font-family:var(--display)!important;font-size:.98rem!important;font-weight:600!important;letter-spacing:0.03em!important;text-transform:uppercase!important;color:var(--text)!important}
+.kicker{font-family:var(--ui)!important;font-size:0.62rem!important;font-weight:550!important;letter-spacing:0.06em!important;color:var(--dim)!important}
+.page-readout{color:var(--gold-hi)!important;font-family:var(--ui)!important;font-weight:500!important;font-size:0.68rem!important;letter-spacing:0.03em!important}
+.page-heading .page-readout{color:var(--muted)!important;font-size:.66rem!important;letter-spacing:.01em!important;font-weight:500!important}
+.heading-actions{align-items:center!important}
+.heading-actions .control-button{flex:0 0 auto!important;width:auto!important}
+
+.module-launcher-hint{font-family:var(--ui)!important;font-size:0.7rem!important;font-weight:500!important;color:var(--dim)!important;letter-spacing:.015em!important;text-transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+
+/* bottom flight strip */
+.status-strip{background:var(--bg-raised)!important;border-top:1px solid var(--line-soft)!important;box-shadow:none!important}
+.strip-item{border-color:var(--line-soft)!important}
+.strip-item b{font-family:var(--num)!important;font-weight:600!important;font-size:.68rem!important;letter-spacing:0.03em!important;color:#d8d4cb!important;font-variant-numeric:tabular-nums}
+.strip-item small{font-family:var(--ui)!important;color:var(--muted)!important}
+
+/* ── 4. tablet landing (efb home) ───────────────────────────────────────── */
+.efb-home{background:var(--bg)!important}
+.efb-home-glass{background:transparent!important;box-shadow:none!important}
+.efb-statusbar{background:transparent!important;color:var(--muted)!important;font-family:var(--num)!important;font-size:0.7rem!important;letter-spacing:0.045em!important;border:0!important}
+.efb-statusbar b{font-weight:500!important;color:var(--muted)!important}
+.efb-status-icons i{background:var(--dim)!important;border-radius:1px!important}
+.efb-header{background:transparent!important;border:0!important;box-shadow:none!important}
+.efb-brand{background:transparent!important;border:0!important;box-shadow:none!important}
+.efb-brand span b{font-family:var(--display)!important;font-size:1rem!important;letter-spacing:0.03em!important;color:var(--text)!important}
+.efb-brand span small{font-family:var(--ui)!important;font-size:0.6rem!important;letter-spacing:0.06em!important;color:var(--dim)!important}
+.efb-profile-pill{background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;color:var(--muted)!important;box-shadow:none!important;font-size:0.7rem!important}
+.efb-profile-pill b{font-weight:500!important;color:#d8d4cb!important}
+.efb-profile-pill span{background:var(--gold-soft)!important;color:var(--gold-hi)!important;font-family:var(--display)!important}
+.efb-launchpad{background:transparent!important;border:0!important;box-shadow:none!important;gap:.7rem!important}
+.efb-app{background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important;box-shadow:none!important;color:#dcd8cf!important;font-family:var(--ui)!important;font-weight:500!important}
+.efb-app b{font-weight:500!important;letter-spacing:.015em!important}
+.efb-app:hover,.efb-app:focus-visible{border-color:var(--line-bright)!important;background:var(--panel-hi)!important}
+.efb-icon{background:transparent!important;border:0!important;box-shadow:none!important}
+.efb-app .efb-icon img,.efb-icon img{filter:grayscale(.72) brightness(1.85) contrast(.9)!important;opacity:.95!important}
+.efb-app:hover .efb-icon img{filter:grayscale(.35) brightness(1.15) contrast(.95)!important;opacity:1!important}
+.efb-dock{background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important;box-shadow:none!important}
+.efb-dock button{background:transparent!important;border:0!important;color:var(--muted)!important;font-family:var(--ui)!important;font-size:0.7rem!important;font-weight:500!important;letter-spacing:0.045em!important}
+.efb-dock button:hover{color:var(--gold-hi)!important}
+.efb-dock-home{border-radius:var(--radius)!important}
+.efb-dock-home img{filter:grayscale(.72) brightness(1.85) contrast(.9)!important}
+.efb-credit{color:var(--dim)!important;font-size:0.64rem!important;font-family:var(--ui)!important}
+.efb-home-indicator{background:var(--line-bright)!important}
+
+/* tablet module bar */
+.efb-module-bar{background:var(--bg-raised)!important;border-bottom:1px solid var(--line-soft)!important;box-shadow:none!important}
+.efb-module-home{background:transparent!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--muted)!important;min-height:2rem!important;font-size:0.7rem!important;letter-spacing:0.045em!important;font-weight:500!important}
+.efb-module-home:hover{color:var(--gold-hi)!important;border-color:var(--line-bright)!important}
+.efb-module-title span{font-family:var(--display)!important;font-size:.92rem!important;font-weight:600!important;letter-spacing:0.03em!important;color:var(--text)!important}
+.efb-module-actions button{min-height:1.9rem!important;font-size:0.68rem!important;letter-spacing:0.045em!important;color:var(--muted)!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;font-weight:600!important}
+
+/* ── 5. module launcher grid (desktop app shell) ────────────────────────── */
+#page-home .module-grid{gap:.7rem!important}
+.module-tile{position:relative!important;border:1px solid var(--line-soft)!important;background:var(--panel)!important;border-radius:var(--radius-lg)!important;box-shadow:none!important;min-height:6.8rem!important;padding:.75rem .85rem!important;column-gap:.75rem!important;overflow:hidden}
+.module-tile::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:0;transition:opacity .12s}
+.module-tile:hover,.module-tile:focus-visible{border-color:var(--line-bright)!important;background:var(--panel-hi)!important}
+.module-tile:hover::after,.module-tile:focus-visible::after{opacity:1}
+.module-tile b{font-family:var(--display)!important;font-size:.86rem!important;font-weight:600!important;letter-spacing:0.03em!important;color:#dcd8cf!important;text-shadow:none!important}
+.module-tile small{font-family:var(--ui)!important;font-size:0.68rem!important;line-height:1.5!important;color:var(--muted)!important;text-transform:none}
+.module-icon{border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;box-shadow:none!important}
+.module-icon svg{stroke-width:1.8!important;color:#a8a49b!important}
+.module-tile:hover .module-icon,.module-tile:focus-visible .module-icon{border-color:var(--line-bright)!important;color:var(--muted)!important;background:var(--panel)!important}
+.module-icon img{width:72%!important;height:72%!important;object-fit:contain!important;filter:grayscale(.72) brightness(1.85) contrast(.9)!important;opacity:.95!important}
+.module-tile:hover .module-icon img{filter:grayscale(.4) brightness(1.15) contrast(.95)!important;opacity:1!important}
+.module-pin{background:transparent!important;border:0!important;color:var(--line-bright)!important;font-size:.95rem!important}
+.module-pin:hover{color:var(--gold)!important}
+.module-pin[aria-pressed="true"]{color:var(--gold)!important}
+
+/* ── 6. panels, forms, controls ─────────────────────────────────────────── */
+.panel,.efb-app{border:1px solid var(--line-soft)!important;background:var(--panel)!important;border-radius:var(--radius-lg)!important;box-shadow:none!important;overflow:hidden}
+.panel>header{background:transparent!important;border-bottom:1px solid var(--line-soft)!important;min-height:1.9rem!important;padding:.35rem .8rem!important;font-family:var(--ui)!important;font-size:0.64rem!important;font-weight:500!important;letter-spacing:0.045em!important;color:var(--dim)!important;text-transform:uppercase}
+.panel>header span:first-child{color:#b9b5ac!important}
+.panel>header b,.panel>header span:last-child{color:var(--muted)!important;font-weight:500!important}
+
+/* forms */
+.form-panel input,.form-panel select,textarea,.field input,.field select,.field textarea{border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;box-shadow:none!important;color:var(--text)!important;font-family:var(--ui)!important;font-weight:500!important;min-height:2.25rem!important;font-size:.78rem!important;padding:0 .6rem!important}
+.form-panel input:focus,.form-panel select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:var(--focus-ring)!important;outline:none}
+.form-panel label,.field label{font-family:var(--ui)!important;font-weight:550!important;color:var(--muted)!important;letter-spacing:.02em!important}
+.field-note,.aux-note,.module-note{font-family:var(--ui)!important;font-size:0.72rem!important;color:var(--dim)!important;line-height:1.6;letter-spacing:.01em}
+.server-urls{border-radius:var(--radius)!important;border:1px dashed var(--line)!important;background:var(--panel-deep)!important}
+
+/* buttons */
+.control-button,.dispatch-actions button,.dispatch-actions a,.announcement-buttons button,.ground-service button,.announcement-buttons a,.announcer-help a{background:var(--panel-hi)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:none!important;text-shadow:none!important;color:#dcd8cf!important;font-family:var(--ui)!important;font-weight:550!important;letter-spacing:.02em!important;text-transform:none!important;min-height:2.1rem!important;font-size:.75rem!important;padding:.28rem .75rem!important}
+.control-button:hover,.dispatch-actions button:hover,.announcement-buttons button:hover,.ground-service button:hover{border-color:var(--gold)!important;color:var(--gold-hi)!important;background:var(--panel-hi)!important}
+.control-button:active{transform:none!important}
+.control-button.primary{background:var(--gold)!important;color:#17150f!important;border-color:transparent!important;font-weight:600!important}
+.control-button.primary:hover{background:var(--gold-hi)!important;color:#17150f!important;border-color:transparent!important}
+.control-button:disabled{opacity:.45!important;color:var(--muted)!important}
+
+/* checkbox rows */
+.check-line i{border-radius:.2rem!important;background:var(--panel-deep)!important;box-shadow:none!important;border:1px solid var(--line-bright)!important}
+.check-line input:checked+i{background:var(--gold)!important;border-color:var(--gold)!important}
+.check-line input:checked+i:after{color:#17150f!important}
+.check-line span,.check-line small{color:var(--text)!important;font-weight:500!important}
+
+/* toggle switches */
+.airbus-switch{border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:none!important;font-family:var(--ui)!important;background:var(--panel-deep)!important;color:#b9b5ac!important}
+.airbus-switch.lit{color:var(--text)!important;border-color:var(--gold)!important}
+.airbus-switch.lit i{background:var(--green)!important;border-color:transparent!important;box-shadow:none!important}
+.airbus-switch i{background:var(--panel-hi)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+
+/* ── 7. status language ─────────────────────────────────────────────────── */
+.row-lamp{width:.55rem!important;height:.55rem!important}
+.status-lamp{width:.58rem!important;height:.58rem!important;flex:0 0 .58rem!important}
+.system-normal i{width:.55rem!important;height:.55rem!important;box-shadow:none!important}
+.system-normal{color:var(--dim)!important;font-size:0.66rem!important;letter-spacing:0.045em!important}
+.system-normal.fault i{box-shadow:none!important}
+.lamp-green,.onb-ok{background:var(--green)!important;box-shadow:none!important;border-color:transparent!important}
+.lamp-amber,.onb-warn{background:var(--gold)!important;box-shadow:none!important;border-color:transparent!important}
+.lamp-red{background:var(--red)!important;box-shadow:none!important;border-color:transparent!important}
+.lamp-off{background:#3f454a!important;box-shadow:none!important;border-color:transparent!important}
+.state{font-family:var(--ui)!important;font-size:0.7rem!important;letter-spacing:.02em!important}
+.state.connected,.state.running,.state.detected,.state.configured,.state.loaded{color:var(--green)!important}
+.state.unconfigured,.state.standby,.state.cached{color:var(--gold)!important}
+.state.fault,.state.failed{color:var(--red)!important}
+
+/* ── 8. flight watch ────────────────────────────────────────────────────── */
+.watch-instruments{gap:.55rem!important;border-top:1px solid var(--line-soft)!important;border-bottom:1px solid var(--line-soft)!important}
+.watch-instruments>div,.fcu-readouts>div{min-height:4rem!important;padding:.5rem .8rem!important;justify-content:center!important;background:transparent!important;border-color:var(--line-soft)!important;border-radius:0!important}
+.watch-instruments>div>span,.fcu-readouts>div>span{font-family:var(--ui)!important;font-size:0.6rem!important;font-weight:500!important;letter-spacing:0.06em!important;color:var(--dim)!important;text-transform:uppercase}
+.watch-instruments b,.fcu-readouts b{display:block!important;margin:.3rem 0 .15rem!important;font-family:var(--num)!important;font-size:1.1rem!important;font-weight:600!important;letter-spacing:.015em!important;line-height:1.1!important;color:var(--text)!important;font-variant-numeric:tabular-nums!important;text-shadow:none!important;transition:none!important}
+.watch-instruments b.fw-roll,.fcu-readouts b.fw-roll{opacity:.45!important;transform:none!important}
+.watch-instruments small,.fcu-readouts small{font-family:var(--ui)!important;font-size:0.68rem!important;font-weight:500!important;color:var(--muted)!important;letter-spacing:.03em!important;line-height:1.4}
+.fcu-readouts{gap:.55rem!important}
+.watch-instruments .live-b,.fcu-readouts .live-b{color:var(--cyan)!important}
+
+.watch-route-line{padding:.7rem 1.1rem!important;gap:1.2rem!important;border-bottom:1px solid var(--line-soft)!important}
+.watch-route-line>strong{font-family:var(--num)!important;font-size:1.55rem!important;font-weight:600!important;letter-spacing:0.045em!important;color:var(--cyan)!important;text-shadow:none!important}
+.watch-route-line>span{height:1rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:2px!important}
+.watch-route-line>span i{background:linear-gradient(90deg,#4a7a5c,var(--green))!important;box-shadow:none!important}
+.watch-route-line>span>div,.watch-route-line>span span{color:#c8d4d8!important}
+.watch-route-register{gap:.55rem!important}
+.watch-route-register>div{padding:.45rem .7rem!important;min-height:2.9rem!important;border:1px solid var(--line-soft)!important;background:var(--panel)!important;border-radius:var(--radius)!important}
+.watch-route-register span{font-family:var(--ui)!important;font-size:0.6rem!important;font-weight:500!important;letter-spacing:0.06em!important;color:var(--dim)!important;text-transform:uppercase}
+.watch-route-register b{margin-top:.28rem!important;font-family:var(--num)!important;font-size:.98rem!important;font-weight:600!important;letter-spacing:.02em!important;color:var(--text)!important;font-variant-numeric:tabular-nums!important}
+.watch-standby{background:transparent!important;border:1px dashed var(--line)!important;border-radius:var(--radius-lg)!important}
+.watch-standby>div{min-height:9rem!important}
+.watch-standby strong{font-family:var(--display)!important;font-size:.98rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase;color:var(--dim)!important}
+.watch-standby p{font-family:var(--ui)!important;font-size:.74rem!important;color:var(--muted)!important}
+.watch-notes{border-top:1px solid var(--line-soft)!important;padding:.35rem .15rem!important}
+.watch-notes>div{padding:.45rem 0!important;border-color:var(--line-soft)!important}
+.watch-notes span{font-family:var(--ui)!important;font-size:.68rem!important;color:#c4c0b7!important;line-height:1.5!important}
+.fcu-readouts>div{padding:.5rem .8rem!important}
+.live-readout{font-family:var(--num)!important;font-size:0.68rem!important;letter-spacing:0.045em!important;color:var(--muted)!important;font-weight:500!important}
+.route-placeholder{font-family:var(--num)!important;font-size:1.55rem!important;letter-spacing:0.045em!important;color:#585d59!important}
+
+/* ── 9. status board & register sheets ──────────────────────────────────── */
+.flight-ident-line strong,.active-route b,.movement-data strong,.connection-name,.flight-register b,.release-line strong,.release-line span{font-family:var(--num)!important;font-variant-numeric:tabular-nums;text-shadow:none;color:var(--text)}
+.flight-ident-line strong{font-size:1.35rem!important;font-weight:600!important;letter-spacing:.04em!important}
+.active-flight{padding:.8rem 1.1rem .75rem!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important}
+.active-route{padding:.9rem 0!important;color:var(--text)}
+.active-route b{font-size:1.55rem!important;color:var(--cyan)!important;letter-spacing:0.045em!important;font-weight:600!important}
+.flight-register{gap:.55rem!important;border-top:1px solid var(--line-soft)!important;padding-top:.65rem!important;margin-top:.65rem!important}
+.flight-register>div{padding:.45rem .7rem!important;min-height:2.9rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important}
+.flight-register span,.brief-cell span,.movement-data span{font-family:var(--ui)!important;font-size:0.6rem!important;font-weight:500!important;letter-spacing:0.06em!important;color:var(--dim)!important;text-transform:uppercase}
+.flight-register b{font-size:1rem!important;margin-top:.28rem!important;font-weight:600!important}
+.movement-data{gap:.55rem!important}
+.movement-data>div{padding:.5rem .8rem!important;min-height:3.5rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important}
+.movement-data strong{font-size:1.1rem!important;margin-top:.28rem!important;font-weight:600!important}
+.connection-row{padding:.55rem 0!important;border-color:var(--line-soft)!important}
+.connection-name{font-size:.95rem!important;font-weight:550!important;letter-spacing:.01em!important;font-family:var(--ui)!important}
+.connection-detail{font-family:var(--ui)!important;font-size:0.68rem!important;color:var(--dim)!important}
+.advisory{padding:.45rem 0!important;font-family:var(--ui)!important;font-size:.74rem!important;color:#c4c0b7!important}
+.advisory time{font-family:var(--num)!important;color:var(--gold-hi)!important;letter-spacing:.03em}
+.empty-flight{background:transparent!important;border:1px dashed var(--line)!important;border-radius:var(--radius-lg)!important;min-height:0!important;height:auto!important;padding:.9rem 1.1rem!important}
+.empty-flight b{font-family:var(--display)!important;font-size:.95rem!important;font-weight:600!important;letter-spacing:0.03em!important;color:var(--dim)!important;text-transform:uppercase}
+.release-line{padding:.9rem 1.1rem!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important}
+.release-line strong{font-size:1.1rem!important;font-weight:600!important;color:var(--gold-hi)!important}
+.release-line span{font-size:1.1rem!important;color:var(--cyan)!important;font-weight:600!important}
+.placeholder-mark{font-family:var(--num)!important;font-size:1.2rem!important;color:#585d59!important}
+
+/* briefing / dispatch cells */
+.brief-cell{border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;padding:.55rem .75rem!important}
+.brief-cell b,.brief-cell strong{font-family:var(--num)!important;font-weight:600!important;font-variant-numeric:tabular-nums}
+
+/* procedures */
+.procedure-grid{padding:.75rem!important;gap:.55rem!important}
+.procedure-grid div{min-height:5rem!important;padding:.6rem .75rem!important;border-radius:var(--radius)!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important}
+.procedure-grid b{font-family:var(--ui)!important;font-size:.88rem!important;font-weight:550!important;letter-spacing:.01em!important;color:var(--text)!important}
+.procedure-grid span{font-family:var(--ui)!important;color:var(--gold-hi)!important;font-weight:600!important}
+
+/* tables */
+table{border-color:var(--line-soft)!important}
+table th{background:transparent!important;font-family:var(--ui)!important;font-size:0.63rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:var(--dim)!important;border-bottom:1px solid var(--line)!important;padding:.35rem .6rem!important}
+table td{font-family:var(--ui)!important;font-size:.76rem!important;color:#d5d1c8!important;border-bottom:1px solid var(--line-soft)!important;padding:.4rem .6rem!important}
+table td b,table td strong{font-family:var(--num)!important;font-weight:600!important;font-variant-numeric:tabular-nums}
+
+/* ── 10. overlays: dialogs, drawers, toasts ─────────────────────────────── */
+dialog,.modal,.notification-panel,.notification-drawer,.drawer,.spoken-briefing-dialog{border:1px solid var(--line)!important;background:var(--panel)!important;border-radius:var(--radius-lg)!important;box-shadow:0 .8rem 2.2rem rgba(0,0,0,.5)!important;color:var(--text)!important;font-family:var(--ui)!important}
+.landing-toast{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:#d5d1c8!important;font-family:var(--ui)!important;font-size:.74rem!important;box-shadow:var(--radius-lg) 0 0 transparent,0 .5rem 1.6rem rgba(0,0,0,.45)!important}
+/* v0.52.13: the boxed gold restyle of .raas-global-alert was reverted —
+   the original full-screen callout (big bold, transparent background,
+   green/amber/red by priority) is the correct treatment. */
+.traffic-page iframe,.obs-map,.map-page iframe{border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important}
+
+/* ── 11. host console accents ───────────────────────────────────────────── */
+.host-console,.host-shell{font-family:var(--ui)!important}
+.local-service-row strong,.host-badge{font-family:var(--num)!important;font-variant-numeric:tabular-nums}
+.host-actions button,.host-actions a{background:var(--panel-hi)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:#dcd8cf!important;font-family:var(--ui)!important;font-weight:550!important;letter-spacing:.02em!important;font-size:.75rem!important;min-height:2.1rem!important}
+.host-actions button:hover,.host-actions a:hover{border-color:var(--gold)!important;color:var(--gold-hi)!important}
+
+/* ── 12. harmonization sweep (last pass) ────────────────────────────────── */
+
+/* per-markup quirks: actions never balloon */
+[class*="actions"] button:not(.efb-dock-home):not(.nav-item):not(.module-pin){border-radius:var(--radius)!important;font-family:var(--ui)!important}
+
+/* page-readout pills become quiet stamps everywhere */
+.page-readout,.save-state,.live-route-pill,.map-hint-pill{font-family:var(--ui)!important;font-weight:500!important;font-size:0.7rem!important;color:var(--dim)!important;letter-spacing:0.03em!important;text-transform:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+
+/* performance module: labels, fields, results in the new system */
+.perf-section-title{font-family:var(--ui)!important;font-size:0.64rem!important;font-weight:600!important;letter-spacing:0.045em!important;color:var(--dim)!important;border-bottom:1px solid var(--line-soft)!important;padding:0 0 .3rem!important}
+.perf-weather-source{font-family:var(--ui)!important;color:var(--dim)!important}
+.perf-weather-source.live{color:var(--green)!important}
+.perf-live-hint{border:1px solid var(--gold)!important;background:var(--gold-soft)!important;color:var(--gold-hi)!important;font-family:var(--ui)!important;font-size:0.7rem!important;font-weight:550!important;letter-spacing:.03em!important}
+.performance-grid label{font-family:var(--ui)!important;font-size:0.63rem!important;font-weight:600!important;letter-spacing:0.045em!important;color:var(--dim)!important}
+.performance-grid input,.performance-grid select{background:var(--panel-deep)!important;border:1px solid var(--line)!important;color:var(--text)!important;font-family:var(--num)!important;font-weight:500!important;font-variant-numeric:tabular-nums;min-height:2.4rem!important;padding:0 .65rem!important}
+.performance-result div{background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important}
+.performance-result span{font-family:var(--ui)!important;font-size:0.6rem!important;font-weight:600!important;letter-spacing:0.045em!important;color:var(--dim)!important}
+.performance-result b{font-family:var(--num)!important;font-size:1.3rem!important;font-weight:600!important;letter-spacing:.02em!important;color:var(--gold-hi)!important;font-variant-numeric:tabular-nums}
+.performance-note,.performance-warnings{font-family:var(--ui)!important;font-size:.68rem!important;color:var(--muted)!important}
+.performance-warnings{color:var(--gold)!important}
+.performance-note a{color:var(--gold-hi)!important;border-bottom-color:var(--gold)!important}
+
+/* radio console in the network module */
+.radio-unit,.handoff-unit{background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important}
+.radio-title b,.radio-title strong{font-family:var(--num)!important;font-size:.95rem!important;font-weight:600!important;letter-spacing:0.03em!important;color:var(--text)!important;text-shadow:none!important}
+.radio-readout strong{font-family:var(--num)!important;font-size:1.3rem!important;font-weight:600!important;letter-spacing:0.03em!important;color:var(--text)!important;font-variant-numeric:tabular-nums;text-shadow:none!important}
+.radio-readout span,.handoff-unit>span,.handoff-unit small{font-family:var(--ui)!important;font-size:0.58rem!important;font-weight:600!important;letter-spacing:0.045em!important;color:var(--dim)!important}
+.radio-actions input{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--text)!important;font-family:var(--num)!important;font-weight:500!important}
+.radio-actions input:focus{border-color:var(--gold)!important}
+.controller-tune button{background:var(--panel-hi)!important;border:1px solid var(--line)!important;color:#b9b5ac!important;font-family:var(--ui)!important;font-weight:550!important;letter-spacing:.03em!important}
+.controller-tune button:hover{border-color:var(--gold)!important;color:var(--gold-hi)!important}
+.handoff-unit strong,.network-ident-main strong,.network-controller strong,.network-controller b{font-family:var(--num)!important;font-weight:600!important;color:var(--text)!important;font-variant-numeric:tabular-nums;text-shadow:none!important}
+
+/* panel-header corner states lose the steel */
+.panel>header span{color:var(--muted)!important;font-family:var(--ui)!important;font-weight:500!important;letter-spacing:0.045em!important}
+.panel>header span:first-child{color:#b9b5ac!important}
+
+/* generic tab strips */
+.atc-tabs button,.settings-tabs button,[class*="-tabs"] button{font-family:var(--ui)!important;font-weight:550!important;letter-spacing:.02em!important;color:var(--muted)!important;border:0!important;border-bottom:1px solid transparent!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-height:2.1rem!important;padding:.2rem .7rem!important}
+.atc-tabs button.active,[class*="-tabs"] button.active,[class*="-tabs"] button[aria-selected="true"],.atc-tabs button[aria-selected="true"]{color:var(--gold-hi)!important;border-bottom-color:var(--gold)!important}
+
+/* disabled controls: quiet, never tinted */
+.control-button:disabled,.control-button[disabled],.dispatch-actions button:disabled{opacity:.4!important;color:var(--muted)!important;border-color:var(--line)!important;background:var(--panel)!important;filter:none!important}
+
+/* map toolbar pills flatten */
+.map-toolbar label{border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--muted)!important;font-family:var(--ui)!important;font-size:0.7rem!important;letter-spacing:.03em!important}
+
+/* spoken/name plates */
+.connection-name b,.announcer-status b{font-variant-numeric:tabular-nums}
+
+/* ═════════════════════════════════════════════════════════════════════════    13. v0.52.1 refinement — annunciator rework, containment, bench detail
+   14. v0.52.2 — announcer board order + injected cabin panels
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* containment: nothing bleeds out of its container on any viewport */
+.workspace{overflow-x:clip!important}
+.page{min-width:0!important}
+.panel{min-width:0!important}
+input,select{max-width:100%!important}
+.heading-actions{flex-wrap:wrap!important;min-width:0!important;row-gap:.3rem!important;justify-content:flex-end!important}
+.notification-panel,.notification-drawer{max-width:min(92vw,26rem)!important;max-height:80vh!important;overflow-y:auto!important}
+.announcer-events,.logbook-entries,.mini-log{min-width:0}
+.announcer-events *,.logbook-entries *{overflow-wrap:anywhere}
+.announcement-buttons{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))!important;gap:.4rem!important}
+.announcement-buttons button{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important}
+
+/* bench detail — one hand-tuned accent per surface */
+.page-heading{position:relative}
+.page-heading::after{content:"";position:absolute;left:0;bottom:-1px;width:2.4rem;height:2px;background:var(--gold);opacity:.75;border-radius:1px}
+.panel>header span:first-child{position:relative;padding-left:.85rem!important}
+.panel>header span:first-child::before{content:"";position:absolute;left:0;top:.28em;width:.4rem;height:.4rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);opacity:.55}
+.control-button{font-size:.66rem!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:600!important;border-radius:.22rem!important;white-space:nowrap!important}
+.heading-actions a.control-button{background:transparent!important;border-color:transparent!important;color:var(--dim)!important;text-decoration:underline dotted!important;text-decoration-color:var(--line-bright)!important;text-underline-offset:.28em!important}
+.heading-actions a.control-button:hover{color:var(--gold-hi)!important;text-decoration-color:var(--gold)!important}
+::-webkit-scrollbar{width:.65rem;height:.65rem}
+::-webkit-scrollbar-track{background:var(--bg-raised)}
+::-webkit-scrollbar-thumb{background:#333a3e;border-radius:.3rem;border:.15rem solid var(--bg-raised)}
+::-webkit-scrollbar-thumb:hover{background:#414a4f}
+::selection{background:var(--gold-soft)!important;color:var(--text)}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   14. v0.52.2 — announcer board: page order + injected cabin panels
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* order: automation console + announcements first, compact cabin bands below.
+   The two cabin panels are runtime-injected right after the heading; CSS order
+   re-seats them without touching the injection logic. */
+/* bind the flex column to the ACTIVE page only — an unconditional display
+   here would override `.page{display:none!important}` and leak the announcer
+   board under every other module (seen live inside Briefing). */
+#page-announcer.active{display:flex!important;flex-direction:column!important;gap:.75rem!important;min-width:0}
+#page-announcer>.announcer-layout{order:1}
+#page-announcer>#passengerOverview{order:2}
+#page-announcer>#cabinServiceCard{order:3}
+
+/* cabin overview: facts strip left, manual-count cluster right, fine print below */
+#passengerOverview{display:grid!important;grid-template-columns:minmax(0,1fr) 15.5rem!important;grid-template-areas:"panel-title panel-title" "cabin-facts cabin-manual" "cabin-notice cabin-notice" "cabin-events cabin-events"!important;gap:.5rem 1rem!important;padding:.65rem .8rem .7rem!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;margin:0!important;min-width:0}
+#passengerOverview>h3{grid-area:panel-title!important;display:flex!important;align-items:baseline!important;gap:.6rem!important;margin:0!important;position:relative;padding-left:.85rem!important;font-family:var(--ui)!important;font-size:.72rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#passengerOverview>h3::before{content:"";position:absolute;left:0;top:.12em;width:.4rem;height:.4rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);opacity:.55}
+#passengerOverview .cabin-facts{grid-area:cabin-facts!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr))!important;gap:.4rem!important;margin:0!important;align-content:start!important}
+#passengerOverview .cabin-fact{display:flex!important;flex-direction:column!important;gap:.3rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;padding:.45rem .55rem!important;min-width:0}
+#passengerOverview .cabin-facts{align-content:stretch}
+#passengerOverview .cabin-fact dt{font-size:0.6rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:var(--dim)!important}
+#passengerOverview .cabin-fact dd{margin:0!important;font-family:var(--num)!important;font-size:.95rem!important;font-weight:600!important;color:var(--text)!important;font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere}
+#passengerOverview .cabin-manual{grid-area:cabin-manual!important;display:flex!important;flex-direction:column!important;gap:.45rem!important;border-left:1px solid var(--line-soft)!important;padding-left:.95rem!important;min-width:0}
+#passengerOverview .cabin-manual .operations-fields{display:flex!important;margin:0!important}
+#passengerOverview .cabin-manual label{display:flex!important;flex-direction:column!important;gap:.3rem!important;font-size:0.62rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:var(--dim)!important;min-width:0}
+#passengerOverview .cabin-manual input{width:100%!important;min-height:2.1rem!important;background:var(--panel-deep)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--text)!important;font-family:var(--num)!important;font-size:.85rem!important;padding:0 .5rem!important}
+#passengerOverview .cabin-manual input:focus{border-color:var(--gold)!important;outline:none}
+#passengerOverview .cabin-manual .operations-actions{display:flex!important;gap:.4rem!important;margin:0!important}
+#passengerOverview .cabin-manual .operations-actions .control-button{flex:1 1 0!important;min-height:2.1rem!important;font-size:0.68rem!important;padding:.25rem .4rem!important}
+#passengerNotice{grid-area:cabin-notice!important;margin:0!important;padding-top:.45rem!important;border-top:1px solid var(--line-soft)!important;font-family:var(--num)!important;font-size:0.7rem!important;color:var(--muted)!important;letter-spacing:.02em;line-height:1.45}
+#passengerOverview .cabin-events-row{grid-area:cabin-events!important;display:flex!important;align-items:baseline!important;gap:.7rem!important;margin:0!important;padding-top:.4rem!important;border-top:1px dotted var(--line-soft)!important;min-width:0}
+#passengerOverview .cabin-events-row h4{margin:0!important;flex:0 0 auto!important;font-family:var(--ui)!important;font-size:0.62rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:var(--dim)!important}
+#passengerOverview .cabin-events-row ul{display:flex!important;flex-wrap:wrap!important;gap:.2rem .85rem!important;list-style:none!important;margin:0!important;padding:0!important;font-family:var(--num)!important;font-size:0.7rem!important;color:var(--dim)!important;min-width:0}
+#passengerOverview .cabin-events-row li{margin:0!important;overflow-wrap:anywhere}
+#passengerOverview .cabin-events-row li::before{content:"·  ";color:var(--gold);opacity:.6}
+
+/* cabin service timeline: three step cards in a row, fine print below */
+#cabinServiceCard{display:flex!important;flex-direction:column!important;gap:.5rem!important;padding:.65rem .8rem .7rem!important;min-width:0}
+#cabinServiceCard>h2{order:0!important;display:flex!important;align-items:baseline!important;gap:.6rem!important;margin:0!important;position:relative;padding-left:.85rem!important;font-family:var(--ui)!important;font-size:.72rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#cabinServiceCard>h2::before{content:"";position:absolute;left:0;top:.12em;width:.4rem;height:.4rem;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);opacity:.55}
+#cabinServiceState{order:1!important;margin:0!important;font-family:var(--num)!important;font-size:0.7rem!important;color:var(--muted)!important;overflow-wrap:anywhere}
+#cabinServiceRows{order:2!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr))!important;gap:.5rem!important;margin:0!important;padding:0!important;border:0!important}
+.cockpit-service-row{flex-direction:column!important;align-items:flex-start!important;gap:.35rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;padding:.55rem .6rem!important}
+.cockpit-service-row .cockpit-service-name{flex:0 0 auto!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase!important;color:var(--text)!important}
+.cockpit-service-row .cockpit-service-meta{flex:0 0 auto!important;font-family:var(--num)!important;font-size:0.68rem!important;font-weight:500!important;color:var(--muted)!important;letter-spacing:.02em;line-height:1.4;overflow-wrap:anywhere}
+.cockpit-service-row .cockpit-service-buttons{display:flex!important;gap:.4rem!important;width:100%}
+.cockpit-service-row .cockpit-service-buttons .control-button{flex:1 1 0!important;min-height:2rem!important;font-size:0.66rem!important;padding:.25rem .55rem!important}
+.cockpit-service-row .control-button{min-height:2rem!important;font-size:0.66rem!important;padding:.25rem .55rem!important}
+.cockpit-service-row .control-button:last-child{flex:1 1 0!important}
+#cabinServiceCard>p:last-child{order:3!important;margin:.1rem 0 0!important;padding-top:.4rem!important;border-top:1px solid var(--line-soft)!important;font-family:var(--num)!important;font-size:0.68rem!important;color:var(--dim)!important}
+@media (max-width:900px){#passengerOverview{grid-template-columns:1fr!important;grid-template-areas:"panel-title" "cabin-facts" "cabin-manual" "cabin-notice" "cabin-events"!important}#passengerOverview .cabin-manual{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line-soft)!important;padding-top:.5rem!important}}
+
+/* annunciator: state console left, actions right, log under actions */
+.announcer-layout{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:.75rem!important;align-items:stretch!important}
+.announcer-layout>section{min-width:0}
+.announcer-status-panel{grid-row:1/span 2!important;display:flex!important;flex-direction:column!important}
+.announcer-log-panel{align-self:start!important;grid-column:auto!important}
+@media (max-width:900px){.announcer-layout{grid-template-columns:1fr!important}.announcer-status-panel{grid-row:auto!important}}
+.announcer-airline-identity{padding:.55rem .8rem 0!important;min-width:0}
+.announcer-status{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(7.8rem,1fr))!important;gap:.5rem!important;padding:.6rem .8rem .1rem!important}
+.announcer-status>div{display:flex!important;flex-direction:column!important;gap:.3rem!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;padding:.5rem .6rem!important;min-width:0!important}
+.announcer-status>div>span{font-size:0.6rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase;color:var(--dim)!important}
+.announcer-status b{margin:0!important;font-family:var(--num)!important;font-size:1rem!important;font-weight:600!important;color:var(--text)!important;font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+.announcer-status small{color:var(--dim)!important;font-size:0.66rem!important}
+.announcer-status .wide{grid-column:1/-1!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;border-color:var(--line)!important}
+.announcer-status .wide b{font-size:.72rem!important}
+.announcer-status .fault{border-color:#5b3b34!important;background:#241d1c!important}
+.announcer-status .fault b{color:var(--red)!important}
+.announcer-console-controls{padding:0 .8rem!important;margin-top:.55rem!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1rem!important;flex:1 1 auto!important}
+.announcer-airline-control,.announcer-volume-control{display:flex!important;align-items:center!important;gap:.5rem!important;min-width:0}
+.announcer-airline-control label,.announcer-volume-control label{font-size:0.62rem!important;font-weight:600!important;letter-spacing:0.045em!important;text-transform:uppercase;color:var(--dim)!important;flex:0 0 auto}
+.announcer-airline-control input{width:5.5ch;min-width:0;background:var(--panel-deep)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--text)!important;font-family:var(--num)!important;font-weight:500!important;letter-spacing:0.06em!important;text-transform:uppercase;min-height:2.1rem!important;padding:0 .5rem!important}
+.announcer-airline-control input:focus{border-color:var(--gold)!important;outline:none}
+.announcer-airline-control .control-button{min-height:2.1rem!important;font-size:0.68rem!important;padding:.2rem .55rem!important}
+#announcerAirlineState,#announcerVolumeValue{font-family:var(--ui)!important;font-size:0.66rem!important;font-weight:500;color:var(--muted)!important;overflow-wrap:anywhere;min-width:0}
+.announcer-volume-control input[type=range]{flex:1 1 auto!important;min-width:4rem!important;accent-color:var(--gold)!important;height:.32rem!important}
+.announcer-volume-control b{font-family:var(--num)!important;font-weight:500!important;font-size:.8rem!important;color:var(--text)!important;font-variant-numeric:tabular-nums;flex:0 0 2.6rem!important;text-align:right}
+.announcer-hotkeys{margin:auto .8rem 0!important;border-top:1px solid var(--line-soft)!important;padding-top:.4rem!important;font-family:var(--num)!important;font-size:0.64rem!important;letter-spacing:0.03em!important;color:var(--dim)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.announcer-playback-controls{display:inline-flex!important;border:1px solid var(--line)!important;border-radius:.22rem!important;overflow:hidden!important}
+.announcer-playback-controls .control-button{border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;background:var(--panel-deep)!important;min-height:2.1rem!important;font-size:0.7rem!important;padding:.25rem .65rem!important}
+.announcer-playback-controls .control-button:first-child{border-left:0!important}
+.announcer-playback-controls .control-button:hover{background:var(--panel-hi)!important}
+.announcer-manual-panel .announcement-buttons{padding:.65rem .8rem .75rem!important}
+.announcement-buttons button{text-transform:none;font-size:.68rem;letter-spacing:.02em;padding:.3rem .55rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   15. v0.52.3 readability pass — comfortable reading on every page
+   Font faces are unchanged; what changed:
+   - micro-label tier floored one step up (ladder edits in sections 4-14)
+   - low-contrast grays brightened (--muted/--dim tokens)
+   - long-form text gets real leading and a calmer track
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* paragraphs and running lists breathe */
+.workspace p{line-height:1.6!important}
+.field-note,.aux-note,.module-note,.performance-note,.announcer-help,.connection-detail{line-height:1.65!important}
+table td{line-height:1.5!important}
+
+/* wide tracked micro-caps relax a touch (were .11-.14em at 8-9px) */
+.kicker,.watch-route-register span,.flight-register span,.movement-data span,.performance-grid label,.performance-result span,.radio-readout span,.handoff-unit>span,.announcer-hotkeys{letter-spacing:0.045em!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   16. v0.52.4 weight + case pass — second legibility strike
+   - running text and notes step up to Barlow Medium (500)
+   - buttons stop shouting: forced uppercase removed, letter-spacing tightened
+   - identifier eyebrows (kickers, panel corner stamps, table headers) keep
+     their caps — caps at 10px+ Medium on warm ink is the EFB look that works
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body{font-weight:500!important}
+p,li,table td,.advisory,.watch-notes span{font-weight:500!important}
+.field-note,.aux-note,.module-note,.performance-note,.connection-detail,.announcer-help{font-weight:550!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   17. v0.52.5 rhythm + hierarchy pass — the "weird everywhere" feel
+   Diagnosis, from the Status Board capture:
+   - micro-caps labels sat at 600 while their DATA values sat at 500 — the
+     labels out-shouted the numbers, an inverted hierarchy
+   - the whole sheet ran on .15/.14/.12/.1/.09/.08em tracking, which reads
+     as a scattered, letter-spaced fog at 9-11px
+   - advisory rows sat on top of each other with no separation
+   Changes: labels 500 (kicker 550), values/numerals 600, all wide tracks
+   relaxed two steps (≥.12em→.06, ≥.07→.045, ≥.05→.03), advisory stack gets
+   real gaps, rail items stop being letterspaced.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#advisories{display:flex!important;flex-direction:column!important;gap:.36rem!important}
+.nav-item{letter-spacing:.04em!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   18. v0.52.6 briefing section tabs — one line, always
+   opsroom.css pins the strip to fixed 4/7-column grids; with 8 sections
+   (OVERVIEW … PLATES, OFP) OFP always spilled to a lonely second row.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.briefing-section-tabs{display:flex!important;flex-wrap:nowrap!important;gap:.3rem!important;overflow-x:auto;scrollbar-width:none}
+.briefing-section-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   19. v0.52.7 black box adapters panel — stop the button bleed, calm the copy
+   opsroom.css sets .blackbox-... .control-button{width:100%} while the
+   adapter button also carries a margin — width+margin overflowed the panel
+   border by ~9px (measured live). Natural width + grid stretch fits instead.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.blackbox-adapter-panel .control-button,
+.blackbox-fsuipc-log .control-button{display:block!important;width:100%!important;margin:0!important;text-align:center!important}
+.blackbox-adapter-panel>:not(summary){margin-left:0!important;margin-right:0!important}
+.blackbox-adapter-panel{gap:.5rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   20. v0.52.8 finances dashboard — pack the panels, leave no dead band
+   I could not reproduce the reported ~430px void between the Preflight
+   estimate and Pilot record panels at any width (1440/1362/1024/908/862,
+   rail open or closed, panels hidden or not) — measured inter-panel gaps
+   never exceeded 16px. Defensive packing anyway so no margin, min-height,
+   or sticky residue can ever open a dead band between the dashboard panels.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.finance-dashboard{gap:.7rem!important;align-items:start!important;grid-auto-rows:min-content!important}
+.finance-dashboard>.panel{margin:0!important;min-height:0!important}
+.finance-summary-panel,.finance-rank-panel,.finance-ledger-panel{min-height:0!important}
+.finance-summary-panel:not([hidden]){display:block!important}
+.finance-estimate-panel:not([hidden]){display:block!important}
+.finance-setup-panel:not([hidden]){display:block!important}
+.finance-rank-panel:not([hidden]){display:block!important}
+.finance-ledger-panel:not([hidden]){display:block!important}
+
+/* global guard: the `hidden` attribute must always win over display rules,
+   no matter how specific they are (the v0.52.6 lesson applied app-wide) */
+[hidden]{display:none!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   21. v0.52.12 printer panel — same language as the other Settings panels
+   Thermal/POS printer settings sat inside a nested inset maintenance card:
+   second background, second border, tall gaps and a lone stretched form —
+   visibly foreign next to LOCAL SERVER / DEVICE SECURITY. Flatten it onto
+   the panel: fields sit directly on the panel, rows tighten to the
+   check-line rhythm, checkboxes share the host amber accent.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#page-system #printerBox{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+#page-system #printerBox .compact-form{padding:.15rem 0 .8rem!important;gap:.45rem!important}
+#page-system #printerBox .compact-form label{max-width:56rem}
+#page-system #printerBox .compact-form select{min-height:2.7rem!important;font-weight:600!important}
+#page-system .printer-config-row{padding:.45rem 0!important;gap:1rem}
+#page-system #printerBox .printer-config-row input[type=checkbox]{accent-color:var(--gold,#efbd47)!important}
+#page-system #printerBox .inline-actions{padding-top:.35rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   22. v0.53.0 depth pass — calm, minimal, hand-tooled
+   The language is set; this layer finishes it: one consistent corner radius,
+   one control grammar, quiet surfaces with a single hairline of light,
+   numerals tabular everywhere, and nothing that draws the eye without
+   carrying data. No new colors; gold stays the only accent, cyan only
+   for live inbound data.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* -- surfaces: one hairline of top light, soft corners, quiet depth -------- */
+.workspace{background:
+  radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.014),transparent 55%)!important}
+section.panel{border-radius:var(--radius-lg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.022)!important}
+section.panel>header{font-weight:550!important;letter-spacing:.05em!important;padding:.6rem .9rem!important}
+section.panel>header b,section.panel>header span:last-child{font-weight:500!important;color:var(--muted)!important}
+.masthead,.status-strip,.rail{box-shadow:none!important}
+
+/* -- headings: gold hairline stitch before the kicker ---------------------- */
+.kicker{display:inline-flex!important;align-items:center;gap:.5rem!important}
+.kicker::before{content:"";width:.85rem;height:2px;background:var(--gold);opacity:.75;border-radius:1px}
+.page-heading h1{font-size:1.02rem!important;letter-spacing:.025em!important}
+
+/* -- controls: one button grammar ------------------------------------------ */
+.control-button{min-height:2.15rem!important;padding:0 .85rem!important;border-radius:var(--radius-lg)!important;font-weight:600!important;background:var(--panel-hi)!important;border-color:var(--line)!important;color:var(--text)!important;transition:border-color .12s ease,background .12s ease,color .12s ease}
+.control-button:hover{background:#262c30!important;border-color:var(--line-bright)!important}
+.control-button:focus-visible{box-shadow:var(--focus-ring)!important;outline:0!important}
+.control-button[disabled],.control-button:disabled{opacity:.42;color:var(--muted)!important}
+.control-button.primary{background:linear-gradient(180deg,#e2b267,var(--gold))!important;color:#171208!important;border-color:transparent!important}
+.control-button.primary:hover{background:linear-gradient(180deg,#eec488,var(--gold-hi))!important;color:#171208!important}
+.control-button.danger-control:not(:hover){background:var(--red-soft)!important;border-color:transparent!important;color:#eb9081!important}
+.control-button.danger-control:hover{background:#41231f!important;border-color:var(--red)!important;color:#f2a79b!important}
+.inline-actions{gap:.45rem!important}
+
+/* -- inputs ------------------------------------------------------------------ */
+.cockpit-fields input,.cockpit-fields select,form-panel input{min-height:2.55rem!important}
+input,select,textarea{border-radius:var(--radius)!important;background:var(--panel-deep, #171b1e)!important;border-color:var(--line)!important;font-weight:500!important;transition:border-color .12s ease,box-shadow .12s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:var(--focus-ring)!important;outline:0!important}
+input[type=checkbox]{accent-color:var(--gold)!important;border-radius:.18rem!important}
+select{font-weight:500!important}
+::placeholder{color:var(--dim)!important;opacity:.85}
+
+/* -- tables ----------------------------------------------------------------- */
+table th{font-size:.62rem!important;font-weight:550!important;letter-spacing:.05em!important;color:var(--dim)!important;border-bottom:1px solid var(--line)!important}
+table td{border-bottom:1px solid var(--line-soft)!important;font-variant-numeric:tabular-nums}
+table tbody tr:hover td{background:rgba(255,255,255,.016)!important}
+
+/* -- chips and readouts ------------------------------------------------------- */
+.vacdm-status-chip,.page-readout,.connection-detail{font-weight:550!important;letter-spacing:.03em!important}
+.vacdm-status-chip{border-radius:999px!important}
+
+/* -- nav rail: quieter hover, smooth state ----------------------------------- */
+.nav-item{transition:background .12s ease,color .12s ease}
+.nav-item.active{background:var(--panel)!important}
+.rail nav{padding:.55rem .5rem!important}
+
+/* -- module landing: cleaner tiles --------------------------------------------- */
+.module-tile{min-height:4.9rem!important;border-radius:var(--radius-lg)!important;background:var(--panel)!important;border-color:var(--line-soft)!important;transition:border-color .12s ease,background .12s ease,transform .12s ease}
+.module-tile:hover{background:var(--panel-hi)!important;border-color:var(--line-bright)!important;transform:none}
+.module-tile:hover b{color:var(--gold-hi)!important}
+.module-tile b{font-size:.8rem!important;font-weight:550!important;letter-spacing:.02em!important;color:#dcd8cf!important}
+.module-tile.pinned{border-color:var(--gold)!important;box-shadow:0 0 0 1px var(--gold-soft)!important}
+
+/* -- status strip: single line, airier ---------------------------------------- */
+.status-strip{min-height:2.5rem!important}
+.strip-item{padding:.35rem .7rem!important}
+
+/* -- panel content rhythm ----------------------------------------------------- */
+section.panel>*{min-width:0}
+.cockpit-actions,.settings-actions{gap:.5rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   22b. v0.53.0 native host console — same language as the tablet
+   The launcher window had accumulated four generations of "retro console"
+   restyling: doubled 3px rails, scanline gradients, hatched tabs, zero
+   radius boxes. It now gets the SAME surfaces as the EFB: graphite panels,
+   warm ink, single gold accent, hairline light, one control grammar.
+   Monospace stays for data (host.css choice); labels go Barlow.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root{--bg:#141719;--panel:#1d2124;--panel2:#181c1f;--line:#2b3134;--soft:#242a2d;
+      --line-bright:#3a4145;--text:#e9e6df;--muted:#b2afa8;--dim:#8e938e;
+      --amber:#d9a758;--green:#7cb88f;--red:#dd7767}
+html,body{background:#141719!important;color:var(--text)!important;text-shadow:none!important}
+body{background-image:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.015),transparent 60%)!important;background-size:100% 100%!important}
+
+.host-shell{padding:22px 26px!important;background:transparent!important}
+.host-masthead{background:transparent!important;border-bottom:1px solid var(--soft)!important;padding-bottom:12px!important;gap:1rem}
+.host-title{gap:12px!important}
+.brand-mark{filter:brightness(.97)!important}
+.host-title strong{font-family:var(--display)!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--text)!important;padding-top:2px}
+.host-title strong.build{color:var(--dim)!important;font-size:.82rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;padding:.08rem .5rem!important;font-family:var(--num)!important;letter-spacing:.06em}
+.host-title span{color:var(--dim)!important;font-size:.66rem!important;letter-spacing:.06em!important}
+.host-clock{gap:14px!important}
+.host-clock b{font-family:var(--num)!important;color:var(--text)!important;font-weight:550!important;letter-spacing:.03em!important}
+.host-clock span{color:var(--green)!important;font-size:.72rem!important;letter-spacing:.05em!important;font-family:var(--ui)!important}
+.lamp{width:10px!important;height:10px!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.09)!important}
+.lamp.green{background:var(--green)!important;box-shadow:0 0 7px rgba(124,184,143,.4)!important}
+.lamp.amber{background:var(--gold)!important}
+.lamp.red{background:var(--red)!important}
+.lamp.off{background:#31363a!important}
+
+.host-tabs{background:transparent!important;border:0!important;border-bottom:1px solid var(--soft)!important;gap:.3rem!important}
+.host-tab{min-height:2.6rem!important;padding:0 1.05rem!important;border:0!important;border-radius:var(--radius) var(--radius) 0 0!important;background:transparent!important;color:var(--dim)!important;font-family:var(--ui)!important;font-weight:550!important;font-size:.78rem!important;letter-spacing:.05em!important}
+.host-tab:hover{color:var(--text)!important;background:var(--panel)!important}
+.host-tab.active{background:var(--panel)!important;color:var(--gold-hi)!important;box-shadow:none!important}
+
+.host-banner{background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important}
+.host-banner>div{border-right:1px solid var(--line-soft)!important}
+.host-banner>div:last-child{border-right:0!important}
+.host-banner span{color:var(--dim)!important;font-weight:550!important;letter-spacing:.06em!important}
+.host-banner strong{color:var(--text)!important;font-weight:600!important;font-family:var(--num)!important}
+
+.host-panel{background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.022)!important;overflow:hidden}
+.host-panel>header{background:transparent!important;border-bottom:1px solid var(--line-soft)!important;color:var(--dim)!important;font-weight:550!important;letter-spacing:.06em!important}
+.host-connections{padding:2px 14px 10px!important}
+.host-row{padding:11px 0!important;border-bottom:1px solid var(--line-soft)!important}
+.host-row:last-child{border-bottom:0!important}
+.host-row b{font-family:var(--num)!important;font-weight:600!important;font-size:1.02rem!important;color:var(--text)!important}
+.host-row small{color:var(--muted)!important;font-family:var(--ui)!important;font-size:.72rem!important}
+
+.host-panel input,.host-panel select,.form-panel input,.form-panel select{background:#171b1e!important;border:1px solid var(--line)!important;color:var(--text)!important;border-radius:var(--radius)!important;font-family:var(--ui)!important;font-weight:500!important;box-shadow:none!important}
+.host-panel input:focus,.host-panel select:focus,.form-panel input:focus,.form-panel select:focus{border-color:var(--gold)!important;box-shadow:var(--focus-ring)!important;outline:0!important}
+.form-panel label{color:var(--dim)!important;font-family:var(--ui)!important;font-weight:550!important;letter-spacing:.06em!important;font-size:.62rem!important}
+.check-line i{border-radius:.2rem!important;border-color:var(--line)!important}
+.check-line input:checked+i:after{color:var(--gold-hi)!important}
+
+.panel-actions button,.host-actions a,.host-actions button,.settings-actions button,.address-reveal button,.security-pairing-row button,.trusted-devices button{background:var(--panel-hi,#23282c)!important;border:1px solid var(--line)!important;color:var(--text)!important;border-radius:var(--radius)!important;font-family:var(--ui)!important;font-weight:600!important;letter-spacing:.02em!important;min-height:2.3rem!important;padding:0 1rem!important;transition:border-color .12s ease,background .12s ease}
+.panel-actions button:hover,.host-actions a:hover,.host-actions button:hover,.settings-actions button:hover,.address-reveal button:hover,.security-pairing-row button:hover,.trusted-devices button:hover{background:#262c30!important;border-color:var(--line-bright)!important;color:var(--text)!important}
+.settings-actions .primary{background:linear-gradient(180deg,#e2b267,var(--gold))!important;border-color:transparent!important;color:#171208!important}
+.settings-actions .primary:hover{background:linear-gradient(180deg,#eec488,var(--gold-hi))!important;color:#171208!important}
+
+.integration-install-detail,.settings-urls,.trusted-devices,.maintenance-box{background:#14181b!important;border:1px solid var(--soft)!important;border-radius:var(--radius)!important}
+.integration-install-detail b{color:var(--amber-pale,var(--amber))!important}
+.integration-install-detail span,.trusted-devices span,.trusted-devices small{color:var(--muted)!important}
+.host-urls b,.address-reveal b{color:var(--text)!important}
+.qr-zone img{border:0!important;border-radius:var(--radius-lg)!important}
+.host-shell>footer{color:var(--dim)!important;border-top:1px solid var(--soft)!important;padding-top:10px!important}
+.host-panel p{color:var(--muted)!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   23. v0.53.1 — the long tail
+   Computed-style sweep over all 22 pages caught the last holdouts of the
+   pre-redesign languages: a cyan unit toggle and cyan-hatched logbook
+   selection, a green-black fleet strip, square empty-states, a gray paper
+   shell, blue-glass briefing tabs and cool-tinted tile icons. Everything
+   below folds into the graphite/gold circle.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.efb-icon img,.efb-dock-home img,.module-icon img{filter:grayscale(1) sepia(.16) brightness(1.82) contrast(.92)!important;opacity:.95!important}
+.efb-app:hover .efb-icon img,.efb-app .efb-icon:hover img,.module-tile:hover .module-icon img{filter:grayscale(.25) sepia(.04) brightness(1.12)!important;opacity:1!important}
+
+.network-empty,.dispatch-empty{border:1px dashed var(--line-bright,#3a4145)!important;border-radius:var(--radius)!important;background:transparent!important;color:var(--dim)!important;padding:1.05rem 1.15rem!important}
+.advisory-notams,.datalink-messages,.blackbox-live-summary,.announcer-airline-control,.debrief-finance,.rank-current,.rank-progress,.fleet-airframe{border-radius:var(--radius-lg)!important}
+.fleet-airframe{background:#16191b!important;border-color:var(--line-soft)!important}
+.datalink-warning,.procedure-notice{border-radius:var(--radius-lg)!important}
+.procedure-source{border-radius:var(--radius)!important}
+.blackbox-fsuipc-log{border-radius:var(--radius)!important}
+
+.raas-unit-toggle{border:1px solid var(--line)!important;border-radius:var(--radius-lg)!important;background:var(--panel2,#181c1f)!important;box-shadow:none!important}
+.raas-unit-toggle .raas-unit-button{border-radius:var(--radius)!important}
+
+.briefing-section-tabs{border-radius:var(--radius-lg)!important;background:rgba(17,21,23,.86)!important;border-color:var(--line-soft,#2b3134)!important}
+.briefing-section-tabs button{border-radius:var(--radius)!important}
+
+.scratchpad-paper-wrap{background:var(--panel,#1d2124)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius-lg)!important;box-shadow:0 1.2rem 3rem rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.02)!important}
+.scratchpad-paper{background:#282b2d!important;color:#eceae4!important}
+.scratchpad-paper input{border-bottom-color:var(--line-bright,#3a4145)!important}
+.scratchpad-paper textarea,.scratchpad-paper input[type]+label,textarea{border-color:var(--line)!important}
+.scratchpad-tab.active{background:rgba(217,167,88,.09)!important;border-color:rgba(217,167,88,.42)!important;color:var(--gold-hi)!important}
+
+.logbook-entry.active{background:rgba(217,167,88,.06)!important;box-shadow:inset 2px 0 0 var(--gold)!important}
+.logbook-entry strong{color:var(--text)!important}
+.logbook-entry-date,.logbook-entry span{color:var(--muted)!important}
+.logbook-entry:hover{background:var(--panel2,#181c1f)!important}
+
+.debrief-finance .finance-dashboard,.debrief-finance{background:#16191b!important;border-color:var(--line-soft)!important}
+.rank-current,.rank-progress{background:#16191b!important;border-color:var(--line-soft)!important}
+
+.settings-actions{background:linear-gradient(180deg,rgba(17,21,23,0),rgba(17,21,23,.95) 55%)!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   23b. v0.53.2 — black box / dispatch / qrh bring their own themes
+   Deep probe found the flight-data pages still wearing an older cyan-dark
+   language (view tabs, event times, replay diagnostics, QRH selection) and
+   dispatch keeping khaki + green selection states. All adopted into the
+   house grammar: gold = selection/accent, neutral inks elsewhere. Canvas
+   instrument colors are data visualization and stay untouched.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.blackbox-view-tabs{background:transparent!important;border-bottom:1px solid var(--line-soft,#2b3134)!important}
+.blackbox-view-tabs button{color:var(--dim,#8e938e)!important}
+.blackbox-view-tabs button:hover{color:var(--text)!important;border-color:var(--line-bright,#3a4145)!important;background:var(--panel2,#181c1f)!important}
+.blackbox-view-tabs button.active{color:var(--gold-hi)!important;border-color:rgba(217,167,88,.45)!important;background:rgba(217,167,88,.07)!important}
+.blackbox-view-tabs button{border-radius:var(--radius)!important}
+
+.blackbox-replay-diagnostics{border:1px solid var(--line-soft,#2b3134)!important;background:#14181b!important;border-radius:var(--radius)!important}
+.blackbox-replay-diagnostics span{color:var(--dim,#8e938e)!important;letter-spacing:.07em!important}
+
+.blackbox-events-view{background:transparent!important}
+.blackbox-events-view button{border-radius:var(--radius)!important}
+.blackbox-events-view button:hover{background:var(--panel2,#181c1f)!important}
+.blackbox-events-view time{color:var(--muted,#b2afa8)!important}
+.blackbox-events-view b{color:var(--gold-hi)!important}
+
+.qrh-condition-list button{background:var(--panel2,#181c1f)!important;border:1px solid var(--line-soft,#2b3134)!important;border-radius:var(--radius)!important;transition:background .12s ease,border-color .12s ease}
+.qrh-condition-list button:hover{background:#23282c!important;border-color:var(--line-bright,#3a4145)!important}
+.qrh-condition-list button.active{background:rgba(217,167,88,.08)!important;border-color:rgba(217,167,88,.42)!important;box-shadow:inset 2px 0 0 var(--gold)!important}
+
+.dispatch-card{border-radius:var(--radius-lg)!important;background:#16191b!important}
+.dispatch-card.selected{border-color:rgba(217,167,88,.55)!important;box-shadow:inset 0 0 0 1px rgba(217,167,88,.25)!important;background:#1c2024!important}
+.dispatch-empty strong{color:var(--muted,#b2afa8)!important}
+.watch-standby strong{color:var(--muted,#b2afa8)!important}
+.dispatch-form input,.dispatch-form select,.network-filter input{border-radius:var(--radius)!important}
+
+.network-register{border-radius:var(--radius-lg)!important;overflow:hidden}
+.network-controller{border-radius:var(--radius)!important;background:#16191b!important}
+.network-controller.relevant{border-color:rgba(217,167,88,.45)!important;box-shadow:inset 2px 0 0 var(--gold)!important;background:#1c2024!important}
+
+.scratchpad-tab{border:1px solid var(--line,#2b3134)!important;border-radius:var(--radius)!important}
+#networkLayout .network-empty{border:1px dashed var(--line-bright,#3a4145)!important;border-radius:var(--radius)!important;padding:.9rem .9rem!important}
+
+/* 23c. v0.53.3 — last cyan crumbs in the #networkLayout list rows */
+#networkLayout .network-controller.relevant{box-shadow:inset 2px 0 0 var(--gold)!important}
+#networkLayout .controller-tune button:hover{color:var(--gold-hi)!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   24. v0.54.0 — checkbox discipline + settings card spacing
+   Two defects from legacy layers met in the Settings cards: (a) opsroom
+   line-355 foreign-era rule stamped an inset hard-corner shadow on EVERY
+   input, incl. native checkboxes, and the EFB input min-heights then
+   stretched them into 18x50 "bracket" pills; (b) the v0.52.12 flattening
+   removed card padding entirely, so rows sat flush against the panel
+   border with no air on either side. Checkboxes are once again square,
+   shadowless, vertically centered on a text-length row; every settings
+   card got its breathing room back (h-padding only — cards stay flat).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+input[type=checkbox],input[type=radio]{width:17px!important;height:17px!important;min-height:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+
+#page-system .maintenance-box{padding:.5rem .95rem .65rem!important}
+#page-system #printerBox .compact-form{padding:0 0 .45rem!important;gap:.3rem!important}
+#page-system #printerBox .compact-form>label{margin:.4rem 0 .15rem!important;padding:0!important;font-weight:550!important;letter-spacing:.06em!important;color:var(--dim)!important}
+#page-system .printer-config-row{gap:1rem;padding:.62rem .05rem!important;border-bottom:1px solid var(--line-soft,#2b3134)!important}
+#page-system .printer-config-row:last-of-type{border-bottom:0!important;padding-bottom:.2rem!important}
+#page-system .printer-config-row>span{font-size:.66rem!important;font-weight:600!important;color:var(--text)!important;letter-spacing:.04em!important}
+#page-system #printerBox .inline-actions{gap:.45rem!important;padding:.35rem 0 .15rem!important;flex-wrap:wrap}
+#page-system #printerStatus{padding:.55rem .05rem 0!important;color:var(--dim)!important;font-size:.68rem!important}
+/* 24b. printer card padding has to beat the older #printerBox ID rule */
+#page-system #printerBox{padding:.5rem .95rem .65rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   25. v0.55.0 — intercom bar re-skin (the strip under the masthead)
+   The shared-voice bar predates the sheet and shipped with three legacy
+   tells: controls at two different heights (30px buttons vs 38px form
+   input), a squeezed 126px status text crammed against SEND, and a
+   white-ish #ffffff20 divider that matched nothing else. Everything now
+   sits on one 38px control line: micro-label grammar on the left, neutral
+   shells for channel/PTT/cancel, one wide input, gold SEND as the
+   affirmative action, whisper-norm status on the right, app hairline below.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#sharedVoice{display:flex!important;align-items:center!important;gap:.6rem!important;flex-wrap:nowrap!important;padding:.5rem 0!important;margin:0 0 .95rem!important;border:0!important;border-bottom:1px solid var(--line-soft,#2b3134)!important;background:transparent!important}
+#sharedVoice .shared-voice-label{flex:0 0 auto!important;font:550 .62rem var(--ui)!important;letter-spacing:.09em!important;color:var(--dim)!important;text-transform:uppercase!important}
+#sharedVoice>select{flex:0 0 auto!important;min-height:2.4rem!important;height:2.4rem!important;width:9.2ch!important;padding:0 .35rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--text)!important;font:650 .72rem var(--ui)!important;box-shadow:none!important}
+#sharedVoice>button{flex:0 0 auto!important;min-height:2.4rem!important;height:2.4rem!important;padding:0 .9rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:transparent!important;color:var(--text)!important;font:650 .66rem/1 var(--ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;box-shadow:none!important}
+#sharedVoice>button:hover{border-color:var(--line-bright)!important;color:var(--amber-pale)!important}
+#sharedVoice form{display:flex!important;align-items:center!important;gap:.6rem!important;flex:1 1 auto!important;min-width:0!important;padding:0!important}
+#sharedVoice form input{flex:1 1 auto!important;min-width:0!important;min-height:2.4rem!important;height:2.4rem!important;padding:0 .7rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--text)!important;font:650 .78rem var(--ui)!important;box-shadow:none!important}
+#sharedVoice form input::placeholder{color:var(--dim)!important;font-weight:500!important}
+#sharedVoice form button{flex:0 0 auto!important;min-height:2.4rem!important;height:2.4rem!important;padding:0 1.15rem!important;border:1px solid var(--gold)!important;border-radius:var(--radius)!important;background:var(--gold)!important;color:#141412!important;font:750 .68rem/1 var(--ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;box-shadow:none!important}
+#sharedVoice form button:hover{filter:brightness(1.08)!important}
+#sharedVoice #sharedVoiceState{flex:0 1 auto!important;max-width:36ch!important;overflow-wrap:anywhere!important;font:550 .62rem var(--ui)!important;letter-spacing:.05em!important;color:var(--dim)!important;text-align:right!important}
+#sharedVoice [data-phase=listening],#sharedVoice[data-phase=listening] #sharedPtt{background:none!important;border-color:var(--gold)!important;color:var(--amber-pale)!important}
+/* 25b. channel select needs room for the native dropdown arrow */
+#sharedVoice>select{width:12ch!important;min-height:2.4rem!important;height:2.4rem!important;padding:0 .3rem 0 .55rem!important}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   26. v0.55.1 — audit cleanup across the non-FIDS surfaces
+   Concrete fixes only: no new design direction. Graphite plates, hairline
+   borders, 3-4px corners, one gold accent. Each block is scoped to an id so
+   the shared sheets stay predictable. FIDS never loads this file.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 26a. heading marks: a plain 2px gold tick, never the faux corner glyph ---- */
+.panel>header span:first-child{padding-left:.5rem!important}
+.panel>header span:first-child::before{content:"";position:absolute;left:0;top:.12em;width:2px!important;height:.9em!important;border:0!important;background:var(--gold)!important;opacity:.6!important;border-radius:1px!important}
+#passengerOverview>h3,#cabinServiceCard>h2,#cabinCrewCard>h2{padding-left:.5rem!important}
+#passengerOverview>h3::before,#cabinServiceCard>h2::before,#cabinCrewCard>h2::before{content:"";position:absolute;left:0;top:.12em;width:2px!important;height:.9em!important;border:0!important;background:var(--gold)!important;opacity:.6!important;border-radius:1px!important}
+
+/* 26b. one flat empty-state grammar (solid hairline, no nested dashed boxes) */
+.page:not(#page-fids) :where(.network-empty){display:block!important;place-content:normal!important;min-height:0!important;padding:.7rem .85rem!important;border:1px solid var(--line-soft,#242a2d)!important;border-radius:var(--radius)!important;background:transparent!important;color:var(--dim,#8e938e)!important;text-align:left!important}
+.page:not(#page-fids) :where(.dispatch-empty){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;place-content:normal!important;min-height:8rem!important;padding:.85rem 1rem!important;border:1px solid var(--line-soft,#242a2d)!important;border-radius:var(--radius)!important;background:var(--panel-deep,#171b1e)!important;color:var(--dim,#8e938e)!important;text-align:center!important}
+.page:not(#page-fids) :where(.dispatch-empty) strong{font-family:var(--display)!important;font-size:.82rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--muted,#b2afa8)!important}
+.page:not(#page-fids) :where(.dispatch-empty) p{font-family:var(--ui)!important;font-size:.7rem!important;line-height:1.5!important;color:var(--dim,#8e938e)!important;margin:.25rem 0 0!important}
+#page-status .empty-flight{display:flex!important;place-content:normal!important;min-height:0!important;height:auto!important;padding:1rem!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important;text-align:center!important}
+#page-status .route-placeholder{font-family:var(--num)!important;font-size:1.8rem!important;letter-spacing:.08em!important;color:#6f7579!important}
+#page-status .empty-flight p{font-size:.72rem!important;line-height:1.55!important;max-width:34rem!important;color:var(--dim)!important}
+
+/* 26c. announcer: compact injected panels, no billboard headings, real rows -- */
+#page-announcer>#cabinCrewCard{order:4!important}
+#cabinCrewCard{display:flex!important;flex-direction:column!important;gap:.45rem!important;padding:.65rem .8rem .7rem!important;margin:0!important;min-width:0!important}
+#cabinCrewCard>h2{order:0!important;display:flex!important;align-items:baseline!important;gap:.6rem!important;margin:0!important;position:relative;padding-left:.5rem!important;font-family:var(--ui)!important;font-size:.72rem!important;font-weight:600!important;letter-spacing:.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#cabinCrewCard>p,#cabinServiceCard>p{font-family:var(--ui)!important;font-size:.7rem!important;line-height:1.5!important;color:var(--muted)!important;max-width:none!important;margin:.15rem 0!important}
+#cabinCrewCard>p:last-child,#cabinServiceCard>p:last-child{margin-top:.1rem!important;padding-top:.4rem!important;border-top:1px solid var(--line-soft)!important;color:var(--dim)!important;font-size:.66rem!important}
+#cabinCrewCard .cockpit-actions{display:flex!important;flex-wrap:wrap!important;gap:.35rem!important;margin:.35rem 0!important}
+#cabinCrewCard .cockpit-actions .control-button{min-height:1.95rem!important;font-size:.66rem!important;padding:.2rem .55rem!important;text-decoration:none!important}
+#cabinSimCounts.cabin-sim-counts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr))!important;gap:.35rem!important;margin:.35rem 0!important}
+#cabinCrewCard .cabin-sim-fact{padding:.35rem .45rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;gap:.12rem!important}
+#cabinCrewCard .cabin-sim-fact span{font-family:var(--ui)!important;font-size:.56rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#cabinCrewCard .cabin-sim-fact strong{font-family:var(--num)!important;font-size:.82rem!important;font-weight:600!important;color:var(--text)!important}
+#cabinSimCrew,#cabinSimRequests,#cabinSimFaults{display:grid!important;gap:0!important}
+#cabinSimCrew .cockpit-service-row,#cabinSimRequests .cockpit-service-row,#cabinSimFaults .cockpit-service-row{flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:.6rem!important;border:0!important;border-bottom:1px solid var(--line-soft)!important;border-radius:0!important;background:transparent!important;padding:.35rem .05rem!important}
+#cabinSimCrew .cockpit-service-row>span:first-child,#cabinSimRequests .cockpit-service-row>span:first-child,#cabinSimFaults .cockpit-service-row>span:first-child{flex:1 1 auto!important;font-family:var(--ui)!important;font-size:.7rem!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--text)!important}
+#cabinSimCrew .cockpit-service-meta,#cabinSimRequests .cockpit-service-meta,#cabinSimFaults .cockpit-service-meta{flex:0 1 auto!important;text-align:right!important;font-family:var(--ui)!important;font-size:.64rem!important;color:var(--dim)!important}
+#page-announcer .announcer-status{gap:.4rem!important;padding:.55rem .8rem .1rem!important}
+#page-announcer .announcer-status>div{min-height:0!important;padding:.45rem .55rem!important}
+#page-announcer .announcer-manual-panel .announcement-buttons{padding:.55rem .8rem .65rem!important;gap:.35rem!important}
+#page-announcer .announcer-manual-panel .announcement-buttons button{min-height:2.3rem!important}
+
+/* 26d. finances: flat ledger panels, even KPI rows, no teal wash or grid hole -- */
+.module-airline-identity{background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;box-shadow:none!important;padding:.45rem .65rem!important;margin:.55rem .8rem .65rem!important;min-height:2.4rem!important;gap:.6rem!important}
+.airline-monogram{background:var(--panel-hi)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--gold-hi)!important;font-family:var(--ui)!important;font-weight:600!important}
+.airline-identity-detail{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:500!important;letter-spacing:.03em!important;color:var(--dim)!important}
+#page-finances .finance-dashboard{gap:.7rem!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#page-finances .finance-modern-summary{padding:.1rem .8rem .8rem!important}
+#page-finances .finance-dual-ledger{gap:.7rem!important;align-items:stretch!important}
+#page-finances .finance-dual-ledger>section{display:flex!important;flex-direction:column!important;border:1px solid var(--line-soft)!important;background:var(--panel-deep)!important;border-radius:var(--radius)!important;overflow:hidden!important}
+#page-finances .finance-dual-ledger h3{margin:0!important;padding:.5rem .7rem!important;border-bottom:1px solid var(--line-soft)!important;background:transparent!important;font-family:var(--ui)!important;font-size:.62rem!important;font-weight:600!important;letter-spacing:.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#page-finances .finance-kpi-row{display:flex!important;flex-wrap:nowrap!important;gap:1px!important;background:var(--line-soft)!important;flex:1 1 auto!important}
+#page-finances .finance-kpi-row article{flex:1 1 0!important;min-width:0!important;min-height:0!important;padding:.55rem .6rem!important;display:flex!important;flex-direction:column!important;gap:.28rem!important;background:var(--bg-raised)!important}
+#page-finances .finance-kpi-row span{font-family:var(--ui)!important;font-size:.56rem!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--dim)!important}
+#page-finances .finance-kpi-row b{font-family:var(--num)!important;font-size:.86rem!important;font-weight:600!important;line-height:1.15!important;color:var(--text)!important;letter-spacing:.01em!important;overflow-wrap:anywhere}
+#page-finances .finance-kpi-row small{font-family:var(--ui)!important;font-size:.6rem!important;line-height:1.35!important;color:var(--muted)!important}
+#page-finances .finance-estimate{padding:.7rem .8rem .8rem!important}
+#page-finances .finance-statement-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))!important;gap:1px!important;background:var(--line-soft)!important}
+#page-finances .finance-statement-grid article{padding:.55rem .6rem!important;min-height:0!important;gap:.28rem!important;background:var(--panel-deep)!important}
+#page-finances .finance-statement-grid span{font-family:var(--ui)!important;font-size:.56rem!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--dim)!important}
+#page-finances .finance-statement-grid b{font-family:var(--num)!important;font-size:.84rem!important;font-weight:600!important;line-height:1.2!important;color:var(--text)!important}
+#page-finances .finance-statement-grid small{font-family:var(--ui)!important;font-size:.6rem!important;line-height:1.35!important;color:var(--muted)!important}
+#page-finances .profit-positive{color:var(--green)!important}
+#page-finances .profit-negative{color:var(--red)!important}
+#page-finances .finance-setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.65rem .75rem!important;padding:.75rem .8rem .55rem!important}
+#page-finances .finance-setup-grid label{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:550!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--dim)!important;min-width:0!important}
+#page-finances .finance-setup-grid input,#page-finances .finance-setup-grid select{min-height:2.3rem!important;background:var(--panel-deep)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--text)!important;font-family:var(--num)!important;font-size:.78rem!important;font-weight:500!important;padding:0 .55rem!important}
+#page-finances .finance-setup-grid .terminal-check{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:.45rem!important;align-self:end!important;min-height:2.3rem!important;height:2.3rem!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important;font-size:.68rem!important;letter-spacing:.01em!important;text-transform:none!important}
+#page-finances .finance-setup-grid .terminal-check input{accent-color:var(--gold)!important}
+#page-finances .finance-setup-panel .field-note{padding:0 .8rem .45rem!important;margin:0!important;font-size:.66rem!important}
+#page-finances .finance-setup-panel .inline-actions{padding:0 .8rem .7rem!important;margin:0!important}
+#page-finances .finance-rank-list article{border:0!important;border-bottom:1px solid var(--line-soft)!important;border-radius:0!important;background:transparent!important}
+#page-finances .finance-rank-list article.active{background:var(--gold-soft)!important;border:0!important;box-shadow:inset 2px 0 0 var(--gold)!important}
+#page-finances .rank-current,#page-finances .rank-progress{background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important}
+#page-finances .rank-progress i{background:var(--gold)!important}
+#page-finances .finance-ledger time{color:var(--muted)!important;font-family:var(--mono)!important;font-size:.64rem!important}
+
+/* 26e. ground: flat readouts, compact service cards, gold option switches ---- */
+#page-ground .module-airline-identity{margin:.55rem .8rem .1rem!important}
+#page-ground .ground-overview{border:0!important;gap:.4rem!important;padding:.55rem .8rem .7rem!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#page-ground .ground-overview>div{min-height:0!important;padding:.45rem .55rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;justify-content:flex-start!important}
+#page-ground .ground-overview span{font-family:var(--ui)!important;font-size:.58rem!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--dim)!important}
+#page-ground .ground-overview b{margin-top:.2rem!important;font-family:var(--num)!important;font-size:.92rem!important;font-weight:600!important;letter-spacing:.015em!important;color:var(--text)!important}
+#page-ground .ground-auto-console{padding:.65rem .8rem!important;border-bottom:1px solid var(--line-soft)!important;background:transparent!important}
+#page-ground .ground-auto-console b{font-family:var(--ui)!important;font-size:.68rem!important;font-weight:600!important;letter-spacing:.04em!important;color:#b9b5ac!important;text-transform:uppercase!important}
+#page-ground .ground-auto-detail{font-family:var(--ui)!important;font-size:.7rem!important;line-height:1.45!important;color:var(--muted)!important}
+#page-ground .ground-service-options{gap:.5rem .9rem!important;margin-top:.45rem!important;padding-top:.45rem!important;border-top:1px solid var(--line-soft)!important}
+#page-ground .ground-service-options label{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:550!important;letter-spacing:.03em!important;color:var(--muted)!important;gap:.4rem!important}
+#page-ground .ground-service-options label i{width:24px!important;height:13px!important;border:1px solid var(--line)!important;border-radius:2px!important;background:var(--panel-deep)!important}
+#page-ground .ground-service-options label i::after{left:2px!important;top:2px!important;width:7px!important;height:7px!important;background:var(--dim)!important}
+#page-ground .ground-service-options input:checked+i{border-color:var(--gold)!important;background:var(--gold-soft)!important}
+#page-ground .ground-service-options input:checked+i::after{left:13px!important;background:var(--gold)!important}
+#page-ground .ground-service-options>b{font-family:var(--ui)!important;font-size:.58rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-ground .ground-service{min-height:6.2rem!important;padding:.55rem .6rem!important;gap:.4rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important}
+#page-ground .ground-service-head b{font-family:var(--ui)!important;font-size:.68rem!important;font-weight:600!important;letter-spacing:.02em!important;color:var(--text)!important}
+#page-ground .ground-service>strong{font-family:var(--ui)!important;font-size:.68rem!important;font-weight:500!important;color:var(--muted)!important}
+#page-ground .ground-service button{min-height:2rem!important;border-radius:var(--radius)!important;font-size:.64rem!important}
+#page-ground .ground-active{border-color:var(--line-bright)!important;box-shadow:inset 2px 0 0 var(--green)!important}
+#page-ground .ground-waiting{border-color:var(--line-bright)!important;box-shadow:inset 2px 0 0 var(--gold)!important}
+#page-ground .ground-fault{border-color:var(--line-bright)!important;box-shadow:inset 2px 0 0 var(--red)!important}
+#page-ground .ground-service-head i{border:0!important;border-radius:1px!important;width:7px!important;height:7px!important;box-shadow:none!important}
+#page-ground .ground-active .ground-service-head i,#page-ground .ground-complete .ground-service-head i{background:var(--green)!important;box-shadow:none!important}
+#page-ground .ground-waiting .ground-service-head i{background:var(--gold)!important;box-shadow:none!important}
+#page-ground .ground-auto-actions{gap:.4rem!important}
+#page-ground .ground-auto-actions .control-button{min-height:2.05rem!important;font-size:.66rem!important}
+#page-ground .ground-auto-timeline{border-top:1px solid var(--line-soft)!important}
+#page-ground .ground-auto-timeline>div,#page-ground .ground-events>div{padding:.45rem .8rem!important;font-size:.66rem!important;gap:.55rem!important}
+#page-ground .ground-layout{gap:.7rem!important}
+
+/* 26f. RAAS: graphite + gold, semantic green only on the live lamp ---------- */
+#page-raas .raas-clean-layout{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important;max-width:none!important;gap:.7rem!important}
+#page-raas .raas-clean-layout .raas-display-panel,#page-raas .raas-clean-layout .raas-audio-panel{width:100%!important;max-width:none!important;margin:0!important}
+#page-raas .raas-clean-layout .raas-display-panel{padding:.7rem!important}
+#page-raas .raas-display-unit{max-width:none!important;margin:0!important;padding:.8rem!important;background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;box-shadow:none!important}
+#page-raas .raas-display-unit::before{content:"RUNWAY AWARENESS"!important;margin-bottom:.45rem!important;font-family:var(--ui)!important;font-size:.6rem!important;font-weight:600!important;letter-spacing:.05em!important;color:var(--dim)!important;opacity:1!important}
+#page-raas .raas-display-text{min-height:3.9rem!important;background:var(--bg-raised)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;color:var(--gold-hi)!important;font-family:var(--num)!important;font-size:clamp(1.5rem,3.6vw,2.2rem)!important;font-weight:600!important;letter-spacing:.05em!important;text-shadow:none!important}
+#page-raas .raas-display-row{margin-top:.65rem!important;align-items:center!important}
+#page-raas .raas-status-pill,#page-raas .raas-test-button{min-height:2.2rem!important;padding:.3rem .75rem!important;background:var(--panel-hi)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--text)!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.035em!important;text-transform:uppercase!important;box-shadow:none!important}
+#page-raas .raas-status-pill span{width:.62rem!important;height:.62rem!important;border:0!important;border-radius:1px!important;background:#4a5155!important;box-shadow:none!important}
+#page-raas .raas-status-pill span.active{background:var(--green)!important;box-shadow:none!important}
+#page-raas .raas-status-pill span.fault{background:var(--red)!important;box-shadow:none!important}
+#page-raas .raas-status-pill span.off{background:var(--gold)!important;box-shadow:none!important}
+#page-raas .raas-unit-toggle{min-height:2.2rem!important;padding:.15rem .3rem!important;background:var(--panel-deep)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:none!important;gap:.3rem!important}
+#page-raas .raas-unit-toggle span{padding:0 .25rem!important;font-family:var(--ui)!important;font-size:.6rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-raas .raas-unit-button{min-width:2.4rem!important;min-height:1.75rem!important;background:var(--panel-hi)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--muted)!important;font-family:var(--ui)!important;font-size:.64rem!important;font-weight:600!important;letter-spacing:.03em!important;box-shadow:none!important}
+#page-raas .raas-unit-button.active,#page-raas .raas-unit-button[aria-pressed="true"]{border-color:var(--gold)!important;background:var(--gold-soft)!important;color:var(--gold-hi)!important;box-shadow:none!important}
+#page-raas .raas-audio-panel>header span:last-child{font-family:var(--ui)!important;font-size:.62rem!important;color:var(--dim)!important}
+#page-raas .raas-audio-panel .maintenance-box{margin:.55rem .8rem 0!important;padding:.5rem .6rem!important;background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;text-align:left!important}
+#page-raas .raas-audio-panel .maintenance-box b{display:none!important}
+#page-raas #raasVoicePack{margin:0!important;font-family:var(--ui)!important;font-size:.7rem!important;font-weight:500!important;letter-spacing:.01em!important;color:var(--text)!important;text-transform:none!important}
+#page-raas .raas-voice-path-row{grid-template-columns:minmax(0,1fr) auto!important;gap:.5rem!important;margin:.55rem .8rem 0!important}
+#page-raas .raas-voice-path-row label{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:550!important;letter-spacing:.04em!important;color:var(--dim)!important;gap:.25rem!important}
+#page-raas .raas-voice-path-row input{min-height:2.2rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--text)!important;font-family:var(--ui)!important;font-size:.72rem!important;padding:0 .55rem!important}
+#page-raas .raas-voice-path-row .control-button{min-height:2.2rem!important}
+#page-raas .raas-volume-row{padding:.55rem .8rem .7rem!important}
+#page-raas .raas-volume-row>label{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:550!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-raas .raas-volume-row output{font-family:var(--num)!important;font-size:.72rem!important;color:var(--gold-hi)!important}
+#page-raas .raas-volume-row input[type=range]{accent-color:var(--gold)!important}
+#page-raas .raas-volume-row .field-note{font-family:var(--ui)!important;font-size:.64rem!important;color:var(--dim)!important;line-height:1.45!important}
+
+/* 26g. OBS tools: stop the source panel clipping its own fieldset ----------- */
+#page-obs .obs-studio-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:.75rem!important}
+#page-obs .obs-studio-layout .obs-source-panel{max-height:none!important;overflow:visible!important;position:static!important}
+#page-obs .obs-studio-layout .obs-preview-panel{position:static!important}
+#page-obs .obs-editor{padding:.7rem .8rem!important;gap:.65rem!important}
+#page-obs .obs-form-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.55rem .65rem!important}
+#page-obs .obs-form-grid label,#page-obs .obs-branding-box label,#page-obs .obs-toggle-row label,#page-obs .obs-fieldset label{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:550!important;letter-spacing:.04em!important;color:var(--dim)!important;text-transform:uppercase!important}
+#page-obs .obs-form-grid select,#page-obs .obs-form-grid input[type=number],#page-obs .obs-branding-box select{min-height:2.2rem!important;background:var(--panel-deep)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;color:var(--text)!important;font-family:var(--ui)!important;font-size:.74rem!important;font-weight:500!important;padding:0 .5rem!important}
+#page-obs .obs-form-grid input[type=color]{width:5rem!important;max-width:5rem!important;height:2.2rem!important;padding:.15rem!important;border:1px solid var(--line-bright)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important}
+#page-obs .obs-form-grid input[type=range],#page-obs .obs-branding-box input[type=range]{accent-color:var(--gold)!important}
+#page-obs .obs-form-grid output,#page-obs .obs-branding-box output{font-family:var(--num)!important;font-size:.66rem!important;color:var(--muted)!important}
+#page-obs .obs-toggle-row{gap:.35rem!important}
+#page-obs .obs-toggle-row label,#page-obs .obs-fieldset label{min-height:1.95rem!important;padding:.25rem .45rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--text)!important;font-weight:500!important;letter-spacing:.015em!important;text-transform:none!important}
+#page-obs .obs-toggle-row input[type=checkbox],#page-obs .obs-fieldset input[type=checkbox]{accent-color:var(--gold)!important}
+#page-obs .obs-fieldset{border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:transparent!important;padding:.5rem .55rem .55rem!important;gap:.3rem!important}
+#page-obs .obs-fieldset legend{padding:0 .3rem!important;font-family:var(--ui)!important;font-size:.6rem!important;font-weight:600!important;letter-spacing:.045em!important;color:#b9b5ac!important;text-transform:uppercase!important}
+#page-obs .obs-branding-box{background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;padding:.55rem!important;gap:.5rem!important}
+#page-obs .obs-branding-box>div span{font-family:var(--ui)!important;font-size:.58rem!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-obs .obs-branding-box>div b{font-family:var(--ui)!important;font-size:.68rem!important;color:var(--text)!important}
+#page-obs .obs-file-button{min-height:2.2rem!important;padding:0 .7rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-hi)!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.02em!important;color:var(--text)!important}
+#page-obs .obs-url-box{margin:.1rem .8rem .6rem!important;padding:.5rem .6rem!important;background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;gap:.2rem!important}
+#page-obs .obs-url-box span{font-family:var(--ui)!important;font-size:.58rem!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-obs .obs-url-box b{font-family:var(--mono)!important;font-size:.64rem!important;color:var(--muted)!important}
+#page-obs .obs-source-panel .inline-actions{padding:0 .8rem .1rem!important;margin:.3rem 0 .5rem!important;gap:.4rem!important}
+#page-obs .obs-instructions{margin:.2rem .8rem .6rem!important;padding:.55rem 0 0!important;border-top:1px solid var(--line-soft)!important}
+#page-obs .obs-instructions b{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:600!important;letter-spacing:.045em!important;color:#b9b5ac!important}
+#page-obs .obs-instructions p{font-family:var(--ui)!important;font-size:.68rem!important;line-height:1.5!important;color:var(--dim)!important;margin:.2rem 0 0!important}
+#page-obs .obs-preview-stage{min-height:24rem!important;background:repeating-conic-gradient(#14181a 0 25%,#101315 0 50%) 50%/20px 20px!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important}
+#page-obs .obs-preview-stage iframe{height:22rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important}
+
+/* 26h. performance: quiet section heads, neutral ZFW hint ------------------- */
+#page-performance .performance-sections{gap:.65rem!important;padding:.7rem .8rem 0!important}
+#page-performance .perf-section-title{min-height:0!important;padding:.1rem 0 .35rem!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--line-soft)!important;border-radius:0!important;font-family:var(--ui)!important;font-size:.62rem!important;font-weight:600!important;letter-spacing:.045em!important;color:var(--dim)!important;text-transform:uppercase!important}
+#page-performance .perf-cg-field{border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:transparent!important;padding:0!important}
+#page-performance .perf-cg-field small{font-family:var(--ui)!important;font-size:.6rem!important;font-weight:500!important;letter-spacing:.02em!important;line-height:1.35!important;color:var(--dim)!important}
+#page-performance .performance-grid{gap:.55rem .65rem!important;padding:.65rem .8rem!important}
+#page-performance .performance-grid label{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:550!important;letter-spacing:.035em!important;color:var(--dim)!important;text-transform:uppercase!important}
+#page-performance .performance-result{padding:.65rem .8rem!important;gap:.5rem!important}
+#page-performance .performance-result div{padding:.5rem .6rem!important;background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;gap:.2rem!important}
+#page-performance .performance-result span{font-family:var(--ui)!important;font-size:.58rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-performance .performance-result b{font-family:var(--num)!important;font-size:1.05rem!important;font-weight:600!important;color:var(--text)!important}
+#page-performance [hidden]{display:none!important}
+#page-performance .performance-source{margin:.55rem .8rem 0!important;padding:.45rem .65rem!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:500!important;line-height:1.5!important;color:var(--muted)!important;background:var(--panel-deep)!important;border-left:2px solid var(--gold)!important;border-radius:0 var(--radius) var(--radius) 0!important}
+#page-performance .performance-source b{font-weight:600!important;letter-spacing:.045em!important;color:var(--gold-hi)!important}
+
+/* 26i. briefing & watch: one flat empty state, not nested dashed boxes ------ */
+#page-briefing .kicker{display:inline-flex!important}
+#page-briefing .page-heading{align-items:center!important;flex-wrap:wrap!important;row-gap:.45rem!important}
+#page-briefing .heading-actions{gap:.35rem!important;align-items:center!important;flex-wrap:wrap!important}
+#page-briefing .heading-actions .page-readout{margin:0 .2rem!important;font-size:.62rem!important;white-space:nowrap!important}
+#page-briefing .briefing-layout>.briefing-empty{grid-column:1/-1!important;display:block!important;place-content:normal!important;min-height:0!important;padding:0!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel)!important;color:var(--text)!important;text-align:left!important}
+#page-briefing .briefing-empty>div{height:auto!important;min-height:9rem!important;padding:.9rem 1rem!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+#page-briefing .briefing-empty strong{font-family:var(--display)!important;font-size:.84rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--muted)!important;text-transform:uppercase!important}
+#page-briefing .briefing-empty p{font-family:var(--ui)!important;font-size:.72rem!important;line-height:1.5!important;color:var(--dim)!important;margin:.3rem 0 0!important}
+#page-watch .watch-standby{display:block!important;place-content:normal!important;min-height:0!important;padding:0!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel)!important;color:var(--text)!important;text-align:left!important}
+#page-watch .watch-standby>div{min-height:8rem!important;padding:.9rem 1rem!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+#page-watch .watch-standby strong{font-family:var(--display)!important;font-size:.84rem!important;font-weight:600!important;letter-spacing:.04em!important;color:var(--muted)!important;text-transform:uppercase!important}
+#page-watch .watch-standby p{font-family:var(--ui)!important;font-size:.72rem!important;line-height:1.5!important;color:var(--dim)!important;margin:.3rem 0 0!important}
+
+/* 26j. dispatch: slim tabs instead of a second heading bar ------------------ */
+#page-dispatch .dispatch-header-nav{margin-bottom:.35rem!important;padding-bottom:.25rem!important;border-bottom:1px solid var(--line-soft)!important}
+#page-dispatch .dispatch-tab-bar{gap:.2rem!important}
+#page-dispatch .dispatch-tab-btn{min-height:1.9rem!important;padding:.25rem .6rem!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.035em!important;color:var(--muted)!important;text-transform:uppercase!important}
+#page-dispatch .dispatch-tab-btn:hover{background:transparent!important;color:var(--text)!important}
+#page-dispatch .dispatch-tab-btn.active{border-bottom-color:var(--gold)!important;background:transparent!important;color:var(--gold-hi)!important}
+#page-dispatch .dispatch-tab-content>.page-heading{margin-top:0!important;margin-bottom:.7rem!important;padding-bottom:.45rem!important}
+#page-dispatch .dispatch-form label{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:550!important;letter-spacing:.04em!important;color:var(--dim)!important}
+#page-dispatch #dispatchSearch{background:var(--gold)!important;border-color:var(--gold)!important;color:#171208!important;font-weight:600!important}
+#page-dispatch #dispatchSearch:hover{background:var(--gold-hi)!important;border-color:var(--gold-hi)!important;color:#171208!important}
+#page-dispatch .dispatch-source-buttons .control-button{min-height:2rem!important;font-size:.64rem!important}
+#page-dispatch .dispatch-results-panel{min-height:0!important}
+#page-dispatch .dispatch-results{padding:.65rem!important;gap:.6rem!important}
+#page-dispatch .dispatch-empty{min-height:9rem!important}
+#page-dispatch .page-readout{font-size:.64rem!important;color:var(--dim)!important}
+#page-map .map-heading .page-readout{display:none!important}
+
+/* 26k. network: bring the Radio panel into the same panel grammar ----------- */
+#page-network .operations-upgrade{padding:.7rem .8rem .8rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel)!important}
+#page-network .operations-head h3{margin:0!important;font-family:var(--ui)!important;font-size:.72rem!important;font-weight:600!important;letter-spacing:.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#page-network .operations-head span{font-family:var(--ui)!important;font-size:.64rem!important;color:var(--dim)!important;letter-spacing:.01em!important}
+#page-network .atc-tabs{margin-top:.4rem!important;border-bottom:1px solid var(--line-soft)!important;gap:.15rem!important}
+#page-network .atc-tabs button{min-height:1.95rem!important;padding:0 .65rem!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.025em!important;color:var(--muted)!important}
+#page-network .atc-tabs button[aria-selected="true"]{border-bottom-color:var(--gold)!important;color:var(--gold-hi)!important}
+#page-network .operations-consent{min-height:2rem!important;font-family:var(--ui)!important;font-size:.7rem!important;color:var(--muted)!important;gap:.45rem!important}
+#page-network .operations-consent input{accent-color:var(--gold)!important}
+#page-network .operations-upgrade :focus-visible{outline-color:var(--gold)!important}
+#page-network .atc-panel .operations-fields label{font-family:var(--ui)!important;font-size:.66rem!important;color:var(--muted)!important}
+#page-network .operations-upgrade p{font-family:var(--ui)!important;font-size:.7rem!important;line-height:1.5!important;color:var(--dim)!important}
+
+/* 26l. black box: balanced columns, compact recorder card, readable notes ---- */
+#page-blackbox .blackbox-layout{grid-template-columns:minmax(20rem,.9fr) minmax(0,1.1fr)!important;gap:.7rem!important;align-items:start!important}
+#page-blackbox .blackbox-recorder{min-height:0!important;padding:0!important}
+#page-blackbox .blackbox-ready{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:.22rem!important;min-height:0!important;padding:.55rem .65rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important}
+#page-blackbox .blackbox-ready b{font-family:var(--ui)!important;font-size:.72rem!important;font-weight:600!important;letter-spacing:.035em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#page-blackbox .blackbox-ready span{font-family:var(--ui)!important;font-size:.68rem!important;line-height:1.4!important;color:var(--muted)!important;letter-spacing:.01em!important;text-transform:none!important}
+#page-blackbox .blackbox-ready small{font-family:var(--ui)!important;font-size:.64rem!important;line-height:1.45!important;color:var(--dim)!important}
+#page-blackbox .blackbox-live{gap:.55rem!important;padding:.5rem .6rem!important;min-height:0!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important}
+#page-blackbox .blackbox-live i{border-radius:1px!important;width:8px!important;height:8px!important;box-shadow:none!important}
+#page-blackbox .blackbox-live b{font-family:var(--ui)!important;font-size:.7rem!important;letter-spacing:.035em!important;color:var(--text)!important}
+#page-blackbox .blackbox-live small,#page-blackbox .blackbox-live span{font-family:var(--ui)!important;font-size:.64rem!important;color:var(--dim)!important}
+#page-blackbox .blackbox-preferences{display:grid!important;grid-template-columns:1fr!important;gap:0!important;padding:.25rem .8rem .45rem!important;margin:0!important}
+#page-blackbox .blackbox-preferences label{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:.6rem!important;min-height:1.95rem!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line-soft)!important;background:transparent!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:500!important;letter-spacing:.02em!important;color:var(--muted)!important;text-transform:none!important}
+#page-blackbox .blackbox-preferences label:last-child{border-bottom:0!important}
+#page-blackbox .blackbox-preferences input[type=checkbox]{order:2!important;accent-color:var(--gold)!important}
+#page-blackbox .blackbox-preferences select{min-height:2rem!important;font-size:.7rem!important;padding:0 .45rem!important;width:auto!important;max-width:8rem!important}
+#page-blackbox .blackbox-adapter-panel{margin:0 .8rem .65rem!important;padding:.5rem .6rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;gap:.4rem!important}
+#page-blackbox .blackbox-adapter-panel h3{margin:0!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:600!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#page-blackbox #blackBoxAdapterStatus{font-family:var(--ui)!important;font-size:.66rem!important;line-height:1.45!important;gap:.15rem!important}
+#page-blackbox #blackBoxAdapterStatus b{font-family:var(--ui)!important;font-size:.64rem!important;letter-spacing:.035em!important;color:var(--muted)!important}
+#page-blackbox .blackbox-adapter-panel .control-button{min-height:2rem!important;font-size:.64rem!important}
+#page-blackbox .blackbox-fsuipc-log{padding:.45rem .5rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--bg-raised)!important;gap:.3rem!important}
+#page-blackbox .blackbox-fsuipc-log-head b{font-family:var(--ui)!important;font-size:.62rem!important;letter-spacing:.04em!important;color:var(--muted)!important}
+#page-blackbox .blackbox-fsuipc-log-head span,#page-blackbox .blackbox-fsuipc-log .field-note,#page-blackbox .blackbox-adapter-panel>small{font-family:var(--ui)!important;font-size:.62rem!important;line-height:1.45!important;color:var(--dim)!important}
+#page-blackbox .blackbox-live-pulse{min-height:1.7rem!important;padding:.15rem .45rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:transparent!important;font-family:var(--ui)!important;font-size:.58rem!important;font-weight:550!important;letter-spacing:.04em!important;color:var(--muted)!important;gap:.35rem!important}
+#page-blackbox .blackbox-live-pulse i{width:6px!important;height:6px!important;border-radius:1px!important;background:var(--gold)!important;box-shadow:none!important}
+#page-blackbox .blackbox-stage{min-height:24rem!important}
+#page-blackbox .blackbox-stage .network-empty{border:0!important;background:transparent!important;text-align:center!important;color:var(--dim)!important}
+
+/* 26m. logbook: export actions stay inline, not full-width buttons ---------- */
+#page-logbook .logbook-tools{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:.4rem!important;padding:.55rem .65rem!important}
+#page-logbook .logbook-tools input{flex:1 1 12rem!important;min-height:2.2rem!important;font-size:.72rem!important}
+#page-logbook .logbook-tools a,#page-logbook .logbook-tools button{flex:0 0 auto!important;min-height:2.2rem!important;padding:0 .65rem!important;font-size:.64rem!important}
+#page-logbook .logbook-tools a.control-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-decoration:none!important}
+
+/* 26n. settings: save bar no longer covers the Voice panel; inputs match app - */
+#page-system #settingsContent>.settings-actions{position:static!important;bottom:auto!important;width:100%!important;max-width:100%!important;padding:.55rem .75rem!important;margin:.15rem 0 0!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel)!important;box-shadow:none!important;z-index:auto!important}
+#page-system #settingsContent>.settings-actions::before{display:none!important}
+#page-system #settingsContent>.settings-actions .primary{background:var(--gold)!important;border-color:var(--gold)!important;color:#171208!important;font-weight:600!important}
+#page-system #settingsContent .settings-section{margin:0!important;padding:0!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel)!important;box-shadow:none!important;overflow:hidden!important}
+#page-system #settingsContent .settings-section>header,#page-system #settingsContent .settings-section>h2,#page-system #settingsContent .settings-section>h3{min-height:1.9rem!important;padding:.35rem .8rem!important;border-bottom:1px solid var(--line-soft)!important;background:transparent!important;font-family:var(--ui)!important;font-size:.64rem!important;font-weight:600!important;letter-spacing:.045em!important;text-transform:uppercase!important;color:#b9b5ac!important}
+#page-system #settingsContent .settings-section>header span:last-child{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:500!important;letter-spacing:.01em!important;color:var(--dim)!important;text-transform:none!important}
+#page-system #settingsContent label{font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.025em!important;text-transform:none!important;color:var(--muted)!important}
+#page-system #settingsContent input:not([type=checkbox]):not([type=range]),#page-system #settingsContent select,#page-system #settingsSearch{min-height:2.25rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;color:var(--text)!important;font-family:var(--ui)!important;font-size:.76rem!important;font-weight:500!important;padding:0 .55rem!important}
+#page-system #settingsContent input:not([type=checkbox]):not([type=range]):focus,#page-system #settingsContent select:focus,#page-system #settingsSearch:focus{border-color:var(--gold)!important;box-shadow:var(--focus-ring)!important;outline:0!important}
+#page-system #settingsContent input[type=range]{accent-color:var(--gold)!important}
+#page-system #settingsContent input[type=checkbox],#page-system #settingsContent input[type=radio],#page-system input[type=checkbox]{accent-color:var(--gold)!important}
+#page-system #settingsContent button{min-height:2.05rem!important;padding:0 .75rem!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:var(--panel-hi)!important;color:var(--text)!important;font-family:var(--ui)!important;font-size:.68rem!important;font-weight:550!important;letter-spacing:.02em!important;text-transform:none!important}
+#page-system #settingsContent button:hover{border-color:var(--line-bright)!important;background:#262c30!important;color:var(--text)!important}
+#page-system #settingsContent p,#page-system #settingsContent .field-note{font-family:var(--ui)!important;font-size:.68rem!important;line-height:1.5!important;color:var(--dim)!important}
+#page-system #settingsContent .check-line{min-height:1.9rem!important;margin:.35rem .8rem!important;font-family:var(--ui)!important;font-size:.68rem!important;color:var(--muted)!important;letter-spacing:.01em!important;text-transform:none!important}
+#page-system #settingsContent .cockpit-fields{gap:.65rem .8rem!important}
+#page-system #settingsContent .maintenance-box{padding:.45rem .8rem .55rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important}
+#page-system .unified-host-form{gap:.65rem!important}
+#page-system #hostSaveState{font-family:var(--ui)!important;font-size:.62rem!important;font-weight:500!important;letter-spacing:.03em!important;color:var(--dim)!important;text-transform:none!important}
+#page-system .save-state{white-space:nowrap!important}
+
+/* 26o. launcher: quiet flat tiles, no glass, no glossy app-store wall --------- */
+#page-home .module-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.55rem!important}
+#page-home .module-tile{grid-template-columns:3.4rem minmax(0,1fr)!important;grid-template-rows:1fr!important;align-items:center!important;min-height:4.1rem!important;padding:.5rem .65rem!important;column-gap:.7rem!important;border-radius:var(--radius)!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important}
+#page-home .module-icon{grid-column:1!important;grid-row:1!important;width:3.2rem!important;height:3.2rem!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;background:var(--panel-deep)!important;overflow:hidden!important}
+#page-home .module-icon img{width:76%!important;height:76%!important;filter:grayscale(1) brightness(2.15) contrast(1.15)!important;opacity:.9!important}
+#page-home .module-tile:hover .module-icon img{filter:grayscale(.85) sepia(.15) brightness(2)!important;opacity:1!important}
+#page-home .module-tile>b{grid-column:2!important;grid-row:1!important;align-self:center!important;font-family:var(--ui)!important;font-size:.74rem!important;font-weight:550!important;letter-spacing:.02em!important;color:#dcd8cf!important}
+#page-home .module-tile>small{display:none!important}
+#page-home .module-pin{top:.25rem!important;right:.35rem!important;font-size:.72rem!important;color:#3a4145!important;padding:.15rem .2rem!important}
+/* 0.36.0: the original "Made for the community with ❤️ by Exzonom" credit is shown
+   again in the rail footer, exactly as written in index.html (no replacement text). */
+.rail-footer .opsroom-credit-global{font-size:10.5px!important;line-height:1.4!important;color:var(--muted)!important;letter-spacing:0!important}
+.module-airline-identity:empty{display:none!important}
+.module-airline-identity .airline-monogram,.module-airline-identity .airline-brand>img{border-radius:var(--radius)!important;background:var(--panel-hi)!important;border:1px solid var(--line)!important;color:var(--gold-hi)!important;box-shadow:none!important}
+.module-airline-identity .airline-brand-name small{display:none!important}
+.module-airline-identity .airline-brand-name strong{font-family:var(--ui)!important;font-size:.74rem!important;font-weight:600!important;letter-spacing:.01em!important;color:var(--text)!important}
+.control-button.primary-control{background:var(--gold)!important;border-color:var(--gold)!important;color:#171208!important;font-weight:600!important}
+.control-button.primary-control:hover{background:var(--gold-hi)!important;border-color:var(--gold-hi)!important;color:#171208!important}
+.control-button.primary-control:disabled,.control-button.primary-control[disabled]{background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important;opacity:.55!important}
+body.efb-module-open .workspace{padding-top:calc(env(safe-area-inset-top,0px) + 4.75rem)!important}
+
+/* EFB tablet launcher: replace the glass app wall with a compact 5-column grid */
+.efb-home{overflow-y:auto!important;background:var(--bg)!important}
+.efb-home::before,.efb-home::after,.efb-home-glass{display:none!important}
+.efb-header{padding:1.2rem clamp(1rem,3.2vw,2.6rem) .4rem!important;border-bottom:1px solid var(--line-soft)!important}
+.efb-brand b{font-family:var(--display)!important;font-size:1.45rem!important;font-weight:600!important;letter-spacing:.05em!important;color:var(--text)!important}
+.efb-brand small{font-size:.58rem!important;letter-spacing:.08em!important;color:var(--dim)!important}
+.efb-profile-pill{display:none!important}
+.efb-launchpad{width:min(66rem,calc(100vw - 2.4rem))!important;margin:0 auto!important;padding:1rem 0 7rem!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-items:stretch!important;align-items:stretch!important;gap:.55rem!important}
+.efb-app{display:grid!important;width:100%!important;max-width:none!important;min-width:0!important;flex:none!important;justify-self:stretch!important;grid-template-columns:2.35rem minmax(0,1fr)!important;justify-items:start!important;align-items:center!important;gap:.45rem!important;text-align:left!important;min-height:3.25rem!important;padding:.4rem .5rem!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;box-shadow:none!important}
+.efb-app:hover,.efb-app:focus-visible{background:var(--panel-hi)!important;border-color:var(--line-bright)!important;transform:none!important}
+.efb-app .efb-icon{width:2.3rem!important;height:2.3rem!important;display:flex!important;align-items:center!important;justify-content:center!important;background:var(--panel-deep)!important;border:1px solid var(--line-soft)!important;border-radius:var(--radius)!important;transform:none!important}
+.efb-app .efb-icon img,.efb-icon img{width:76%!important;height:76%!important;object-fit:contain!important;filter:grayscale(1) brightness(2.15) contrast(1.15)!important;opacity:.9!important;transform:none!important;box-shadow:none!important}
+.efb-app:hover .efb-icon img,.efb-app:focus-visible .efb-icon img{filter:grayscale(.85) sepia(.15) brightness(2)!important;opacity:1!important;transform:none!important}
+.efb-app .efb-icon{overflow:hidden!important}
+.efb-header-actions{gap:.4rem!important}
+.efb-notification-button,.discord-button.efb-notification-button{width:2.2rem!important;height:2.2rem!important;min-height:2.2rem!important;border-radius:var(--radius)!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important;color:var(--muted)!important;box-shadow:none!important}
+.efb-notification-button:hover,.discord-button.efb-notification-button:hover{border-color:var(--line-bright)!important;color:var(--gold-hi)!important;background:var(--panel-hi)!important}
+.efb-app b{font-family:var(--ui)!important;font-size:.69rem!important;font-weight:550!important;line-height:1.18!important;letter-spacing:.01em!important;color:#dcd8cf!important;text-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere!important;max-width:none!important;min-width:0!important;text-align:left!important}
+.efb-dock{bottom:calc(env(safe-area-inset-bottom,0px) + 1.5rem)!important;gap:.35rem!important;padding:.3rem!important;border-radius:var(--radius)!important;background:var(--panel)!important;border:1px solid var(--line-soft)!important;box-shadow:none!important;backdrop-filter:none!important}
+.efb-dock button{min-height:2.1rem!important;padding:0 .7rem!important;border:1px solid transparent!important;border-radius:var(--radius)!important;background:transparent!important;color:var(--muted)!important;font-family:var(--ui)!important;font-size:.66rem!important;font-weight:550!important;letter-spacing:.02em!important;text-transform:none!important}
+.efb-dock button:hover{background:var(--panel-hi)!important;border-color:var(--line-soft)!important;color:var(--gold-hi)!important}
+.efb-dock .efb-dock-home{width:2.2rem!important;min-height:2.1rem!important;padding:0!important;border:0!important;background:transparent!important}
+.efb-dock .efb-dock-home img{width:1.6rem!important;height:1.6rem!important;filter:grayscale(.6) sepia(.25) brightness(1.5)!important}
+/* 0.36.0: the original EFB home credit (text and heart) is shown again in place. */
+.efb-credit{bottom:calc(env(safe-area-inset-bottom,0px) + .45rem)!important;font-size:.64rem!important;line-height:1.4!important;font-family:var(--ui)!important;white-space:normal!important}
+.efb-home-indicator{display:none!important}
+
+/* 26p. host console tags/lamps: rectangular stamps and flat 6px lamps ------- */
+.host-title .build{font:600 .66rem/1 var(--ui)!important;letter-spacing:.04em!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:3px!important;padding:.22rem .45rem!important;background:var(--panel-deep)!important;align-self:center!important}
+.host-shell .lamp{width:7px!important;height:7px!important;border:0!important;border-radius:1px!important;box-shadow:none!important}
+.host-shell .lamp.green{background:var(--green)!important;box-shadow:none!important}
+.host-shell .lamp.amber{background:var(--gold)!important;box-shadow:none!important}
+.host-shell .lamp.red{background:var(--red)!important;box-shadow:none!important}
+.host-shell .lamp.off{background:#3a4149!important;box-shadow:none!important}
+.host-shell .host-panel{background:var(--panel)!important;box-shadow:none!important;border-radius:var(--radius)!important}
+.host-shell .host-banner,.host-shell .qr-zone{border-radius:var(--radius)!important}
+.host-shell .host-actions a,.host-shell .host-actions button{min-height:2.3rem!important;border-radius:var(--radius)!important;font-family:var(--ui)!important;font-size:.72rem!important;font-weight:550!important;letter-spacing:.02em!important;background:var(--panel-hi)!important;border:1px solid var(--line)!important;color:var(--text)!important;text-transform:none!important}
+.host-shell .host-actions a:hover,.host-shell .host-actions button:hover{border-color:var(--gold)!important;color:var(--gold-hi)!important}
+
+/* 26q. responsive: intercom bar wraps to two rows, EFB bar keeps its title --- */
+@media(max-width:760px){
+  #sharedVoice{flex-wrap:wrap!important;row-gap:.4rem!important;padding:.45rem 0 .55rem!important;margin-bottom:.65rem!important}
+  #sharedVoice .shared-voice-label{order:1!important}
+  #sharedVoice>select{order:2!important;flex:1 1 7.5ch!important;width:auto!important;min-width:7.5ch!important}
+  #sharedVoice>#sharedPtt{order:3!important}
+  #sharedVoice>#sharedVoiceCancel{order:4!important}
+  #sharedVoice form{order:5!important;flex:1 1 100%!important;width:100%!important}
+  #sharedVoice #sharedVoiceState{order:6!important;flex:1 1 100%!important;max-width:none!important;text-align:left!important;white-space:normal!important}
+  body.efb-module-open .workspace{padding-top:calc(env(safe-area-inset-top,0px) + 4.05rem)!important}
+  .efb-module-bar{gap:.3rem!important;padding:.28rem .4rem!important;min-height:2.9rem!important;border-radius:var(--radius)!important;width:calc(100vw - 1rem)!important}
+  .efb-module-home{margin-left:0!important;min-height:1.9rem!important;padding:0 .5rem!important;font-size:.6rem!important}
+  .efb-module-title{gap:.35rem!important;min-width:0!important;overflow:visible!important}
+  .efb-module-title img{width:1.25rem!important;height:1.25rem!important;flex:0 0 auto!important}
+  .efb-module-title span{font-size:.76rem!important;letter-spacing:.015em!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  .efb-module-actions{gap:.22rem!important;margin-right:0!important}
+  .efb-module-keep-awake{display:none!important}
+  .efb-module-actions button{min-height:1.9rem!important;padding:0 .45rem!important;font-size:.58rem!important}
+  #page-home .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.45rem!important}
+  #page-home .module-tile{grid-template-columns:2.8rem minmax(0,1fr)!important;min-height:3.5rem!important;padding:.4rem .5rem!important;column-gap:.55rem!important}
+  #page-home .module-icon{width:2.6rem!important;height:2.6rem!important}
+  #page-home .module-tile>b{font-size:.66rem!important;line-height:1.15!important}
+  #page-home .module-tile>small{font-size:.56rem!important}
+  .efb-launchpad{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:calc(100vw - 1.4rem)!important;gap:.4rem!important;padding-top:.7rem!important}
+  .efb-app{grid-template-columns:2.2rem minmax(0,1fr)!important;gap:.45rem!important;min-height:2.9rem!important;padding:.35rem .4rem!important}
+  .efb-app .efb-icon{width:2.15rem!important;height:2.15rem!important}
+  .efb-app b{font-size:.62rem!important}
+  .efb-header{padding:.9rem 1rem .3rem!important}
+  .efb-brand b{font-size:1.2rem!important}
+  .efb-launchpad{padding-bottom:6rem!important}
+  #page-announcer .announcer-layout{grid-template-columns:1fr!important}
+  #page-finances .finance-dashboard{grid-template-columns:1fr!important}
+  #page-finances .finance-dual-ledger{grid-template-columns:1fr!important}
+  #page-finances .finance-kpi-row{flex-wrap:wrap!important}
+  #page-finances .finance-kpi-row article{flex:1 1 calc(50% - 1px)!important}
+  #page-obs .obs-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-obs .obs-fieldset{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-obs .obs-branding-box{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-ground .ground-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #page-ground .ground-auto-actions .control-button{flex:1 1 8.5rem!important;white-space:normal!important;text-align:center!important;line-height:1.15!important;padding:.3rem .45rem!important}
+  #page-blackbox .blackbox-layout{display:block!important}
+  #page-blackbox .blackbox-layout>.panel{margin-bottom:.65rem!important}
+  .host-shell{padding:14px!important;gap:10px!important}
+  .host-masthead{flex-wrap:wrap!important;gap:8px!important}
+  .host-title{flex-wrap:wrap!important;gap:6px 10px!important}
+  .host-title strong:first-of-type{font-size:26px!important}
+  .host-clock{width:100%!important;justify-content:space-between!important;gap:8px!important}
+  .host-grid{grid-template-columns:1fr!important}
+  .host-banner{grid-template-columns:1fr!important}
+  .host-banner>div{border-right:0!important;border-bottom:1px solid var(--line-soft)!important}
+  .host-banner>div:last-child{border-bottom:0!important}
+  .host-actions{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .host-actions a,.host-actions button{justify-content:center!important;text-align:center!important}
+}
+@media(max-width:470px){
+  .efb-launchpad{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.35rem!important}
+  .efb-dock{max-width:calc(100vw - 1rem)!important;gap:.2rem!important}
+  .efb-dock button{padding:0 .5rem!important;font-size:.6rem!important}
+  #page-obs .obs-form-grid,#page-obs .obs-fieldset,#page-obs .obs-branding-box{grid-template-columns:1fr!important}
+  #sharedVoice .shared-voice-label{display:none!important}
+}
+
+/* Round 0.34.0 look pass: launcher tiles read at arm's length, setup progress reads as a rail. */
+.efb-launchpad{width:min(72rem,calc(100vw - 2.4rem))!important;gap:.65rem!important;padding-top:1.15rem!important}
+.efb-app{min-height:4.05rem!important;padding:.55rem .65rem!important;grid-template-columns:2.6rem minmax(0,1fr)!important;gap:.55rem!important}
+.efb-app .efb-icon{width:2.55rem!important;height:2.55rem!important}
+.efb-app .efb-icon img{width:72%!important;height:72%!important}
+.efb-app b{font-size:.78rem!important;line-height:1.2!important;font-weight:550!important;letter-spacing:.005em!important}
+@media(max-width:720px){
+  .efb-app{min-height:3.4rem!important;padding:.4rem .45rem!important;grid-template-columns:2.25rem minmax(0,1fr)!important;gap:.45rem!important}
+  .efb-app .efb-icon{width:2.2rem!important;height:2.2rem!important}
+  .efb-app b{font-size:.68rem!important}
+}
+.onboarding-dots{gap:4px!important}
+.onb-dot{width:17px!important;height:3px!important;border:0!important;border-radius:1px!important;background:#2c323a!important;box-shadow:none!important}
+.onb-dot.active{background:var(--gold,#d9a758)!important;box-shadow:none!important}

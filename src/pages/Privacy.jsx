@@ -1,21 +1,22 @@
 import SEO from '../components/SEO.jsx';
+import './secondary-a.css';
 
 export default function Privacy() {
   return (
     <>
       <SEO title="Privacy Policy: OPS ROOM" description="OPS ROOM privacy policy - what the desktop app and website collect, store, and transmit, and the rights you have over your data." path="/privacy" />
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">/ LEGAL</span>
-            <h1 className="section-title">Privacy Policy</h1>
-            <p className="section-subtitle">Last updated: August 2026</p>
+      <section className="page">
+        <div className="container container--narrow">
+          <div className="page-head">
+            <span className="eyebrow">Legal</span>
+            <h1>Privacy Policy</h1>
+            <p className="lead">Last updated: August 2026</p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <div className="prose privacy-body">
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>1. Who we are</h2>
               <p>
                 This policy explains how OPS ROOM ("we", "us", "our") collects, uses, stores and protects
@@ -29,7 +30,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>2. The short version</h2>
               <ul>
                 <li>OPS ROOM is a <strong>local-first</strong> application. Your flight data, logbook,
@@ -41,7 +42,7 @@ export default function Privacy() {
               </ul>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>3. The desktop application</h2>
               <p>
                 The app runs entirely on your Windows machine and reads simulator data directly from
@@ -55,7 +56,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>4. What the app transmits</h2>
               <h3 style={{ marginTop: '1rem' }}>4.1 Update checks</h3>
               <p>
@@ -100,7 +101,7 @@ export default function Privacy() {
               </ul>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>5. The website</h2>
               <p>
                 The public website at <code>opsroom.live</code> is a static site. It uses
@@ -125,7 +126,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>6. Cookies</h2>
               <p>
                 The public website sets <strong>no cookies</strong>. The admin panel (a separate,
@@ -135,7 +136,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>7. Legal bases</h2>
               <p>We process personal data under the following lawful bases:</p>
               <ul>
@@ -148,7 +149,7 @@ export default function Privacy() {
               </ul>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>8. Data retention</h2>
               <ul>
                 <li>Bug reports and support messages: retained while being worked on, then for up to
@@ -159,7 +160,7 @@ export default function Privacy() {
               </ul>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>9. Your rights</h2>
               <p>You have the right to:</p>
               <ul>
@@ -180,7 +181,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>10. Security</h2>
               <p>
                 Server-side data (bug reports, support messages) is stored on protected infrastructure,
@@ -190,7 +191,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>11. Changes to this policy</h2>
               <p>
                 We may update this policy as the service evolves. Material changes will be noted on
@@ -198,7 +199,7 @@ export default function Privacy() {
               </p>
             </div>
 
-            <div className="doc-section">
+            <div className="privacy-section">
               <h2>12. Contact</h2>
               <p>
                 Questions about this policy: <code>support@opsroom.live</code>, subject line
