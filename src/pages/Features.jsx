@@ -375,7 +375,7 @@ export default function Features() {
             </p>
           </div>
 
-          <div className="mx-explorer" ref={explorerRef}>
+          <div className="mx-explorer" id="explorer" ref={explorerRef}>
             <nav
               ref={railRef}
               className="mx-rail"
@@ -450,7 +450,9 @@ export default function Features() {
                 {mod.shot ? (
                   <figure className="mx-figure">
                     <img
-                      src={`/screenshots/${mod.shot.file}`}
+                      src={`/screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-800.webp`}
+                      srcSet={`/screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-400.webp 400w, /screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-800.webp 800w, /screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-1600.webp 1600w`}
+                      sizes="(max-width: 640px) calc(100vw - 50px), (max-width: 860px) calc(100vw - 70px), (max-width: 1100px) calc(100vw - 540px), (max-width: 1280px) calc(100vw - 628px), 735px"
                       alt={`OPS ROOM ${mod.title} panel`}
                       width="1600"
                       height="1000"
@@ -472,7 +474,7 @@ export default function Features() {
         </div>
       </section>
 
-      <section className="section mx-close">
+      <section className="section mx-close" id="all-modules">
         <div className="container container--wide">
           <div className="mx-close-head">
             <div>
@@ -506,10 +508,11 @@ export default function Features() {
                   >
                     <span className="mx-tile-thumb">
                       <img
-                        src={`/screenshots/${m.shot.file}`}
+                        src={`/screenshots/webp/${m.shot.file.replace(/\.png$/, '')}-400.webp`}
                         alt=""
                         width="1600"
                         height="1000"
+                        loading="lazy"
                         decoding="async"
                       />
                     </span>

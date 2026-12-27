@@ -338,7 +338,7 @@ export default function GettingStarted() {
             </p>
           </div>
 
-          <div className="gs-layout" ref={layoutRef}>
+          <div className="gs-layout" id="setup" ref={layoutRef}>
             <aside className="gs-rail" aria-label="Setup progress" ref={railRef}>
               <div className="gs-progress">
                 <span className="gs-progress-label">Setup progress</span>

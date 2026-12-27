@@ -207,14 +207,20 @@ export default function FlightStory() {
     return () => io.disconnect();
   }, []);
 
-  // Phone: keep the active chip in view in the sticky strip. Horizontal only:
-  // the sticky rail is already on screen, so the window does not move.
+  // Phone: keep the active chip in view in the sticky strip. The rail scrolls
+  // by itself: an element scrollIntoView here would also cancel the smooth
+  // page scroll of a chip tap in Chromium, and the tap would stop short.
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia('(max-width: 960px)').matches) return;
-    const link = railRef.current?.querySelector('.fs-rail-link.active');
-    if (!link) return;
+    const rail = railRef.current;
+    const link = rail?.querySelector('.fs-rail-link.active');
+    if (!rail || !link) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    const r = link.getBoundingClientRect();
+    const rr = rail.getBoundingClientRect();
+    const max = rail.scrollWidth - rail.clientWidth;
+    const left = rail.scrollLeft + (r.left - rr.left) + r.width / 2 - rail.clientWidth / 2;
+    rail.scrollTo({ left: Math.max(0, Math.min(max, left)), behavior: reduce ? 'auto' : 'smooth' });
   }, [active]);
 
   return (
