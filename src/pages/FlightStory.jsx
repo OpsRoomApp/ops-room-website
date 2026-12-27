@@ -181,6 +181,7 @@ const MODULE_COUNT = new Set(PHASES.flatMap((p) => p.modules)).size;
 export default function FlightStory() {
   const [active, setActive] = useState(1);
   const bodyRef = useRef(null);
+  const railRef = useRef(null);
 
   useEffect(() => {
     const root = bodyRef.current;
@@ -206,6 +207,16 @@ export default function FlightStory() {
     return () => io.disconnect();
   }, []);
 
+  // Phone: keep the active chip in view in the sticky strip. Horizontal only:
+  // the sticky rail is already on screen, so the window does not move.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia('(max-width: 960px)').matches) return;
+    const link = railRef.current?.querySelector('.fs-rail-link.active');
+    if (!link) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }, [active]);
+
   return (
     <div className="fs">
       <SEO
@@ -226,7 +237,7 @@ export default function FlightStory() {
           </div>
 
           <div className="fs-layout">
-            <nav className="fs-rail" aria-label="Flight phases">
+            <nav className="fs-rail" aria-label="Flight phases" ref={railRef}>
               <span className="fs-rail-title">The flight</span>
               <ol>
                 {PHASES.map((p) => (

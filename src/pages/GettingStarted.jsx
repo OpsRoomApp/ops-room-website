@@ -288,11 +288,17 @@ export default function GettingStarted() {
   const [step, setStep] = useState(0);
   const [visited, setVisited] = useState(() => new Set([0]));
   const layoutRef = useRef(null);
+  const railRef = useRef(null);
+  const panelRef = useRef(null);
+  const headingRef = useRef(null);
   const total = STEPS.length;
   const active = STEPS[step];
   const lastIndex = total - 1;
 
-  const go = (i) => {
+  // On a phone the rail is a sticky strip under the header, so the new step
+  // must land right below it (the panel, not the top of the layout), and the
+  // active chip scrolls into the middle of the chip row.
+  const go = (i, { focusHeading = false } = {}) => {
     if (i < 0 || i >= total || i === step) return;
     setVisited((prev) => {
       const next = new Set(prev);
@@ -305,7 +311,12 @@ export default function GettingStarted() {
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );
     window.requestAnimationFrame(() => {
-      layoutRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      panelRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        const chip = railRef.current?.querySelector('.gs-rail-item.is-current');
+        chip?.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+      if (focusHeading) headingRef.current?.focus({ preventScroll: true });
     });
   };
 
@@ -328,7 +339,7 @@ export default function GettingStarted() {
           </div>
 
           <div className="gs-layout" ref={layoutRef}>
-            <aside className="gs-rail" aria-label="Setup progress">
+            <aside className="gs-rail" aria-label="Setup progress" ref={railRef}>
               <div className="gs-progress">
                 <span className="gs-progress-label">Setup progress</span>
                 <div className="gs-progress-meta">
@@ -372,10 +383,10 @@ export default function GettingStarted() {
               </ol>
             </aside>
 
-            <div className="gs-panel" role="region" aria-label={`Step ${step + 1} of ${total}: ${active.rail}`}>
+            <div className="gs-panel" role="region" aria-label={`Step ${step + 1} of ${total}: ${active.rail}`} ref={panelRef}>
               <article key={active.id} className="gs-step" aria-labelledby="gs-step-title">
                 <span className="eyebrow">Step {step + 1} of {total}</span>
-                <h2 id="gs-step-title">{active.title}</h2>
+                <h2 id="gs-step-title" tabIndex={-1} ref={headingRef}>{active.title}</h2>
                 <p className="gs-intro">{active.intro}</p>
 
                 {active.figure && <Figure {...active.figure} />}
@@ -454,14 +465,14 @@ export default function GettingStarted() {
 
                 <div className="gs-nav">
                   {step > 0 ? (
-                    <button type="button" className="btn btn-secondary" onClick={() => go(step - 1)}>
+                    <button type="button" className="btn btn-secondary" onClick={() => go(step - 1, { focusHeading: true })}>
                       Back
                     </button>
                   ) : (
                     <span aria-hidden="true" />
                   )}
                   {step < lastIndex && (
-                    <button type="button" className="btn btn-primary" onClick={() => go(step + 1)}>
+                    <button type="button" className="btn btn-primary" onClick={() => go(step + 1, { focusHeading: true })}>
                       Next step
                     </button>
                   )}

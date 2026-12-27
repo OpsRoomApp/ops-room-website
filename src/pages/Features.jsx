@@ -275,6 +275,7 @@ const MODULES = [
 ];
 
 const GROUPS = ['Operations', 'Watch', 'Recording', 'Analysis', 'Comms', 'Briefing'];
+const SHOT_MODULES = MODULES.filter((m) => m.shot);
 
 function Arrow() {
   return (
@@ -295,21 +296,49 @@ function Points({ items }) {
 export default function Features() {
   const [active, setActive] = useState(MODULES[0].code);
   const tabRefs = useRef({});
+  const railRef = useRef(null);
   const detailRef = useRef(null);
+  const explorerRef = useRef(null);
   const baseId = useId();
   const mod = MODULES.find((m) => m.code === active) || MODULES[0];
   const tabId = (code) => `${baseId}-tab-${code.toLowerCase()}`;
   const panelId = `${baseId}-panel`;
+
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll only the chip row so the active module stays in the middle of the
+  // phone strip. Never scroll the page here.
+  const centerTab = (code) => {
+    const rail = railRef.current;
+    const tab = tabRefs.current[code];
+    if (!rail || !tab) return;
+    const left = tab.offsetLeft - rail.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2;
+    rail.scrollTo({ left: Math.max(0, left), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  };
 
   const select = (code, { focus = false, scroll = false } = {}) => {
     setActive(code);
     if (focus) tabRefs.current[code]?.focus();
     if (scroll && typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches) {
       window.requestAnimationFrame(() => {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        detailRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+        detailRef.current?.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+        centerTab(code);
       });
     }
+  };
+
+  // Closing tiles: pick the module, bring the explorer back into view and
+  // put keyboard focus on its tab so the list continues from there. On a phone
+  // the target is the panel, so the sticky chip row sits right under the header.
+  const openModule = (code) => {
+    setActive(code);
+    window.requestAnimationFrame(() => {
+      const phone = window.matchMedia('(max-width: 860px)').matches;
+      const target = phone ? detailRef.current : explorerRef.current;
+      target?.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+      if (phone) centerTab(code);
+      tabRefs.current[code]?.focus({ preventScroll: true });
+    });
   };
 
   const onKeyDown = (e) => {
@@ -334,7 +363,7 @@ export default function Features() {
       />
 
       <section className="page page--tight mx-page">
-        <div className="container">
+        <div className="container container--wide">
           <div className="page-head">
             <span className="eyebrow">Modules</span>
             <h1>Sixteen modules. One app on your PC.</h1>
@@ -346,8 +375,9 @@ export default function Features() {
             </p>
           </div>
 
-          <div className="mx-explorer">
+          <div className="mx-explorer" ref={explorerRef}>
             <nav
+              ref={railRef}
               className="mx-rail"
               aria-label="Module list"
               role="tablist"
@@ -405,8 +435,19 @@ export default function Features() {
                 <p className="mx-brief">{mod.brief}</p>
               </div>
 
-              {mod.shot ? (
-                <>
+              <div className="mx-detail-body">
+                <div className="mx-facts">
+                  <div>
+                    <h3>Reads from the sim</h3>
+                    <Points items={mod.reads} />
+                  </div>
+                  <div>
+                    <h3>What the pilot sees</h3>
+                    <Points items={mod.shows} />
+                  </div>
+                </div>
+
+                {mod.shot ? (
                   <figure className="mx-figure">
                     <img
                       src={`/screenshots/${mod.shot.file}`}
@@ -418,54 +459,65 @@ export default function Features() {
                     />
                     <figcaption>{mod.title} panel. Real OPS ROOM screen.</figcaption>
                   </figure>
-                  <div className="mx-facts">
-                    <div>
-                      <h3>Reads from the sim</h3>
-                      <Points items={mod.reads} />
-                    </div>
-                    <div>
-                      <h3>What the pilot sees</h3>
-                      <Points items={mod.shows} />
-                    </div>
+                ) : (
+                  <div className="mx-signal">
+                    <span className="mx-signal-code">{mod.code}</span>
+                    <p className="mx-signal-title">{mod.title}</p>
+                    <p className="mx-signal-note">No public screen capture of this panel yet.</p>
                   </div>
-                </>
-              ) : (
-                <div className="mx-signal">
-                  <div className="mx-signal-grid">
-                    <div>
-                      <p className="mx-signal-label">Reads</p>
-                      <Points items={mod.reads} />
-                    </div>
-                    <div>
-                      <p className="mx-signal-label">Shows</p>
-                      <Points items={mod.shows} />
-                    </div>
-                  </div>
-                  <p className="mx-signal-note">No public screen capture of this panel yet.</p>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <section className="section mx-close">
-        <div className="container mx-close-grid">
-          <div>
-            <span className="eyebrow">Free</span>
-            <h2>All sixteen modules are free.</h2>
-          </div>
-          <div>
-            <p>
-              Every module on this page ships with the free app. Airline announcement packs and
-              the Pro extras are on the Airline packs page. To see how the modules work together
-              on one flight, read the flight story.
-            </p>
-            <div className="mx-close-links">
-              <Link to="/airline-packs" className="text-link">Hear the airline packs <Arrow /></Link>
-              <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
-              <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
+        <div className="container container--wide">
+          <div className="mx-close-head">
+            <div>
+              <span className="eyebrow">Free</span>
+              <h2>All sixteen modules are free.</h2>
             </div>
+            <div className="mx-close-copy">
+              <p>
+                Every module on this page ships with the free app. Airline announcement packs and
+                the Pro extras are on the Airline packs page. To see how the modules work together
+                on one flight, read the flight story.
+              </p>
+              <div className="mx-close-links">
+                <Link to="/airline-packs" className="text-link">Hear the airline packs <Arrow /></Link>
+                <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
+                <Link to="/download" className="btn btn-secondary btn-sm">Download free</Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-close-screens">
+            <p className="mx-close-label">Nine real module screens. Pick one to open its tab above.</p>
+            <ul className="mx-tiles">
+              {SHOT_MODULES.map((m) => (
+                <li key={m.code}>
+                  <button
+                    type="button"
+                    className="mx-tile"
+                    onClick={() => openModule(m.code)}
+                    aria-label={`Open ${m.title} in the module list`}
+                  >
+                    <span className="mx-tile-thumb">
+                      <img
+                        src={`/screenshots/${m.shot.file}`}
+                        alt=""
+                        width="1600"
+                        height="1000"
+                        decoding="async"
+                      />
+                    </span>
+                    <span className="mx-tile-title">{m.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

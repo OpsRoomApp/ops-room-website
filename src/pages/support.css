@@ -66,3 +66,11 @@
 @media (max-width: 560px) {
   .sup-row { grid-template-columns: 1fr; }
 }
+
+/* Page lead: 51ch keeps rendered lines at about 65 characters at 1440. */
+.page-head .lead { max-width: 51ch; }
+
+/* Phone: the three channel links become full 44px rows for a thumb. */
+@media (max-width: 640px) {
+  .sup-channel a { display: inline-flex; align-items: center; min-height: 44px; }
+}

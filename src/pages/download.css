@@ -58,3 +58,13 @@
 .dl-links li { display: flex; flex-direction: column; gap: 0.1rem; }
 .dl-links a { font-size: 0.9rem; font-weight: 500; }
 .dl-links span { color: var(--text-faint); font-size: 0.8125rem; line-height: 1.45; }
+
+/* Page lead: 51ch keeps rendered lines at about 65 characters at 1440. */
+.page-head .lead { max-width: 51ch; }
+
+/* Phone: each aside link is a 44px row; the note sits directly under it. */
+@media (max-width: 640px) {
+  .dl-links { gap: 0.5rem; }
+  .dl-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .dl-links span { margin-top: -0.35rem; }
+}

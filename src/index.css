@@ -403,6 +403,17 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
 
+/* ---------- Phone touch targets (round 0.69.0 craft pass) ----------
+   Standalone buttons and text links reach 44 px so a thumb can hit them.
+   A .text-link inside running text is not affected: prose links are plain <a>. */
+@media (max-width: 640px) {
+  .btn, .btn-sm { height: auto; min-height: 44px; }
+  a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 40px; }
+  .more-menu { min-width: 0; width: calc(100vw - 2 * var(--gutter)); left: 0; right: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }

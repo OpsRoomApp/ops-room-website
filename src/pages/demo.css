@@ -4,6 +4,7 @@
 .demo-head { margin-bottom: 2rem; }
 
 .demo-tour {
+  position: relative;
   display: flex;
   gap: 0.35rem;
   overflow-x: auto;
@@ -107,6 +108,35 @@
   margin-top: 2.5rem;
   padding-top: 1.75rem;
   border-top: 1px solid var(--border);
+}
+
+/* Phone and tablet: the tour is one sticky row of 44 px chips under the header,
+   so the stops stay in thumb reach while the reader scrolls the screen below. */
+@media (max-width: 860px) {
+  .demo-tour {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    gap: 0.4rem;
+    margin: 0 calc(-1 * var(--gutter)) 1.1rem;
+    padding: 0.5rem var(--gutter);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(10, 11, 13, 0.94);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .demo-tour::-webkit-scrollbar { display: none; }
+  .demo-step {
+    min-height: 44px;
+    padding: 0 0.95rem 0 0.7rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+  }
 }
 
 @media (max-width: 760px) {

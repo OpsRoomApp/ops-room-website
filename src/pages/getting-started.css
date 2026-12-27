@@ -101,6 +101,7 @@
   to { opacity: 1; transform: none; }
 }
 .gs-step h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 0.7rem; max-width: 24ch; }
+.gs-step h2:focus { outline: none; }
 .gs-intro {
   color: var(--text-dim);
   font-size: 1.0625rem;
@@ -275,25 +276,65 @@
 .gs-nav .btn { min-width: 132px; }
 
 @media (max-width: 900px) {
-  .gs-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .gs-rail { position: static; }
-  .gs-progress { padding-bottom: 0.8rem; margin-bottom: 0.75rem; }
-  .gs-rail-list { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+  /* Block layout so the rail can stick beside the whole step panel (a sticky
+     grid item would stay inside its own row). */
+  .gs-layout { display: block; }
+  .gs-rail {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.5rem var(--gutter) 0.45rem;
+    background: rgba(10, 11, 13, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .gs-progress { padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+  /* Label for assistive tech only; the meta line carries the count on a phone. */
+  .gs-progress-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .gs-progress-meta { margin-bottom: 0.4rem; font-size: 0.8rem; }
+  .gs-rail-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gs-rail-list::-webkit-scrollbar { display: none; }
+  .gs-rail-list li { flex: none; }
   .gs-rail-item {
     width: auto;
     gap: 0.45rem;
-    padding: 0.3rem 0.7rem 0.3rem 0.32rem;
+    height: 44px;
+    padding: 0 0.85rem 0 0.35rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--bg-elev);
-    font-size: 0.8rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
   .gs-rail-item.is-current {
-    border-color: rgba(0, 188, 212, 0.45);
+    border-color: rgba(0, 188, 212, 0.5);
     background: var(--acc-soft);
   }
   .gs-rail-item:hover { background: var(--surface-hover); }
-  .gs-marker { width: 22px; height: 22px; font-size: 0.66rem; }
+  .gs-marker { width: 26px; height: 26px; font-size: 0.74rem; }
+  .gs-panel { padding-top: 1.35rem; scroll-margin-top: 84px; }
 }
 
 @media (max-width: 560px) {

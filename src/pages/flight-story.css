@@ -184,26 +184,40 @@
 .fs-next p { color: var(--text-dim); font-size: 1rem; max-width: 46ch; }
 
 @media (max-width: 960px) {
-  .fs-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  /* Block flow, not grid rows: the sticky rail must travel with the whole story. */
+  .fs-layout { display: block; }
+  .fs-body { margin-top: 1.25rem; }
   .fs-rail {
-    position: static;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 0.35rem;
+    padding: 0.45rem var(--gutter);
     overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    background: rgba(10, 11, 13, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
   .fs-rail::-webkit-scrollbar { display: none; }
   .fs-rail-title { display: none; }
-  .fs-rail ol { flex-direction: row; gap: 0.45rem; width: max-content; }
+  .fs-rail ol { flex-direction: row; gap: 0.4rem; width: max-content; }
   .fs-rail-link {
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 0.36rem 0.75rem;
+    padding: 0 0.85rem 0 0.7rem;
     white-space: nowrap;
     background: var(--surface);
-    font-size: 0.8125rem;
+    font-size: 0.84rem;
   }
+  .fs-rail-num { font-size: 0.72rem; }
   .fs-rail-link:hover { border-color: var(--border-strong); }
   .fs-rail-link.active {
     border-color: rgba(0, 188, 212, 0.5);
@@ -213,6 +227,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding: clamp(1.75rem, 5vw, 2.5rem) 0;
+    /* html scroll-padding-top is 88px; 36 + 88 = 124 = header 64 + sticky rail 60. */
+    scroll-margin-top: 36px;
   }
   .fs-phase:first-child { padding-top: 0.5rem; }
   .fs-shot { margin-top: 0; }
@@ -221,6 +237,7 @@
 @media (max-width: 620px) {
   .fs-p { font-size: 1rem; }
   .fs-phase h2 { max-width: none; }
+  .fs-mod { min-height: 40px; padding: 0.35rem 0.8rem; }
   .fs-next { align-items: flex-start; }
   .fs-next .btn-row .btn { flex: 0 0 auto; }
 }

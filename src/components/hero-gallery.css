@@ -90,10 +90,15 @@
 }
 .hg-tab.is-active .hg-tab-label { color: var(--text); }
 
+/* Phone: the three tabs share the row; labels read at 0.78rem, not 11px. */
+@media (max-width: 640px) {
+  .hg-tab { min-height: 44px; }
+  .hg-tab-label { font-size: 0.78rem; line-height: 1.35; }
+}
+
 @media (max-width: 520px) {
   .hg-tabs { gap: 0.6rem; }
   .hg-tab { flex: 1 1 0; width: auto; }
-  .hg-tab-label { font-size: 0.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

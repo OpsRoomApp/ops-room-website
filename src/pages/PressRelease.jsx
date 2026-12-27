@@ -156,7 +156,7 @@ export default function PressRelease() {
         path="/press"
       />
 
-      <section className="page">
+      <section className="page press-page">
         <div className="container container--narrow">
           <div className="page-head">
             <span className="eyebrow">Press</span>

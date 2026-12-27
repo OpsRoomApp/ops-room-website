@@ -1,5 +1,8 @@
 /* Secondary pages A: FAQ, Changelog, Screenshots, Press, Privacy, Landing card */
 
+/* Page lead: 51ch keeps rendered lines at about 65 characters at 1440. */
+.page-head .lead { max-width: 51ch; }
+
 /* ---------- FAQ ---------- */
 .faq-list { border-top: 1px solid var(--border); }
 .faq-item { border-bottom: 1px solid var(--border); }
@@ -128,6 +131,14 @@
   .shot-raw { margin-left: auto; }
 }
 
+/* Phone: thumb-sized controls in the lightbox and the language toggle. */
+@media (max-width: 640px) {
+  .shot-nav { width: 44px; height: 44px; }
+  .shot-close { height: 44px; padding: 0 16px; }
+  .shot-raw { display: inline-flex; align-items: center; min-height: 44px; }
+  .press-toggle-btn { min-height: 44px; padding: 0.5rem 1.05rem; }
+}
+
 /* ---------- Press release ---------- */
 .press-toggle {
   display: inline-flex; margin-top: 1.25rem; gap: 2px;
@@ -140,7 +151,8 @@
 .press-toggle-btn:hover { color: var(--text); }
 .press-toggle-btn.active { background: var(--surface-2); color: var(--text); box-shadow: var(--shadow-sm); }
 
-.press-article { max-width: 72ch; }
+.press-article { max-width: 32rem; }
+.press-page .page-head { max-width: 32rem; }
 .press-release { font-size: 0.8125rem; color: var(--text-faint); margin-bottom: 0.75rem; }
 .press-headline { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.2; margin-bottom: 1rem; }
 .press-lead { color: var(--text); font-size: 1.08rem; line-height: 1.6; font-weight: 500; margin-bottom: 1.25rem; }
@@ -150,9 +162,12 @@
 .press-section h3 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--text); }
 .press-contact { padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .press-contact p { margin-bottom: 0.3rem; }
+@media (max-width: 640px) {
+  .press-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 /* ---------- Privacy ---------- */
-.privacy-body { max-width: 72ch; }
+.privacy-body { max-width: 54ch; }
 .privacy-section + .privacy-section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
 .privacy-body > .privacy-section + .privacy-section { margin-top: 2rem; }
 .privacy-section h2 { margin-top: 0 !important; font-size: 1.2rem; margin-bottom: 0.6rem; }

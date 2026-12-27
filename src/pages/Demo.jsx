@@ -60,16 +60,16 @@ export default function Demo() {
   const step = STEPS[index];
 
   useEffect(() => {
-    // Keep the active tab visible in the horizontal strip without moving the page.
+    // Keep the active chip centred in the horizontal strip without moving the page.
+    // On a wide screen the strip does not scroll, so this does nothing there.
     const el = tabRefs.current[index];
     const strip = el?.parentElement;
     if (!el || !strip) return;
-    const pad = 8;
-    if (el.offsetLeft < strip.scrollLeft + pad) {
-      strip.scrollTo({ left: Math.max(0, el.offsetLeft - pad) });
-    } else if (el.offsetLeft + el.offsetWidth > strip.scrollLeft + strip.clientWidth - pad) {
-      strip.scrollTo({ left: el.offsetLeft + el.offsetWidth - strip.clientWidth + pad });
-    }
+    const max = strip.scrollWidth - strip.clientWidth;
+    if (max <= 0) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const centre = el.offsetLeft + el.offsetWidth / 2 - strip.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, Math.min(max, centre)), behavior: reduce ? 'auto' : 'smooth' });
   }, [index]);
 
   useEffect(() => {
