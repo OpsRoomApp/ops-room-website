@@ -42,6 +42,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -49,6 +50,7 @@ import sqlite3
 import threading
 import time
 from collections import deque
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 import httpx
@@ -135,7 +137,13 @@ CREATE TABLE IF NOT EXISTS stripe_orders (
     delivery_detail TEXT NOT NULL DEFAULT '',
     created_at      INTEGER NOT NULL,
     paid_at         INTEGER,
-    claimed_at      INTEGER
+    claimed_at      INTEGER,
+    payment_intent  TEXT NOT NULL DEFAULT '',
+    discord_id      INTEGER,
+    discord_claimed_at INTEGER,
+    revoked_at      INTEGER,
+    revoked_reason  TEXT NOT NULL DEFAULT '',
+    stripe_verified_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_stripe_orders_claim ON stripe_orders(claim_token);
 """
@@ -143,6 +151,7 @@ CREATE INDEX IF NOT EXISTS idx_stripe_orders_claim ON stripe_orders(claim_token)
 router = APIRouter(prefix="/api/stripe", tags=["stripe"])
 
 _db_lock = threading.Lock()
+_log_pro = logging.getLogger(__name__)
 
 
 # --------------------------------------------------------------------------- env / helpers
@@ -211,6 +220,18 @@ def _connect() -> sqlite3.Connection:
         cols = {r[1] for r in conn.execute("PRAGMA table_info(stripe_orders)").fetchall()}
         if "customer_name" not in cols:
             conn.execute("ALTER TABLE stripe_orders ADD COLUMN customer_name TEXT NOT NULL DEFAULT ''")
+        # Pro Discord role round: payment link + one-time Discord claim + revoke state.
+        for _col, _ddl in (
+            ("payment_intent", "TEXT NOT NULL DEFAULT ''"),
+            ("discord_id", "INTEGER"),
+            ("discord_claimed_at", "INTEGER"),
+            ("revoked_at", "INTEGER"),
+            ("revoked_reason", "TEXT NOT NULL DEFAULT ''"),
+            ("stripe_verified_at", "INTEGER"),
+        ):
+            if _col not in cols:
+                conn.execute(f"ALTER TABLE stripe_orders ADD COLUMN {_col} {_ddl}")
+        conn.commit()
     except sqlite3.Error:
         pass
     return conn
@@ -333,6 +354,27 @@ def _stripe_post(path: str, form: dict[str, Any], idempotency_key: str = "") -> 
     return data
 
 
+def _stripe_get(path: str) -> dict[str, Any]:
+    """GET a Stripe API resource. Thin seam: tests replace this function."""
+    key = _stripe_secret()
+    if not key:
+        raise StripeError("stripe_not_configured")
+    headers = {"Authorization": "Bearer " + key}
+    try:
+        reply = httpx.get(STRIPE_API_BASE + path, headers=headers, timeout=15.0)
+    except httpx.HTTPError as exc:
+        raise StripeError("stripe_unreachable") from exc
+    if reply.status_code >= 400:
+        raise StripeError(f"stripe_http_{reply.status_code}")
+    try:
+        data = reply.json()
+    except ValueError as exc:
+        raise StripeError("stripe_bad_response") from exc
+    if not isinstance(data, dict):
+        raise StripeError("stripe_bad_response")
+    return data
+
+
 async def _raw_body(request: Request) -> Optional[bytes]:
     raw = await request.body()
     if len(raw) > MAX_BODY:
@@ -435,10 +477,12 @@ def _verify_signature(header: str, raw_body: bytes, secret: str, now: Optional[i
 
 
 def _fulfil_order(
-    session_id: str, email: str, claim_token: str, amount: int, currency: str, now: int, customer_name: str = ""
+    session_id: str, email: str, claim_token: str, amount: int, currency: str, now: int, customer_name: str = "",
+    payment_intent: str = "",
 ) -> dict[str, Any]:
     """Create the licence once for this session (idempotent). Returns the order row as a dict."""
     customer_name = str(customer_name or "").strip()[:120]
+    payment_intent = str(payment_intent or "").strip()[:255]
     with _db_lock:
         conn = _connect()
         try:
@@ -446,9 +490,9 @@ def _fulfil_order(
             row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
             if row is None:
                 conn.execute(
-                    "INSERT INTO stripe_orders(session_id, claim_token, email, customer_name, amount_cents, currency, status, created_at) "
-                    "VALUES (?,?,?,?,?,?, 'pending',?)",
-                    (session_id, claim_token or None, email, customer_name, amount, currency, now),
+                    "INSERT INTO stripe_orders(session_id, claim_token, email, customer_name, amount_cents, currency, status, created_at, payment_intent) "
+                    "VALUES (?,?,?,?,?,?, 'pending',?,?)",
+                    (session_id, claim_token or None, email, customer_name, amount, currency, now, payment_intent),
                 )
                 row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
             if row["status"] == "fulfilled" and row["licence_key"]:
@@ -485,9 +529,10 @@ def _fulfil_order(
             conn.execute(
                 "UPDATE stripe_orders SET status='fulfilled', licence_key=?, licence_id=?, paid_at=?, "
                 "email=CASE WHEN email='' THEN ? ELSE email END, claim_token=COALESCE(claim_token, ?), "
-                "customer_name=CASE WHEN customer_name='' THEN ? ELSE customer_name END "
+                "customer_name=CASE WHEN customer_name='' THEN ? ELSE customer_name END, "
+                "payment_intent=CASE WHEN payment_intent='' THEN ? ELSE payment_intent END "
                 "WHERE session_id=?",
-                (licence_key, licence_id, now, email, claim_token or None, customer_name, session_id),
+                (licence_key, licence_id, now, email, claim_token or None, customer_name, payment_intent, session_id),
             )
             conn.commit()
             row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
@@ -537,11 +582,17 @@ async def webhook(request: Request):
     if not isinstance(event, dict):
         return _err(400, "bad_request")
     event_type = str(event.get("type") or "")
-    if event_type not in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
-        return _json({"received": True, "ignored": event_type})
     obj = event.get("data", {}).get("object", {}) if isinstance(event.get("data"), dict) else {}
     if not isinstance(obj, dict):
         return _err(400, "bad_request")
+    if event_type in ("charge.refunded", "charge.dispute.created", "charge.dispute.closed"):
+        try:
+            _handle_reversal_event(event_type, obj)
+        except Exception:  # noqa: BLE001
+            return _err(500, "reversal_failed")
+        return _json({"received": True})
+    if event_type not in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+        return _json({"received": True, "ignored": event_type})
     session_id = str(obj.get("id") or "")
     payment_status = str(obj.get("payment_status") or "").lower()
     if not session_id:
@@ -563,8 +614,10 @@ async def webhook(request: Request):
         amount = _price_cents()
     currency = str(obj.get("currency") or _currency()).lower()
 
+    payment_intent = str(obj.get("payment_intent") or "").strip()[:255]
+
     try:
-        order = _fulfil_order(session_id, email, claim_token, amount, currency, _now(), customer_name)
+        order = _fulfil_order(session_id, email, claim_token, amount, currency, _now(), customer_name, payment_intent)
     except sqlite3.Error:
         return _err(500, "fulfil_failed")
     except Exception:  # noqa: BLE001
@@ -747,6 +800,9 @@ async def admin_orders(request: Request, limit: int = 100, _session: dict = Depe
             "created_at": r["created_at"],
             "paid_at": r["paid_at"],
             "claimed_at": r["claimed_at"],
+            "discord_id": r["discord_id"] if "discord_id" in r.keys() else None,
+            "revoked_at": r["revoked_at"] if "revoked_at" in r.keys() else None,
+            "revoked_reason": r["revoked_reason"] if "revoked_reason" in r.keys() else "",
         }
         for r in rows
     ]
@@ -784,3 +840,380 @@ async def admin_resend_email(session_id: str, request: Request, _session: dict =
     _record_delivery(sid, result)
     delivery = "sent" if result.get("sent") else ("logged" if result.get("provider") == "none" else "failed")
     return _json({"ok": bool(result.get("sent")), "sent": bool(result.get("sent")), "provider": result.get("provider"), "delivery": delivery})
+
+
+# --------------------------------------------------------------------------- Pro Discord role
+#
+# Linking (round Pro Discord role): there is no opsroom.live account page yet,
+# so the buyer redeems the licence key shown after purchase (thank-you page and
+# key mail) in Discord with /pro redeem <key>. The bot forwards the key + the
+# caller's Discord ID here. The server proves the payment live against Stripe
+# (livemode session, paid, amount/currency match, not refunded or disputed) so
+# unpaid, refunded, test-mode or manually inserted rows never grant the role,
+# then binds the Discord ID to the order once. Refunds and chargebacks revoke
+# the order, the licence and enqueue a 'pro_role' remove action for the bot.
+
+BOT_ACTION_PRO_ROLE = "pro_role"
+
+
+def _bot_authorized(request: Request) -> bool:
+    expected = _env("ADMIN_API_TOKEN")
+    if not expected:
+        return False
+    presented = request.headers.get("authorization", "").strip()
+    if presented.lower().startswith("bearer "):
+        presented = presented[7:].strip()
+    return bool(presented) and hmac.compare_digest(presented, expected)
+
+
+def _bot_db_path() -> str:
+    for key in ("OPS_CONTROL_DB", "OPS_CONTROL_DB_PATH"):
+        value = _env(key)
+        if value:
+            return value
+    return ""
+
+
+def _enqueue_pro_role(discord_id: int, action: str, reason: str, session_id: str) -> None:
+    """Queue a 'pro_role' action in the OPS CONTROL bot DB. Never raises."""
+    if not discord_id:
+        return
+    path = _bot_db_path()
+    if not path or not os.path.isfile(path):
+        _log_pro.warning("Pro role %s not queued: bot DB not available", action)
+        return
+    payload = {
+        "discord_id": int(discord_id),
+        "action": action,
+        "reason": reason,
+        "session_id": session_id,
+    }
+    now_iso = datetime.now(timezone.utc).isoformat()
+    try:
+        conn = sqlite3.connect(path, timeout=10)
+        try:
+            conn.execute("PRAGMA busy_timeout=5000")
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(pending_actions)").fetchall()}
+            if not cols:
+                return
+            conn.execute(
+                "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
+                (BOT_ACTION_PRO_ROLE, json.dumps(payload), now_iso),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except sqlite3.Error as exc:
+        _log_pro.warning("Pro role %s not queued: %s", action, exc)
+
+
+def _find_order_by_payment_intent(conn: sqlite3.Connection, payment_intent: str) -> Optional[sqlite3.Row]:
+    if not payment_intent:
+        return None
+    return conn.execute(
+        "SELECT * FROM stripe_orders WHERE payment_intent=? ORDER BY created_at DESC LIMIT 1",
+        (payment_intent,),
+    ).fetchone()
+
+
+def _resolve_session_by_payment_intent(payment_intent: str) -> str:
+    """Best-effort Stripe lookup of the checkout session for a payment intent."""
+    if not payment_intent:
+        return ""
+    try:
+        data = _stripe_get("/checkout/sessions?payment_intent=" + payment_intent + "&limit=1")
+    except Exception:  # noqa: BLE001
+        return ""
+    items = data.get("data") if isinstance(data, dict) else None
+    if isinstance(items, list) and items and isinstance(items[0], dict):
+        return str(items[0].get("id") or "")
+    return ""
+
+
+def _lookup_order_for_payment_intent(payment_intent: str) -> Optional[str]:
+    """Return the order session_id for a payment intent (DB first, Stripe fallback)."""
+    try:
+        conn = _connect()
+        try:
+            row = _find_order_by_payment_intent(conn, payment_intent)
+            if row is not None:
+                return str(row["session_id"])
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        pass
+    sid = _resolve_session_by_payment_intent(payment_intent)
+    if not sid:
+        return None
+    try:
+        conn = _connect()
+        try:
+            row = conn.execute("SELECT session_id FROM stripe_orders WHERE session_id=?", (sid,)).fetchone()
+            return str(row["session_id"]) if row is not None else None
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return None
+
+
+def _revoke_order_by_payment_intent(payment_intent: str, reason: str, now: int) -> bool:
+    """Mark the order refunded / charged_back, revoke the licence, queue the bot action."""
+    sid = _lookup_order_for_payment_intent(payment_intent)
+    if not sid:
+        return False
+    discord_id = 0
+    changed = False
+    with _db_lock:
+        conn = _connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (sid,)).fetchone()
+            if row is None:
+                conn.rollback()
+                return False
+            if row["revoked_at"] is not None or row["status"] in ("refunded", "charged_back"):
+                conn.rollback()
+                return False
+            status = "refunded" if reason == "refunded" else "charged_back"
+            conn.execute(
+                "UPDATE stripe_orders SET status=?, revoked_at=?, revoked_reason=? WHERE session_id=?",
+                (status, now, reason, sid),
+            )
+            if row["licence_key"]:
+                conn.execute("UPDATE licences SET status='revoked' WHERE licence_key=?", (row["licence_key"],))
+            conn.commit()
+            discord_id = int(row["discord_id"] or 0)
+            changed = True
+        except Exception:
+            try:
+                conn.rollback()
+            except sqlite3.Error:
+                pass
+            raise
+        finally:
+            conn.close()
+    if changed and discord_id:
+        _enqueue_pro_role(discord_id, "remove", "order_" + reason, sid)
+    return changed
+
+
+def _restore_order_by_payment_intent(payment_intent: str, now: int) -> bool:
+    """Undo a chargeback revoke after a won dispute."""
+    sid = _lookup_order_for_payment_intent(payment_intent)
+    if not sid:
+        return False
+    discord_id = 0
+    with _db_lock:
+        conn = _connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (sid,)).fetchone()
+            if row is None or row["revoked_reason"] != "charged_back":
+                conn.rollback()
+                return False
+            conn.execute(
+                "UPDATE stripe_orders SET status='fulfilled', revoked_at=NULL, revoked_reason='' WHERE session_id=?",
+                (sid,),
+            )
+            if row["licence_key"]:
+                conn.execute("UPDATE licences SET status='active' WHERE licence_key=?", (row["licence_key"],))
+            conn.commit()
+            discord_id = int(row["discord_id"] or 0)
+        except Exception:
+            try:
+                conn.rollback()
+            except sqlite3.Error:
+                pass
+            raise
+        finally:
+            conn.close()
+    if discord_id:
+        _enqueue_pro_role(discord_id, "add", "dispute_won", sid)
+    return True
+
+
+def _handle_reversal_event(event_type: str, obj: dict[str, Any]) -> None:
+    now = _now()
+    if event_type == "charge.refunded":
+        refunded = bool(obj.get("refunded")) or int(obj.get("amount_refunded") or 0) > 0
+        if refunded:
+            _revoke_order_by_payment_intent(str(obj.get("payment_intent") or ""), "refunded", now)
+        return
+    if event_type == "charge.dispute.created":
+        _revoke_order_by_payment_intent(str(obj.get("payment_intent") or ""), "charged_back", now)
+        return
+    if event_type == "charge.dispute.closed":
+        if str(obj.get("status") or "").lower() == "won":
+            _restore_order_by_payment_intent(str(obj.get("payment_intent") or ""), now)
+        return
+
+
+def _licence_note_for(session_id: str) -> str:
+    return "Stripe " + session_id[:64]
+
+
+def _active_pro_row(conn: sqlite3.Connection, discord_id: int) -> Optional[sqlite3.Row]:
+    return conn.execute(
+        """
+        SELECT o.* FROM stripe_orders o
+        JOIN licences l ON l.licence_key = o.licence_key
+        WHERE o.discord_id = ?
+          AND o.status = 'fulfilled'
+          AND o.licence_key IS NOT NULL AND o.licence_key <> ''
+          AND o.revoked_at IS NULL
+          AND l.status = 'active'
+        ORDER BY o.paid_at ASC
+        LIMIT 1
+        """,
+        (discord_id,),
+    ).fetchone()
+
+
+@router.post("/discord/redeem")
+async def discord_redeem(request: Request):
+    """Bind a paid licence key to a Discord ID (called by the OPS CONTROL bot)."""
+    if not _bot_authorized(request):
+        return _json({"ok": False, "error": "unauthorized"}, 401)
+    try:
+        body = await request.json()
+    except Exception:  # noqa: BLE001
+        body = {}
+    if not isinstance(body, dict):
+        body = {}
+    key = str(body.get("key") or "").strip().upper()
+    raw_id = body.get("discord_id")
+    if isinstance(raw_id, bool) or raw_id is None:
+        return _err(400, "bad_request")
+    try:
+        discord_id = int(str(raw_id).strip())
+    except (TypeError, ValueError):
+        return _err(400, "bad_request")
+    if discord_id <= 0 or not LICENCE_KEY_RE.match(key):
+        return _err(400, "bad_request")
+
+    try:
+        conn = _connect()
+        try:
+            row = conn.execute("SELECT * FROM stripe_orders WHERE licence_key=?", (key,)).fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return _err(503, "unavailable")
+    if row is None:
+        return _json({"ok": False, "error": "not_found"})
+    if row["revoked_at"] is not None or row["status"] in ("refunded", "charged_back"):
+        return _json({"ok": False, "error": "revoked"})
+    if row["status"] != "fulfilled" or not row["licence_key"]:
+        return _json({"ok": False, "error": "not_fulfilled"})
+    if row["discord_id"] is not None:
+        if int(row["discord_id"]) == discord_id:
+            return _json({"ok": True, "granted": True, "already": True, "discord_id": discord_id})
+        return _json({"ok": False, "error": "already_claimed"})
+
+    session_id = str(row["session_id"] or "")
+    if not _stripe_secret():
+        return _json({"ok": False, "error": "verify_unavailable"})
+    try:
+        session = _stripe_get(f"/checkout/sessions/{session_id}?expand[]=payment_intent.latest_charge")
+    except StripeError:
+        return _json({"ok": False, "error": "verify_unavailable"})
+    if not isinstance(session, dict) or str(session.get("id") or "") != session_id:
+        return _json({"ok": False, "error": "verify_unavailable"})
+    if session.get("livemode") is not True:
+        return _json({"ok": False, "error": "test_mode"})
+    if str(session.get("payment_status") or "").lower() != "paid":
+        return _json({"ok": False, "error": "not_paid"})
+    try:
+        amount_ok = int(session.get("amount_total")) == int(row["amount_cents"])
+    except (TypeError, ValueError):
+        amount_ok = False
+    currency_ok = str(session.get("currency") or "").lower() == str(row["currency"] or "").lower()
+    if not amount_ok or not currency_ok:
+        return _json({"ok": False, "error": "not_paid"})
+    pi = session.get("payment_intent")
+    if not isinstance(pi, dict) or str(pi.get("status") or "").lower() != "succeeded":
+        return _json({"ok": False, "error": "not_paid"})
+    charge = pi.get("latest_charge")
+    if not isinstance(charge, dict):
+        return _json({"ok": False, "error": "not_paid"})
+    try:
+        refunded = bool(charge.get("refunded")) or int(charge.get("amount_refunded") or 0) > 0
+    except (TypeError, ValueError):
+        refunded = True
+    if refunded or bool(charge.get("disputed")):
+        return _json({"ok": False, "error": "revoked"})
+
+    now = _now()
+    with _db_lock:
+        conn = _connect()
+        try:
+            lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
+            if lic is None or not lic["licence_key"]:
+                return _json({"ok": False, "error": "not_fulfilled"})
+            if str(lic["plan"] or "") != "pro" or str(lic["status"] or "") != "active":
+                return _json({"ok": False, "error": "revoked"})
+            if str(lic["note"] or "") != _licence_note_for(session_id):
+                return _json({"ok": False, "error": "revoked"})
+            cur = conn.execute(
+                "UPDATE stripe_orders SET discord_id=?, discord_claimed_at=?, stripe_verified_at=? "
+                "WHERE session_id=? AND (discord_id IS NULL OR discord_id=?)",
+                (discord_id, now, now, session_id, discord_id),
+            )
+            conn.commit()
+            if cur.rowcount == 0:
+                return _json({"ok": False, "error": "already_claimed"})
+        except sqlite3.Error:
+            return _err(503, "unavailable")
+        finally:
+            conn.close()
+    return _json({"ok": True, "granted": True, "already": False, "discord_id": discord_id, "session_id": session_id})
+
+
+@router.get("/discord/status")
+async def discord_pro_status(request: Request, discord_id: int = 0):
+    """Whether a Discord ID currently holds active Pro (called by the bot)."""
+    if not _bot_authorized(request):
+        return _json({"ok": False, "error": "unauthorized"}, 401)
+    if discord_id <= 0:
+        return _err(400, "bad_request")
+    try:
+        conn = _connect()
+        try:
+            row = _active_pro_row(conn, discord_id)
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return _err(503, "unavailable")
+    return _json({
+        "ok": True,
+        "discord_id": discord_id,
+        "pro": row is not None,
+        "since": int(row["paid_at"]) if row is not None and row["paid_at"] is not None else None,
+    })
+
+
+@router.get("/discord/members")
+async def discord_pro_members(request: Request):
+    """All Discord IDs with active Pro orders (called by the bot)."""
+    if not _bot_authorized(request):
+        return _json({"ok": False, "error": "unauthorized"}, 401)
+    try:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT DISTINCT o.discord_id AS discord_id FROM stripe_orders o
+                JOIN licences l ON l.licence_key = o.licence_key
+                WHERE o.discord_id IS NOT NULL
+                  AND o.status = 'fulfilled'
+                  AND o.licence_key IS NOT NULL AND o.licence_key <> ''
+                  AND o.revoked_at IS NULL
+                  AND l.status = 'active'
+                ORDER BY o.discord_id ASC
+                """
+            ).fetchall()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return _err(503, "unavailable")
+    return _json({"ok": True, "discord_ids": [int(r["discord_id"]) for r in rows]})
