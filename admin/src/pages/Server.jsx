@@ -10,6 +10,7 @@ import {
 
 const STATUS_API = '/api/server/status';
 const USAGE_API = '/api/server/usage';
+const FLM_API = '/api/server/freellmapi';
 
 const FALLBACK_LABELS = {
   STRIPE_SECRET_KEY: 'Stripe secret key',
@@ -112,6 +113,17 @@ export default function Server() {
   const [restartNotice, setRestartNotice] = useState('');
   const [restartError, setRestartError] = useState('');
 
+  const [flm, setFlm] = useState(null);
+  const [flmLoading, setFlmLoading] = useState(true);
+  const [flmNotice, setFlmNotice] = useState('');
+  const [flmError, setFlmError] = useState('');
+  const [flmBusy, setFlmBusy] = useState('');
+  const [setupCode, setSetupCode] = useState('');
+  const [setupBusy, setSetupBusy] = useState(false);
+  const [providerEdit, setProviderEdit] = useState('');
+  const [providerDraft, setProviderDraft] = useState('');
+  const [unifiedReveal, setUnifiedReveal] = useState('');
+
   const loadStatus = useCallback(() => {
     setLoading(true);
     setError('');
@@ -146,10 +158,32 @@ export default function Server() {
       .finally(() => setUsageLoading(false));
   }, []);
 
+  const loadFlm = useCallback(() => {
+    setFlmLoading(true);
+    return fetch(`${FLM_API}/status`, { credentials: 'include', cache: 'no-store' })
+      .then(async (resp) => {
+        const body = await readJson(resp);
+        if (resp.ok && body && body.ok !== false) {
+          setFlm(body);
+          setFlmError('');
+          return;
+        }
+        setFlm(body && typeof body === 'object' ? body : { ok: false, available: false, error: `http_${resp.status}` });
+        if (resp.status === 401 || resp.status === 403) {
+          setFlmError(errorMessage(body, 'Admin login is required.'));
+        }
+      })
+      .catch(() => {
+        setFlm({ ok: false, available: false, error: 'free_llm_unreachable', detail: '' });
+      })
+      .finally(() => setFlmLoading(false));
+  }, []);
+
   const refreshAll = useCallback(() => {
     loadStatus();
     loadUsage();
-  }, [loadStatus, loadUsage]);
+    loadFlm();
+  }, [loadStatus, loadUsage, loadFlm]);
 
   useEffect(() => {
     refreshAll();
@@ -271,6 +305,156 @@ export default function Server() {
     }
   };
 
+  const completeFlmSetup = async () => {
+    setSetupBusy(true);
+    setFlmNotice('');
+    setFlmError('');
+    try {
+      const resp = await fetch(`${FLM_API}/setup`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ setup_code: setupCode.trim() }),
+      });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setFlmError(errorMessage(body, `Setup failed (HTTP ${resp.status}).`));
+        return;
+      }
+      setSetupCode('');
+      setFlmNotice('FreeLLMAPI setup is complete. Provider keys can now be managed here.');
+      loadFlm();
+      loadUsage();
+    } catch {
+      setFlmError('Network error while completing FreeLLMAPI setup.');
+    } finally {
+      setSetupBusy(false);
+    }
+  };
+
+  const startProviderKey = (platform) => {
+    setProviderEdit(platform);
+    setProviderDraft('');
+    setFlmNotice('');
+    setFlmError('');
+  };
+
+  const cancelProviderKey = () => {
+    setProviderEdit('');
+    setProviderDraft('');
+  };
+
+  const saveProviderKey = async (provider) => {
+    const value = providerDraft.trim();
+    if (!value) {
+      setFlmError(`Enter a key for ${provider.name} first.`);
+      return;
+    }
+    setFlmBusy(`key:${provider.platform}`);
+    setFlmNotice('');
+    setFlmError('');
+    try {
+      const resp = await fetch(`${FLM_API}/providers/${encodeURIComponent(provider.platform)}/key`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: value }),
+      });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setFlmError(errorMessage(body, `Could not save the ${provider.name} key (HTTP ${resp.status}).`));
+        return;
+      }
+      setProviderEdit('');
+      setProviderDraft('');
+      setFlmNotice(`${body.mode === 'replace' ? 'Replaced' : 'Added'} ${provider.name} key (${body.key?.masked || 'masked'}).`);
+      loadFlm();
+      loadUsage();
+    } catch {
+      setFlmError('Network error while saving the provider key.');
+    } finally {
+      setFlmBusy('');
+    }
+  };
+
+  const toggleProvider = async (provider) => {
+    const enabled = !provider.enabled;
+    setFlmBusy(`toggle:${provider.platform}`);
+    setFlmNotice('');
+    setFlmError('');
+    try {
+      const resp = await fetch(`${FLM_API}/providers/${encodeURIComponent(provider.platform)}/toggle`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled }),
+      });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setFlmError(errorMessage(body, `Could not ${enabled ? 'enable' : 'disable'} ${provider.name} (HTTP ${resp.status}).`));
+        return;
+      }
+      setFlmNotice(`${provider.name} is now ${enabled ? 'enabled' : 'disabled'}.`);
+      loadFlm();
+      loadUsage();
+    } catch {
+      setFlmError('Network error while changing the provider.');
+    } finally {
+      setFlmBusy('');
+    }
+  };
+
+  const revealUnified = async () => {
+    setFlmBusy('reveal');
+    setFlmNotice('');
+    setFlmError('');
+    try {
+      const resp = await fetch(`${FLM_API}/unified-key/reveal`, { method: 'POST', credentials: 'include' });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setFlmError(errorMessage(body, `Could not show the unified key (HTTP ${resp.status}).`));
+        return;
+      }
+      setUnifiedReveal(body.api_key || '');
+      setFlmNotice('Unified key shown. Copy it now; it is masked again on reload.');
+    } catch {
+      setFlmError('Network error while showing the unified key.');
+    } finally {
+      setFlmBusy('');
+    }
+  };
+
+  const copyUnified = async () => {
+    if (!unifiedReveal) return;
+    try {
+      await navigator.clipboard.writeText(unifiedReveal);
+      setFlmNotice('Unified key copied to the clipboard.');
+    } catch {
+      setFlmError('Could not copy automatically. Select the key field and copy it manually.');
+    }
+  };
+
+  const useUnifiedKey = async () => {
+    setFlmBusy('use');
+    setFlmNotice('');
+    setFlmError('');
+    try {
+      const resp = await fetch(`${FLM_API}/use-unified-key`, { method: 'POST', credentials: 'include' });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setFlmError(errorMessage(body, `Could not set FO_LLM_API_KEY (HTTP ${resp.status}).`));
+        return;
+      }
+      setUnifiedReveal('');
+      setFlmNotice('Wrote FO_LLM_API_KEY from the unified key and requested an admin-api restart.');
+      setTimeout(() => { loadStatus(); loadUsage(); loadFlm(); }, 3500);
+    } catch {
+      setFlmNotice('Restart requested. The admin API may reconnect shortly.');
+    } finally {
+      setFlmBusy('');
+    }
+  };
+
   const keys = status?.keys || [];
   const containers = (status?.containers || []).filter((c) => c.whitelisted !== false);
   const anyRestartNeeded = Boolean(status?.restart_needed) || keys.some((k) => k.restart_needed);
@@ -285,6 +469,16 @@ export default function Server() {
       ? usage.byPlatform
       : [];
   const usageDown = usage && (!usage.ok || usage.available === false);
+  const flmProviders = Array.isArray(flm?.providers) ? flm.providers : [];
+  const flmDown = flm && (!flm.ok || flm.available === false);
+  const flmDownText = (() => {
+    const code = String(flm?.error || '');
+    if (code === 'free_llm_unreachable') return 'FreeLLMAPI is not reachable.';
+    if (code === 'free_llm_timeout') return 'FreeLLMAPI did not answer in time.';
+    if (code === 'free_llm_auth_failed') return 'FreeLLMAPI rejected the admin API session.';
+    if (code === 'free_llm_setup_required') return 'FreeLLMAPI setup is not complete yet.';
+    return 'FreeLLMAPI is not reachable.';
+  })();
 
   return (
     <div>
@@ -507,6 +701,217 @@ export default function Server() {
               )}
             </Section>
           </div>
+
+          <Section
+            title="FreeLLMAPI providers"
+            subtitle="Add or replace provider keys, toggle providers, and copy the unified key. Provider keys stay on the server."
+            actions={
+              <button type="button" className="btn btn-sm" onClick={loadFlm} disabled={flmLoading}>
+                {flmLoading ? 'Loading…' : 'Refresh'}
+              </button>
+            }
+          >
+            {flmNotice && <div className="server-inline-notice mb-1" role="status">{flmNotice}</div>}
+            {flmError && <div className="server-inline-error mb-1" role="alert">{flmError}</div>}
+            {flmLoading && !flm ? (
+              <Loading label="Loading FreeLLMAPI providers…" />
+            ) : flmDown ? (
+              <div className="server-usage-down" role="status">
+                <Badge tone="warn">unavailable</Badge>
+                <div className="server-usage-down-title">{flmDownText}</div>
+                {flm?.detail ? <div className="server-usage-down-detail">{flm.detail}</div> : null}
+              </div>
+            ) : flm?.setup_needed ? (
+              <div className="flm-setup-box">
+                <div className="flm-setup-title">FreeLLMAPI needs its first-run setup.</div>
+                <p className="dim flm-setup-copy">
+                  Complete it once here. The server creates a private dashboard session and saves it on the server, so you never need the SSH tunnel.
+                </p>
+                <label htmlFor="flm-setup-code">Setup code (optional)</label>
+                <div className="server-edit-controls">
+                  <input
+                    id="flm-setup-code"
+                    className="server-input"
+                    type="text"
+                    value={setupCode}
+                    onChange={(e) => setSetupCode(e.target.value)}
+                    placeholder="Leave blank to read the code from the container logs"
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={completeFlmSetup}
+                    disabled={setupBusy}
+                  >
+                    {setupBusy ? 'Completing setup…' : 'Complete setup'}
+                  </button>
+                </div>
+                <div className="server-edit-hint">
+                  Leave the field blank and the server reads the one-time code from the FreeLLMAPI container logs.
+                </div>
+              </div>
+            ) : flm ? (
+              <div className="flm-panel">
+                <div className="flm-unified">
+                  <div className="flm-unified-info">
+                    <div className="flm-unified-title">
+                      Unified key
+                      <Badge tone={flm.unified_key?.present ? 'ok' : 'neutral'}>
+                        {flm.unified_key?.present ? 'available' : 'not set'}
+                      </Badge>
+                      {flm.unified_key?.in_env && <Badge tone="ok">in use by FO relay</Badge>}
+                    </div>
+                    <span className="server-value-masked" title="Masked value, last 4 characters shown">
+                      {flm.unified_key?.present ? (flm.unified_key.masked || `••••••••${flm.unified_key.last4 || ''}`) : 'not set'}
+                    </span>
+                  </div>
+                  <div className="flm-unified-actions">
+                    {flm.unified_key?.present && !unifiedReveal && (
+                      <button type="button" className="btn btn-sm" onClick={revealUnified} disabled={flmBusy === 'reveal'}>
+                        {flmBusy === 'reveal' ? 'Showing…' : 'Show unified key'}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={useUnifiedKey}
+                      disabled={!flm.unified_key?.present || flmBusy === 'use'}
+                    >
+                      {flmBusy === 'use' ? 'Applying…' : 'Use as FO_LLM_API_KEY and restart admin-api'}
+                    </button>
+                  </div>
+                  {unifiedReveal && (
+                    <div className="flm-reveal">
+                      <input
+                        id="flm-unified-key-value"
+                        className="server-input flm-reveal-input"
+                        type="text"
+                        readOnly
+                        value={unifiedReveal}
+                        onFocus={(e) => e.target.select()}
+                      />
+                      <button type="button" className="btn btn-sm" onClick={copyUnified}>Copy</button>
+                      <button type="button" className="btn btn-sm" onClick={() => setUnifiedReveal('')}>Hide</button>
+                      <div className="server-edit-hint flm-reveal-hint">
+                        Shown once for copying. It is masked again on reload and is never written to logs.
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {flmProviders.length === 0 ? (
+                  <p className="dim flm-empty">FreeLLMAPI did not report any providers.</p>
+                ) : (
+                  <div className="flm-provider-list">
+                    {flmProviders.map((provider) => {
+                      const isEditing = providerEdit === provider.platform;
+                      const busyKey = flmBusy === `key:${provider.platform}`;
+                      const busyToggle = flmBusy === `toggle:${provider.platform}`;
+                      return (
+                        <div className="flm-provider" key={provider.platform}>
+                          <div className="flm-provider-head">
+                            <div className="flm-provider-id">
+                              <span className="flm-provider-name">{provider.name}</span>
+                              <span className="server-key-env">{provider.platform}</span>
+                              {provider.keyless && <Badge tone="neutral">keyless</Badge>}
+                              {provider.enabled ? (
+                                <Badge tone="ok">enabled</Badge>
+                              ) : provider.configured ? (
+                                <Badge tone="warn">disabled</Badge>
+                              ) : (
+                                <Badge tone="neutral">not set</Badge>
+                              )}
+                            </div>
+                            <div className="flm-provider-actions">
+                              {!provider.keyless && !isEditing && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm"
+                                  onClick={() => startProviderKey(provider.platform)}
+                                  disabled={flmBusy !== ''}
+                                >
+                                  {provider.configured ? 'Replace key' : 'Add key'}
+                                </button>
+                              )}
+                              {(provider.configured || provider.keyless) && !isEditing && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm"
+                                  onClick={() => toggleProvider(provider)}
+                                  disabled={flmBusy !== ''}
+                                >
+                                  {busyToggle ? 'Saving…' : provider.enabled ? 'Disable' : 'Enable'}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          {provider.keys?.length > 0 && (
+                            <div className="flm-key-list">
+                              {provider.keys.map((row) => (
+                                <div className="flm-key-row" key={row.id}>
+                                  <span className="server-value-masked" title="Masked key, last 4 characters shown">
+                                    {row.masked_key || '••••••••'}
+                                  </span>
+                                  <Badge tone={row.enabled ? 'ok' : 'neutral'}>{row.enabled ? 'enabled' : 'disabled'}</Badge>
+                                  {row.keyless ? <span className="dim">no key needed</span> : <span className="dim">{row.status}</span>}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {isEditing && (
+                            <div className="flm-key-edit">
+                              <label htmlFor={`flm-key-${provider.platform}`}>
+                                {provider.configured ? `Replace ${provider.name} key` : `Add ${provider.name} key`}
+                              </label>
+                              <div className="server-edit-controls">
+                                <input
+                                  id={`flm-key-${provider.platform}`}
+                                  className="server-input"
+                                  type="password"
+                                  value={providerDraft}
+                                  onChange={(e) => setProviderDraft(e.target.value)}
+                                  placeholder={`Enter ${provider.name} key`}
+                                  autoComplete="new-password"
+                                  spellCheck={false}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      saveProviderKey(provider);
+                                    }
+                                    if (e.key === 'Escape') cancelProviderKey();
+                                  }}
+                                />
+                                <button
+                                  type="button"
+                                  className="btn btn-primary btn-sm"
+                                  onClick={() => saveProviderKey(provider)}
+                                  disabled={busyKey || !providerDraft.trim()}
+                                >
+                                  {busyKey ? 'Saving…' : provider.configured ? 'Replace key' : 'Add key'}
+                                </button>
+                                <button type="button" className="btn btn-sm" onClick={cancelProviderKey} disabled={busyKey}>
+                                  Cancel
+                                </button>
+                              </div>
+                              <div className="server-edit-hint">
+                                The key goes to FreeLLMAPI from the server. After saving, only the masked value is shown.
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="dim">FreeLLMAPI provider status is not available.</p>
+            )}
+          </Section>
 
           <Section
             title="Restarts"

@@ -166,6 +166,12 @@ services:
       - SERVER_AUDIT_LOG=/opt/opsroom-backups/server-audit.jsonl
       - SERVER_STATUS_FILE=/opt/opsroom-backups/server-restart.json
       - SERVER_DOCKER_SOCKET=/var/run/docker.sock
+      # Round 0.80 follow-up: admin-only FreeLLMAPI dashboard proxy + provider
+      # key management. Session/account data stays in the private backup dir.
+      - FREELLMAPI_SESSION_FILE=/opt/opsroom-backups/freellmapi-session.json
+      - FREELLMAPI_ADMIN_EMAIL=${FREELLMAPI_ADMIN_EMAIL:-opsroom-admin@opsroom.live}
+      - FREELLMAPI_CONTAINER=opsroom-freellmapi
+      - FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN=${FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN:-600}
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log

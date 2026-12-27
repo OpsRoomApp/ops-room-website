@@ -1137,3 +1137,42 @@ code {
 }
 
 .server-last-message { overflow-wrap: anywhere; }
+
+/* Round 0.80 follow-up: FreeLLMAPI providers, setup and unified key */
+.flm-setup-box {
+  display: flex; flex-direction: column; gap: 8px; max-width: 720px;
+  padding: 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.14);
+}
+.flm-setup-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.flm-setup-copy { font-size: 12.5px; margin: 0; line-height: 1.5; }
+.flm-setup-box label, .flm-key-edit label { font-size: 12px; color: var(--text-dim); }
+.flm-panel { display: flex; flex-direction: column; gap: var(--sp-3); }
+.flm-unified {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.14);
+}
+.flm-unified-info { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; flex: 1 1 320px; min-width: 0; }
+.flm-unified-title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--text); }
+.flm-unified-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flm-reveal { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flm-reveal-input { flex: 1 1 320px; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.flm-reveal-hint { flex: 1 1 100%; }
+.flm-empty { font-size: 12.5px; margin: 0; }
+.flm-provider-list { display: flex; flex-direction: column; gap: 8px; }
+.flm-provider {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  background: rgba(0, 0, 0, 0.10);
+}
+.flm-provider-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.flm-provider-id { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.flm-provider-name { font-size: 12.5px; font-weight: 500; color: var(--text); }
+.flm-provider-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.flm-key-list { display: flex; flex-direction: column; gap: 5px; padding-left: 2px; }
+.flm-key-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+.flm-key-edit {
+  display: flex; flex-direction: column; gap: 7px; max-width: 620px;
+  padding-top: 8px; border-top: 1px dashed var(--border);
+}

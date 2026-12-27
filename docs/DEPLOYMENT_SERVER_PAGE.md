@@ -85,13 +85,75 @@ response is `free_llm_not_configured`; if FreeLLMAPI is down it is
 `127.0.0.1:3001` for the SSH tunnel. In `server_admin.py` the fallback default is
 `http://127.0.0.1:3001/v1`.
 
+## FreeLLMAPI providers and private dashboard (round 0.80 follow-up)
+
+Backend: `admin-api/freellmapi_admin.py`. Tests:
+`admin-api/tests/test_freellmapi_admin.py`. The FreeLLMAPI container stays on
+`127.0.0.1:3001`; there is no new public port.
+
+All routes below require the normal admin session (`verify_session`) and are
+served only through `admin.opsroom.live`:
+
+- `GET /api/server/freellmapi/status` - setup state, masked unified key (last 4),
+  managed provider list and masked key rows. Full keys are never returned.
+- `POST /api/server/freellmapi/setup` body `{"setup_code": "..."}` (optional) -
+  completes FreeLLMAPI first-run setup server-side. If the code is omitted,
+  admin-api reads the one-time `First-run setup code:` line from the
+  `opsroom-freellmapi` container logs through the Docker socket. It creates a
+  private generated dashboard account and saves the session in
+  `/opt/opsroom-backups/freellmapi-session.json` (mode 600, never returned).
+- `POST /api/server/freellmapi/providers/{platform}/key` body `{"key": "..."}` -
+  adds a key (`POST /api/keys`) or replaces the first key for that platform
+  (`PATCH /api/keys/{id}` with `{key}`) through FreeLLMAPI. Only core providers
+  (`cerebras`, `openrouter`, `nvidia`, `cloudflare`) and keyless providers are
+  allowed. Responses and audit logs contain only masked/last-4 values.
+- `POST /api/server/freellmapi/providers/{platform}/toggle` body
+  `{"enabled": true|false}` - toggles all keys for the platform
+  (`PATCH /api/keys/platform/{platform}`). A keyless provider with no row is
+  enabled by `POST /api/keys` with `{platform}`. A keyed provider needs a key
+  first.
+- `POST /api/server/freellmapi/unified-key/reveal` - explicit one-time show/copy
+  action; returns the unified key with `Cache-Control: no-store`. Status and
+  logs stay masked. Rate limited to 10/min per admin.
+- `POST /api/server/freellmapi/use-unified-key` - fetches the unified key
+  server-side, writes `FO_LLM_API_KEY` to the host `.env` (timestamped backup,
+  mode 600), audits the edit without the value, and requests an admin-api
+  self-restart. The key is absent from the response.
+
+FreeLLMAPI v0.16.88 endpoints used (verified in the container):
+`GET /api/auth/status`, `POST /api/auth/setup`, `POST /api/auth/login`,
+`GET /api/keys/providers`, `GET /api/keys`, `POST /api/keys`,
+`PATCH /api/keys/{id}`, `PATCH /api/keys/platform/{platform}`,
+`GET /api/settings/api-key`.
+
+### Dashboard proxy
+
+The dashboard is at `https://admin.opsroom.live/freellmapi/`.
+
+- Nginx forwards `^~ /freellmapi/` to `admin-api:8000`; admin-api checks the
+  admin session cookie before any upstream call. Logged-out browser navigation
+  gets `302 /login` (the admin login); logged-out API calls get `401` JSON. No
+  upstream request is made without a valid admin session.
+- Admin-api injects its own server-side FreeLLMAPI dashboard session token as
+  `Authorization: Bearer ...`; the browser never needs a FreeLLMAPI login. If
+  the token is missing and setup is not done, navigation redirects to `/server`.
+- Root paths in HTML/JS/CSS (`/assets/`, `/api/`, `/v1/`, `/favicon.svg`,
+  `/icons.svg`) are rewritten to `/freellmapi/...`; upstream redirects and
+  `Set-Cookie` paths are rewritten; cookies are not forwarded; responses are
+  `Cache-Control: no-store`. FreeLLMAPI has no WebSocket routes in v0.16.88;
+  nginx still forwards `Upgrade`/`Connection` headers in case one is added.
+- Rate limit: `FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN` (default 600 per admin+IP);
+  provider/setup/reveal actions share a 60/min per admin limit (reveal 10/min).
+
 ## Compose additions (admin-api)
 
 Environment: `ASSEMBLYAI_API_KEY`, `FO_LLM_API_KEY`, `FO_LLM_BASE_URL`,
 `FO_LLM_MODEL`, `FO_LLM_TIMEOUT_SECONDS`, `FO_LLM_DAILY_CAP_PER_LICENCE`,
 `FO_LLM_USAGE_DB`, `FO_RELAY_PUBLIC_KEYS`, `FO_RELAY_REQUIRE_AUTH`,
 `FO_RELAY_TRUST_PROXY`, `SERVER_ENV_FILE`, `SERVER_BACKUP_DIR`,
-`SERVER_AUDIT_LOG`, `SERVER_STATUS_FILE`, `SERVER_DOCKER_SOCKET`.
+`SERVER_AUDIT_LOG`, `SERVER_STATUS_FILE`, `SERVER_DOCKER_SOCKET`,
+`FREELLMAPI_SESSION_FILE`, `FREELLMAPI_ADMIN_EMAIL`, `FREELLMAPI_CONTAINER`,
+`FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN`.
 
 ## Security notes
 
