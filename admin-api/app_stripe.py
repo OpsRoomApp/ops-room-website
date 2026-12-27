@@ -85,6 +85,9 @@ PRO_FLAGS: tuple[str, ...] = (
     "pro.theme_packs",
     "pro.seats_2",
     "pro.early_access",
+    "pro.fleet",
+    "pro.taxi_guidance",
+    "pro.diversion",
 )
 
 # Round 0.62.0: every new licence key gets 6 seats (was 2). Existing licence rows keep
@@ -241,7 +244,94 @@ def _connect() -> sqlite3.Connection:
         conn.commit()
     except sqlite3.Error:
         pass
+    # Round 0.79.0: existing active Pro licences get the new Pro flags once.
+    _backfill_pro_flags_conn(conn)
     return conn
+
+
+PRO_FLAGS_MIGRATION_KEY = "pro_flags_0_79_0"
+
+
+def _flags_list(raw: Any) -> list[str]:
+    try:
+        flags = json.loads(raw) if isinstance(raw, str) else raw
+    except Exception:  # noqa: BLE001
+        flags = []
+    if not isinstance(flags, list):
+        return []
+    return [str(item) for item in flags]
+
+
+def _backfill_pro_flags_conn(conn: sqlite3.Connection, force: bool = False) -> int:
+    """Merge PRO_FLAGS into existing active, unexpired plan='pro' rows.
+
+    Idempotent: existing extra flags are kept, missing Pro flags are appended and
+    the row is only written when it actually changes. A schema_meta marker keeps
+    the automatic path cheap on later connections; force=True rescans for the
+    explicit startup migration.
+    """
+    try:
+        if not force:
+            marker = conn.execute(
+                "SELECT value FROM schema_meta WHERE key=?", (PRO_FLAGS_MIGRATION_KEY,)
+            ).fetchone()
+            if marker is not None:
+                return 0
+        now = _now()
+        rows = conn.execute(
+            "SELECT licence_key, flags FROM licences "
+            "WHERE plan='pro' AND status='active' AND expires_at > ?",
+            (now,),
+        ).fetchall()
+        changed = 0
+        for row in rows:
+            flags = _flags_list(row["flags"])
+            merged = list(flags)
+            for flag in PRO_FLAGS:
+                if flag not in merged:
+                    merged.append(flag)
+            if merged != flags:
+                conn.execute(
+                    "UPDATE licences SET flags=? WHERE licence_key=?",
+                    (json.dumps(merged), row["licence_key"]),
+                )
+                changed += 1
+        conn.execute(
+            "INSERT OR REPLACE INTO schema_meta(key, value) VALUES (?,?)",
+            (PRO_FLAGS_MIGRATION_KEY, str(now)),
+        )
+        conn.commit()
+        return changed
+    except sqlite3.Error:
+        try:
+            conn.rollback()
+        except sqlite3.Error:
+            pass
+        return 0
+
+
+def backfill_pro_flags(db_path: Optional[str] = None) -> int:
+    """Local migration path: backfill PRO_FLAGS into existing active Pro rows.
+
+    Safe to run repeatedly (startup/import or manually). Returns rows changed.
+    Does not deploy or contact any external service.
+    """
+    path = db_path or _db_path()
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=15)
+    conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA busy_timeout=15000")
+        try:
+            conn.execute("PRAGMA journal_mode=WAL")
+        except sqlite3.Error:
+            pass
+        conn.executescript(SCHEMA)
+        return _backfill_pro_flags_conn(conn, force=True)
+    finally:
+        conn.close()
 
 
 def _json(payload: dict[str, Any], status: int = 200, headers: Optional[dict[str, str]] = None) -> JSONResponse:

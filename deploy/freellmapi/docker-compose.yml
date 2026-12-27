@@ -1,0 +1,53 @@
+# FreeLLMAPI - OPS ROOM private LLM gateway (Round 0.79.0 plumbing)
+#
+# Own folder on OCI: /opt/opsroom-freellmapi
+# - Port 3001 is published on 127.0.0.1 only. The dashboard/API are never public.
+# - SQLite is persisted in the named volume freellmapi-data.
+# - The container also joins the existing opsroom website network so the
+#   admin-api relay can call http://opsroom-freellmapi:3001/v1 (still over the
+#   private Docker network; the host port stays loopback-only).
+# - Do not add provider keys here. The owner adds them in the private dashboard.
+#
+# .env (host-only, chmod 600):
+#   ENCRYPTION_KEY=<openssl rand -hex 32>
+#   PORT=3001
+#   HOST_BIND=127.0.0.1
+services:
+  freellmapi:
+    image: ghcr.io/tashfeenahmed/freellmapi:v0.16.88
+    container_name: opsroom-freellmapi
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOST_BIND: ${HOST_BIND:-127.0.0.1}
+      FREELLMAPI_HOST_BIND: ${HOST_BIND:-127.0.0.1}
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - freellmapi-data:/app/server/data
+    networks:
+      - opsroom-net
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/api/ping').then((res) => { if (!res.ok) process.exit(1); }).catch(() => process.exit(1));"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  freellmapi-data:
+    name: freellmapi-data
+
+networks:
+  opsroom-net:
+    external: true
+    name: opsroom-website_opsroom-net

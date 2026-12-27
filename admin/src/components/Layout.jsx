@@ -15,6 +15,7 @@ const NAV_GROUPS = [
       { to: '/upload', label: 'Upload' },
       { to: '/releases', label: 'Releases' },
       { to: '/health', label: 'Health' },
+      { to: '/server', label: 'Server' },
     ],
   },
   {

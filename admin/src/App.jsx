@@ -20,6 +20,7 @@ import Analytics from './pages/Analytics.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 import Feedback from './pages/Feedback.jsx';
 import Orders from './pages/Orders.jsx';
+import Server from './pages/Server.jsx';
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="upload" element={<Upload />} />
             <Route path="releases" element={<Releases />} />
             <Route path="health" element={<Health />} />
+            <Route path="server" element={<Server />} />
             <Route path="support" element={<Support />} />
             <Route path="audit" element={<AuditLog />} />
             <Route path="pricing" element={<Pricing />} />

@@ -597,6 +597,56 @@ class MailPersonalAndSeatsTests(StripeTestCase):
         self.assertIn("opsroom-mail-mark-dark.png", sent[0]["html"])
 
 
+class ProFlagsBackfillTest(unittest.TestCase):
+    def test_backfill_existing_active_pro_rows_gets_new_flags_and_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "licences.sqlite3"
+            old_env = os.environ.get("LICENCE_DB_PATH")
+            os.environ["LICENCE_DB_PATH"] = str(db)
+            st.reset_for_tests()
+            try:
+                conn = st._connect()
+                now = int(time.time())
+                rows = [
+                    ("OR-AAA1-BBBB-CCCC-DDDD", "lic-old-active", "pro", ["pro.voice.cloud", "pro.keep_me"], "active", now + 86400),
+                    ("OR-AAA2-BBBB-CCCC-DDDD", "lic-old-revoked", "pro", ["pro.voice.cloud"], "revoked", now + 86400),
+                    ("OR-AAA3-BBBB-CCCC-DDDD", "lic-old-expired", "pro", ["pro.voice.cloud"], "active", now - 10),
+                    ("OR-AAA4-BBBB-CCCC-DDDD", "lic-free-row", "free", [], "active", now + 86400),
+                ]
+                for key, lid, plan, flags, status, expires in rows:
+                    conn.execute(
+                        "INSERT INTO licences(licence_key, licence_id, plan, flags, seats, status, created_at, expires_at, note) "
+                        "VALUES (?,?,?,?,6,?,?,?,?)",
+                        (key, lid, plan, json.dumps(flags), status, now - 100, expires, "legacy"),
+                    )
+                conn.commit()
+                conn.close()
+
+                changed = st.backfill_pro_flags(str(db))
+                self.assertEqual(changed, 1)
+                check = sqlite3.connect(str(db))
+                check.row_factory = sqlite3.Row
+                try:
+                    by_key = {r["licence_key"]: json.loads(r["flags"]) for r in check.execute("SELECT licence_key, flags FROM licences")}
+                finally:
+                    check.close()
+                active = by_key["OR-AAA1-BBBB-CCCC-DDDD"]
+                for flag in st.PRO_FLAGS:
+                    self.assertIn(flag, active)
+                self.assertIn("pro.keep_me", active)
+                for key in ("OR-AAA2-BBBB-CCCC-DDDD", "OR-AAA3-BBBB-CCCC-DDDD"):
+                    self.assertEqual(by_key[key], ["pro.voice.cloud"])
+                self.assertEqual(by_key["OR-AAA4-BBBB-CCCC-DDDD"], [])
+                # Running the migration again changes nothing.
+                self.assertEqual(st.backfill_pro_flags(str(db)), 0)
+            finally:
+                st.reset_for_tests()
+                if old_env is None:
+                    os.environ.pop("LICENCE_DB_PATH", None)
+                else:
+                    os.environ["LICENCE_DB_PATH"] = old_env
+
+
 class RateLimitTests(StripeTestCase):
     def test_checkout_rate_limited(self):
         for _ in range(10):

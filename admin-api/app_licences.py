@@ -179,6 +179,14 @@ def init_db(db_path: Optional[Path] = None) -> None:
         conn.commit()
     finally:
         conn.close()
+    # Round 0.79.0: existing active Pro licences receive the new Pro flags
+    # (pro.fleet, pro.taxi_guidance, pro.diversion) on startup/import. Local
+    # migration only, idempotent; keeps stored rows and signed tokens in sync.
+    try:
+        import app_stripe as _app_stripe
+        _app_stripe.backfill_pro_flags(str(path))
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _env_int(name: str, default: int) -> int:

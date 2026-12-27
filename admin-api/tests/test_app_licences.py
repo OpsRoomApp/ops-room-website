@@ -375,6 +375,32 @@ class TestSigningKeyRotation(Base):
 
 
 class TestEntitlementHelpers(Base):
+    def test_backfill_existing_pro_row_receives_new_flags_in_flags_and_token(self):
+        _reset_state()
+        _add_licence(flags=("pro.voice.cloud",))
+        import app_stripe as stripe
+
+        # Startup migration path: init_db backfills existing active Pro rows.
+        lic.init_db(DB_FILE)
+        row = _db_one("SELECT flags FROM licences WHERE licence_key=?", (KEY,))
+        stored = json.loads(row["flags"])
+        for flag in ("pro.fleet", "pro.taxi_guidance", "pro.diversion"):
+            self.assertIn(flag, stored)
+        # Running it again is idempotent.
+        lic.init_db(DB_FILE)
+        self.assertEqual(stripe.backfill_pro_flags(str(DB_FILE)), 0)
+
+        _, pub = _device()
+        activated = _activate(KEY, pub)
+        self.assertEqual(activated.status_code, 200, activated.text)
+        for flag in ("pro.fleet", "pro.taxi_guidance", "pro.diversion"):
+            self.assertIn(flag, activated.json()["licence"]["flags"])
+            self.assertIn(flag, _decode_token(activated.json()["token"])["flags"])
+        flags_view = client.get("/api/licence/flags", headers={"X-Licence-Key": KEY, "X-Device-Public-Key": pub})
+        self.assertEqual(flags_view.status_code, 200, flags_view.text)
+        for flag in ("pro.fleet", "pro.taxi_guidance", "pro.diversion"):
+            self.assertIn(flag, flags_view.json()["flags"])
+
     def test_entitlement_requires_active_seat_and_flag(self):
         row, err = lic.entitlement_for(KEY, [FLAG])
         self.assertIsNone(row)

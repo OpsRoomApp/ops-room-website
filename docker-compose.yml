@@ -117,6 +117,7 @@ services:
       # /opt/opsroom-releases/voice.env is re-read every 20 s (no rebuild/restart).
       - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY:-}
       - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION:-westeurope}
+      - ASSEMBLYAI_API_KEY=${ASSEMBLYAI_API_KEY:-}
       - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}
       - VOICE_PROVIDER=${VOICE_PROVIDER:-}
       - VOICE_FAIR_USE_DAILY_CHARS=${VOICE_FAIR_USE_DAILY_CHARS:-20000}
@@ -146,6 +147,25 @@ services:
       - PACKS_DIR=/opt/opsroom-releases/packs
       - PACK_URL_SECRET=${PACK_URL_SECRET:-}
       - PACK_URL_TTL_SECONDS=${PACK_URL_TTL_SECONDS:-300}
+      # Round 0.80: First Officer LLM relay -> FreeLLMAPI (private compose network;
+      # host port 3001 stays bound to 127.0.0.1 for the SSH tunnel only).
+      - FO_LLM_API_KEY=${FO_LLM_API_KEY:-}
+      - FO_LLM_BASE_URL=${FO_LLM_BASE_URL:-http://opsroom-freellmapi:3001/v1}
+      - FO_LLM_MODEL=${FO_LLM_MODEL:-auto}
+      - FO_LLM_TIMEOUT_SECONDS=${FO_LLM_TIMEOUT_SECONDS:-3}
+      - FO_LLM_DAILY_CAP_PER_LICENCE=${FO_LLM_DAILY_CAP_PER_LICENCE:-150}
+      - FO_LLM_USAGE_DB=/opt/opsroom-licences/fo_relay_usage.sqlite3
+      - FO_RELAY_PUBLIC_KEYS=${FO_RELAY_PUBLIC_KEYS:-}
+      - FO_RELAY_REQUIRE_AUTH=${FO_RELAY_REQUIRE_AUTH:-}
+      - FO_RELAY_TRUST_PROXY=${FO_RELAY_TRUST_PROXY:-1}
+      # Round 0.80 Admin Server page: masked env edits, whitelisted restarts,
+      # FreeLLMAPI usage. The env file is bind-mounted; backups/status live on
+      # the host in /opt/opsroom-env-backups (mode 700).
+      - SERVER_ENV_FILE=/host-opsroom/.env
+      - SERVER_BACKUP_DIR=/opt/opsroom-backups
+      - SERVER_AUDIT_LOG=/opt/opsroom-backups/server-audit.jsonl
+      - SERVER_STATUS_FILE=/opt/opsroom-backups/server-restart.json
+      - SERVER_DOCKER_SOCKET=/var/run/docker.sock
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log
@@ -167,6 +187,11 @@ services:
       - /opt/opsroom-feedback:/opt/opsroom-feedback
       # App licences (round 0.45.0): DB + signing key, host /home/opc/opsroom-licences.
       - /home/opc/opsroom-licences:/opt/opsroom-licences
+      # Round 0.80 Admin Server page: edit the host .env (single-file bind),
+      # timestamped backups/status, and the Docker socket for whitelisted restarts.
+      - /opt/opsroom-website/.env:/host-opsroom/.env
+      - /opt/opsroom-env-backups:/opt/opsroom-backups
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - opsroom-net
     healthcheck:
