@@ -12,18 +12,18 @@ FreeLLMAPI usage. Backend: `admin-api/server_admin.py`. Tests:
 | Host path | Container path | Purpose |
 | --- | --- | --- |
 | `/opt/opsroom-website/.env` | `/host-opsroom/.env` | Server env keys edited by the Server page (single-file bind mount, written in place) |
-| `/opt/opsroom-env-backups` | `/opt/opsroom-backups` | Timestamped `.env` backups, audit log and last restart result (host directory, mode 700) |
+| `/home/opc/opsroom-env-backups` | `/opt/opsroom-backups` | Timestamped `.env` backups, audit log and last restart result (host directory, mode 700) |
 | `/var/run/docker.sock` | `/var/run/docker.sock` | Docker Engine API only for the whitelisted container restarts |
 
 Before starting the admin-api container on OCI:
 
 ```bash
-install -d -m 700 /opt/opsroom-env-backups
+mkdir -p /home/opc/opsroom-env-backups && chmod 700 /home/opc/opsroom-env-backups
 chmod 600 /opt/opsroom-website/.env
 ```
 
 The env file stays permissions `600` after every edit. Each edit first writes
-`.env.bak.YYYYmmddTHHMMSSZ` (mode `600`) in `/opt/opsroom-env-backups`.
+`.env.bak.YYYYmmddTHHMMSSZ` (mode `600`) in `/home/opc/opsroom-env-backups`.
 
 ## Env keys shown and editable
 
@@ -107,7 +107,7 @@ Environment: `ASSEMBLYAI_API_KEY`, `FO_LLM_API_KEY`, `FO_LLM_BASE_URL`,
 ## Deploy notes
 
 - `git pull --ff-only` in `/opt/opsroom-website`, then create the backup dir
-  (`sudo install -d -m 700 /opt/opsroom-env-backups`) and rebuild only
+  (`mkdir -p /home/opc/opsroom-env-backups && chmod 700 /home/opc/opsroom-env-backups`) and rebuild only
   `admin-api`: `docker compose build admin-api && docker compose up -d --no-deps admin-api`.
 - Public `/api/fo/` and admin `/api/server/` are proxied by `nginx.conf`. Reload
   nginx config without rebuilding the public website:

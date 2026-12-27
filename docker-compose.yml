@@ -190,7 +190,7 @@ services:
       # Round 0.80 Admin Server page: edit the host .env (single-file bind),
       # timestamped backups/status, and the Docker socket for whitelisted restarts.
       - /opt/opsroom-website/.env:/host-opsroom/.env
-      - /opt/opsroom-env-backups:/opt/opsroom-backups
+      - /home/opc/opsroom-env-backups:/opt/opsroom-backups
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - opsroom-net
