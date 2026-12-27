@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
 const NAV_LINKS = [
@@ -17,8 +17,21 @@ const MOBILE_NAVBAR_BREAKPOINT = 1080;
 export default function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const toggleRef = useRef(null);
 
   useEffect(() => { setOpen(false); }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        if (toggleRef.current) toggleRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   useEffect(() => {
     const closeIfDesktop = () => {
@@ -50,8 +63,9 @@ export default function Header() {
         <div className="site-actions">
           <Link to="/download" className="btn btn-primary btn-sm site-nav-download">Download free</Link>
           <button
+            ref={toggleRef}
             type="button"
-            className="menu-toggle"
+            className={`menu-toggle ${open ? 'is-open' : ''}`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="primary-nav"

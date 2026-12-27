@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
 import './secondary-a.css';
@@ -21,12 +21,21 @@ const SHOTS = [
 
 export default function Screenshots() {
   const [active, setActive] = useState(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
     if (!active) return undefined;
+    const trigger = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
     const onKey = (e) => { if (e.key === 'Escape') setActive(null); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      if (trigger && typeof trigger.focus === 'function') trigger.focus();
+    };
   }, [active]);
 
   const [featured, ...rest] = SHOTS;
@@ -84,7 +93,7 @@ export default function Screenshots() {
           aria-label={`${active.label} full size`}
           onClick={() => setActive(null)}
         >
-          <button type="button" className="shot-close" onClick={() => setActive(null)} aria-label="Close image">Close</button>
+          <button ref={closeRef} type="button" className="shot-close" onClick={() => setActive(null)} aria-label="Close image">Close</button>
           <figure className="shot-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <img src={`/screenshots/${active.file}`} alt={`OPS ROOM ${active.label}`} />
             <figcaption>

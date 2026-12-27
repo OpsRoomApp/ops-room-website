@@ -227,7 +227,7 @@ export default function GettingStarted() {
                   startup. Grab it from the <Link to="/download">Downloads</Link> page.
                 </p>
                 <ul className="check-list gs-list">
-                  <li>SHA256-verified before install</li>
+                  <li>SHA-256-verified before install</li>
                   <li>Installs WebView2 automatically if missing</li>
                   <li>All data stays on your machine</li>
                 </ul>

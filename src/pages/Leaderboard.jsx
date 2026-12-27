@@ -84,7 +84,7 @@ export default function Leaderboard() {
         <div className="container">
           <div className="page-head">
             <span className="eyebrow">Community</span>
-            <h1>Community flight leaderboard</h1>
+            <h1>Community flight leaderboard.</h1>
             <p className="lead">
               Ranked from flights logged by OPS ROOM pilots who opted into public
               visibility. Landing rate is the softest touchdown. A rate closer to

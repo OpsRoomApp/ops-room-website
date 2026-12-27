@@ -8,6 +8,23 @@ import './download.css';
 
 const NOTES_MD = { h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5' };
 
+/*
+ * Published notes open with their own title (for example
+ * "# OPS ROOM v0.25.1 Release Notes"). The page already shows the version
+ * above the notes, so drop that first title. Two headings in a row add
+ * nothing and push the real notes down.
+ */
+function stripReleaseTitle(md) {
+  if (!md) return '';
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  let i = 0;
+  while (i < lines.length && lines[i].trim() === '') i += 1;
+  if (i < lines.length && /^#{1,2}\s+OPS ROOM\s+v?\d/i.test(lines[i].trim())) {
+    i += 1;
+    while (i < lines.length && lines[i].trim() === '') i += 1;
+  }
+  return lines.slice(i).join('\n');
+}
 
 export default function Download() {
   const [manifest, setManifest] = useState(null);
@@ -36,6 +53,8 @@ export default function Download() {
   const channel = manifest?.channel || 'stable';
   const sha256 = manifest?.sha256 || '';
   const notes = manifest?.notes || '';
+  const noteMarkdown = stripReleaseTitle(rawNotes);
+  const noteText = stripReleaseTitle(notes);
 
   const handleDownload = () => {
     if (downloadUrl) {
@@ -67,8 +86,11 @@ export default function Download() {
           </div>
 
           {error && (
-            <div className="callout dl-error" role="alert" style={{ borderLeftColor: 'var(--red)' }}>
-              {error}
+            <div className="callout dl-error" role="alert">
+              <span>{error}</span>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => window.location.reload()}>
+                Reload page
+              </button>
             </div>
           )}
 
@@ -94,7 +116,7 @@ export default function Download() {
                       rel="noopener noreferrer"
                       onClick={handleDownload}
                     >
-                      Download OPS ROOM
+                      Download installer
                     </a>
                     {installerUrl && downloadUrl && (
                       <a className="btn btn-secondary" href={downloadUrl} rel="noopener noreferrer" onClick={handleDownload}>
@@ -107,23 +129,41 @@ export default function Download() {
                   <dl className="dl-meta">
                     <div><dt>Version</dt><dd>v{version}</dd></div>
                     {installerUrl && <div><dt>Format</dt><dd>Installer (.exe)</dd></div>}
-                    {sha256 && <div><dt>SHA256</dt><dd className="mono">{sha256.slice(0, 16)}…</dd></div>}
-                    <div><dt>Channel</dt><dd>{channel}</dd></div>
+                    {sha256 && <div><dt>SHA-256</dt><dd className="mono">{sha256.slice(0, 16)}…</dd></div>}
                   </dl>
                 </div>
               ) : !error ? (
-                <div className="surface surface-pad muted">Loading release information…</div>
+                <div className="surface surface-pad dl-card dl-card--loading" aria-busy="true">
+                  <div className="dl-skel-top">
+                    <div>
+                      <span className="dl-skel dl-skel-title" />
+                      <span className="dl-skel dl-skel-sub" />
+                    </div>
+                    <span className="dl-skel dl-skel-pill" />
+                  </div>
+                  <div className="dl-skel-row">
+                    <span className="dl-skel dl-skel-btn" />
+                    <span className="dl-skel dl-skel-btn" />
+                    <span className="dl-skel dl-skel-ghost" />
+                  </div>
+                  <div className="dl-skel-meta">
+                    <span className="dl-skel dl-skel-item" />
+                    <span className="dl-skel dl-skel-item" />
+                    <span className="dl-skel dl-skel-item" />
+                  </div>
+                  <span className="sr-only">Loading release information…</span>
+                </div>
               ) : null}
 
-              {(rawNotes || notes) && (
+              {(noteMarkdown || noteText) && (
                 <div className="dl-notes">
                   <h2>Release notes</h2>
-                  {rawNotes ? (
+                  {noteMarkdown ? (
                     <div className="prose">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]} components={NOTES_MD}>{rawNotes}</ReactMarkdown>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]} components={NOTES_MD}>{noteMarkdown}</ReactMarkdown>
                     </div>
                   ) : (
-                    <p className="prose" style={{ whiteSpace: 'pre-wrap' }}>{notes}</p>
+                    <p className="prose" style={{ whiteSpace: 'pre-wrap' }}>{noteText}</p>
                   )}
                 </div>
               )}
@@ -140,7 +180,7 @@ export default function Download() {
                 <ul className="check-list">
                   <li>Runs as a standard user. No admin rights are needed.</li>
                   <li>Installs into your user profile and updates itself on startup.</li>
-                  <li>The installer checks the SHA256 hash before install.</li>
+                  <li>The installer checks the SHA-256 hash before install.</li>
                   <li>WebView2 is installed automatically if it is missing.</li>
                   <li>All your data stays on your PC.</li>
                 </ul>

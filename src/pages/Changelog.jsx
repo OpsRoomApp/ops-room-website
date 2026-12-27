@@ -17,6 +17,21 @@ function shortDate(iso) {
 
 const NOTES_MD = { h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5' };
 
+/* Each entry already shows its version and date in .cl-meta. Drop the note's
+   own opening title (for example "# OPS ROOM v0.25.1 Release Notes") so the
+   entry does not repeat the version in a second heading. */
+function stripReleaseTitle(md) {
+  if (!md) return '';
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  let i = 0;
+  while (i < lines.length && lines[i].trim() === '') i += 1;
+  if (i < lines.length && /^#{1,2}\s+OPS ROOM\s+v?\d/i.test(lines[i].trim())) {
+    i += 1;
+    while (i < lines.length && lines[i].trim() === '') i += 1;
+  }
+  return lines.slice(i).join('\n');
+}
+
 export default function Changelog() {
   const [releases, setReleases] = useState(null); // null = loading
   const [error, setError] = useState('');
@@ -68,7 +83,7 @@ export default function Changelog() {
                   </div>
                   <div className="cl-body prose">
                     <ReactMarkdown remarkPlugins={[remarkGfm]} components={NOTES_MD}>
-                      {r.notes || '*No release notes for this version.*'}
+                      {stripReleaseTitle(r.notes) || '*No release notes for this version.*'}
                     </ReactMarkdown>
                   </div>
                 </article>

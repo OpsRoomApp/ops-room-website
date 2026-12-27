@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="btn-row">
           <Link to="/" className="btn btn-primary">Go to the home page</Link>
           <Link to="/download" className="btn btn-secondary">Downloads</Link>
-          <Link to="/support" className="btn btn-ghost">Support</Link>
+          <Link to="/support" className="text-link">Support</Link>
         </div>
       </div>
     </section>

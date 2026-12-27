@@ -88,7 +88,7 @@ export default function EfbApps() {
         <div className="container">
           <div className="page-head">
             <span className="eyebrow">Guide</span>
-            <h1>Best MSFS 2024 EFB apps in 2026</h1>
+            <h1>Best MSFS 2024 EFB apps in 2026.</h1>
             <p className="lead">
               The MSFS 2024 EFB is a real tablet inside the cockpit, and a small but growing
               group of apps live inside it. Here is an honest rundown of what is available,

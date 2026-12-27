@@ -18,7 +18,7 @@
   /* Text */
   --text: #e8eaee;
   --text-dim: #9aa1ad;
-  --text-faint: #6b7280;
+  --text-faint: #7e8693;
 
   /* One accent */
   --acc: #00bcd4;
@@ -104,8 +104,8 @@ a:hover { color: #4fd6e8; }
 
 /* ---------- Type ---------- */
 h1, h2, h3, h4 { font-weight: 600; color: var(--text); }
-h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
 h4 { font-size: 0.9375rem; line-height: 1.4; }
 
@@ -117,7 +117,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   letter-spacing: 0;
   margin-bottom: 0.9rem;
 }
-.lead { color: var(--text-dim); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 60ch; }
+.lead { color: var(--text-dim); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
 .muted { color: var(--text-dim); }
 .faint { color: var(--text-faint); }
 .mono { font-family: var(--font-mono); font-size: 0.92em; }
@@ -125,9 +125,10 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 
 .page-head { max-width: 760px; margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
 .page-head h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+.page-head p { text-wrap: pretty; }
 .section-head { max-width: 720px; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
 .section-head h2 { margin-bottom: 0.75rem; }
-.section-head p { color: var(--text-dim); font-size: 1.0625rem; max-width: 60ch; }
+.section-head p { color: var(--text-dim); font-size: 1.0625rem; max-width: 60ch; text-wrap: pretty; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -137,8 +138,9 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   border: 1px solid transparent;
   font-size: 0.9375rem; font-weight: 600; line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
+.btn:active:not(:disabled) { transform: translateY(1px); }
 .btn-primary { background: var(--acc); color: #04161b; }
 .btn-primary:hover { background: #3bcde0; color: #04161b; }
 .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
@@ -150,8 +152,12 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 
 /* Text link with a quiet arrow */
-.text-link { color: var(--acc); font-weight: 500; font-size: 0.9375rem; }
-.text-link:hover { color: #4fd6e8; }
+.text-link {
+  color: var(--acc); font-weight: 500; font-size: 0.9375rem;
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.text-link:hover { color: #4fd6e8; text-decoration-color: currentColor; }
 
 /* ---------- Surfaces ---------- */
 .surface {
@@ -223,6 +229,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 .site-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.045); }
+.site-link:active { color: var(--text); background: rgba(255, 255, 255, 0.09); }
 .site-link.active { color: var(--text); background: rgba(255, 255, 255, 0.07); }
 
 .site-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
@@ -230,13 +237,23 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   display: none; width: 40px; height: 40px; border-radius: 8px;
   align-items: center; justify-content: center; flex-direction: column; gap: 4px;
   border: 1px solid var(--border);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.menu-toggle span { display: block; width: 16px; height: 1.5px; background: var(--text); border-radius: 2px; }
+.menu-toggle:hover { background: rgba(255, 255, 255, 0.045); border-color: var(--border-strong); }
+.menu-toggle.is-open { background: var(--surface-2); border-color: var(--border-strong); }
+.menu-toggle span {
+  display: block; width: 16px; height: 1.5px; background: var(--text); border-radius: 2px;
+  transition: transform 0.15s ease, opacity 0.12s ease;
+}
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
 @media (max-width: 1080px) {
   .site-links { display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
     padding: 0.5rem var(--gutter) 1rem;
   }
   .site-links.open { display: flex; }
@@ -256,6 +273,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .footer-col h4 { font-size: 0.8125rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
 .footer-col a, .footer-col span { color: var(--text-dim); font-size: 0.875rem; }
+.footer-col a { transition: color 0.15s ease; }
 .footer-col a:hover { color: var(--text); }
 .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
@@ -274,6 +292,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 /* ---------- Content pages / prose ---------- */
 .prose { color: var(--text-dim); font-size: 1rem; line-height: 1.65; max-width: 72ch; }
 .prose > * + * { margin-top: 1rem; }
+.prose p { text-wrap: pretty; }
 .prose h2 { color: var(--text); font-size: 1.35rem; margin-top: 2.25rem; letter-spacing: -0.015em; }
 .prose h3 { color: var(--text); font-size: 1.0625rem; margin-top: 1.75rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }

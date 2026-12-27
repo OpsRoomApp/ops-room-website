@@ -1,4 +1,8 @@
-.dl-error { margin-bottom: 1.5rem; }
+.dl-error {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem 1rem; margin-bottom: 1.5rem;
+  border-left-color: var(--red);
+}
 .dl-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -10,6 +14,20 @@
 .dl-ver { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
 .dl-actions { align-items: center; }
 .dl-main-btn { height: 48px; padding: 0 26px; font-size: 1rem; }
+
+/* Loading state: quiet skeleton with the same shape as the release card */
+.dl-card--loading { pointer-events: none; }
+.dl-skel { display: block; border-radius: 6px; background: var(--surface-2); animation: dl-skel-pulse 1.6s ease-in-out infinite; }
+.dl-skel-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.dl-skel-title { width: 190px; height: 22px; }
+.dl-skel-sub { width: 230px; height: 12px; margin-top: 0.6rem; }
+.dl-skel-pill { width: 72px; height: 24px; border-radius: 999px; }
+.dl-skel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.dl-skel-btn { width: 168px; height: 44px; border-radius: 10px; }
+.dl-skel-ghost { width: 96px; height: 44px; background: transparent; animation: none; }
+.dl-skel-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; border-top: 1px solid var(--border); padding-top: 1.1rem; }
+.dl-skel-item { width: 108px; height: 30px; }
+@keyframes dl-skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 .dl-meta {
   display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
   border-top: 1px solid var(--border); padding-top: 1.1rem;
@@ -31,4 +49,6 @@
   .dl-card-top { flex-direction: column; }
   .dl-meta { gap: 0.75rem 1.5rem; }
   .dl-actions .btn { width: 100%; }
+  .dl-skel-btn { width: 100%; }
+  .dl-skel-ghost { display: none; }
 }

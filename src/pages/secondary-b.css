@@ -2,7 +2,7 @@
 
 /* ---------- Leaderboard ---------- */
 .lb-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-elev); }
-.lb-tab { padding: 0.42rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-dim); }
+.lb-tab { padding: 0.42rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-dim); transition: color 0.15s ease, background-color 0.15s ease; }
 .lb-tab:hover { color: var(--text); }
 .lb-tab.active { background: var(--surface-2); color: var(--text); box-shadow: var(--shadow-sm); }
 .lb-panel { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow-x: auto; }
@@ -13,12 +13,14 @@
 .lb-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
 .lb-table tr:last-child td { border-bottom: 0; }
 .lb-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.lb-table th:nth-child(n+3),
+.lb-table td:nth-child(n+3) { text-align: right; }
 .lb-table td.lb-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
 .lb-rank { font-family: var(--font-mono); color: var(--text-faint); width: 56px; }
 .lb-pilot { color: var(--text); font-weight: 500; }
 .lb-pilot a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .lb-pilot a:hover { color: var(--acc); text-decoration-color: rgba(0, 188, 212, 0.5); }
-.lb-sort { display: inline-flex; align-items: center; gap: 0.25rem; color: inherit; font: inherit; padding: 0; }
+.lb-sort { display: inline-flex; align-items: center; gap: 0.25rem; color: inherit; font: inherit; padding: 0; border-radius: 4px; }
 .lb-sort:hover { color: var(--text); }
 .lb-sort.active { color: var(--text); }
 .lb-arrow { font-size: 0.65rem; color: var(--acc); }
@@ -56,6 +58,7 @@
 .efb-table tr:last-child td { border-bottom: 0; }
 .efb-table td.efb-name { color: var(--text); font-weight: 500; white-space: nowrap; }
 .efb-table td.efb-name a { color: var(--acc); }
+.efb-table td.efb-name a:hover { color: #4fd6e8; text-decoration: underline; text-underline-offset: 3px; }
 .efb-notes { max-width: 760px; border-top: 1px solid var(--border); }
 .efb-note { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
 .efb-note h2 { font-size: 1rem; margin-bottom: 0.3rem; }
@@ -84,7 +87,7 @@
   transition: border-color 0.15s ease;
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-faint); }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--acc); outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px var(--acc-soft); }
 .field textarea { min-height: 140px; resize: vertical; }
 .field-error { font-size: 0.8125rem; color: var(--red); }
 .form-error {

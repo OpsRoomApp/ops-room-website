@@ -55,7 +55,6 @@ export default function FlightsimBadge({ compact = false }) {
   if (!d || d.fallback) {
     return (
       <a className="fs-badge fs-badge--link" href={d?.addonUrl || 'https://flightsim.to'} target="_blank" rel="noopener noreferrer">
-        <span className="fs-badge-logo" aria-hidden="true">f.to</span>
         <span>Available on flightsim.to</span>
         <span aria-hidden="true">↗</span>
       </a>
@@ -65,7 +64,6 @@ export default function FlightsimBadge({ compact = false }) {
   const s = d.stats || {};
   return (
     <a className={`fs-badge ${compact ? 'fs-badge--compact' : ''}`} href={d?.addon?.url} target="_blank" rel="noopener noreferrer">
-      <span className="fs-badge-logo" aria-hidden="true">f.to</span>
       {s.rating != null && (
         <span className="fs-badge-rating">
           <Stars rating={s.rating} />

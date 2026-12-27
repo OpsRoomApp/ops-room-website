@@ -8,7 +8,8 @@
 }
 .sup-channel h3 { font-size: 1rem; margin-bottom: 0.45rem; }
 .sup-channel p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; margin-bottom: 0.75rem; }
-.sup-channel a { font-size: 0.9rem; font-weight: 500; }
+.sup-channel a { font-size: 0.9rem; font-weight: 500; transition: color 0.15s ease; }
+.sup-channel a:hover { color: #4fd6e8; text-decoration: underline; text-underline-offset: 3px; }
 
 .sup-form-wrap {
   display: grid;
@@ -41,7 +42,10 @@
 .sup-field input:hover,
 .sup-field textarea:hover { border-color: var(--border-strong); }
 .sup-field input:focus,
-.sup-field textarea:focus { border-color: var(--acc); background: var(--surface); outline: none; }
+.sup-field textarea:focus {
+  border-color: var(--acc); background: var(--surface); outline: none;
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
 
 .sup-status {
   border: 1px solid var(--border);

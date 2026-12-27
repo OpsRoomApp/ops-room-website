@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import './demo.css';
@@ -56,7 +56,21 @@ const STEPS = [
 export default function Demo() {
   const [index, setIndex] = useState(0);
   const [proOn, setProOn] = useState(false);
+  const tabRefs = useRef([]);
   const step = STEPS[index];
+
+  useEffect(() => {
+    // Keep the active tab visible in the horizontal strip without moving the page.
+    const el = tabRefs.current[index];
+    const strip = el?.parentElement;
+    if (!el || !strip) return;
+    const pad = 8;
+    if (el.offsetLeft < strip.scrollLeft + pad) {
+      strip.scrollTo({ left: Math.max(0, el.offsetLeft - pad) });
+    } else if (el.offsetLeft + el.offsetWidth > strip.scrollLeft + strip.clientWidth - pad) {
+      strip.scrollTo({ left: el.offsetLeft + el.offsetWidth - strip.clientWidth + pad });
+    }
+  }, [index]);
 
   useEffect(() => {
     let alive = true;
@@ -68,6 +82,18 @@ export default function Demo() {
   }, []);
 
   const go = (n) => setIndex((n + STEPS.length) % STEPS.length);
+
+  const onTourKeyDown = (e) => {
+    let next = null;
+    if (e.key === 'ArrowRight') next = (index + 1) % STEPS.length;
+    else if (e.key === 'ArrowLeft') next = (index - 1 + STEPS.length) % STEPS.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = STEPS.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setIndex(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <>
@@ -86,13 +112,17 @@ export default function Demo() {
             </p>
           </div>
 
-          <div className="demo-tour" role="tablist" aria-label="Demo tour steps">
+          <div className="demo-tour" role="tablist" aria-label="Demo tour steps" onKeyDown={onTourKeyDown}>
             {STEPS.map((s, i) => (
               <button
                 key={s.id}
+                ref={(el) => { tabRefs.current[i] = el; }}
+                id={`demo-tab-${s.id}`}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
+                aria-controls="demo-panel"
+                tabIndex={i === index ? 0 : -1}
                 className={`demo-step ${i === index ? 'is-active' : ''}`}
                 onClick={() => setIndex(i)}
               >
@@ -102,7 +132,7 @@ export default function Demo() {
             ))}
           </div>
 
-          <figure className="demo-viewer">
+          <figure className="demo-viewer" id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${step.id}`}>
             <div className="demo-viewer-bar">
               <span className="demo-viewer-dot" aria-hidden="true" />
               <span className="demo-viewer-title">OPS ROOM · {step.label}</span>
@@ -127,7 +157,7 @@ export default function Demo() {
                   The realistic first officer and cabin voices are part of <Link to="/pro">Pro</Link>.
                 </p>
               )}
-              <p className="demo-note">Sample data. The panels are still previews; use the tour buttons to move.</p>
+              <p className="demo-note">Sample data. Use the tabs above to change the screen.</p>
             </div>
             <div className="demo-caption-nav">
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => go(index - 1)} disabled={index === 0}>

@@ -1,4 +1,9 @@
 /* Modules page */
+/* The jump bar belongs to the page intro, so trim the intro bottom padding
+   to keep the bar close to the list it controls. */
+.features-head { padding-bottom: clamp(1.5rem, 2.5vw, 2rem); }
+.features-head .page-head h1 { text-wrap: balance; }
+
 .modules-at-a-glance {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -14,12 +19,16 @@
   border-right: 1px solid var(--border);
   color: var(--text);
   font-size: 0.875rem; font-weight: 500;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 .modules-jump:last-child { border-right: 0; }
 .modules-jump:hover { background: var(--surface-hover); color: var(--text); }
+.modules-jump:active { background: var(--surface-2); }
+/* The bar clips its corners, so draw the focus ring inside the cell. */
+.modules-jump:focus-visible { outline-offset: -2px; border-radius: 0; }
 .modules-jump-count { color: var(--text-faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 
-.modules-index { padding-top: 1rem; border-top: 0; }
+.modules-index { padding-top: 0.75rem; border-top: 0; }
 .modules-layout { display: flex; flex-direction: column; gap: 3.25rem; }
 .modules-group { scroll-margin-top: 90px; }
 .modules-group-title {
@@ -34,7 +43,7 @@
   border-bottom: 1px solid var(--border);
 }
 .module-row:last-child { border-bottom: 0; }
-.module-row-id { padding-top: 0.15rem; }
+.module-row-id { padding-top: 0.26rem; }
 .module-code {
   font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
   color: var(--text-faint);

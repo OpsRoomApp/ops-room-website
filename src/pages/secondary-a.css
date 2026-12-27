@@ -10,9 +10,12 @@
   cursor: pointer;
   color: var(--text);
   font-size: 1.0125rem; font-weight: 500; line-height: 1.45;
+  transition: color 0.15s ease, padding-bottom 0.15s ease;
 }
 .faq-q::-webkit-details-marker { display: none; }
 .faq-q:hover { color: #fff; }
+.faq-q:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 4px; }
+.faq-item[open] .faq-q { padding-bottom: 0.55rem; color: var(--text); }
 .faq-chevron {
   position: relative; flex: 0 0 auto; width: 14px; height: 14px;
 }
@@ -22,13 +25,13 @@
 }
 .faq-chevron::after { transform: rotate(90deg); }
 .faq-item[open] .faq-chevron::after { transform: rotate(0deg); }
-.faq-a { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.65; padding: 0 2.25rem 1.25rem 0; max-width: 68ch; }
+.faq-a { color: var(--text-dim); font-size: 0.9375rem; line-height: 1.65; padding: 0 2.25rem 1.4rem 0; max-width: 68ch; }
 .faq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
 .faq-foot p { font-size: 0.9rem; }
 
 /* ---------- Changelog ---------- */
 .cl-list { border-top: 1px solid var(--border); }
-.cl-message { padding: 1.5rem 0; color: var(--text-dim); }
+.cl-message { padding: 1.5rem 0; color: var(--text-dim); font-size: 0.95rem; }
 .cl-message--error { color: var(--red); }
 .cl-entry {
   display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.5rem 2rem;

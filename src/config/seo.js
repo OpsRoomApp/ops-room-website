@@ -46,5 +46,6 @@ export const PAGE_TITLES = {
   privacy: `Privacy Policy: OPS ROOM`,
   leaderboard: `OPS ROOM Community Leaderboard: Flight Hours & Landings`,
   efbApps: `Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM`,
+  screenshots: `OPS ROOM Screenshots: Real Panels from the App`,
   press: `Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free`,
 };

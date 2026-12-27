@@ -36,7 +36,7 @@ const FREE_POINTS = [
 
 const PRO_POINTS = [
   'Realistic first officer and cabin voices, including cloud neural voices and cabin crew voice packs.',
-  'Real airline announcement packs and extra airline backgrounds for the tablet.',
+  '77 real airline announcement packs and extra airline backgrounds for the tablet.',
   'Pilot career with real schedules, pay and rank.',
   'Cloud pilot logbook and a shareable live page for your stream.',
 ];
@@ -69,7 +69,7 @@ function HomeLeaderboard() {
         <span className="small faint">All time</span>
       </div>
       {loading ? (
-        <div className="home-board-empty muted">Loading...</div>
+        <div className="home-board-empty muted">Loading…</div>
       ) : leaderboard.length === 0 ? (
         <div className="home-board-empty muted">No public flights yet.</div>
       ) : (
@@ -114,7 +114,7 @@ export default function Home() {
             <p className="lead">
               OPS ROOM is a free desktop suite for pilots on VATSIM. It covers dispatch,
               briefing, Black Box replay, flight watch and your logbook. Pro adds
-              realistic first officer and cabin voices, real airline announcement packs,
+              realistic first officer and cabin voices, 77 airline announcement packs,
               a pilot career and a cloud logbook.
             </p>
             <div className="btn-row">
@@ -242,7 +242,7 @@ export default function Home() {
                 <span className="eyebrow">OPS ROOM Pro</span>
                 <h2>More voice, more airline, more career.</h2>
                 <p className="muted">
-                  Realistic first officer and cabin voices, real airline announcement packs,
+                  Realistic first officer and cabin voices, 77 airline announcement packs,
                   a pilot career with schedules, pay and rank, and a cloud logbook. One-time
                   licence, 24.99 EUR. Up to 6 PCs.
                 </p>

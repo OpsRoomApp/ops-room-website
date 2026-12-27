@@ -42,7 +42,7 @@ const COMPARE = [
   {
     label: 'Airline announcement packs',
     free: 'Default announcements included',
-    pro: 'Real airline announcement packs. The app fetches the pack for your SimBrief airline.',
+    pro: '77 airline announcement packs. The app fetches the pack for your SimBrief airline.',
   },
   {
     label: 'Pilot career',
@@ -77,8 +77,8 @@ const COMPARE = [
 ];
 
 /* Pack shelf. Only names that exist in the repo docs / tier list.
-   Docs: docs/CONTENT_PACKS.md. More airline packs are in work; the
-   fnx-announcements packs are not listed because their rights are not confirmed. */
+   Docs: docs/CONTENT_PACKS.md. The airline library has 77 announcement packs
+   (owner count, Dec 2026: Announcements folder minus Default). */
 const PACKS = [
   {
     name: 'BAW announcements',
@@ -93,9 +93,9 @@ const PACKS = [
     locked: true,
   },
   {
-    name: 'More airline announcements',
-    detail: 'More airlines are in work. The app picks the pack from your SimBrief airline.',
-    state: 'In work',
+    name: '77 airline announcement packs',
+    detail: 'One pack for each airline in the library. Downloads when your SimBrief airline matches.',
+    state: 'Pro',
     locked: true,
   },
   {
@@ -219,7 +219,7 @@ function ProPage() {
               </p>
               <ul className="check-list pro-hero-list">
                 <li><strong>Realistic first officer and cabin voices.</strong> The default announcer and local voices stay free.</li>
-                <li><strong>Real airline announcement packs.</strong> The app fetches the pack for the airline in your SimBrief plan.</li>
+                <li><strong>77 airline announcement packs.</strong> The app fetches the pack for the airline in your SimBrief plan.</li>
                 <li><strong>Pilot career.</strong> Real schedules, pay and rank.</li>
                 <li><strong>Cloud logbook and live page.</strong> Sync, PDF export, a live flight page and streamer overlays.</li>
               </ul>
@@ -300,7 +300,8 @@ function ProPage() {
               <h2 id="packs-title">Airline packs</h2>
               <p>
                 Packs download on their own inside the app. It reads the airline in your SimBrief
-                plan and fetches the matching pack. Pro packs need a licence.
+                plan and fetches the matching pack. The library has 77 airline announcement
+                packs. Pro packs need a licence.
               </p>
             </div>
             <ul className="shelf">

@@ -203,7 +203,7 @@ function MetarStrip() {
             <span className="metar-name">{a.name}</span>
           </div>
           <code className="metar-text">
-            {loading ? 'Loading...' : error ? 'Unavailable' : metars[a.icao] || 'No METAR'}
+            {loading ? 'Loading METAR…' : error ? 'Unavailable' : metars[a.icao] || 'No METAR'}
           </code>
         </div>
       ))}
@@ -227,7 +227,7 @@ function ProBlock() {
       <div>
         <h3>OPS ROOM Pro</h3>
         <p>
-          Pro adds realistic first officer and cabin voices, real airline announcement packs,
+          Pro adds realistic first officer and cabin voices, 77 airline announcement packs,
           a pilot career with schedules, pay and rank, and a cloud logbook with a live page.
           The free app stays free.
         </p>
@@ -246,7 +246,7 @@ export default function Features() {
         path="/features"
       />
 
-      <section className="page page--tight">
+      <section className="page page--tight features-head">
         <div className="container">
           <div className="page-head">
             <span className="eyebrow">Modules</span>
@@ -310,7 +310,7 @@ export default function Features() {
               <p>
                 Every VATSIM feature, every flight recording tool and the local announcer voices
                 stay free. Pro is one optional licence for the extras: realistic officer and
-                cabin voices, real airline announcement packs, a pilot career, and a cloud
+                cabin voices, 77 airline announcement packs, a pilot career, and a cloud
                 logbook with a live page.
               </p>
             </div>

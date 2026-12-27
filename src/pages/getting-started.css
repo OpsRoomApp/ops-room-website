@@ -12,8 +12,10 @@
 .gs-rail a {
   display: block; padding: 0.4rem 0 0.4rem 1rem; color: var(--text-dim);
   font-size: 0.875rem; line-height: 1.4; margin-left: -1px; border-left: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.gs-rail a:hover { color: var(--text); border-left-color: var(--acc); }
+.gs-rail a:hover,
+.gs-rail a:focus-visible { color: var(--text); border-left-color: var(--acc); }
 
 .gs-steps { display: flex; flex-direction: column; gap: clamp(3rem, 6vw, 4.5rem); }
 .gs-step { scroll-margin-top: 96px; }
@@ -44,13 +46,20 @@
 .gs-onb-title { display: flex; flex-direction: column; gap: 0.15rem; }
 .gs-onb-stepnum { color: var(--text-faint); font-size: 0.75rem; }
 .gs-onb-title strong { font-size: 0.95rem; font-weight: 600; }
-.gs-onb-dots { display: flex; gap: 0.4rem; }
+/* 24px hit target around a 9px dot, kept aligned to the header edge. */
+.gs-onb-dots { display: flex; align-items: center; gap: 0.2rem; margin-right: -7.5px; }
 .gs-onb-dot {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--surface-hover); border: 1px solid var(--border-strong);
-  padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border-radius: 50%; background: transparent;
 }
-.gs-onb-dot.active { background: var(--acc); border-color: var(--acc); }
+.gs-onb-dot::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--surface-hover); border: 1px solid var(--border-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.gs-onb-dot:hover::before { border-color: var(--text-dim); }
+.gs-onb-dot.active::before { background: var(--acc); border-color: var(--acc); }
+.gs-onb-dot:focus-visible { border-radius: 50%; }
 
 .gs-onb-body { padding: 1.5rem 1.35rem 1.6rem; min-height: 212px; }
 .gs-onb-step { display: flex; flex-direction: column; gap: 1rem; }
@@ -79,7 +88,7 @@
 }
 .gs-onb-field input::placeholder { color: var(--text-faint); }
 .gs-onb-field input:focus,
-.gs-onb-field select:focus { outline: none; border-color: var(--acc); }
+.gs-onb-field select:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
 .gs-onb-inline { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .gs-onb-check { display: flex; align-items: center; gap: 0.55rem; font-size: 0.875rem; color: var(--text-dim); }
 .gs-onb-check input { accent-color: var(--acc); }
