@@ -9,6 +9,7 @@ import {
   LOGBOOK_LINE,
   EVERY_AIRLINE_LINE,
 } from '../data/proOffer.js';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './pro.css';
 
 /*
@@ -205,7 +206,9 @@ function ProPage() {
                 </div>
                 <figure className="pro-shot">
                   <img
-                    src={`/screenshots/${ch.shot}`}
+                    src={shotWebp(ch.shot, 800)}
+                    srcSet={shotWebpSet(ch.shot)}
+                    sizes="(max-width: 900px) calc(100vw - 42px), 560px"
                     alt={ch.alt}
                     width="2880"
                     height="1800"

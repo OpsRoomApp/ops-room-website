@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './getting-started.css';
 
 /*
@@ -276,9 +277,19 @@ function CheckIcon() {
 }
 
 function Figure({ src, alt, caption, w, h, narrow }) {
+  const file = src.replace(/^\/screenshots\//, '');
   return (
     <figure className={`feature-shot gs-figure${narrow ? ' gs-figure--narrow' : ''}`}>
-      <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+      <img
+        src={shotWebp(file, 800)}
+        srcSet={shotWebpSet(file)}
+        sizes="(max-width: 640px) calc(100vw - 42px), 760px"
+        alt={alt}
+        width={w}
+        height={h}
+        loading="lazy"
+        decoding="async"
+      />
       <figcaption>{caption}</figcaption>
     </figure>
   );

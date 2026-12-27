@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
+import { shotWebp } from '../config/shots.js';
 import CommunityMap from '../components/CommunityMap.jsx';
 import FlightsimBadge from '../components/FlightsimBadge.jsx';
 import FreeProTable from '../components/FreeProTable.jsx';
@@ -136,10 +137,11 @@ export default function Home() {
                 <Link to="/screenshots" className="home-proof-row" aria-label={`${s.label}. Open all screenshots`}>
                   <span className="home-proof-thumb">
                     <img
-                      src={`/screenshots/${s.file}`}
+                      src={shotWebp(s.file, 400)}
                       alt={`OPS ROOM ${s.label} panel`}
                       width="2880"
                       height="1800"
+                      loading="lazy"
                       decoding="async"
                     />
                   </span>

@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './features.css';
 
 /*
@@ -450,8 +451,8 @@ export default function Features() {
                 {mod.shot ? (
                   <figure className="mx-figure">
                     <img
-                      src={`/screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-800.webp`}
-                      srcSet={`/screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-400.webp 400w, /screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-800.webp 800w, /screenshots/webp/${mod.shot.file.replace(/\.png$/, '')}-1600.webp 1600w`}
+                      src={shotWebp(mod.shot.file, 800)}
+                      srcSet={shotWebpSet(mod.shot.file)}
                       sizes="(max-width: 640px) calc(100vw - 50px), (max-width: 860px) calc(100vw - 70px), (max-width: 1100px) calc(100vw - 540px), (max-width: 1280px) calc(100vw - 628px), 735px"
                       alt={`OPS ROOM ${mod.title} panel`}
                       width="1600"
@@ -508,7 +509,7 @@ export default function Features() {
                   >
                     <span className="mx-tile-thumb">
                       <img
-                        src={`/screenshots/webp/${m.shot.file.replace(/\.png$/, '')}-400.webp`}
+                        src={shotWebp(m.shot.file, 400)}
                         alt=""
                         width="1600"
                         height="1000"

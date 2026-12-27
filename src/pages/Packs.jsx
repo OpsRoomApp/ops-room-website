@@ -5,6 +5,7 @@ import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { PACK_COUNT } from '../data/packs.js';
 import { EVERY_AIRLINE_LINE } from '../data/proOffer.js';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './packs.css';
 
 /*
@@ -108,10 +109,13 @@ export default function Packs() {
           </Reveal>
           <figure className="feature-shot pk-shot">
             <img
-              src="/screenshots/packs.png"
+              src={shotWebp('packs.png', 800)}
+              srcSet={shotWebpSet('packs.png')}
+              sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) 541px, 590px"
               alt="OPS ROOM Theme and airline packs screen"
               width="2880"
               height="1800"
+              loading="lazy"
               decoding="async"
             />
             <figcaption>Theme and airline packs. Real OPS ROOM screen.</figcaption>

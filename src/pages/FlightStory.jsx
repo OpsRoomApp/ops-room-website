@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import Reveal from '../components/Reveal.jsx';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './flight-story.css';
 
 /*
@@ -308,15 +309,18 @@ export default function FlightStory() {
 
                   {/* Right cell: real screens. Never hidden. */}
                   <div className="fs-media">
-                    {p.images.map((img) => {
+                    {p.images.map((img, i) => {
                       const meta = SHOT[img.file];
                       return (
                         <figure key={img.file} className="feature-shot fs-shot">
                           <img
-                            src={`/screenshots/${img.file}`}
+                            src={shotWebp(img.file, 800)}
+                            srcSet={shotWebpSet(img.file)}
+                            sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 960px) calc(100vw - 74px), (max-width: 1100px) 406px, (max-width: 1280px) 452px, 448px"
                             alt={meta.alt}
                             width={meta.w}
                             height={meta.h}
+                            loading={p.n === 1 && i === 0 ? 'eager' : 'lazy'}
                             decoding="async"
                           />
                           <figcaption>Real OPS ROOM screen. {img.caption}</figcaption>

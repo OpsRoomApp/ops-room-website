@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './hero-gallery.css';
 
 // Real panels from the current build (same captions as the Screenshots page).
@@ -54,7 +55,9 @@ export default function HeroGallery() {
         <img
           key={shot.file}
           className="hg-img"
-          src={`/screenshots/${shot.file}`}
+          src={shotWebp(shot.file, 800)}
+          srcSet={shotWebpSet(shot.file)}
+          sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) 505px, (max-width: 1280px) 552px, 608px"
           alt={`OPS ROOM ${shot.label} panel`}
           width="2880"
           height="1800"
@@ -85,7 +88,7 @@ export default function HeroGallery() {
           >
             <img
               className="hg-thumb"
-              src={`/screenshots/${s.file}`}
+              src={shotWebp(s.file, 400)}
               alt=""
               width="2880"
               height="1800"

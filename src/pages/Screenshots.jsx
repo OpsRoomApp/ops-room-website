@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { shotWebp, shotWebpSet, shotRaw } from '../config/shots.js';
 import './secondary-a.css';
 
 const SHOTS = [
@@ -127,7 +128,12 @@ export default function Screenshots() {
 
           <figure className="shot-feature">
             <button type="button" className="shot-open" onClick={() => openAt(0)} aria-label={`Open ${featured.label} at full size`}>
-              <img src={`/screenshots/${featured.file}`} alt={`OPS ROOM ${featured.label}`} />
+              <img
+                src={shotWebp(featured.file, 800)}
+                srcSet={shotWebpSet(featured.file)}
+                sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 82px), 1120px"
+                alt={`OPS ROOM ${featured.label}`}
+              />
             </button>
             <figcaption>
               <span className="shot-label">{featured.label}</span>
@@ -139,7 +145,13 @@ export default function Screenshots() {
             {rest.map((s, i) => (
               <figure key={s.file} className="shot-item">
                 <button type="button" className="shot-open" onClick={() => openAt(i + 1)} aria-label={`Open ${s.label} at full size`}>
-                  <img src={`/screenshots/${s.file}`} alt={`OPS ROOM ${s.label}`} loading="lazy" />
+                  <img
+                    src={shotWebp(s.file, 800)}
+                    srcSet={shotWebpSet(s.file)}
+                    sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 84px), 546px"
+                    alt={`OPS ROOM ${s.label}`}
+                    loading="lazy"
+                  />
                 </button>
                 <figcaption>
                   <span className="shot-label">{s.label}</span>
@@ -162,7 +174,13 @@ export default function Screenshots() {
         >
           <button ref={closeRef} type="button" className="shot-close" onClick={() => setActiveIndex(null)} aria-label="Close image">Close</button>
           <figure className="shot-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <img key={active.file} src={`/screenshots/${active.file}`} alt={`OPS ROOM ${active.label}`} />
+            <img
+              key={active.file}
+              src={shotWebp(active.file, 1600)}
+              srcSet={shotWebpSet(active.file, [800, 1600])}
+              sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1400px) 93vw, 1278px"
+              alt={`OPS ROOM ${active.label}`}
+            />
             <figcaption>
               <span className="shot-lightbox-text">
                 <span className="shot-label">{active.label}</span>
@@ -178,7 +196,7 @@ export default function Screenshots() {
                 <button type="button" className="shot-nav" onClick={() => step(1)} aria-label="Next screenshot" title="Next screenshot">
                   <Chevron dir="next" />
                 </button>
-                <a href={`/screenshots/${active.file}`} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
+                <a href={shotRaw(active.file)} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
               </span>
             </figcaption>
           </figure>
