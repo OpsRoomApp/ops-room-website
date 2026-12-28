@@ -62,7 +62,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi import Request
 
 DEFAULT_DB_PATH = "/opt/opsroom-licences/licences.sqlite3"
-KEY_RE = re.compile(r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
 
 PROOF_SKEW_SECONDS = 300
 NONCE_TTL_SECONDS = 600
@@ -94,8 +94,12 @@ def normalize_key(raw: Any) -> str:
     if not isinstance(raw, str):
         return ""
     key = raw.strip().upper().replace(" ", "")
-    if re.fullmatch(r"OR[0-9A-Z]{14}", key):
-        key = "OR-" + key[2:6] + "-" + key[6:10] + "-" + key[10:14] + "-" + key[14:18]
+    if re.fullmatch(r"OR[0-9A-Z]{16}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 16, 4))
+    elif re.fullmatch(r"OR[0-9A-Z]{28}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 28, 4))
     return key if KEY_RE.match(key) else ""
 
 

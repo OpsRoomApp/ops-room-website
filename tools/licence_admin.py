@@ -41,7 +41,11 @@ from pathlib import Path
 DB_PATH = Path(os.environ.get("LICENCE_DB_PATH") or (Path(__file__).resolve().parents[1] / "licences.sqlite3"))
 # Crockford base32 (no I, L, O, U) so keys can be read aloud and typed safely.
 ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-KEY_RE = re.compile(r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+# Round DRM hardening: 28 characters = 140 bits of OS CSPRNG entropy
+# (OR-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX).  Legacy 4-group keys still validate.
+KEY_CHARS = 28
+KEY_ENTROPY_BITS = 140
+KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS licences (
     licence_key TEXT PRIMARY KEY,
@@ -95,14 +99,19 @@ def connect():
 
 def norm_key(raw):
     key = (raw or "").strip().upper().replace(" ", "")
-    if re.fullmatch(r"OR[0-9A-Z]{14}", key):
-        key = "OR-" + key[2:6] + "-" + key[6:10] + "-" + key[10:14] + "-" + key[14:18]
+    if re.fullmatch(r"OR[0-9A-Z]{16}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 16, 4))
+    elif re.fullmatch(r"OR[0-9A-Z]{28}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 28, 4))
     return key
 
 
 def new_key():
-    raw = "".join(ALPHABET[b % 32] for b in secrets.token_bytes(32))[:16]
-    return "OR-" + raw[0:4] + "-" + raw[4:8] + "-" + raw[8:12] + "-" + raw[12:16]
+    """140-bit key from the OS CSPRNG only; no pattern, no client input, no counter."""
+    raw = "".join(ALPHABET[b % 32] for b in secrets.token_bytes(KEY_CHARS))
+    return "OR-" + "-".join(raw[i:i + 4] for i in range(0, KEY_CHARS, 4))
 
 
 def cmd_issue(args):
@@ -154,7 +163,7 @@ def cmd_issue(args):
 def _key_arg(args):
     key = norm_key(args.key)
     if not KEY_RE.match(key):
-        print("bad licence key format (want OR-XXXX-XXXX-XXXX-XXXX)", file=sys.stderr)
+        print("bad licence key format (want OR-XXXX-XXXX-XXXX-XXXX or the 28-character key)", file=sys.stderr)
         return ""
     return key
 

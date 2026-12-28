@@ -196,7 +196,7 @@ class WebhookTests(StripeTestCase):
         licences = self._rows("SELECT * FROM licences")
         self.assertEqual(len(licences), 1)
         lic = licences[0]
-        self.assertRegex(lic["licence_key"], r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+        self.assertRegex(lic["licence_key"], r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
         self.assertEqual(lic["plan"], "pro")
         self.assertEqual(lic["seats"], 6)
         self.assertEqual(lic["status"], "active")

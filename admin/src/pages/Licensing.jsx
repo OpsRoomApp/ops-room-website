@@ -14,6 +14,13 @@ const LICENSE_API = '/api/licenses';
 
 const STATUS_TONE = { active: 'ok', expired: 'warn', revoked: 'err' };
 
+function maskKey(key) {
+  const text = String(key || '').toUpperCase();
+  if (text.length < 4) return '****';
+  const prefix = text.startsWith('OR-') ? 'OR-' : text.startsWith('OPS') ? 'OPS' : '';
+  return `${prefix}****-****-****-${text.slice(-4)}`;
+}
+
 export default function Licensing() {
   const [licenses, setLicenses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,6 +28,7 @@ export default function Licensing() {
   const [generating, setGenerating] = useState(false);
   const [genForm, setGenForm] = useState({ count: 1, tier: '', email: '', notes: '' });
   const [tab, setTab] = useState('all');
+  const [revealed, setRevealed] = useState({});
 
   const load = () => {
     fetch(LICENSE_API, { credentials: 'include' })
@@ -57,7 +65,7 @@ export default function Licensing() {
   };
 
   const handleRevoke = (key) => {
-    if (!confirm(`Revoke license ${key.slice(0, 12)}...? This cannot be undone.`)) return;
+    if (!confirm(`Revoke license ${maskKey(key)}? This cannot be undone.`)) return;
     fetch(`${LICENSE_API}/${key}/revoke`, { method: 'POST', credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then(() => load())
@@ -196,8 +204,20 @@ export default function Licensing() {
                   <tbody>
                     {visible.map((l) => (
                       <tr key={l.key}>
-                        <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{l.key}</td>
-                        <td><Badge tone="accent">{l.tier || 'standard'}</Badge></td>
+                        <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>
+                          {revealed[l.key] ? l.key : (l.key_masked || maskKey(l.key))}
+                          <button
+                            className="btn btn-sm"
+                            style={{ marginLeft: '6px' }}
+                            onClick={() => setRevealed((prev) => ({ ...prev, [l.key]: !prev[l.key] }))}
+                          >
+                            {revealed[l.key] ? 'Hide' : 'Show'}
+                          </button>
+                        </td>
+                        <td>
+                          <Badge tone="accent">{l.tier || 'standard'}</Badge>
+                          {l.flagged && <Badge tone="err">flagged</Badge>}
+                        </td>
                         <td><Badge tone={STATUS_TONE[l.status] || 'neutral'}>{l.status}</Badge></td>
                         <td className="dim">{l.email || '-'}</td>
                         <td className="dim" style={{ whiteSpace: 'nowrap' }}>{l.issued_at?.slice(0, 10) || '-'}</td>

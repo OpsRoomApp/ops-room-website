@@ -46,10 +46,12 @@ Hardening (round 0.57.0):
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -71,12 +73,24 @@ DB_PATH = Path(os.environ.get("LICENCE_DB_PATH", "/opt/opsroom-licences/licences
 SIGNING_KEY_PATH = Path(os.environ.get("LICENCE_SIGNING_KEY", "/opt/opsroom-licences/keys/signing.key"))
 NEXT_CHECK_HOURS = int(os.environ.get("LICENCE_NEXT_CHECK_HOURS", "72"))
 GRACE_DAYS = 14
-KEY_RE = re.compile(r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+# Crockford base32 alphabet (no I, L, O, U): 5 bits per character.
+KEY_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+# Round DRM hardening: new keys carry 28 characters = 140 bits of CSPRNG entropy
+# (OR-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX).  Legacy 16-character keys (80 bits) are
+# still accepted so existing paid keys keep working.
+KEY_CHARS = 28
+KEY_ENTROPY_BITS = 140
+_LEGACY_KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3}[0-9A-Z]{4}$")
+_NEW_KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){6}[0-9A-Z]{4}$")
+KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
 MAX_BODY = 8192
 PROOF_SKEW_SECONDS = 300
 PROOF_REPLAY_SECONDS = 600
 PROOF_NONCE_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
+REJECT_DELAY_MS = 50
+_DEVICE_BURST_WINDOW_SECONDS = int(os.environ.get("LICENCE_DEVICE_BURST_WINDOW_SECONDS", "600"))
 
+_log = logging.getLogger("opsroom.licence")
 router = APIRouter(prefix="/api/licence", tags=["licence"])
 
 _db_lock = threading.Lock()
@@ -87,6 +101,49 @@ _old_verify_cache: Optional[tuple[str, list[dict]]] = None
 _PROCESS_STARTED: Optional[int] = None
 _PROOF_LOCK = threading.Lock()
 _PROOF_SEEN: dict[tuple[str, str], float] = {}
+_DEVICE_LOCK = threading.Lock()
+_DEVICE_WATCH: dict[str, list[tuple[float, str]]] = {}
+
+
+def generate_key() -> str:
+    """New licence key from the OS CSPRNG only: 28 Crockford chars = 140 bits.
+
+    Every character comes from a fresh random byte (256 % 32 == 0, so no bias).
+    Nothing in the key is derived from a client value, a counter or a pattern.
+    """
+    raw = "".join(KEY_ALPHABET[b % 32] for b in secrets.token_bytes(KEY_CHARS))
+    return "OR-" + "-".join(raw[i:i + 4] for i in range(0, KEY_CHARS, 4))
+
+
+def mask_key(key: Any) -> str:
+    text = str(key or "").strip().upper()
+    if len(text) < 4:
+        return "(none)"
+    return "OR-****-****-****-" + text[-4:]
+
+
+def is_legacy_key(key: Any) -> bool:
+    return bool(isinstance(key, str) and _LEGACY_KEY_RE.match(key.strip().upper()))
+
+
+def _reject_delay() -> float:
+    try:
+        return max(0, min(1000, REJECT_DELAY_MS)) / 1000.0
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+async def _deny(request: Request, key: str, code: str, endpoint: str, status: int = 403) -> JSONResponse:
+    """Uniform rejection: failure limiter + masked log, no IP, small timing pad."""
+    delay = _reject_delay()
+    if delay:
+        await asyncio.sleep(delay)
+    _note_failure(request, key)
+    try:
+        _log.warning("licence.%s rejected key=%s code=%s", endpoint, mask_key(key), code)
+    except Exception:  # noqa: BLE001
+        pass
+    return _err(status, code)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -116,8 +173,12 @@ def normalize_key(raw: Any) -> str:
     if not isinstance(raw, str):
         return ""
     key = raw.strip().upper().replace(" ", "")
-    if re.fullmatch(r"OR[0-9A-Z]{14}", key):
-        key = "OR-" + key[2:6] + "-" + key[6:10] + "-" + key[10:14] + "-" + key[14:18]
+    if re.fullmatch(r"OR[0-9A-Z]{16}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 16, 4))
+    elif re.fullmatch(r"OR[0-9A-Z]{28}", key):
+        body = key[2:]
+        key = "OR-" + "-".join(body[i:i + 4] for i in range(0, 28, 4))
     return key if KEY_RE.match(key) else ""
 
 
@@ -173,6 +234,13 @@ def init_db(db_path: Optional[Path] = None) -> None:
                 PRIMARY KEY (store, serial)
             );
             CREATE TABLE IF NOT EXISTS schema_meta (key TEXT PRIMARY KEY, value TEXT);
+            CREATE TABLE IF NOT EXISTS licence_alerts (
+                id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                licence_key  TEXT NOT NULL,
+                kind         TEXT NOT NULL,
+                detail       TEXT NOT NULL DEFAULT '',
+                created_at   INTEGER NOT NULL
+            );
             """
         )
         conn.execute("INSERT OR IGNORE INTO schema_meta(key, value) VALUES ('schema_version', '1')")
@@ -320,6 +388,8 @@ def reset_for_tests() -> None:
     _PROCESS_STARTED = None
     _reset_limiters()
     _reset_proof_cache()
+    with _DEVICE_LOCK:
+        _DEVICE_WATCH.clear()
 
 
 def _err(status: int, code: str, **extra: Any) -> JSONResponse:
@@ -471,13 +541,19 @@ def _token_for(lic: sqlite3.Row, seat: int, der: bytes) -> str:
     key = _load_signing_key()
     if key is None:
         raise RuntimeError("signing key unavailable")
+    now = _now()
+    licence_exp = int(lic["expires_at"])
+    # Offline grace: one signed token is valid for at most 14 days (LICENCE_TOKEN_TTL_DAYS)
+    # and never longer than the licence itself.
+    exp = min(licence_exp, now + _ttl())
     payload = {
         "dk": _b64u(hashlib.sha256(der).digest()),
-        "exp": int(lic["expires_at"]),
+        "exp": int(exp),
         "flags": json.loads(lic["flags"]),
-        "iat": _now(),
+        "iat": now,
         "kid": _signing_key_id,
         "lid": lic["licence_id"],
+        "lexp": licence_exp,
         "plan": lic["plan"],
         "seat": int(seat),
         "seats": int(lic["seats"]),
@@ -501,13 +577,54 @@ def _licence_view(lic: sqlite3.Row, seat: int) -> dict:
 
 
 def _licence_state_error(lic: Optional[sqlite3.Row]) -> Optional[JSONResponse]:
+    """One answer for missing, revoked and expired keys (no key existence leak).
+
+    The desktop app clears its token on "revoked", so a missing, revoked or
+    expired key all lock it out the same way.
+    """
     if lic is None:
-        return _err(404, "invalid_key")
+        return _err(403, "revoked")
     if lic["status"] != "active":
         return _err(403, "revoked")
     if int(lic["expires_at"]) <= _now():
-        return _err(403, "expired")
+        return _err(403, "revoked")
     return None
+
+
+def _watch_device(licence_key: str, device_hash: str, seats: int) -> bool:
+    """True when more distinct devices than seats activate one key in the burst window."""
+    now = time.monotonic()
+    window = max(30, _DEVICE_BURST_WINDOW_SECONDS)
+    with _DEVICE_LOCK:
+        events = [e for e in _DEVICE_WATCH.get(licence_key, []) if now - e[0] <= window]
+        events.append((now, device_hash))
+        _DEVICE_WATCH[licence_key] = events
+        if len(_DEVICE_WATCH) > 20000:
+            for stale in [k for k, v in list(_DEVICE_WATCH.items()) if not v]:
+                _DEVICE_WATCH.pop(stale, None)
+        distinct = len({d for _, d in events})
+    return distinct > max(1, seats)
+
+
+def _record_alert(conn: sqlite3.Connection, licence_key: str, kind: str, detail: str) -> None:
+    """Flag a licence for admin review (one alert per kind per hour)."""
+    now = _now()
+    try:
+        recent = conn.execute(
+            "SELECT 1 FROM licence_alerts WHERE licence_key=? AND kind=? AND created_at>? LIMIT 1",
+            (licence_key, kind, now - 3600),
+        ).fetchone()
+        if recent is None:
+            conn.execute(
+                "INSERT INTO licence_alerts(licence_key, kind, detail, created_at) VALUES (?,?,?,?)",
+                (licence_key, kind, detail[:200], now),
+            )
+            try:
+                _log.warning("licence.alert key=%s kind=%s", mask_key(licence_key), kind)
+            except Exception:  # noqa: BLE001
+                pass
+    except sqlite3.Error:
+        pass
 
 
 def _find_activation(conn: sqlite3.Connection, licence_key: str, der: bytes) -> Optional[sqlite3.Row]:
@@ -735,64 +852,83 @@ async def activate(request: Request):
         return https
     body = await _json_body(request)
     if body is None:
-        return _err(400, "bad_request")
+        return await _deny(request, "", "bad_request", "activate", 400)
     key = normalize_key(body.get("key"))
     der = _device_pubkey(body.get("device_public_key"))
     limited = _limit(request, key)
     if limited:
         return limited
     if not key or der is None:
-        _note_failure(request, key)
-        return _err(400, "bad_request")
+        return await _deny(request, key, "bad_request", "activate", 400)
     if _load_signing_key() is None:
         return _err(503, "signing_key_missing")
     conn = _connect()
+    deny: Optional[tuple[str, int]] = None
+    result: Optional[dict] = None
     try:
         with _db_lock:
+            # Atomic seat allocation: the write lock is taken before the free
+            # seat is chosen, so parallel activations can never exceed the cap.
+            conn.execute("BEGIN IMMEDIATE")
             lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
             state = _licence_state_error(lic)
-            if state:
-                _note_failure(request, key)
-                return state
-            existing = _find_activation(conn, key, der)
-            nonce = _issue_nonce()
-            if existing is not None:
-                conn.execute(
-                    "UPDATE activations SET nonce=?, nonce_issued_at=? WHERE licence_key=? AND seat_index=?",
-                    (nonce, _now(), key, existing["seat_index"]),
-                )
-                conn.commit()
-                seat = int(existing["seat_index"])
+            if state is not None or lic is None:
+                conn.rollback()
+                deny = ("revoked", 403)
             else:
-                used = {
-                    int(r["seat_index"])
-                    for r in conn.execute(
-                        "SELECT seat_index FROM activations WHERE licence_key=? AND revoked_at IS NULL", (key,)
-                    ).fetchall()
-                }
-                free = [s for s in range(1, int(lic["seats"]) + 1) if s not in used]
-                if not free:
-                    _note_failure(request, key)
-                    return _err(409, "seats_exhausted")
-                seat = free[0]
-                salt = secrets.token_hex(16)
-                now = _now()
-                conn.execute(
-                    "INSERT OR REPLACE INTO activations(licence_key, seat_index, device_salt, device_hash, activated_at, last_check_at, nonce, nonce_issued_at, revoked_at) VALUES (?,?,?,?,?,?,?,?,NULL)",
-                    (key, seat, salt, _device_hash(salt, der), now, now, nonce, now),
-                )
-                conn.commit()
-            token = _token_for(lic, seat, der)
-            return {
-                "ok": True,
-                "token": token,
-                "licence": _licence_view(lic, seat),
-                "next_nonce": nonce,
-                "next_check_hours": NEXT_CHECK_HOURS,
-                "grace_days": GRACE_DAYS,
-            }
+                existing = _find_activation(conn, key, der)
+                nonce = _issue_nonce()
+                if existing is not None:
+                    conn.execute(
+                        "UPDATE activations SET nonce=?, nonce_issued_at=? WHERE licence_key=? AND seat_index=?",
+                        (nonce, _now(), key, existing["seat_index"]),
+                    )
+                    conn.commit()
+                    seat = int(existing["seat_index"])
+                else:
+                    used = {
+                        int(r["seat_index"])
+                        for r in conn.execute(
+                            "SELECT seat_index FROM activations WHERE licence_key=? AND revoked_at IS NULL", (key,)
+                        ).fetchall()
+                    }
+                    free = [s for s in range(1, int(lic["seats"]) + 1) if s not in used]
+                    if not free:
+                        conn.rollback()
+                        deny = ("seats_exhausted", 409)
+                    else:
+                        seat = free[0]
+                        salt = secrets.token_hex(16)
+                        device_hash = _device_hash(salt, der)
+                        now = _now()
+                        conn.execute(
+                            "INSERT OR REPLACE INTO activations(licence_key, seat_index, device_salt, device_hash, activated_at, last_check_at, nonce, nonce_issued_at, revoked_at) VALUES (?,?,?,?,?,?,?,?,NULL)",
+                            (key, seat, salt, device_hash, now, now, nonce, now),
+                        )
+                        # Watch the raw device key fingerprint, not the salted
+                        # activation hash, so one PC reactivating never counts twice.
+                        device_fp = hashlib.sha256(der).hexdigest()
+                        if _watch_device(key, device_fp, int(lic["seats"])):
+                            _record_alert(
+                                conn, key, "many_devices",
+                                "more distinct devices than seats activated in the burst window",
+                            )
+                        conn.commit()
+                if deny is None:
+                    result = {
+                        "ok": True,
+                        "token": _token_for(lic, seat, der),
+                        "licence": _licence_view(lic, seat),
+                        "next_nonce": nonce,
+                        "next_check_hours": NEXT_CHECK_HOURS,
+                        "grace_days": GRACE_DAYS,
+                    }
     finally:
         conn.close()
+    if deny is not None:
+        return await _deny(request, key, deny[0], "activate", deny[1])
+    assert result is not None
+    return result
 
 
 @router.post("/verify")
@@ -802,67 +938,76 @@ async def verify(request: Request):
         return https
     body = await _json_body(request)
     if body is None:
-        return _err(400, "bad_request")
+        return await _deny(request, "", "bad_request", "verify", 400)
     key = normalize_key(body.get("key"))
     der = _device_pubkey(body.get("device_public_key"))
     limited = _limit(request, key)
     if limited:
         return limited
     if not key or der is None:
-        _note_failure(request, key)
-        return _err(400, "bad_request")
+        return await _deny(request, key, "bad_request", "verify", 400)
     nonce = body.get("nonce")
     signature = body.get("signature")
     if not isinstance(nonce, str) or not isinstance(signature, str):
-        return _err(400, "bad_request")
+        return await _deny(request, key, "bad_request", "verify", 400)
     if _load_signing_key() is None:
         return _err(503, "signing_key_missing")
     conn = _connect()
+    deny: Optional[tuple[str, int]] = None
+    result: Optional[dict] = None
     try:
         with _db_lock:
+            conn.execute("BEGIN IMMEDIATE")
             lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
             state = _licence_state_error(lic)
-            if state:
-                _note_failure(request, key)
-                return state
-            row = _find_activation(conn, key, der)
-            if row is None:
-                _note_failure(request, key)
-                return _err(404, "not_activated")
-            if not row["nonce"] or not hmac.compare_digest(str(row["nonce"]), nonce):
-                _note_failure(request, key)
-                return _err(409, "bad_nonce")
-            ttl = _env_int("LICENCE_NONCE_TTL_MINUTES", 30) * 60
-            issued_at = row["nonce_issued_at"]
-            if issued_at is None or (_now() - int(issued_at)) > ttl:
-                _note_failure(request, key)
-                return _err(409, "bad_nonce")
-            try:
-                nonce_bytes = _b64u_dec(nonce)
-                sig_bytes = _b64u_dec(signature)
-                pub = serialization.load_der_public_key(der)
-                pub.verify(sig_bytes, nonce_bytes, ec.ECDSA(hashes.SHA256()))
-            except (InvalidSignature, ValueError, Exception):  # noqa: BLE001
-                _note_failure(request, key)
-                return _err(401, "bad_signature")
-            new_nonce = _issue_nonce()
-            now = _now()
-            conn.execute(
-                "UPDATE activations SET last_check_at=?, nonce=?, nonce_issued_at=? WHERE licence_key=? AND seat_index=?",
-                (now, new_nonce, now, key, row["seat_index"]),
-            )
-            conn.commit()
-            token = _token_for(lic, int(row["seat_index"]), der)
-            return {
-                "ok": True,
-                "token": token,
-                "licence": _licence_view(lic, int(row["seat_index"])),
-                "next_nonce": new_nonce,
-                "next_check_hours": NEXT_CHECK_HOURS,
-                "grace_days": GRACE_DAYS,
-            }
+            if state is not None or lic is None:
+                conn.rollback()
+                deny = ("revoked", 403)
+            else:
+                row = _find_activation(conn, key, der)
+                if row is None:
+                    conn.rollback()
+                    deny = ("not_activated", 403)
+                elif not row["nonce"] or not hmac.compare_digest(str(row["nonce"]), nonce):
+                    conn.rollback()
+                    deny = ("bad_nonce", 409)
+                else:
+                    ttl = _env_int("LICENCE_NONCE_TTL_MINUTES", 30) * 60
+                    issued_at = row["nonce_issued_at"]
+                    if issued_at is None or (_now() - int(issued_at)) > ttl:
+                        conn.rollback()
+                        deny = ("bad_nonce", 409)
+                    else:
+                        try:
+                            nonce_bytes = _b64u_dec(nonce)
+                            sig_bytes = _b64u_dec(signature)
+                            pub = serialization.load_der_public_key(der)
+                            pub.verify(sig_bytes, nonce_bytes, ec.ECDSA(hashes.SHA256()))
+                        except (InvalidSignature, ValueError, Exception):  # noqa: BLE001
+                            conn.rollback()
+                            deny = ("bad_signature", 401)
+                        if deny is None:
+                            new_nonce = _issue_nonce()
+                            now = _now()
+                            conn.execute(
+                                "UPDATE activations SET last_check_at=?, nonce=?, nonce_issued_at=? WHERE licence_key=? AND seat_index=?",
+                                (now, new_nonce, now, key, row["seat_index"]),
+                            )
+                            conn.commit()
+                            result = {
+                                "ok": True,
+                                "token": _token_for(lic, int(row["seat_index"]), der),
+                                "licence": _licence_view(lic, int(row["seat_index"])),
+                                "next_nonce": new_nonce,
+                                "next_check_hours": NEXT_CHECK_HOURS,
+                                "grace_days": GRACE_DAYS,
+                            }
     finally:
         conn.close()
+    if deny is not None:
+        return await _deny(request, key, deny[0], "verify", deny[1])
+    assert result is not None
+    return result
 
 
 @router.post("/deactivate")
@@ -872,31 +1017,33 @@ async def deactivate(request: Request):
         return https
     body = await _json_body(request)
     if body is None:
-        return _err(400, "bad_request")
+        return await _deny(request, "", "bad_request", "deactivate", 400)
     key = normalize_key(body.get("key"))
     der = _device_pubkey(body.get("device_public_key"))
     limited = _limit(request, key)
     if limited:
         return limited
     if not key or der is None:
-        _note_failure(request, key)
-        return _err(400, "bad_request")
+        return await _deny(request, key, "bad_request", "deactivate", 400)
     conn = _connect()
+    released: Optional[int] = None
     try:
         with _db_lock:
+            conn.execute("BEGIN IMMEDIATE")
             lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
-            if lic is None:
-                _note_failure(request, key)
-                return _err(404, "invalid_key")
-            row = _find_activation(conn, key, der)
-            if row is None:
-                _note_failure(request, key)
-                return _err(404, "not_activated")
-            conn.execute("DELETE FROM activations WHERE licence_key=? AND seat_index=?", (key, row["seat_index"]))
-            conn.commit()
-            return {"ok": True, "released_seat": int(row["seat_index"])}
+            row = _find_activation(conn, key, der) if lic is not None else None
+            if lic is None or row is None:
+                conn.rollback()
+            else:
+                conn.execute("DELETE FROM activations WHERE licence_key=? AND seat_index=?", (key, row["seat_index"]))
+                conn.commit()
+                released = int(row["seat_index"])
     finally:
         conn.close()
+    if released is None:
+        # Same answer for an unknown key and an unknown device: no existence leak.
+        return await _deny(request, key, "revoked", "deactivate", 403)
+    return {"ok": True, "released_seat": released}
 
 
 @router.get("/flags")
@@ -910,18 +1057,16 @@ async def flags(request: Request):
     if limited:
         return limited
     if not key or der is None:
-        _note_failure(request, key)
-        return _err(400, "bad_request")
+        return await _deny(request, key, "bad_request", "flags", 400)
     conn = _connect()
     try:
         lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
         state = _licence_state_error(lic)
-        if state:
-            return state
+        if state is not None or lic is None:
+            return await _deny(request, key, "revoked", "flags", 403)
         row = _find_activation(conn, key, der)
         if row is None:
-            _note_failure(request, key)
-            return _err(403, "not_activated")
+            return await _deny(request, key, "revoked", "flags", 403)
         view = _licence_view(lic, int(row["seat_index"]))
         view["ok"] = True
         return view

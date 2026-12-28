@@ -114,7 +114,7 @@ class GiftTests(unittest.TestCase):
         rows = self._licence_rows()
         self.assertEqual(len(rows), 3)
         for row in rows:
-            self.assertRegex(row["licence_key"], r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+            self.assertRegex(row["licence_key"], r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
             self.assertEqual(row["plan"], "pro")
             self.assertEqual(int(row["seats"]), 6)
             self.assertEqual(row["status"], "active")

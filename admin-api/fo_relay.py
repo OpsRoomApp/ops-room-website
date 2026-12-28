@@ -201,7 +201,62 @@ def _verify_licence_token(token: str) -> tuple[dict[str, Any] | None, str]:
     flags = payload.get("flags") if isinstance(payload.get("flags"), list) else []
     if "pro.first_officer" not in flags:
         return None, "pro_required"
+    # Server-side state check (DRM hardening): a valid signature alone is not
+    # enough.  The licence row must still be active and unexpired, the signed
+    # seat must still be an active activation, and the server's own flag list
+    # must still hold the First Officer flag.  A revoked key stops at the next
+    # chat request, not after the token expiry.
+    db_state = _licence_db_state(payload)
+    if db_state != "ok":
+        return None, db_state
     return payload, ""
+
+
+def _licence_db_state(payload: dict[str, Any]) -> str:
+    """Check the signed licence id + seat against the licence SQLite store."""
+    lid = str(payload.get("lid") or "").strip()
+    try:
+        seat = int(payload.get("seat") or 0)
+    except (TypeError, ValueError):
+        seat = 0
+    if not lid or seat < 1:
+        return "bad_token"
+    path = os.environ.get("LICENCE_DB_PATH") or "/opt/opsroom-licences/licences.sqlite3"
+    now = int(time.time())
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+        conn.row_factory = sqlite3.Row
+        try:
+            row = conn.execute(
+                "SELECT licence_key, flags, status, expires_at FROM licences WHERE licence_id=?",
+                (lid,),
+            ).fetchone()
+            if row is None or str(row["status"] or "").lower() != "active":
+                return "revoked"
+            try:
+                if int(row["expires_at"] or 0) <= now:
+                    return "revoked"
+            except (TypeError, ValueError):
+                return "revoked"
+            server_flags = row["flags"]
+            if isinstance(server_flags, str):
+                try:
+                    server_flags = json.loads(server_flags)
+                except Exception:  # noqa: BLE001
+                    server_flags = []
+            if not isinstance(server_flags, list) or "pro.first_officer" not in [str(f) for f in server_flags]:
+                return "pro_required"
+            seat_row = conn.execute(
+                "SELECT 1 FROM activations WHERE licence_key=? AND seat_index=? AND revoked_at IS NULL",
+                (str(row["licence_key"]), seat),
+            ).fetchone()
+            if seat_row is None:
+                return "revoked"
+            return "ok"
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return "revoked"
 
 
 def _licence_header(request: Request) -> str:

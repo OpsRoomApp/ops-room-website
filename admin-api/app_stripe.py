@@ -67,7 +67,8 @@ MAX_BODY = 16384
 
 # Crockford base32 (no I, L, O, U), same as tools/licence_admin.py.
 ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-LICENCE_KEY_RE = re.compile(r"^OR-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$")
+LICENCE_KEY_CHARS = 28  # 140 bits of CSPRNG entropy
+LICENCE_KEY_RE = re.compile(r"^OR-(?:[0-9A-Z]{4}-){3,6}[0-9A-Z]{4}$")
 CLAIM_TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 EMAIL_RE = re.compile(r"^[^@\s]{1,120}@[^@\s]{1,120}\.[^@\s]{2,40}$")
 
@@ -365,9 +366,9 @@ def _mask_email(email: str) -> str:
 
 
 def new_key() -> str:
-    """A fresh OR-XXXX-XXXX-XXXX-XXXX key (same alphabet/split as the CLI)."""
-    raw = "".join(ALPHABET[b % 32] for b in secrets.token_bytes(32))[:16]
-    return "OR-" + raw[0:4] + "-" + raw[4:8] + "-" + raw[8:12] + "-" + raw[12:16]
+    """A fresh 140-bit key from the OS CSPRNG (same format as tools/licence_admin.py)."""
+    raw = "".join(ALPHABET[b % 32] for b in secrets.token_bytes(LICENCE_KEY_CHARS))
+    return "OR-" + "-".join(raw[i:i + 4] for i in range(0, LICENCE_KEY_CHARS, 4))
 
 
 # --------------------------------------------------------------------------- rate limiter

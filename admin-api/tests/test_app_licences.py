@@ -38,6 +38,7 @@ os.environ["LICENCE_RATE_LIMIT_IP_PER_MIN"] = "1000"
 os.environ["LICENCE_RATE_LIMIT_KEY_PER_MIN"] = "1000"
 os.environ["LICENCE_FAIL_LIMIT_10MIN"] = "1000"
 os.environ["LICENCE_RATE_LIMIT_PUBLIC_PER_MIN"] = "1000"
+os.environ["LICENCE_REJECT_DELAY_MS"] = "0"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fastapi import FastAPI  # noqa: E402
@@ -254,6 +255,7 @@ class TestActivateVerifyFlow(Base):
         priv, pub = _device()
         no_seat = client.get("/api/licence/flags", headers={"X-Licence-Key": KEY, "X-Device-Public-Key": pub})
         self.assertEqual(no_seat.status_code, 403)
+        self.assertEqual(no_seat.json()["error"], "revoked")
         self.assertTrue(_activate(KEY, pub).json()["ok"])
         ok = client.get("/api/licence/flags", headers={"X-Licence-Key": KEY, "X-Device-Public-Key": pub})
         self.assertEqual(ok.status_code, 200, ok.text)
@@ -281,7 +283,8 @@ class TestActivateVerifyFlow(Base):
         _add_licence(expires_in=-10)
         last = _activate(KEY, pub)
         self.assertEqual(last.status_code, 403)
-        self.assertEqual(last.json()["error"], "expired")
+        # An expired key gives the same answer as a revoked or unknown key.
+        self.assertEqual(last.json()["error"], "revoked")
 
 
 class TestLimits(Base):
@@ -303,8 +306,8 @@ class TestLimits(Base):
         bad_key = "OR-ZZZZ-ZZZZ-ZZZZ-ZZZZ"
         for _ in range(2):
             r = _activate(bad_key, pub)
-            self.assertEqual(r.status_code, 404)
-            self.assertEqual(r.json()["error"], "invalid_key")
+            self.assertEqual(r.status_code, 403)
+            self.assertEqual(r.json()["error"], "revoked")
         blocked = _activate(KEY, pub)
         self.assertEqual(blocked.status_code, 429)
         self.assertEqual(blocked.json()["error"], "rate_limited")

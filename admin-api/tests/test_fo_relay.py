@@ -37,7 +37,7 @@ ENV_NAMES = (
     "FO_LLM_MAX_TOKENS", "FO_LLM_TIMEOUT_SECONDS", "FO_LLM_RATE_LIMIT_PER_MIN",
     "FO_LLM_DAILY_CAP_PER_LICENCE", "FO_LLM_USAGE_DB",
     "FO_RELAY_PUBLIC_KEYS", "FO_RELAY_PUBLIC_KEY", "FO_RELAY_REQUIRE_AUTH", "FO_RELAY_TRUST_PROXY",
-    "BILLING_USAGE_DB",
+    "BILLING_USAGE_DB", "LICENCE_DB_PATH",
 )
 
 
@@ -178,6 +178,36 @@ class FoRelayTests(unittest.TestCase):
         os.environ["FO_RELAY_REQUIRE_AUTH"] = "0"
         self._usage_tmp = tempfile.TemporaryDirectory(prefix="fo-billing-usage-")
         os.environ["BILLING_USAGE_DB"] = os.path.join(self._usage_tmp.name, "billing-usage.sqlite3")
+        # DRM hardening: the relay checks the live licence row and seat.
+        import sqlite3
+        self._licence_tmp = tempfile.TemporaryDirectory(prefix="fo-licence-")
+        lic_db = os.path.join(self._licence_tmp.name, "licences.sqlite3")
+        os.environ["LICENCE_DB_PATH"] = lic_db
+        conn = sqlite3.connect(lic_db)
+        now = int(time.time())
+        conn.executescript(
+            """
+            CREATE TABLE licences (licence_key TEXT PRIMARY KEY, licence_id TEXT NOT NULL UNIQUE,
+                plan TEXT NOT NULL, flags TEXT NOT NULL, seats INTEGER NOT NULL, status TEXT NOT NULL,
+                created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, note TEXT);
+            CREATE TABLE activations (licence_key TEXT NOT NULL, seat_index INTEGER NOT NULL,
+                device_salt TEXT NOT NULL, device_hash TEXT NOT NULL, activated_at INTEGER NOT NULL,
+                last_check_at INTEGER, nonce TEXT, nonce_issued_at INTEGER, revoked_at INTEGER,
+                PRIMARY KEY (licence_key, seat_index));
+            """
+        )
+        conn.execute(
+            "INSERT INTO licences VALUES (?,?,?,?,?,?,?,?,?)",
+            ("OR-TEST-0000-0000-0001", "lic-test-fo-relay", "pro", json.dumps(["pro.first_officer"]),
+             2, "active", now - 100, now + 86400, ""),
+        )
+        conn.execute(
+            "INSERT INTO activations(licence_key, seat_index, device_salt, device_hash, activated_at, revoked_at) "
+            "VALUES (?,?,?,?,?,NULL)",
+            ("OR-TEST-0000-0000-0001", 1, "00" * 16, "ab" * 32, now - 50),
+        )
+        conn.commit()
+        conn.close()
         fr.reset_for_tests()
         um.reset_for_tests()
 
@@ -190,6 +220,7 @@ class FoRelayTests(unittest.TestCase):
         fr.reset_for_tests()
         um.reset_for_tests()
         self._usage_tmp.cleanup()
+        self._licence_tmp.cleanup()
 
     def _chat(self, payload: dict, headers: dict | None = None):
         return self.client.post("/api/fo/chat", json=payload, headers=headers or {})
@@ -497,6 +528,16 @@ class FoRelayTests(unittest.TestCase):
             ok2 = self._chat({"text": "hello"}, headers={"Authorization": "Bearer " + pro_token})
             self.assertEqual(200, ok2.status_code)
 
+            # DRM hardening: a revoked licence row is refused even with a valid signed token.
+            import sqlite3
+            conn = sqlite3.connect(os.environ["LICENCE_DB_PATH"])
+            conn.execute("UPDATE licences SET status='revoked' WHERE licence_id='lic-test-fo-relay'")
+            conn.commit()
+            conn.close()
+            revoked = self._chat({"text": "hello"}, headers={"X-Opsroom-Licence": pro_token})
+            self.assertEqual(403, revoked.status_code)
+            self.assertEqual("revoked", revoked.json()["error"])
+
     def test_mock_mode_stays_plug_and_play_without_token(self) -> None:
         os.environ.pop("FO_RELAY_REQUIRE_AUTH", None)
         os.environ["FO_LLM_MOCK"] = "1"
@@ -680,6 +721,22 @@ class FoRelayTests(unittest.TestCase):
             os.environ["FO_LLM_USAGE_DB"] = db_path
             token_a, _ = _signed_token(["pro.first_officer"], lid="lic-a", key=key)
             token_b, _ = _signed_token(["pro.first_officer"], lid="lic-b", key=key)
+            import sqlite3
+            conn = sqlite3.connect(os.environ["LICENCE_DB_PATH"])
+            for n, lid in enumerate(("lic-a", "lic-b")):
+                lk = "OR-TEST-0000-0000-000%d" % (n + 2)
+                now = int(time.time())
+                conn.execute(
+                    "INSERT INTO licences VALUES (?,?,?,?,?,?,?,?,?)",
+                    (lk, lid, "pro", json.dumps(["pro.first_officer"]), 2, "active", now - 100, now + 86400, ""),
+                )
+                conn.execute(
+                    "INSERT INTO activations(licence_key, seat_index, device_salt, device_hash, activated_at, revoked_at) "
+                    "VALUES (?,?,?,?,?,NULL)",
+                    (lk, 1, "00" * 16, ("%02x" % (n + 90)) * 32, now - 50),
+                )
+            conn.commit()
+            conn.close()
             ha = {"X-Opsroom-Licence": token_a}
             hb = {"X-Opsroom-Licence": token_b}
             self.assertEqual(200, self._chat({"text": "one", "stream": False}, headers=ha).status_code)
