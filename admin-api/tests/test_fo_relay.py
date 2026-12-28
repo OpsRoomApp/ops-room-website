@@ -26,6 +26,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import fo_relay as fr  # noqa: E402
+import usage_meter as um  # noqa: E402
 from cryptography.hazmat.primitives import serialization  # noqa: E402
 from cryptography.hazmat.primitives.asymmetric import ed25519  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
@@ -36,6 +37,7 @@ ENV_NAMES = (
     "FO_LLM_MAX_TOKENS", "FO_LLM_TIMEOUT_SECONDS", "FO_LLM_RATE_LIMIT_PER_MIN",
     "FO_LLM_DAILY_CAP_PER_LICENCE", "FO_LLM_USAGE_DB",
     "FO_RELAY_PUBLIC_KEYS", "FO_RELAY_PUBLIC_KEY", "FO_RELAY_REQUIRE_AUTH", "FO_RELAY_TRUST_PROXY",
+    "BILLING_USAGE_DB",
 )
 
 
@@ -174,7 +176,10 @@ class FoRelayTests(unittest.TestCase):
         # Existing provider tests focus on prompt/streaming; dedicated auth tests below turn
         # this off explicitly to exercise the default real-key auth requirement.
         os.environ["FO_RELAY_REQUIRE_AUTH"] = "0"
+        self._usage_tmp = tempfile.TemporaryDirectory(prefix="fo-billing-usage-")
+        os.environ["BILLING_USAGE_DB"] = os.path.join(self._usage_tmp.name, "billing-usage.sqlite3")
         fr.reset_for_tests()
+        um.reset_for_tests()
 
     def tearDown(self) -> None:
         for name, value in self._saved.items():
@@ -183,6 +188,8 @@ class FoRelayTests(unittest.TestCase):
             else:
                 os.environ[name] = value
         fr.reset_for_tests()
+        um.reset_for_tests()
+        self._usage_tmp.cleanup()
 
     def _chat(self, payload: dict, headers: dict | None = None):
         return self.client.post("/api/fo/chat", json=payload, headers=headers or {})

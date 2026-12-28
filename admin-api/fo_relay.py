@@ -62,7 +62,15 @@ from cryptography.hazmat.primitives.asymmetric import ed25519
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
+import usage_meter
+
 router = APIRouter(prefix="/api/fo", tags=["fo-relay"])
+
+# Per-request token usage reported by the upstream stream (OpenAI chunk usage).
+# The relay reads the stream synchronously step by step, so a thread-local
+# report dict keeps concurrent chats apart (sync generators may run in
+# worker threads between yields).
+_stream_usage_tls = threading.local()
 
 # ---- limits and defaults -------------------------------------------------
 
@@ -647,6 +655,35 @@ def _mock_stream(reply: str) -> Iterator[str]:
         yield "".join(chunks[index:index + 2])
 
 
+def _estimate_tokens(messages: list[dict[str, str]]) -> int:
+    """Rough prompt token estimate (4 characters per token) when upstream sends no usage."""
+    chars = 0
+    for item in messages or []:
+        content = item.get("content") if isinstance(item, dict) else None
+        if isinstance(content, str):
+            chars += len(content)
+    return max(1, int((chars + 3) // 4))
+
+
+def _capture_stream_usage(obj: dict[str, Any]) -> None:
+    """Store a usage block from an OpenAI-compatible stream chunk for this request."""
+    raw = obj.get("usage") if isinstance(obj, dict) else None
+    if not isinstance(raw, dict):
+        return
+    target = getattr(_stream_usage_tls, "report", None)
+    if target is None:
+        return
+    prompt = raw.get("prompt_tokens")
+    completion = raw.get("completion_tokens")
+    total = raw.get("total_tokens")
+    if isinstance(prompt, (int, float)) and not isinstance(prompt, bool) and prompt >= 0:
+        target["prompt_tokens"] = int(prompt)
+    if isinstance(completion, (int, float)) and not isinstance(completion, bool) and completion >= 0:
+        target["completion_tokens"] = int(completion)
+    if isinstance(total, (int, float)) and not isinstance(total, bool) and total >= 0:
+        target["total_tokens"] = int(total)
+
+
 def _provider_stream(
     messages: list[dict[str, str]],
     *,
@@ -694,6 +731,8 @@ def _provider_stream(
                     obj = json.loads(data)
                 except Exception:
                     continue
+                if isinstance(obj, dict):
+                    _capture_stream_usage(obj)
                 choices = obj.get("choices") if isinstance(obj, dict) else None
                 if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
                     continue
@@ -707,10 +746,49 @@ def _provider_stream(
         raise
     except UpstreamError:
         raise
+    except httpx.ConnectError as exc:
+        # No connection was made, so no provider request reached the upstream.
+        raise UpstreamError("provider_unreachable") from exc
+    except httpx.ConnectTimeout as exc:
+        raise UpstreamError("provider_unreachable") from exc
     except httpx.TimeoutException as exc:
         raise UpstreamTimeout("provider_timeout") from exc
     except Exception as exc:
         raise UpstreamError("provider_unreachable") from exc
+
+
+def _meter_cerebras(
+    messages: list[dict[str, str]],
+    reply_chars: int,
+    report: dict[str, int],
+    failure: BaseException | None,
+) -> None:
+    """Add one Cerebras chat call and its tokens to the monthly usage meter.
+
+    Real upstream usage wins when the stream reports it; otherwise tokens are
+    estimated from characters (4 characters per token). A call that never
+    reached the provider (unreachable) is not counted. Never raises.
+    """
+    try:
+        if isinstance(failure, UpstreamError) and str(failure) == "provider_unreachable":
+            return
+        prompt = report.get("prompt_tokens")
+        if prompt is None:
+            prompt = _estimate_tokens(messages)
+        completion = report.get("completion_tokens")
+        if completion is None:
+            completion = max(1, (int(reply_chars) + 3) // 4) if reply_chars > 0 else 0
+        total = report.get("total_tokens")
+        if total is None:
+            total = int(prompt) + int(completion)
+        usage_meter.record_many("cerebras", {
+            "calls": 1,
+            "prompt_tokens": int(prompt),
+            "completion_tokens": int(completion),
+            "total_tokens": int(total),
+        })
+    except Exception:  # noqa: BLE001
+        return
 
 
 def _upstream_origin(base_url: str) -> str:
@@ -877,7 +955,10 @@ async def fo_chat(request: Request) -> Any:
         if use_mock:
             yield from _mock_stream(_mock_reply(parsed["text"], parsed["flight"]))
             return
-        yield from _provider_stream(
+        report: dict[str, int] = {}
+        reply_chars = 0
+        failure: BaseException | None = None
+        upstream = _provider_stream(
             messages,
             api_key=cfg["key"],
             base_url=cfg["base_url"],
@@ -885,6 +966,28 @@ async def fo_chat(request: Request) -> Any:
             max_tokens=cfg["max_tokens"],
             timeout=cfg["timeout"],
         )
+        try:
+            while True:
+                _stream_usage_tls.report = report
+                try:
+                    delta = next(upstream)
+                except StopIteration:
+                    break
+                finally:
+                    _stream_usage_tls.report = None
+                if isinstance(delta, str) and delta:
+                    reply_chars += len(delta)
+                yield delta
+        except BaseException as exc:  # noqa: BLE001 - re-raised unchanged
+            failure = exc
+            raise
+        finally:
+            _stream_usage_tls.report = None
+            try:
+                upstream.close()
+            except Exception:  # noqa: BLE001
+                pass
+            _meter_cerebras(messages, reply_chars, report, failure)
 
     def finish(reply: str, capped: bool) -> dict[str, Any]:
         return {

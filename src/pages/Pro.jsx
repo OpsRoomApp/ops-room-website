@@ -151,16 +151,16 @@ function ProPage() {
       <Helmet>
         <title>Pro: OPS ROOM</title>
         <meta name="robots" content="noindex, nofollow" />
-        <meta name="description" content="OPS ROOM Pro: €24.99 once, up to 6 PCs. First officer and cabin crew voices, 6 free packs and 140 more with Pro, pilot career, cloud logbook and streamer kit. VATSIM features stay free forever." />
+        <meta name="description" content="OPS ROOM Pro: €24.99 once, up to 6 PCs. First officer and cabin crew voices, 6 free packs and 140 more with Pro, pilot career and extra profiles, cabin service, fleet and taxi tools, cloud logbook and streamer kit. VATSIM features stay free forever." />
       </Helmet>
 
       <section className="page pro-page">
         <div className="container">
 
-          {/* Hero: what Pro adds, the current five Pro features, price and Buy button */}
+          {/* Hero: what Pro adds, the single five-line Pro list, price and Buy button */}
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <h1>Pro adds the voices, the packs, the career, the cloud logbook and the streamer kit.</h1>
+              <h1>Pro adds the voices, the packs, the career and profile tools, the cloud logbook and the streamer kit.</h1>
               <p className="lead">
                 The optional one-time licence for OPS ROOM.
               </p>

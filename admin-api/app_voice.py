@@ -133,6 +133,7 @@ from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 
 import licence_guard
+import usage_meter
 
 VOICE_FLAGS = ("pro.first_officer", "pro.voice.cloud")
 MAX_TEXT = 600
@@ -931,6 +932,38 @@ def _is_wav(data: bytes) -> bool:
     return len(data) >= 44 and data[:4] == b"RIFF" and data[8:12] == b"WAVE"
 
 
+def _wav_seconds(data: bytes) -> float:
+    """Duration of WAV audio in seconds; falls back to 24 kHz 16-bit mono frame math."""
+    try:
+        with wave.open(io.BytesIO(data), "rb") as reader:
+            rate = reader.getframerate()
+            frames = reader.getnframes()
+            if rate > 0 and frames > 0:
+                return frames / float(rate)
+    except Exception:  # noqa: BLE001
+        pass
+    return max(0.0, (len(data) - 44) / 48000.0)
+
+
+def _meter_provider(provider: str, text: str, audio: bytes) -> None:
+    """Meter one successful real provider call for the Billing page.
+
+    Azure Speech is billed per character, so characters, audio seconds and calls
+    are added to the monthly usage meter. Cache hits, failures and other
+    providers never reach this helper. Never raises.
+    """
+    try:
+        if provider != "azure":
+            return
+        usage_meter.record_many("azure_speech", {
+            "characters": len(text),
+            "seconds": round(_wav_seconds(audio), 3),
+            "calls": 1,
+        })
+    except Exception:  # noqa: BLE001
+        return
+
+
 def _norm_offset(raw: Any, pattern: re.Pattern[str], unit: str, low: int, high: int, zero: str) -> Optional[str]:
     """Normalise a signed whole-number offset ("-4%", "+5%", "+2Hz") to Azure form; None if invalid."""
     if not isinstance(raw, str):
@@ -1286,6 +1319,7 @@ async def voice_tts(request: Request):
         finally:
             conn.close()
 
+    _meter_provider(provider, text, audio)
     return Response(
         content=audio,
         media_type="audio/wav",
@@ -1438,6 +1472,7 @@ async def voice_prewarm(request: Request):
             return _fail(503, "unavailable")
         finally:
             conn.close()
+    _meter_provider(provider, text, audio)
     headers = dict(base_headers)
     headers.update({
         "X-Voice-Cache": "miss",

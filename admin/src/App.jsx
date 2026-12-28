@@ -21,6 +21,7 @@ import Roadmap from './pages/Roadmap.jsx';
 import Feedback from './pages/Feedback.jsx';
 import Orders from './pages/Orders.jsx';
 import Server from './pages/Server.jsx';
+import Billing from './pages/Billing.jsx';
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="pricing" element={<Pricing />} />
             <Route path="licensing" element={<Licensing />} />
             <Route path="orders" element={<Orders />} />
+            <Route path="billing" element={<Billing />} />
             <Route path="discord" element={<DiscordAdmin />} />
             <Route path="discord-users" element={<DiscordUsers />} />
             <Route path="beta-testers" element={<BetaTesters />} />

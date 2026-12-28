@@ -35,6 +35,7 @@ router = APIRouter(prefix="/api/server", tags=["server"])
 # Managed keys shown on the Server page. Only these names may be edited.
 MANAGED_KEYS: tuple[dict[str, Any], ...] = (
     {"name": "STRIPE_SECRET_KEY", "label": "Stripe secret key", "secret": True},
+    {"name": "STRIPE_TEST_SECRET_KEY", "label": "Stripe test secret key", "secret": True},
     {"name": "STRIPE_WEBHOOK_SECRET", "label": "Stripe webhook secret", "secret": True},
     {"name": "AZURE_SPEECH_KEY", "label": "Azure Speech key", "secret": True},
     {"name": "AZURE_SPEECH_REGION", "label": "Azure Speech region", "secret": False},
@@ -42,6 +43,11 @@ MANAGED_KEYS: tuple[dict[str, Any], ...] = (
     {"name": "RESEND_API_KEY", "label": "Resend API key", "secret": True},
     {"name": "FO_LLM_API_KEY", "label": "FO LLM API key (FreeLLMAPI unified key)", "secret": True},
     {"name": "FO_LLM_BASE_URL", "label": "FreeLLMAPI URL", "secret": False},
+    # Optional Azure Cost Management feed for the Billing page (service principal).
+    {"name": "AZURE_TENANT_ID", "label": "Azure Cost Management tenant ID", "secret": False},
+    {"name": "AZURE_CLIENT_ID", "label": "Azure Cost Management client ID", "secret": False},
+    {"name": "AZURE_CLIENT_SECRET", "label": "Azure Cost Management client secret", "secret": True},
+    {"name": "AZURE_SUBSCRIPTION_ID", "label": "Azure Cost Management subscription ID", "secret": False},
 )
 _MANAGED_BY_NAME = {item["name"]: item for item in MANAGED_KEYS}
 
@@ -176,7 +182,10 @@ def _key_restart_needed(name: str, file_values: dict[str, str]) -> bool:
         return False
     # The FO relay reads its key and base URL from the mounted .env on each
     # request, so edits apply without recreating the container.
-    if name in ("FO_LLM_API_KEY", "FO_LLM_BASE_URL"):
+    if name in (
+        "FO_LLM_API_KEY", "FO_LLM_BASE_URL",
+        "AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "AZURE_SUBSCRIPTION_ID",
+    ):
         return False
     return file_values[name] != os.environ.get(name, "")
 

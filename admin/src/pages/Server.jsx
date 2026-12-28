@@ -21,6 +21,10 @@ const FALLBACK_LABELS = {
   RESEND_API_KEY: 'Resend key',
   FO_LLM_API_KEY: 'FO LLM API key',
   FO_LLM_BASE_URL: 'FreeLLMAPI URL',
+  AZURE_TENANT_ID: 'Azure Cost Management tenant ID',
+  AZURE_CLIENT_ID: 'Azure Cost Management client ID',
+  AZURE_CLIENT_SECRET: 'Azure Cost Management client secret',
+  AZURE_SUBSCRIPTION_ID: 'Azure Cost Management subscription ID',
 };
 
 const PROVIDER_TONES = {

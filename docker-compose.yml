@@ -129,6 +129,8 @@ services:
       # Pro checkout (round 0.58.0): Stripe Checkout 24.99 EUR one-time + key mail.
       # Empty keys = checkout stays closed (503 stripe_not_configured).
       - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      # Optional Stripe test-mode key, read only by the admin Billing test card.
+      - STRIPE_TEST_SECRET_KEY=${STRIPE_TEST_SECRET_KEY:-}
       - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
       - STRIPE_PRICE_CENTS=${STRIPE_PRICE_CENTS:-2499}
       - STRIPE_CURRENCY=${STRIPE_CURRENCY:-eur}
@@ -172,6 +174,17 @@ services:
       - FREELLMAPI_ADMIN_EMAIL=${FREELLMAPI_ADMIN_EMAIL:-opsroom-admin@opsroom.live}
       - FREELLMAPI_CONTAINER=opsroom-freellmapi
       - FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN=${FREELLMAPI_PROXY_RATE_LIMIT_PER_MIN:-600}
+      # Billing page: manual month-to-date costs (no secrets) in the private backup dir.
+      - BILLING_DATA_FILE=/opt/opsroom-backups/billing-costs.json
+      # Billing round 7: our own usage meter + editable rates file + STT relay store.
+      - BILLING_USAGE_DB=/opt/opsroom-backups/billing-usage.sqlite3
+      - BILLING_RATES_FILE=/opt/opsroom-backups/billing-rates.json
+      - STT_RELAY_DB=/opt/opsroom-stt-relay/relay.db
+      # Optional Azure Cost Management feed (service principal edited on the Server page).
+      - AZURE_TENANT_ID=${AZURE_TENANT_ID:-}
+      - AZURE_CLIENT_ID=${AZURE_CLIENT_ID:-}
+      - AZURE_CLIENT_SECRET=${AZURE_CLIENT_SECRET:-}
+      - AZURE_SUBSCRIPTION_ID=${AZURE_SUBSCRIPTION_ID:-}
     volumes:
       - /opt/opsroom-releases:/opt/opsroom-releases
       - admin-logs:/var/log
@@ -197,6 +210,8 @@ services:
       # timestamped backups/status, and the Docker socket for whitelisted restarts.
       - /opt/opsroom-website/.env:/host-opsroom/.env
       - /home/opc/opsroom-env-backups:/opt/opsroom-backups
+      # STT relay SQLite store (read-only) for the AssemblyAI usage meter on the Billing page.
+      - /var/lib/docker/volumes/opsroom-stt-relay-data/_data:/opt/opsroom-stt-relay:ro
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - opsroom-net

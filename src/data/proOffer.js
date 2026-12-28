@@ -22,12 +22,12 @@ export const VATSIM_LINE = 'VATSIM features stay free forever.';
 export const PRO_LEADS = [
   'First officer and cabin crew voices',
   'Per-airline packs',
-  'Pilot career',
-  'Cloud logbook',
-  'Streamer kit',
+  'Pilot career and extra profiles',
+  'Cabin service, fleet, taxi, diversion and GSX automation',
+  'Cloud logbook and streamer kit',
 ];
 export const PRO_LEADS_LINE =
-  'First officer and cabin crew voices, per-airline packs, pilot career, cloud logbook and streamer kit.';
+  'First officer and cabin crew voices, per-airline packs, pilot career and extra profiles, cabin service, fleet, taxi, diversion and GSX automation, cloud logbook and streamer kit.';
 export const FREE_PACKS_LINE =
   `6 announcement packs are free: ${FREE_PACKS.join(', ')}. 140 more with Pro.`;
 export const PACKS_LOOK_LINE =
@@ -53,8 +53,13 @@ export const COMPARE_ROWS = [
   },
   {
     label: 'Pilot career',
-    free: 'Not included',
-    pro: 'Included',
+    free: 'One basic career',
+    pro: 'Full career and extra profiles',
+  },
+  {
+    label: 'Cabin, fleet, taxi, diversion and GSX flows',
+    free: 'GSX basics and default announcements',
+    pro: 'Cabin service and special passengers, fleet hangar and wear, taxi live guidance, diversion report, GSX automation',
   },
   {
     label: 'Cloud logbook',

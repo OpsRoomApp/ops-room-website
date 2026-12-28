@@ -30,7 +30,7 @@ The env file stays permissions `600` after every edit. Each edit first writes
 Only these names are managed and returned (masked, last 4; values shorter than
 8 characters are fully masked):
 
-- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_SECRET_KEY`, `STRIPE_TEST_SECRET_KEY` (optional, for the Billing test card), `STRIPE_WEBHOOK_SECRET`
 - `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`
 - `ASSEMBLYAI_API_KEY`
 - `RESEND_API_KEY`

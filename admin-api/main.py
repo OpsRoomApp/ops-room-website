@@ -44,6 +44,7 @@ import app_gifts  # round 5: gift Pro licences to current Discord members (prepa
 import fo_relay  # round 0.79.0: First Officer casual conversation relay (server-side key)
 import server_admin  # round 0.80: Admin Server page (masked env keys, restarts, FreeLLMAPI usage)
 import freellmapi_admin  # round 0.80 follow-up: FreeLLMAPI dashboard proxy + provider key management
+import billing  # Billing page: Stripe sales (live/test apart), expenses, projections
 
 app = FastAPI(title="OPS ROOM Admin API")
 
@@ -152,6 +153,7 @@ app.include_router(fo_relay.router)
 app.include_router(server_admin.router)
 app.include_router(freellmapi_admin.router)
 app.include_router(freellmapi_admin.dashboard_router)
+app.include_router(billing.router)
 
 
 @app.get("/api/ping")

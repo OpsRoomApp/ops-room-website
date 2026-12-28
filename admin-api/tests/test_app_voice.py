@@ -27,6 +27,7 @@ except ImportError:  # local repo copy is named app_voice_052.py
     import app_voice_052 as av  # type: ignore # noqa: E402
 
 import licence_guard  # noqa: E402
+import usage_meter as um  # noqa: E402
 
 from fastapi import FastAPI  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -69,6 +70,9 @@ class VoiceApiTests(unittest.TestCase):
         os.environ["LICENCE_DB_PATH"] = str(self.db)
         os.environ["VOICE_ENV_FILE"] = str(self.envfile)
         os.environ["ADMIN_API_TOKEN"] = "admin-test-token-052"
+        self._saved_usage_db = os.environ.get("BILLING_USAGE_DB")
+        os.environ["BILLING_USAGE_DB"] = str(self.tmp / "billing-usage.sqlite3")
+        um.reset_for_tests()
         self._ttl = av.VOICE_ENV_TTL
         av.VOICE_ENV_TTL = 0.05
         av._reset_env_cache()
@@ -108,6 +112,11 @@ class VoiceApiTests(unittest.TestCase):
         av.VOICE_ENV_TTL = self._ttl
         av._reset_env_cache()
         av._reset_prewarm_gate()
+        if self._saved_usage_db is None:
+            os.environ.pop("BILLING_USAGE_DB", None)
+        else:
+            os.environ["BILLING_USAGE_DB"] = self._saved_usage_db
+        um.reset_for_tests()
         for name in ("VOICE_FAIR_USE_DAILY_CHARS", "ADMIN_API_TOKEN", "VOICE_CACHE_MAX_ENTRIES",
                      "VOICE_CACHE_MAX_BYTES", "VOICE_PREWARM_MIN_INTERVAL_MS", "VOICE_PREWARM_RETRIES",
                      "VOICE_PREWARM_RETRY_BASE_MS"):
@@ -1149,6 +1158,60 @@ class VoiceApiTests(unittest.TestCase):
         self.assertEqual(st["prewarm"]["counts"]["prewarm_hits"], 95)
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(av._licence_limiter._hits, {})
+
+    # -- Billing usage meter (round 6 follow-up) ---------------------------------
+
+    def test_azure_tts_miss_meters_characters_seconds_and_call(self):
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        key = self._licence()
+        r = self._tts(key)
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.headers["x-voice-cache"], "miss")
+        usage = um.get_month()["azure_speech"]
+        self.assertEqual(float(len(TEXT)), usage["characters"])
+        self.assertEqual(1.0, usage["calls"])
+        # WAV fixture is 0.08 s at 24 kHz 16-bit mono.
+        self.assertAlmostEqual(0.08, usage["seconds"], places=3)
+
+    def test_azure_cache_hit_meters_nothing(self):
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        key = self._licence()
+        self.assertEqual(self._tts(key).status_code, 200)
+        before = um.get_month()["azure_speech"]
+        hit = self._tts(key)
+        self.assertEqual(hit.status_code, 200, hit.text)
+        self.assertEqual(hit.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(before, um.get_month()["azure_speech"])
+
+    def test_azure_provider_error_meters_nothing(self):
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        key = self._licence()
+        av._post = lambda url, headers, body, timeout=15.0: (500, {}, b"")
+        r = self._tts(key)
+        self.assertEqual(r.status_code, 502)
+        self.assertNotIn("azure_speech", um.get_month())
+
+    def test_azure_prewarm_miss_meters_but_prewarm_hit_does_not(self):
+        os.environ["VOICE_PREWARM_MIN_INTERVAL_MS"] = "0"
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        first = self._prewarm(TEXT)
+        self.assertEqual(first.status_code, 200, first.text)
+        self.assertEqual(first.headers["x-voice-prewarm"], "synth")
+        usage = um.get_month()["azure_speech"]
+        self.assertEqual(float(len(TEXT)), usage["characters"])
+        self.assertEqual(1.0, usage["calls"])
+        again = self._prewarm(TEXT)
+        self.assertEqual(again.headers["x-voice-prewarm"], "hit")
+        self.assertEqual(usage, um.get_month()["azure_speech"])
+        self.assertEqual(len(self.calls), 1)
+
+    def test_elevenlabs_miss_is_not_metered_as_azure(self):
+        self._env(ELEVENLABS_API_KEY="test-key-eleven")
+        key = self._licence()
+        r = self._tts(key, voice="elevenlabs:Xb7hH8MSUJpSbSDYk0k2")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertNotIn("azure_speech", um.get_month())
 
 
 if __name__ == "__main__":

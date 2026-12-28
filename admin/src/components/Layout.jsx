@@ -33,6 +33,7 @@ const NAV_GROUPS = [
       { to: '/pricing', label: 'Pricing' },
       { to: '/licensing', label: 'Licensing' },
       { to: '/orders', label: 'Orders' },
+      { to: '/billing', label: 'Billing' },
       { to: '/roadmap', label: 'Roadmap' },
     ],
   },
