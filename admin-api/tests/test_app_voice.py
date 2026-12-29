@@ -67,7 +67,9 @@ class VoiceApiTests(unittest.TestCase):
         for name in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY",
                      "VOICE_PROVIDER", "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES",
                      "VOICE_CACHE_MAX_BYTES", "VOICE_FAIR_USE_DAILY_CHARS", "VOICE_PREWARM_MIN_INTERVAL_MS",
-                     "VOICE_PREWARM_RETRIES", "VOICE_PREWARM_RETRY_BASE_MS"):
+                     "VOICE_PREWARM_RETRIES", "VOICE_PREWARM_RETRY_BASE_MS",
+                     "AZURE_SPEECH_KEY_STUDENT", "AZURE_SPEECH_REGION_STUDENT",
+                     "AZURE_SPEECH_ENDPOINT_STUDENT", "AZURE_STUDENT_MONTHLY_CHARS"):
             os.environ.pop(name, None)
         os.environ["LICENCE_DB_PATH"] = str(self.db)
         os.environ["VOICE_ENV_FILE"] = str(self.envfile)
@@ -78,6 +80,9 @@ class VoiceApiTests(unittest.TestCase):
         self._ttl = av.VOICE_ENV_TTL
         av.VOICE_ENV_TTL = 0.05
         av._reset_env_cache()
+        with av._azure_key_pending_lock:
+            av._azure_key_pending.clear()
+            av._azure_key_pending_events = 0
         av._ready.clear()
         av._licence_limiter._hits.clear()
         licence_guard.reset_for_tests()
@@ -113,6 +118,9 @@ class VoiceApiTests(unittest.TestCase):
         av._post = self._orig_post
         av.VOICE_ENV_TTL = self._ttl
         av._reset_env_cache()
+        with av._azure_key_pending_lock:
+            av._azure_key_pending.clear()
+            av._azure_key_pending_events = 0
         av._reset_prewarm_gate()
         if self._saved_usage_db is None:
             os.environ.pop("BILLING_USAGE_DB", None)
@@ -121,7 +129,9 @@ class VoiceApiTests(unittest.TestCase):
         um.reset_for_tests()
         for name in ("VOICE_FAIR_USE_DAILY_CHARS", "ADMIN_API_TOKEN", "VOICE_CACHE_MAX_ENTRIES",
                      "VOICE_CACHE_MAX_BYTES", "VOICE_PREWARM_MIN_INTERVAL_MS", "VOICE_PREWARM_RETRIES",
-                     "VOICE_PREWARM_RETRY_BASE_MS"):
+                     "VOICE_PREWARM_RETRY_BASE_MS",
+                     "AZURE_SPEECH_KEY_STUDENT", "AZURE_SPEECH_REGION_STUDENT",
+                     "AZURE_SPEECH_ENDPOINT_STUDENT", "AZURE_STUDENT_MONTHLY_CHARS"):
             os.environ.pop(name, None)
 
     # -- helpers ---------------------------------------------------------------
@@ -1716,6 +1726,155 @@ class VoiceApiTests(unittest.TestCase):
             av._session_valid = old_session
             if saved_token is not None:
                 os.environ["ADMIN_API_TOKEN"] = saved_token
+
+    # -- round 4: second Azure Speech key slot (student F0, paid fallback) -----
+
+    def _capture_voice_logs(self):
+        records: list[str] = []
+
+        class Capture(logging.Handler):
+            def emit(self, record):
+                records.append(self.format(record))
+
+        handler = Capture()
+        av._log.addHandler(handler)
+        return records, handler
+
+    def test_round4_student_key_first_and_paid_not_called(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="paid-key-secret-1", AZURE_SPEECH_KEY_STUDENT="student-key-secret-1",
+                  AZURE_SPEECH_REGION="westeurope")
+        records, handler = self._capture_voice_logs()
+        try:
+            r = self._tts(key)
+        finally:
+            av._log.removeHandler(handler)
+        self.assertEqual(200, r.status_code, r.text)
+        self.assertEqual(r.content, WAV)
+        self.assertEqual(1, len(self.calls))
+        self.assertEqual(self.calls[0]["headers"]["Ocp-Apim-Subscription-Key"], "student-key-secret-1")
+        self.assertEqual(self.calls[0]["url"],
+                         "https://germanywestcentral.tts.speech.microsoft.com/cognitiveservices/v1")
+        synth_lines = [x for x in records if "azure synth key=" in x]
+        self.assertEqual(1, len(synth_lines))
+        self.assertIn("key=student", synth_lines[0])
+        joined = "\n".join(records) + r.text + self._stats().text
+        self.assertNotIn("student-key-secret-1", joined)
+        self.assertNotIn("paid-key-secret-1", joined)
+        # free tier characters are not recorded as billable Azure usage
+        usage = um.get_month()
+        self.assertEqual(0.0, usage.get("azure_speech", {}).get("characters", 0.0))
+        # per-key stats: student chars this month, paid untouched
+        ak = self._stats().json()["azure_keys"]
+        self.assertEqual(ak["month"], time.strftime("%Y-%m", time.gmtime()))
+        self.assertTrue(ak["student"]["configured"])
+        self.assertTrue(ak["paid"]["configured"])
+        self.assertEqual(ak["student"]["chars_month"], len(TEXT))
+        self.assertEqual(ak["student"]["calls_month"], 1)
+        self.assertEqual(ak["student"]["failures_month"], 0)
+        self.assertEqual(ak["student"]["monthly_chars_cap"], 500000)
+        self.assertEqual(ak["student"]["chars_remaining"], 500000 - len(TEXT))
+        self.assertEqual(ak["student"]["region"], "germanywestcentral")
+        self.assertEqual(ak["paid"]["chars_month"], 0)
+        self.assertEqual(ak["paid"]["failures_month"], 0)
+
+    def test_round4_student_failure_falls_back_to_paid_in_same_request(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="paid-key-secret-2", AZURE_SPEECH_KEY_STUDENT="student-key-secret-2",
+                  AZURE_SPEECH_REGION="germanywestcentral")
+        expected = {"429": "quota_429", "401": "auth_401", "403": "auth_403",
+                    "timeout": "timeout", "conn": "unreachable"}
+
+        def make_fake(mode):
+            def fake(url, headers, body, timeout=15.0):
+                self.calls.append({"url": url, "headers": dict(headers), "body": body})
+                if headers["Ocp-Apim-Subscription-Key"] == "student-key-secret-2":
+                    if mode in ("429", "401", "403"):
+                        return int(mode), {}, b""
+                    if mode == "timeout":
+                        raise TimeoutError("timed out")
+                    raise OSError("network down")
+                return 200, {}, WAV
+            return fake
+
+        texts = {}
+        for mode in expected:
+            self.calls.clear()
+            av._post = make_fake(mode)
+            text = "Fallback phrase for mode %s." % mode
+            texts[mode] = text
+            records, handler = self._capture_voice_logs()
+            try:
+                r = self._tts(key, text=text)
+            finally:
+                av._log.removeHandler(handler)
+            self.assertEqual(200, r.status_code, mode)
+            self.assertEqual(r.content, WAV)
+            self.assertEqual(2, len(self.calls), mode)
+            self.assertEqual(self.calls[0]["headers"]["Ocp-Apim-Subscription-Key"], "student-key-secret-2")
+            self.assertEqual(self.calls[0]["url"],
+                             "https://germanywestcentral.tts.speech.microsoft.com/cognitiveservices/v1")
+            self.assertEqual(self.calls[1]["headers"]["Ocp-Apim-Subscription-Key"], "paid-key-secret-2")
+            synth_lines = [x for x in records if "azure synth key=" in x]
+            self.assertEqual(1, len(synth_lines), mode)
+            self.assertIn("key=paid", synth_lines[0])
+            self.assertIn("fallback=student:" + expected[mode], synth_lines[0])
+            joined = "\n".join(records) + r.text
+            self.assertNotIn("student-key-secret-2", joined)
+            self.assertNotIn("paid-key-secret-2", joined)
+        ak = self._stats().json()["azure_keys"]
+        self.assertEqual(ak["student"]["chars_month"], 0)
+        self.assertEqual(ak["student"]["failures_month"], len(expected))
+        self.assertEqual(ak["paid"]["chars_month"], sum(len(t) for t in texts.values()))
+        self.assertEqual(ak["paid"]["calls_month"], len(expected))
+        self.assertEqual(ak["paid"]["failures_month"], 0)
+
+    def test_round4_student_and_paid_failure_logs_none_and_counts_both(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="paid-key-secret-3", AZURE_SPEECH_KEY_STUDENT="student-key-secret-3")
+
+        def fake(url, headers, body, timeout=15.0):
+            self.calls.append({"url": url, "headers": dict(headers), "body": body})
+            return 429, {}, b""
+
+        av._post = fake
+        records, handler = self._capture_voice_logs()
+        try:
+            r = self._tts(key)
+        finally:
+            av._log.removeHandler(handler)
+        self.assertEqual(502, r.status_code)
+        self.assertEqual(r.json()["detail"], "provider_error")
+        self.assertEqual(2, len(self.calls))
+        synth_lines = [x for x in records if "azure synth key=" in x]
+        self.assertEqual(1, len(synth_lines))
+        self.assertIn("key=none", synth_lines[0])
+        self.assertIn("student:quota_429", synth_lines[0])
+        self.assertIn("paid:quota_429", synth_lines[0])
+        self.assertNotIn("student-key-secret-3", "\n".join(records))
+        self.assertNotIn("paid-key-secret-3", "\n".join(records))
+        ak = self._stats().json()["azure_keys"]
+        self.assertEqual(ak["student"]["failures_month"], 1)
+        self.assertEqual(ak["paid"]["failures_month"], 1)
+        self.assertEqual(ak["student"]["chars_month"], 0)
+        self.assertEqual(ak["paid"]["chars_month"], 0)
+
+    def test_round4_student_key_keeps_cache_and_works_alone(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY_STUDENT="student-key-secret-4")
+        self.assertEqual(["azure"], self._provider_ids(key))
+        r1 = self._tts(key)
+        r2 = self._tts(key)
+        self.assertEqual(200, r1.status_code, r1.text)
+        self.assertEqual(200, r2.status_code, r2.text)
+        self.assertEqual(r1.content, WAV)
+        self.assertEqual(r2.content, WAV)
+        # the second request is served from the cache: the phrase is generated once
+        self.assertEqual(1, len(self.calls))
+        self.assertEqual(self.calls[0]["headers"]["Ocp-Apim-Subscription-Key"], "student-key-secret-4")
+        ak = self._stats().json()["azure_keys"]
+        self.assertEqual(ak["student"]["chars_month"], len(TEXT))
+        self.assertEqual(ak["student"]["calls_month"], 1)
 
 
 if __name__ == "__main__":

@@ -73,6 +73,15 @@ ALLOWED_CONTAINERS: tuple[str, ...] = (
 DEFAULT_ENV_FILE = "/host-opsroom/.env"
 DEFAULT_VOICE_ENV_FILE = "/opt/opsroom-releases/voice.env"
 VOICE_KEY_NAME = "ELEVENLABS_API_KEY"
+# Round 4: second Azure Speech key slot (owner's free tier F0 key). The paid
+# key (AZURE_SPEECH_KEY) stays untouched in the server env as the fallback.
+VOICE_STUDENT_KEY_NAME = "AZURE_SPEECH_KEY_STUDENT"
+VOICE_KEY_SLOTS: dict[str, dict[str, str]] = {
+    "elevenlabs": {"env": VOICE_KEY_NAME, "label": "ElevenLabs API key", "log": "elevenlabs key updated"},
+    "azure_student": {"env": VOICE_STUDENT_KEY_NAME, "label": "Azure Speech student key",
+                      "log": "azure speech student key updated"},
+}
+DEFAULT_VOICE_KEY_SLOT = "elevenlabs"
 # Hot key file re-read interval in app_voice.py; the save also resets its cache.
 VOICE_HOT_RELOAD_SECONDS = 20
 DEFAULT_BACKUP_DIR = "/opt/opsroom-backups"
@@ -314,20 +323,40 @@ def _voice_file_values() -> dict[str, str]:
     return _parse_env_text(text)
 
 
-def _voice_key_status(file_values: dict[str, str] | None = None) -> dict[str, Any]:
-    """Masked ElevenLabs key status only; the full key never leaves the server."""
-    values = file_values if file_values is not None else _voice_file_values()
-    env_value = (os.environ.get(VOICE_KEY_NAME) or "").strip()
-    value = env_value or (values.get(VOICE_KEY_NAME) or "").strip()
+def _masked_key_payload(env_name: str, label: str, value: str) -> dict[str, Any]:
     masked, last4 = _mask(value)
     return {
-        "name": VOICE_KEY_NAME,
-        "label": "ElevenLabs API key",
+        "name": env_name,
+        "label": label,
         "present": bool(value),
         "masked": masked,
         "last4": last4,
         "restart_needed": False,
     }
+
+
+def _voice_key_status(file_values: dict[str, str] | None = None, env_name: str = VOICE_KEY_NAME,
+                      label: str = "ElevenLabs API key") -> dict[str, Any]:
+    """Masked key status only; the full key never leaves the server."""
+    values = file_values if file_values is not None else _voice_file_values()
+    env_value = (os.environ.get(env_name) or "").strip()
+    value = env_value or (values.get(env_name) or "").strip()
+    return _masked_key_payload(env_name, label, value)
+
+
+def _voice_keys_status(file_values: dict[str, str] | None = None) -> dict[str, Any]:
+    """Masked status for every Voice relay key slot (the paid Azure key is read-only)."""
+    values = file_values if file_values is not None else _voice_file_values()
+    keys = {
+        "elevenlabs": _voice_key_status(values, VOICE_KEY_NAME, "ElevenLabs API key"),
+        "azure_student": _voice_key_status(values, VOICE_STUDENT_KEY_NAME, "Azure Speech student key"),
+    }
+    paid_value = ((os.environ.get("AZURE_SPEECH_KEY") or "").strip()
+                  or (values.get("AZURE_SPEECH_KEY") or "").strip())
+    paid = _masked_key_payload("AZURE_SPEECH_KEY", "Azure Speech paid key (fallback)", paid_value)
+    paid["read_only"] = True
+    keys["azure_paid"] = paid
+    return keys
 
 
 def _make_voice_backup(old_text: str) -> str:
@@ -707,10 +736,12 @@ async def update_server_key(
 
 @router.get("/voice-key")
 async def get_voice_key(_session: dict[str, Any] = Depends(verify_session)) -> dict[str, Any]:
-    """ElevenLabs key presence and masked last 4 only. Never returns the full key."""
+    """Key presence and masked last 4 only for every Voice relay slot. Never returns a full key."""
+    keys = _voice_keys_status()
     return {
         "ok": True,
-        "key": _voice_key_status(),
+        "key": keys["elevenlabs"],
+        "keys": keys,
         "hot_reload_seconds": VOICE_HOT_RELOAD_SECONDS,
     }
 
@@ -720,12 +751,14 @@ async def update_voice_key(
     request: Request,
     _session: dict[str, Any] = Depends(verify_session),
 ) -> Any:
-    """Save the ElevenLabs key from the POST body into the host voice.env file.
+    """Save one Voice relay key from the JSON body into the host voice.env file.
 
-    The key is accepted in the JSON body only (HTTPS), never in a URL or query.
-    It is written to /opt/opsroom-releases/voice.env (mode 600) and is never
-    returned, logged or audited. The relay cache is reset so the new key applies
-    at once; otherwise the file is hot-reloaded within 20 s.
+    The body is {"value": "..."} (ElevenLabs slot, default) or
+    {"slot": "azure_student", "value": "..."}. The key is accepted in the JSON
+    body only (HTTPS), never in a URL or query. It is written to
+    /opt/opsroom-releases/voice.env (mode 600) and is never returned, logged or
+    audited. The relay cache is reset so the new key applies at once; otherwise
+    the file is hot-reloaded within 20 s.
     """
     try:
         raw = await request.body()
@@ -737,11 +770,19 @@ async def update_voice_key(
         payload = json.loads(raw.decode("utf-8"))
     except Exception:
         return _err(400, "invalid_json", "The request body must be valid JSON.")
-    if not isinstance(payload, dict) or not isinstance(payload.get("value"), str):
-        return _err(400, "value_required", "Provide the ElevenLabs API key.")
+    if not isinstance(payload, dict):
+        return _err(400, "value_required", "Provide a key value.")
+    slot = payload.get("slot", DEFAULT_VOICE_KEY_SLOT)
+    if not isinstance(slot, str) or slot not in VOICE_KEY_SLOTS:
+        return _err(400, "unknown_slot", "That voice key slot is not supported.")
+    slot_info = VOICE_KEY_SLOTS[slot]
+    env_name = slot_info["env"]
+    label = slot_info["label"]
+    if not isinstance(payload.get("value"), str):
+        return _err(400, "value_required", "Provide the %s." % label)
     value = payload["value"].strip()
     if not value:
-        return _err(400, "value_required", "Provide the ElevenLabs API key.")
+        return _err(400, "value_required", "Provide the %s." % label)
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
         return _err(400, "invalid_value", "Newlines and control characters are not allowed in the key.")
     if len(value) > 4096:
@@ -754,7 +795,7 @@ async def update_voice_key(
         try:
             if old_text:
                 backup_name = _make_voice_backup(old_text)
-            new_text = _replace_env_line(old_text or "", VOICE_KEY_NAME, value)
+            new_text = _replace_env_line(old_text or "", env_name, value)
             voice_path = _voice_env_path()
             voice_path.parent.mkdir(parents=True, exist_ok=True)
             # Write in place: the file may be a bind mount, where rename-over would fail.
@@ -770,7 +811,8 @@ async def update_voice_key(
             _log.warning("server_admin: voice env write failed: %s", type(exc).__name__)
             return _err(503, "env_write_failed", "The voice env file could not be written.")
         file_values = _parse_env_text(new_text)
-        key_payload = _voice_key_status(file_values)
+        keys = _voice_keys_status(file_values)
+        key_payload = keys[slot]
         # Let the relay see the new key now; the file is still hot-reloaded every 20 s.
         try:
             import app_voice
@@ -780,14 +822,16 @@ async def update_voice_key(
         _audit({
             "action": "VOICE_ENV_EDIT",
             "user": user,
-            "key": VOICE_KEY_NAME,
+            "key": env_name,
             "backup": backup_name,
             "restart_needed": False,
         })
-        _log.info("elevenlabs key updated")
+        _log.info(slot_info["log"])
     return {
         "ok": True,
+        "slot": slot,
         "key": key_payload,
+        "keys": keys,
         "backup": backup_name,
         "restart_needed": False,
         "hot_reload_seconds": VOICE_HOT_RELOAD_SECONDS,

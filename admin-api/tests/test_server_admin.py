@@ -478,6 +478,112 @@ class ServerAdminTests(unittest.TestCase):
         self.assertFalse(r2.json()["ok"])
         self.assertEqual("free_llm_unreachable", r2.json()["error"])
         self.assertNotIn("freellmapi-test-key-123456", r2.text)
+    # -- round 4: Azure Speech student key slot (Voice relay section) ----------
+
+    def test_voice_student_key_slot_masked_save_backup_and_audit(self) -> None:
+        import app_voice
+        app_voice._reset_env_cache()
+        r0 = self.client.get("/api/server/voice-key")
+        self.assertEqual(200, r0.status_code)
+        body0 = r0.json()
+        self.assertTrue(body0["ok"])
+        self.assertFalse(body0["key"]["present"])
+        self.assertFalse(body0["keys"]["azure_student"]["present"])
+        self.assertEqual("", body0["keys"]["azure_student"]["last4"])
+        self.assertEqual("AZURE_SPEECH_KEY_STUDENT", body0["keys"]["azure_student"]["name"])
+        self.assertEqual("Azure Speech student key", body0["keys"]["azure_student"]["label"])
+        self.assertIn("azure_paid", body0["keys"])
+        self.assertTrue(body0["keys"]["azure_paid"]["read_only"])
+        self.assertNotIn("ELEVENLABS_API_KEY=", r0.text)
+
+        secret = "azure_student_fake_key_1234567890abcd"
+        records: list[str] = []
+
+        class Capture(logging.Handler):
+            def emit(self, record):
+                records.append(self.format(record))
+
+        handler = Capture()
+        log = sa._log
+        log.addHandler(handler)
+        old_level = log.level
+        log.setLevel(logging.INFO)
+        try:
+            r = self.client.put("/api/server/voice-key", json={"slot": "azure_student", "value": secret})
+        finally:
+            log.removeHandler(handler)
+            log.setLevel(old_level)
+        self.assertEqual(200, r.status_code, r.text)
+        body = r.json()
+        self.assertTrue(body["ok"])
+        self.assertEqual("azure_student", body["slot"])
+        self.assertEqual("AZURE_SPEECH_KEY_STUDENT", body["key"]["name"])
+        self.assertTrue(body["key"]["present"])
+        self.assertEqual("abcd", body["key"]["last4"])
+        self.assertTrue(body["key"]["masked"].endswith("abcd"))
+        self.assertTrue(body["keys"]["azure_student"]["present"])
+        self.assertFalse(body["keys"]["elevenlabs"]["present"])
+        self.assertNotIn(secret, r.text)
+        self.assertNotIn("azure_student_fake_key", r.text)
+
+        text = self.voice_env.read_text(encoding="utf-8")
+        self.assertIn("AZURE_SPEECH_KEY_STUDENT=" + secret, text)
+        self.assertIn("AZURE_SPEECH_REGION=westeurope", text)
+        self.assertIn("#ELEVENLABS_API_KEY", text)
+        self.assertTrue(body["backup"].startswith("voice.env.bak."))
+        backup = self.backup_dir / body["backup"]
+        self.assertEqual(self.voice_env_text, backup.read_text(encoding="utf-8"))
+        if os.name != "nt":
+            self.assertEqual(0o600, stat.S_IMODE(os.stat(self.voice_env).st_mode))
+
+        audit_text = self.audit_file.read_text(encoding="utf-8")
+        self.assertNotIn(secret, audit_text)
+        self.assertIn("VOICE_ENV_EDIT", audit_text)
+        self.assertIn("AZURE_SPEECH_KEY_STUDENT", audit_text)
+        joined = "\n".join(records)
+        self.assertIn("azure speech student key updated", joined)
+        self.assertNotIn(secret, joined)
+
+        # the relay reads the student key at once (env cache reset) and lists Azure
+        cfg = app_voice._voice_cfg()
+        self.assertEqual(secret, cfg.get("AZURE_SPEECH_KEY_STUDENT"))
+        self.assertIn("azure", app_voice._providers(cfg))
+
+        # replacing removes the old value and keeps one line
+        secret2 = "azure_student_fake_key_9876543210wxyz"
+        r2 = self.client.put("/api/server/voice-key", json={"slot": "azure_student", "value": secret2})
+        self.assertEqual(200, r2.status_code, r2.text)
+        self.assertEqual("wxyz", r2.json()["key"]["last4"])
+        text2 = self.voice_env.read_text(encoding="utf-8")
+        self.assertEqual(1, text2.count("AZURE_SPEECH_KEY_STUDENT=" + secret2))
+        self.assertNotIn(secret, text2)
+        self.assertIn("#ELEVENLABS_API_KEY", text2)
+
+        # GET returns both slots masked and never the full key
+        r3 = self.client.get("/api/server/voice-key")
+        self.assertNotIn(secret2, r3.text)
+        self.assertTrue(r3.json()["keys"]["azure_student"]["present"])
+        self.assertFalse(r3.json()["key"]["present"])
+        self.assertEqual("wxyz", r3.json()["keys"]["azure_student"]["last4"])
+
+    def test_voice_student_slot_rejects_unknown_slot_and_bad_values(self) -> None:
+        before = self.voice_env.read_bytes()
+        cases = (
+            ({"slot": "azure_paid", "value": "x"}, 400, "unknown_slot"),
+            ({"slot": 12, "value": "x"}, 400, "unknown_slot"),
+            ({"slot": "azure_student", "value": ""}, 400, "value_required"),
+            ({"slot": "azure_student", "value": "abc\ndef"}, 400, "invalid_value"),
+            ({"slot": "azure_student"}, 400, "value_required"),
+        )
+        for payload, status, error in cases:
+            r = self.client.put("/api/server/voice-key", json=payload)
+            self.assertEqual(status, r.status_code, payload)
+            self.assertEqual(error, r.json()["error"], payload)
+        self.assertEqual(before, self.voice_env.read_bytes())
+        r = self.client.put("/api/server/voice-key", json={"slot": "azure_student", "value": "fine-value-1234"})
+        self.assertEqual(200, r.status_code, r.text)
+        self.assertIn("AZURE_SPEECH_KEY_STUDENT=fine-value-1234", self.voice_env.read_text(encoding="utf-8"))
+        self.assertIn("#ELEVENLABS_API_KEY", self.voice_env.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

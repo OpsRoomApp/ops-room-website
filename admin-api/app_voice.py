@@ -144,6 +144,7 @@ import logging
 import os
 import re
 import shutil
+import socket
 import sqlite3
 import subprocess
 import tempfile
@@ -221,6 +222,13 @@ PREWARM_RETRIES_DEFAULT = 2
 PREWARM_RETRY_BASE_MS_DEFAULT = 10000
 RATE_PERCENT_MIN = -20
 RATE_PERCENT_MAX = 100
+# Round 4: second Azure Speech key slot (owner's Azure for Students free tier F0).
+# The paid production key (AZURE_SPEECH_KEY) stays the fallback in the same request.
+AZURE_STUDENT_KEY_ENV = "AZURE_SPEECH_KEY_STUDENT"
+AZURE_STUDENT_REGION_ENV = "AZURE_SPEECH_REGION_STUDENT"
+AZURE_STUDENT_ENDPOINT_ENV = "AZURE_SPEECH_ENDPOINT_STUDENT"
+AZURE_STUDENT_REGION_DEFAULT = "germanywestcentral"
+AZURE_STUDENT_MONTHLY_CHARS_DEFAULT = 500000
 # ElevenLabs voice_settings.speed range (1.0 is the provider default).
 SPEED_MIN = 0.70
 SPEED_MAX = 1.20
@@ -233,7 +241,8 @@ _ENV_KEYS = (
     "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES", "VOICE_CACHE_MAX_BYTES",
     "VOICE_FAIR_USE_DAILY_CHARS", "VOICE_PREWARM_MIN_INTERVAL_MS", "VOICE_PREWARM_RETRIES",
     "VOICE_PREWARM_RETRY_BASE_MS", "ELEVENLABS_MODEL_ROUTINE", "ELEVENLABS_MODEL_HERO",
-    "LOCAL_TTS_BIN",
+    "LOCAL_TTS_BIN", AZURE_STUDENT_KEY_ENV, AZURE_STUDENT_REGION_ENV, AZURE_STUDENT_ENDPOINT_ENV,
+    "AZURE_STUDENT_MONTHLY_CHARS",
 )
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
@@ -879,7 +888,8 @@ def _clean_text(raw: Any) -> Optional[str]:
 def _configured(provider: str, cfg: Optional[dict[str, str]] = None) -> bool:
     cfg = cfg if cfg is not None else _voice_cfg()
     if provider == "azure":
-        return bool((cfg.get("AZURE_SPEECH_KEY") or "").strip())
+        return bool((cfg.get("AZURE_SPEECH_KEY") or "").strip()
+                    or (cfg.get(AZURE_STUDENT_KEY_ENV) or "").strip())
     if provider == "elevenlabs":
         return bool((cfg.get("ELEVENLABS_API_KEY") or "").strip())
     return False
@@ -1013,30 +1023,202 @@ class ProviderError(Exception):
     """Provider call failed; the message is short and never carries the text or key."""
 
 
+def _utc_month() -> str:
+    return time.strftime("%Y-%m", time.gmtime())
+
+
+# Per-key Azure counters are buffered in memory and flushed in one commit every
+# 25 events and on every /stats read, so speech latency does not pay for a DB write.
+_azure_key_pending: dict[str, float] = {}
+_azure_key_pending_events = 0
+_azure_key_pending_lock = threading.Lock()
+_AZURE_KEY_FLUSH_EVERY = 25
+
+
+def _azure_key_flush() -> None:
+    """Write buffered per-key Azure counters to voice_metrics in one commit. Never raises."""
+    global _azure_key_pending_events
+    with _azure_key_pending_lock:
+        items = list(_azure_key_pending.items())
+        _azure_key_pending.clear()
+        _azure_key_pending_events = 0
+    if not items:
+        return
+    try:
+        path = _ensure_db()
+        conn = _connect(path)
+        try:
+            with _db_lock:
+                for name, delta in items:
+                    _metric_add(conn, name, delta)
+                conn.commit()
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        # Keep the counts for the next flush rather than losing them.
+        with _azure_key_pending_lock:
+            for name, delta in items:
+                _azure_key_pending[name] = _azure_key_pending.get(name, 0.0) + delta
+
+
+def _azure_key_bump(items: list[tuple[str, float]]) -> None:
+    """Buffer per-key Azure counters; flush when the batch is full. Never raises."""
+    global _azure_key_pending_events
+    do_flush = False
+    with _azure_key_pending_lock:
+        for name, delta in items:
+            _azure_key_pending[name] = _azure_key_pending.get(name, 0.0) + float(delta)
+        _azure_key_pending_events += 1
+        do_flush = _azure_key_pending_events >= _AZURE_KEY_FLUSH_EVERY
+    if do_flush:
+        _azure_key_flush()
+
+
+def _record_azure_key_success(slot: str, chars: int) -> None:
+    base = "azure_key_%s_" % slot
+    month = _utc_month().replace("-", "")
+    _azure_key_bump([
+        (base + "chars_total", chars),
+        (base + "chars_" + month, chars),
+        (base + "calls_total", 1),
+        (base + "calls_" + month, 1),
+    ])
+
+
+def _record_azure_key_failure(slot: str, kind: str) -> None:
+    base = "azure_key_%s_" % slot
+    month = _utc_month().replace("-", "")
+    _azure_key_bump([
+        (base + "failures_total", 1),
+        (base + "failures_" + month, 1),
+    ])
+
+
+def _azure_keys_payload(cfg: dict[str, str], metrics: dict[str, float]) -> dict[str, Any]:
+    """Per-key Azure Speech usage for the admin panel: chars/failures this month and in total."""
+    month = _utc_month()
+    suffix = month.replace("-", "")
+    cap = _cfg_int(cfg, "AZURE_STUDENT_MONTHLY_CHARS", AZURE_STUDENT_MONTHLY_CHARS_DEFAULT)
+    student_chars = int(round(metrics.get("azure_key_student_chars_" + suffix, 0.0)))
+    student_region = ((cfg.get(AZURE_STUDENT_REGION_ENV) or "").strip()
+                      or AZURE_STUDENT_REGION_DEFAULT)
+    paid_region = ((cfg.get("AZURE_SPEECH_REGION") or "").strip() or "westeurope")
+    student = {
+        "configured": bool((cfg.get(AZURE_STUDENT_KEY_ENV) or "").strip()),
+        "role": "primary",
+        "region": student_region,
+        "chars_month": student_chars,
+        "calls_month": int(round(metrics.get("azure_key_student_calls_" + suffix, 0.0))),
+        "failures_month": int(round(metrics.get("azure_key_student_failures_" + suffix, 0.0))),
+        "chars_total": int(round(metrics.get("azure_key_student_chars_total", 0.0))),
+        "calls_total": int(round(metrics.get("azure_key_student_calls_total", 0.0))),
+        "failures_total": int(round(metrics.get("azure_key_student_failures_total", 0.0))),
+        "monthly_chars_cap": cap,
+        "chars_remaining": max(0, cap - student_chars),
+    }
+    paid = {
+        "configured": bool((cfg.get("AZURE_SPEECH_KEY") or "").strip()),
+        "role": "fallback",
+        "region": paid_region,
+        "chars_month": int(round(metrics.get("azure_key_paid_chars_" + suffix, 0.0))),
+        "calls_month": int(round(metrics.get("azure_key_paid_calls_" + suffix, 0.0))),
+        "failures_month": int(round(metrics.get("azure_key_paid_failures_" + suffix, 0.0))),
+        "chars_total": int(round(metrics.get("azure_key_paid_chars_total", 0.0))),
+        "calls_total": int(round(metrics.get("azure_key_paid_calls_total", 0.0))),
+        "failures_total": int(round(metrics.get("azure_key_paid_failures_total", 0.0))),
+    }
+    return {"month": month, "student": student, "paid": paid}
+
+
 def _azure_synthesize(text: str, voice: str, style: Optional[str] = None, rate: Optional[str] = None,
                       pitch: Optional[str] = None) -> bytes:
+    """Azure Speech with the student F0 key first and the paid key as fallback.
+
+    The student key is tried first. Any failure of that attempt (429 quota, 401/403
+    auth, timeout or other transport/HTTP error) falls back to the paid key in the
+    same request. One log line per synthesis names the key that answered; the key
+    value is never logged. Per-key chars/failures are counted in voice_metrics.
+    """
     cfg = _voice_cfg()
-    key = (cfg.get("AZURE_SPEECH_KEY") or "").strip()
-    region = (cfg.get("AZURE_SPEECH_REGION") or "westeurope").strip() or "westeurope"
     entry = _voice_index().get("azure:" + voice)
     if entry is None:
         raise ProviderError("unknown_voice")
     ssml = _build_ssml(entry["language"], voice, text, style=style, rate=rate, pitch=pitch)
-    endpoint = (cfg.get("AZURE_SPEECH_ENDPOINT") or "").strip()
-    url = endpoint or ("https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % region)
-    headers = {
-        "Ocp-Apim-Subscription-Key": key,
-        "Content-Type": "application/ssml+xml",
-        "X-Microsoft-OutputFormat": AZURE_FORMAT,
-        "User-Agent": AZURE_USER_AGENT,
-    }
-    try:
-        status, _headers, data = _post(url, headers, ssml.encode("utf-8"))
-    except Exception:  # noqa: BLE001
-        raise ProviderError("azure_unreachable")
-    if status != 200 or not data:
-        raise ProviderError("azure_status_%d" % status)
-    return data
+    body = ssml.encode("utf-8")
+
+    paid_key = (cfg.get("AZURE_SPEECH_KEY") or "").strip()
+    paid_region = (cfg.get("AZURE_SPEECH_REGION") or "westeurope").strip() or "westeurope"
+    paid_endpoint = (cfg.get("AZURE_SPEECH_ENDPOINT") or "").strip()
+    paid_url = paid_endpoint or ("https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % paid_region)
+
+    student_key = (cfg.get(AZURE_STUDENT_KEY_ENV) or "").strip()
+    student_region = ((cfg.get(AZURE_STUDENT_REGION_ENV) or "").strip()
+                      or AZURE_STUDENT_REGION_DEFAULT)
+    student_endpoint = (cfg.get(AZURE_STUDENT_ENDPOINT_ENV) or "").strip()
+    student_url = student_endpoint or (
+        "https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % student_region)
+
+    attempts: list[tuple[str, str, str]] = []
+    if student_key:
+        attempts.append(("student", student_key, student_url))
+    if paid_key:
+        attempts.append(("paid", paid_key, paid_url))
+    if not attempts:
+        raise ProviderError("azure_no_key")
+
+    failures: list[str] = []
+    for slot, key, url in attempts:
+        headers = {
+            "Ocp-Apim-Subscription-Key": key,
+            "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": AZURE_FORMAT,
+            "User-Agent": AZURE_USER_AGENT,
+        }
+        try:
+            status, _headers, data = _post(url, headers, body)
+        except Exception as exc:  # noqa: BLE001
+            kind = "timeout" if (isinstance(exc, (TimeoutError, socket.timeout))
+                                 or "timed out" in str(exc).lower()) else "unreachable"
+            _record_azure_key_failure(slot, kind)
+            failures.append("%s:%s" % (slot, kind))
+            if slot == "student" and paid_key:
+                continue  # paid key answers in the same request
+            _log.info("voice: azure synth key=none failure=%s voice=%s chars=%d",
+                      ",".join(failures), voice, len(text))
+            raise ProviderError("azure_unreachable")
+        if status != 200 or not data:
+            if status == 429:
+                kind = "quota_429"
+            elif status in (401, 403):
+                kind = "auth_%d" % status
+            else:
+                kind = "status_%d" % status
+            _record_azure_key_failure(slot, kind)
+            failures.append("%s:%s" % (slot, kind))
+            if slot == "student" and paid_key:
+                continue  # quota/auth/HTTP failure: paid key answers in the same request
+            _log.info("voice: azure synth key=none failure=%s voice=%s chars=%d",
+                      ",".join(failures), voice, len(text))
+            raise ProviderError("azure_status_%d" % status)
+        _record_azure_key_success(slot, len(text))
+        if slot == "student":
+            # Free tier F0: counted per key in voice_metrics, never billed as paid usage.
+            _log.info("voice: azure synth key=student fallback=none voice=%s chars=%d", voice, len(text))
+        else:
+            _log.info("voice: azure synth key=paid fallback=%s voice=%s chars=%d",
+                      ",".join(failures) if failures else "none", voice, len(text))
+            # Only paid-key successes are billed; metered here so a student-key or a
+            # cached phrase never adds Azure Speech usage to the Billing page.
+            try:
+                usage_meter.record_many("azure_speech", {
+                    "characters": len(text),
+                    "seconds": round(_wav_seconds(data), 3),
+                    "calls": 1,
+                })
+            except Exception:  # noqa: BLE001
+                pass
+        return data
+    raise ProviderError("azure_unreachable")
 
 
 def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None, speed: Optional[str] = None) -> bytes:
@@ -1145,22 +1327,13 @@ def _wav_seconds(data: bytes) -> float:
 
 
 def _meter_provider(provider: str, text: str, audio: bytes) -> None:
-    """Meter one successful real provider call for the Billing page.
+    """Kept for existing call sites; Azure billing now happens per key inside _azure_synthesize.
 
-    Azure Speech is billed per character, so characters, audio seconds and calls
-    are added to the monthly usage meter. Cache hits, failures and other
-    providers never reach this helper. Never raises.
+    Only paid-key Azure successes reach usage_meter (student F0 phrases are free
+    tier), so cache hits, failures, student-key calls and other providers never
+    add billable Azure Speech usage. Never raises.
     """
-    try:
-        if provider != "azure":
-            return
-        usage_meter.record_many("azure_speech", {
-            "characters": len(text),
-            "seconds": round(_wav_seconds(audio), 3),
-            "calls": 1,
-        })
-    except Exception:  # noqa: BLE001
-        return
+    return
 
 
 def _norm_offset(raw: Any, pattern: re.Pattern[str], unit: str, low: int, high: int, zero: str) -> Optional[str]:
@@ -2179,6 +2352,8 @@ async def voice_stats(request: Request):
         return _fail(401, "unauthorized")
     cfg = _voice_cfg()
     providers = _providers(cfg)
+    # Flush buffered per-key Azure counters so the stats below are current.
+    _azure_key_flush()
     path = _ensure_db()
     conn = _connect(path)
     try:
@@ -2259,6 +2434,7 @@ async def voice_stats(request: Request):
                 "retry_base_ms": _cfg_nonneg(cfg, "VOICE_PREWARM_RETRY_BASE_MS", PREWARM_RETRY_BASE_MS_DEFAULT),
                 "pinned_default": True,
             },
+            "azure_keys": _azure_keys_payload(cfg, metrics),
             "fair_use_daily_chars": _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT),
         },
         headers={"Cache-Control": "no-store"},

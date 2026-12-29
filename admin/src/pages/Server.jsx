@@ -150,6 +150,13 @@ export default function Server() {
   const [voiceKeyNotice, setVoiceKeyNotice] = useState('');
   const [voiceKeyError, setVoiceKeyError] = useState('');
 
+  const [studentKey, setStudentKey] = useState(null);
+  const [studentKeyEditing, setStudentKeyEditing] = useState(false);
+  const [studentKeyDraft, setStudentKeyDraft] = useState('');
+  const [studentKeyBusy, setStudentKeyBusy] = useState(false);
+  const [studentKeyNotice, setStudentKeyNotice] = useState('');
+  const [studentKeyError, setStudentKeyError] = useState('');
+
   const loadStatus = useCallback(() => {
     setLoading(true);
     setError('');
@@ -232,12 +239,17 @@ export default function Server() {
         const body = await readJson(resp);
         if (!resp.ok || body.ok === false) {
           setVoiceKeyError(errorMessage(body, `HTTP ${resp.status}`));
+          setStudentKeyError(errorMessage(body, `HTTP ${resp.status}`));
           return;
         }
-        setVoiceKey(body.key || null);
+        setVoiceKey(body.key || body.keys?.elevenlabs || null);
+        setStudentKey(body.keys?.azure_student || null);
+        setVoiceKeyError('');
+        setStudentKeyError('');
       })
       .catch(() => {
-        setVoiceKeyError('ElevenLabs key status is not reachable.');
+        setVoiceKeyError('Voice key status is not reachable.');
+        setStudentKeyError('Voice key status is not reachable.');
       })
       .finally(() => setVoiceKeyLoading(false));
   }, []);
@@ -263,7 +275,8 @@ export default function Server() {
         setVoiceKeyError(errorMessage(body, `Could not save the ElevenLabs key (HTTP ${resp.status}).`));
         return;
       }
-      setVoiceKey(body.key || null);
+      setVoiceKey(body.key || body.keys?.elevenlabs || null);
+      if (body.keys?.azure_student) setStudentKey(body.keys.azure_student);
       setVoiceKeyEditing(false);
       setVoiceKeyDraft('');
       setVoiceKeyNotice('ElevenLabs key saved. The voice relay picks it up at once, without a restart.');
@@ -272,6 +285,40 @@ export default function Server() {
       setVoiceKeyError('Network error while saving the ElevenLabs key. The key was not logged.');
     } finally {
       setVoiceKeyBusy(false);
+    }
+  };
+
+  const saveStudentKey = async () => {
+    const value = studentKeyDraft.trim();
+    if (!value) {
+      setStudentKeyError('Paste the Azure Speech student key first.');
+      return;
+    }
+    setStudentKeyBusy(true);
+    setStudentKeyNotice('');
+    setStudentKeyError('');
+    try {
+      const resp = await fetch('/api/server/voice-key', {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slot: 'azure_student', value }),
+      });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setStudentKeyError(errorMessage(body, `Could not save the Azure Speech student key (HTTP ${resp.status}).`));
+        return;
+      }
+      setStudentKey(body.keys?.azure_student || body.key || null);
+      if (body.keys?.elevenlabs) setVoiceKey(body.keys.elevenlabs);
+      setStudentKeyEditing(false);
+      setStudentKeyDraft('');
+      setStudentKeyNotice('Azure Speech student key saved. The voice relay tries it first and picks it up at once, without a restart.');
+      loadVoice();
+    } catch {
+      setStudentKeyError('Network error while saving the Azure Speech student key. The key was not logged.');
+    } finally {
+      setStudentKeyBusy(false);
     }
   };
 
@@ -1013,7 +1060,7 @@ export default function Server() {
 
           <Section
             title="Voice relay"
-            subtitle="ElevenLabs key, cloud voice providers, models, persistent cache and per-licence fair use."
+            subtitle="ElevenLabs and Azure Speech keys, cloud voice providers, models, persistent cache and per-licence fair use."
             actions={
               <button
                 type="button"
@@ -1099,6 +1146,80 @@ export default function Server() {
                 The full key is never shown or sent back. Saving sends it over HTTPS, writes the server voice env file and marks the relay to pick it up at once. No restart is needed.
               </div>
             </div>
+            <div className="server-edit-box mb-1">
+              <div className="server-provider-head">
+                <span className="server-key-label">Azure Speech student key</span>
+                <Badge tone={studentKey?.present ? 'ok' : 'neutral'}>{studentKey?.present ? 'set' : 'not set'}</Badge>
+              </div>
+              {studentKeyNotice && <div className="server-inline-notice mb-1" role="status">{studentKeyNotice}</div>}
+              {studentKeyError && <div className="server-inline-error mb-1" role="alert">{studentKeyError}</div>}
+              {voiceKeyLoading && !studentKey ? (
+                <span className="dim">Loading key status…</span>
+              ) : !studentKeyEditing ? (
+                <div className="server-edit-controls">
+                  <span className="server-value-masked" title="Masked value, last 4 characters shown">
+                    {studentKey?.present ? (studentKey.masked || `••••••••${studentKey.last4 || ''}`) : 'not set'}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => {
+                      setStudentKeyEditing(true);
+                      setStudentKeyDraft('');
+                      setStudentKeyNotice('');
+                      setStudentKeyError('');
+                    }}
+                  >
+                    {studentKey?.present ? 'Replace key' : 'Add key'}
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <label htmlFor="voice-azure-student-key">New Azure Speech student key</label>
+                  <div className="server-edit-controls">
+                    <input
+                      id="voice-azure-student-key"
+                      className="server-input"
+                      type="password"
+                      value={studentKeyDraft}
+                      onChange={(e) => setStudentKeyDraft(e.target.value)}
+                      placeholder="Paste the Azure Speech student key 1 (free tier F0, germanywestcentral)"
+                      autoComplete="new-password"
+                      spellCheck={false}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          saveStudentKey();
+                        }
+                        if (e.key === 'Escape') {
+                          setStudentKeyEditing(false);
+                          setStudentKeyDraft('');
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={saveStudentKey}
+                      disabled={studentKeyBusy || !studentKeyDraft.trim()}
+                    >
+                      {studentKeyBusy ? 'Saving…' : 'Save key'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => { setStudentKeyEditing(false); setStudentKeyDraft(''); }}
+                      disabled={studentKeyBusy}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </>
+              )}
+              <div className="server-edit-hint">
+                Free tier F0 key for region germanywestcentral. Tried first for every Azure voice. On quota exhausted (429), auth failure or timeout the paid key answers in the same request. The paid key itself is not edited here. The full key is never shown or sent back; saving applies at once, no restart.
+              </div>
+            </div>
             {voiceLoading && !voice ? (
               <Loading label="Loading voice usage…" />
             ) : voiceError ? (
@@ -1123,6 +1244,16 @@ export default function Server() {
                   <span>hero: {voice.elevenlabs_models?.hero || '-'}</span>
                   <span>cache: {fmtNumber(voice.cache?.entries)} entries · {fmtBytes(voice.cache?.bytes)} · {fmtNumber(voice.cache?.pinned_entries)} pinned</span>
                   <span>test spend: {fmtNumber(voice.test?.cloud_chars)} cloud chars ({fmtNumber(voice.test?.azure_chars)} Azure, {fmtNumber(voice.test?.elevenlabs_chars)} ElevenLabs)</span>
+                  {voice.azure_keys && (
+                    <>
+                      <span>
+                        Azure student F0 ({voice.azure_keys.month}): {fmtNumber(voice.azure_keys.student?.chars_month)} / {fmtNumber(voice.azure_keys.student?.monthly_chars_cap)} chars used, {fmtNumber(voice.azure_keys.student?.failures_month)} failures{voice.azure_keys.student?.configured ? '' : ' (key not set)'}
+                      </span>
+                      <span>
+                        Azure paid fallback ({voice.azure_keys.month}): {fmtNumber(voice.azure_keys.paid?.chars_month)} chars, {fmtNumber(voice.azure_keys.paid?.failures_month)} failures
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div className="section-label">Cloud voice usage today ({voice.day})</div>
                 {(voice.licences || []).length === 0 ? (
