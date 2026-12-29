@@ -695,11 +695,13 @@ class VoiceApiTests(unittest.TestCase):
         self._env(AZURE_SPEECH_KEY="test-key-azure")
         body = self._voices(key).json()
         ids = [v["id"] for v in body["voices"]]
-        # /voices is unchanged: the 20 voices of 0.52.0, none of the voice-pass candidates
-        self.assertEqual(len(ids), 20)
+        # /voices lists the 20 voices of 0.52.0 plus the 3 promoted first officer backups
+        self.assertEqual(len(ids), 23)
         self.assertIn(AZURE, ids)
+        for promoted in ("azure:en-GB-OllieMultilingualNeural", "azure:en-US-AndrewMultilingualNeural",
+                         "azure:en-US-BrianMultilingualNeural"):
+            self.assertIn(promoted, ids)
         unlisted = ("azure:en-GB-ThomasNeural", "azure:en-GB-OliverNeural",
-                    "azure:en-GB-OllieMultilingualNeural", "azure:en-US-AndrewMultilingualNeural",
                     "azure:en-GB-Ryan:DragonHDLatestNeural", "azure:en-GB-Ollie:DragonHDLatestNeural")
         for voice_id in unlisted:
             self.assertNotIn(voice_id, ids)
@@ -713,8 +715,6 @@ class VoiceApiTests(unittest.TestCase):
         cases = (
             ("azure:en-GB-ThomasNeural", "en-GB"),
             ("azure:en-GB-OliverNeural", "en-GB"),
-            ("azure:en-GB-OllieMultilingualNeural", "en-GB"),
-            ("azure:en-US-AndrewMultilingualNeural", "en-US"),
             ("azure:en-GB-Ryan:DragonHDLatestNeural", "en-GB"),
             ("azure:en-GB-Ollie:DragonHDLatestNeural", "en-GB"),
         )
@@ -748,10 +748,12 @@ class VoiceApiTests(unittest.TestCase):
         key = self._licence()
         self._env(AZURE_SPEECH_KEY="test-key-azure")
         ids = [v["id"] for v in self._voices(key).json()["voices"]]
-        # /voices is still the 20 listed voices of 0.52.0
-        self.assertEqual(len(ids), 20)
+        # /voices lists the 20 voices of 0.52.0 plus the 3 promoted first officer backups
+        self.assertEqual(len(ids), 23)
+        for promoted in ("azure:en-GB-OllieMultilingualNeural", "azure:en-US-AndrewMultilingualNeural",
+                         "azure:en-US-BrianMultilingualNeural"):
+            self.assertIn(promoted, ids)
         new_voices = (
-            ("azure:en-US-BrianMultilingualNeural", "en-US"),
             ("azure:en-AU-WilliamMultilingualNeural", "en-AU"),
             ("azure:en-IE-ConnorNeural", "en-IE"),
             ("azure:en-NZ-MitchellNeural", "en-NZ"),

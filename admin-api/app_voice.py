@@ -281,26 +281,26 @@ AZURE_VOICES = [
     _v("azure", "nl-NL-FennaNeural", "Fenna", "Dutch", "nl-NL", "Female"),
     _v("azure", "ja-JP-NanamiNeural", "Nanami", "Japanese", "ja-JP", "Female"),
     _v("azure", "zh-CN-XiaoxiaoNeural", "Xiaoxiao", "Mandarin Chinese", "zh-CN", "Female"),
+    # First officer voice backups (2026-12-29): promoted from the hidden candidate list so
+    # /voices lists them and the relay serves them as the chosen Azure backups.
+    _v("azure", "en-GB-OllieMultilingualNeural", "Ollie (multilingual)", "British English", "en-GB", "Male"),
+    _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male"),
+    _v("azure", "en-US-BrianMultilingualNeural", "Brian (multilingual)", "American English", "en-US", "Male"),
 ]
 
 # Round 0.55.0 voice pass: candidate voices that /tts accepts when named
-# exactly (e.g. "azure:en-GB-OllieMultilingualNeural",
-# "azure:en-GB-Ollie:DragonHDLatestNeural") but /voices does not list, so the
-# picker stays at the 20 voices of 0.52.0.  The four standard candidates are
-# the alternatives of the owner's listening set; the two HD voices
-# (DragonHDLatestNeural) answered 200 on Free F0 in the probes, but HD is
-# billed higher than standard neural.  Promote an entry into AZURE_VOICES once
-# the owner chooses a voice.
+# exactly (e.g. "azure:en-GB-ThomasNeural", "azure:en-GB-Ollie:DragonHDLatestNeural")
+# but /voices does not list.  The standard candidates are the alternatives of the
+# owner's listening set; the two HD voices (DragonHDLatestNeural) answered 200 on
+# Free F0 in the probes, but HD is billed higher than standard neural.  Promote an
+# entry into AZURE_VOICES once the owner chooses a voice.
 AZURE_UNLISTED_VOICES = [
     _v("azure", "en-GB-ThomasNeural", "Thomas", "British English", "en-GB", "Male", hidden=True),
     _v("azure", "en-GB-OliverNeural", "Oliver", "British English", "en-GB", "Male", hidden=True),
-    _v("azure", "en-GB-OllieMultilingualNeural", "Ollie (multilingual)", "British English", "en-GB", "Male", hidden=True),
-    _v("azure", "en-US-AndrewMultilingualNeural", "Andrew (multilingual)", "American English", "en-US", "Male", hidden=True),
     _v("azure", "en-GB-Ryan:DragonHDLatestNeural", "Ryan HD", "British English", "en-GB", "Male", hidden=True),
     _v("azure", "en-GB-Ollie:DragonHDLatestNeural", "Ollie HD", "British English", "en-GB", "Male", hidden=True),
     # Round 0.56.0 role voice map voices (data/voice_map.json): all standard/multilingual,
     # all answered 200 on Free F0 and read English cleanly in the 2026-12-26 live test.
-    _v("azure", "en-US-BrianMultilingualNeural", "Brian (multilingual)", "American English", "en-US", "Male", hidden=True),
     _v("azure", "en-AU-WilliamMultilingualNeural", "William (multilingual)", "Australian English", "en-AU", "Male", hidden=True),
     _v("azure", "en-IE-ConnorNeural", "Connor", "Irish English", "en-IE", "Male", hidden=True),
     _v("azure", "en-NZ-MitchellNeural", "Mitchell", "New Zealand English", "en-NZ", "Male", hidden=True),
