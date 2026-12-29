@@ -50,7 +50,8 @@ between sentences) and the small rate tune (``<prosody rate="-4%">``); no
 ``mstts:express-as`` and no pitch change.  Round 0.55.0 voice pass adds three
 optional Azure-only request fields on ``/tts``, all off by default:
 
-  * ``rate``: "-20%" .. "+20%" (whole percent), e.g. "-4%", "0%", "+5%"
+  * ``rate``: "-20%" .. "+40%" (whole percent), e.g. "-4%", "0%", "+5%"; round 3
+    raised the top from +20% so Azure voices can match the ElevenLabs pace (+25% to +35%)
   * ``pitch``: "-20Hz" .. "+20Hz" (whole Hz), e.g. "-2Hz", "+2Hz"
   * ``style``: "neutral" (default) or one of the voice's styles in
     ``AZURE_STYLES`` (from the Azure voices list), e.g. "chat" on
@@ -218,7 +219,7 @@ PREWARM_MIN_INTERVAL_MS_DEFAULT = 3200
 PREWARM_RETRIES_DEFAULT = 2
 PREWARM_RETRY_BASE_MS_DEFAULT = 10000
 RATE_PERCENT_MIN = -20
-RATE_PERCENT_MAX = 20
+RATE_PERCENT_MAX = 40
 # ElevenLabs voice_settings.speed range (1.0 is the provider default).
 SPEED_MIN = 0.70
 SPEED_MAX = 1.20
@@ -272,7 +273,6 @@ AZURE_VOICES = [
     _v("azure", "en-AU-WilliamNeural", "William", "Australian English", "en-AU", "Male"),
     _v("azure", "en-CA-ClaraNeural", "Clara", "Canadian English", "en-CA", "Female"),
     _v("azure", "en-CA-LiamNeural", "Liam", "Canadian English", "en-CA", "Male"),
-    _v("azure", "en-IN-NeerjaNeural", "Neerja", "Indian English", "en-IN", "Female"),
     _v("azure", "en-IE-EmilyNeural", "Emily", "Irish English", "en-IE", "Female"),
     _v("azure", "en-NZ-MollyNeural", "Molly", "New Zealand English", "en-NZ", "Female"),
     _v("azure", "en-ZA-LeahNeural", "Leah", "South African English", "en-ZA", "Female"),
@@ -315,7 +315,8 @@ AZURE_UNLISTED_VOICES = [
     # Round 0.98.0 first officer nationality voices: accepted by /tts when named exactly.
     _v("azure", "es-ES-XimenaMultilingualNeural", "Ximena (multilingual)", "Spanish English (Spain)", "es-ES", "Female", hidden=True),
     _v("azure", "en-US-LewisMultilingualNeural", "Lewis (multilingual)", "American English", "en-US", "Male", hidden=True),
-    _v("azure", "en-IN-NeerjaIndicNeural", "Neerja Indic", "Indian English", "en-IN", "Female", hidden=True),
+    # Round 3: Sana alternatives. Neerja and Neerja Indic were dropped by the owner.
+    _v("azure", "en-IN-AnanyaNeural", "Ananya", "Indian English (light)", "en-IN", "Female", hidden=True),
     _v("azure", "en-GB-EthanNeural", "Ethan", "British English", "en-GB", "Male", hidden=True),
     # Round 0.98.0 role voice: Frankfurt ground crew (native German male).
     _v("azure", "de-DE-ConradNeural", "Conrad", "German", "de-DE", "Male", hidden=True),
@@ -329,7 +330,6 @@ AZURE_STYLES = {
     "en-US-AndrewMultilingualNeural": ("empathetic", "relieved"),
     "en-GB-SoniaNeural": ("cheerful", "sad"),
     "en-GB-RyanNeural": ("cheerful", "chat"),
-    "en-IN-NeerjaNeural": ("newscast", "cheerful", "empathetic"),
     "fr-FR-DeniseNeural": ("cheerful", "sad"),
     "pt-BR-FranciscaNeural": ("calm",),
     "ja-JP-NanamiNeural": ("chat", "customerservice", "cheerful"),
@@ -349,8 +349,9 @@ ELEVEN_VOICES = [
     # Round 0.98.0 first officer voices from the shared library, picked by nationality.
     _v("elevenlabs", "bz9ZKXGSEr9POXBEKWV6", "Gigi", "Castilian Spanish English", "en-ES", "Female"),
     _v("elevenlabs", "zc6OVIjixzOZm19Nn27u", "Frank", "American English", "en-US", "Male"),
-    _v("elevenlabs", "j82rLDtCRC2ARXPn5CQB", "Shivani", "Indian English", "en-IN", "Female"),
     _v("elevenlabs", "JT6JlLsNCIFkPtexGwcM", "Grant", "British English", "en-GB", "Male"),
+    # Round 3: Sana light-accent alternative from the shared library (Shivani dropped by the owner).
+    _v("elevenlabs", "ftDdhfYtmfGP0tFlBYA1", "Alisha", "Indian English (light)", "en-IN", "Female", hidden=True),
     # Round 0.98.0 role voices: Frankfurt ground crew (German male) and Madrid cabin crew (Spanish female).
     _v("elevenlabs", "rIJLAEbZtTuf9dMdQv5G", "Yannick", "German", "de-DE", "Male"),
     _v("elevenlabs", "tMIUJmi6IZdUQ0uSyjWu", "Monica", "Spanish (Spain)", "es-ES", "Female"),
