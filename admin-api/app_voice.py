@@ -50,8 +50,9 @@ between sentences) and the small rate tune (``<prosody rate="-4%">``); no
 ``mstts:express-as`` and no pitch change.  Round 0.55.0 voice pass adds three
 optional Azure-only request fields on ``/tts``, all off by default:
 
-  * ``rate``: "-20%" .. "+40%" (whole percent), e.g. "-4%", "0%", "+5%"; round 3
-    raised the top from +20% so Azure voices can match the ElevenLabs pace (+25% to +35%)
+  * ``rate``: "-20%" .. "+100%" (whole percent), e.g. "-4%", "0%", "+5%"; round 3
+    raised the top from +20% to +100%. Azure SSML rate scales weakly, so matching the
+    ElevenLabs pace needs +35% on some voices and up to +100% on others
   * ``pitch``: "-20Hz" .. "+20Hz" (whole Hz), e.g. "-2Hz", "+2Hz"
   * ``style``: "neutral" (default) or one of the voice's styles in
     ``AZURE_STYLES`` (from the Azure voices list), e.g. "chat" on
@@ -219,13 +220,13 @@ PREWARM_MIN_INTERVAL_MS_DEFAULT = 3200
 PREWARM_RETRIES_DEFAULT = 2
 PREWARM_RETRY_BASE_MS_DEFAULT = 10000
 RATE_PERCENT_MIN = -20
-RATE_PERCENT_MAX = 40
+RATE_PERCENT_MAX = 100
 # ElevenLabs voice_settings.speed range (1.0 is the provider default).
 SPEED_MIN = 0.70
 SPEED_MAX = 1.20
 PITCH_HZ_MIN = -20
 PITCH_HZ_MAX = 20
-_RATE_RE = re.compile(r"^([+-]?)([0-9]{1,2})%$")
+_RATE_RE = re.compile(r"^([+-]?)([0-9]{1,3})%$")  # round 3: three digits so +100% is accepted
 _PITCH_RE = re.compile(r"^([+-]?)([0-9]{1,2})Hz$")
 _ENV_KEYS = (
     "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "VOICE_PROVIDER",

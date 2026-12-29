@@ -589,17 +589,20 @@ class VoiceApiTests(unittest.TestCase):
         ).fetchone()
         conn.close()
         self.assertEqual(row, ("neutral", "0%", "+0Hz"))
-        for bad in ("-21%", "+41%", "-25%", "5", "%", "fast", "-4", 5, True):
+        for bad in ("-21%", "+101%", "-25%", "5", "%", "fast", "-4", 5, True):
             r = self._tts(key, text="Rate check.", rate=bad)
             self.assertEqual(r.status_code, 400, "%r accepted" % (bad,))
             self.assertEqual(r.json()["detail"], "bad_rate")
         self.assertEqual(self._tts(key, text="Rate check.", rate="+20%").status_code, 200)
         self.assertEqual(self._tts(key, text="Rate check.", rate="-20%").status_code, 200)
-        # round 3: the Azure rate ceiling rose to +40% so +25% to +35% pace tuning is accepted
+        # round 3: the Azure rate ceiling rose to +100% so Azure voices can match the ElevenLabs pace
         high = self._tts(key, text="Rate check.", rate="+35%")
         self.assertEqual(high.status_code, 200, high.text)
         self.assertIn("<prosody rate='+35%'>", self.calls[-1]["body"].decode("utf-8"))
         self.assertEqual(self._tts(key, text="Rate check.", rate="+40%").status_code, 200)
+        top = self._tts(key, text="Rate check.", rate="+100%")
+        self.assertEqual(top.status_code, 200, top.text)
+        self.assertIn("<prosody rate='+100%'>", self.calls[-1]["body"].decode("utf-8"))
 
     def test_first_officer_nationality_voices_listed_and_accepted(self):
         key = self._licence()
@@ -785,7 +788,7 @@ class VoiceApiTests(unittest.TestCase):
         by_id = {v["id"]: v for v in body["voices"]}
         self.assertEqual(by_id[AZURE]["styles"], ["cheerful", "chat"])
         self.assertEqual(by_id["azure:en-US-AndrewNeural"]["styles"], [])
-        self.assertEqual(body["options"], {"rate_percent": [-20, 40], "pitch_hz": [-20, 20]})
+        self.assertEqual(body["options"], {"rate_percent": [-20, 100], "pitch_hz": [-20, 20]})
 
     def test_options_rejected_for_elevenlabs_and_packs(self):
         key = self._licence()
@@ -826,7 +829,7 @@ class VoiceApiTests(unittest.TestCase):
         by_id = {v["id"]: v for v in body["voices"]}
         self.assertEqual(by_id[AZURE]["styles"], ["cheerful", "chat"])
         self.assertEqual(by_id["azure:en-GB-SoniaNeural"]["styles"], ["cheerful", "sad"])
-        self.assertEqual(body["options"], {"rate_percent": [-20, 40], "pitch_hz": [-20, 20]})
+        self.assertEqual(body["options"], {"rate_percent": [-20, 100], "pitch_hz": [-20, 20]})
         # every unlisted candidate is accepted by /tts when named exactly, with its own locale + voice name
         cases = (
             ("azure:en-GB-ThomasNeural", "en-GB"),
