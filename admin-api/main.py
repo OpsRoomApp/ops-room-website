@@ -42,6 +42,7 @@ import app_packs  # round 0.58.0: content packs manifest + signed Pro download U
 import app_stripe  # round 0.58.0: Stripe Checkout for Pro + licence key delivery mail
 import app_gifts  # round 5: gift Pro licences to current Discord members (prepared)
 import fo_relay  # round 0.79.0: First Officer casual conversation relay (server-side key)
+import app_try_voice  # round 3: public Try the first officer demo voice (rate limited, cached)
 import server_admin  # round 0.80: Admin Server page (masked env keys, restarts, FreeLLMAPI usage)
 import freellmapi_admin  # round 0.80 follow-up: FreeLLMAPI dashboard proxy + provider key management
 import billing  # Billing page: Stripe sales (live/test apart), expenses, projections
@@ -150,6 +151,7 @@ app.include_router(app_packs.router)
 app.include_router(app_stripe.router)
 app.include_router(app_gifts.router)
 app.include_router(fo_relay.router)
+app.include_router(app_try_voice.router)
 app.include_router(server_admin.router)
 app.include_router(freellmapi_admin.router)
 app.include_router(freellmapi_admin.dashboard_router)
