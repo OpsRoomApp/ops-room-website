@@ -157,6 +157,7 @@ services:
       - FO_LLM_BASE_URL=${FO_LLM_BASE_URL:-http://opsroom-freellmapi:3001/v1}
       - FO_LLM_MODEL=${FO_LLM_MODEL:-auto}
       - FO_LLM_TIMEOUT_SECONDS=${FO_LLM_TIMEOUT_SECONDS:-3}
+      - FO_LLM_MAX_TOKENS=${FO_LLM_MAX_TOKENS:-96}
       - FO_LLM_DAILY_CAP_PER_LICENCE=${FO_LLM_DAILY_CAP_PER_LICENCE:-150}
       - FO_LLM_USAGE_DB=/opt/opsroom-licences/fo_relay_usage.sqlite3
       - FO_RELAY_PUBLIC_KEYS=${FO_RELAY_PUBLIC_KEYS:-}

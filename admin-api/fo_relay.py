@@ -451,8 +451,14 @@ def _env_bool(name: str) -> bool:
 
 
 def _env_int(name: str, default: int, low: int, high: int) -> int:
+    # Mounted host .env wins over the process environment (round 4): Docker
+    # restart keeps the old container env, so FO_LLM_MAX_TOKENS etc. changed in
+    # /opt/opsroom-website/.env must take effect without a rebuild.
+    raw = _mounted_env_value(name)
+    if raw is None or not raw.strip():
+        raw = os.environ.get(name, "")
     try:
-        value = int(os.environ.get(name, "").strip() or default)
+        value = int(raw.strip() or default)
     except (TypeError, ValueError):
         value = default
     return max(low, min(value, high))
