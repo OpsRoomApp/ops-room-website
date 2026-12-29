@@ -1,0 +1,82 @@
+{
+  "home_1440": {
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "h1": "Run the whole flight, from dispatch to debrief.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "pro_1440": {
+    "title": "OPS ROOM Pro: Coming soon",
+    "h1": "OPS ROOM Pro.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "modules_1440": {
+    "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+    "h1": "16 modules. One app on your PC.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "setup_1440": {
+    "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+    "h1": "Set up OPS ROOM.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": false,
+    "hasXplane": true
+  },
+  "home_390": {
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "h1": "Run the whole flight, from dispatch to debrief.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "pro_390": {
+    "title": "OPS ROOM Pro: Coming soon",
+    "h1": "OPS ROOM Pro.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "modules_390": {
+    "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+    "h1": "16 modules. One app on your PC.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": true,
+    "hasXplane": true
+  },
+  "setup_390": {
+    "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+    "h1": "Set up OPS ROOM.",
+    "overflow": 0,
+    "buyButtons": 0,
+    "badImgs": [],
+    "consoleErrors": [],
+    "hasComingSoon": false,
+    "hasXplane": true
+  }
+}
