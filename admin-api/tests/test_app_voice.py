@@ -621,6 +621,31 @@ class VoiceApiTests(unittest.TestCase):
             self.assertIn("xml:lang='%s'" % lang, ssml)
             self.assertIn("name='%s'" % voice_id.split(":", 1)[1], ssml)
 
+    def test_role_voices_listed_and_language_ssml(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        body = self._voices(key).json()
+        ids = [v["id"] for v in body["voices"]]
+        # the two new role ElevenLabs voices are listed for the picker
+        self.assertIn("elevenlabs:rIJLAEbZtTuf9dMdQv5G", ids)
+        self.assertIn("elevenlabs:SAwynovENwS1fUxnL75T", ids)
+        # Conrad is hidden from /voices but accepted by /tts; each role voice gets its own SSML language
+        self.assertNotIn("azure:de-DE-ConradNeural", ids)
+        cases = (
+            ("azure:de-DE-ConradNeural", "de-DE"),
+            ("azure:es-ES-ElviraNeural", "es-ES"),
+            ("azure:en-GB-RyanNeural", "en-GB"),
+        )
+        for voice_id, lang in cases:
+            r = self._tts(key, text="Rollenprobe.", voice=voice_id)
+            self.assertEqual(r.status_code, 200, "%s: %s" % (voice_id, r.text))
+            ssml = self.calls[-1]["body"].decode("utf-8")
+            self.assertIn("xml:lang='%s'" % lang, ssml)
+            self.assertIn("name='%s'" % voice_id.split(":", 1)[1], ssml)
+        r = self._tts(key, text="Rollenprobe.", voice="elevenlabs:rIJLAEbZtTuf9dMdQv5G", speed=1.12)
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.headers["x-voice-speed"], "1.12")
+
     def test_elevenlabs_speed_option_body_cache_and_errors(self):
         key = self._licence()
         self._env(ELEVENLABS_API_KEY="test-key-eleven")

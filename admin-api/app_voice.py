@@ -317,6 +317,8 @@ AZURE_UNLISTED_VOICES = [
     _v("azure", "en-US-LewisMultilingualNeural", "Lewis (multilingual)", "American English", "en-US", "Male", hidden=True),
     _v("azure", "en-IN-NeerjaIndicNeural", "Neerja Indic", "Indian English", "en-IN", "Female", hidden=True),
     _v("azure", "en-GB-EthanNeural", "Ethan", "British English", "en-GB", "Male", hidden=True),
+    # Round 0.98.0 role voice: Frankfurt ground crew (native German male).
+    _v("azure", "de-DE-ConradNeural", "Conrad", "German", "de-DE", "Male", hidden=True),
 ]
 
 # Styles each Azure voice supports, copied from the live voices/list (StyleList)
@@ -349,6 +351,9 @@ ELEVEN_VOICES = [
     _v("elevenlabs", "zc6OVIjixzOZm19Nn27u", "Frank", "American English", "en-US", "Male"),
     _v("elevenlabs", "j82rLDtCRC2ARXPn5CQB", "Shivani", "Indian English", "en-IN", "Female"),
     _v("elevenlabs", "JT6JlLsNCIFkPtexGwcM", "Grant", "British English", "en-GB", "Male"),
+    # Round 0.98.0 role voices: Frankfurt ground crew (German male) and Madrid cabin crew (Spanish female).
+    _v("elevenlabs", "rIJLAEbZtTuf9dMdQv5G", "Yannick", "German", "de-DE", "Male"),
+    _v("elevenlabs", "SAwynovENwS1fUxnL75T", "Elena", "Spanish (Spain)", "es-ES", "Female"),
 ]
 
 VOICES = AZURE_VOICES + AZURE_UNLISTED_VOICES + ELEVEN_VOICES
