@@ -233,6 +233,13 @@ _ENV_KEYS = (
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
 _log = logging.getLogger(__name__)
+_log.setLevel(logging.INFO)
+if not _log.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     %(message)s"))
+    _log.addHandler(_handler)
+# Keep the once-per-test spend line on the admin-api container log (no keys or text).
+_log.propagate = False
 
 _db_lock = threading.Lock()
 _ready: set[str] = set()

@@ -1436,10 +1436,10 @@ class VoiceApiTests(unittest.TestCase):
                 records.append(self.format(record))
 
         handler = Capture()
-        root = logging.getLogger()
-        root.addHandler(handler)
-        old_level = root.level
-        root.setLevel(logging.DEBUG)
+        log = av._log
+        log.addHandler(handler)
+        old_level = log.level
+        log.setLevel(logging.DEBUG)
         try:
             # gate: admin token or admin session only; licence key is not enough
             self.assertEqual(self._test_post(token=None).status_code, 401)
@@ -1542,8 +1542,8 @@ class VoiceApiTests(unittest.TestCase):
             self.assertEqual(no_eleven.status_code, 503)
             self.assertEqual(no_eleven.json()["detail"], "no_provider")
         finally:
-            root.removeHandler(handler)
-            root.setLevel(old_level)
+            log.removeHandler(handler)
+            log.setLevel(old_level)
             av._local_available = old_avail
             av._local_synthesize = old_synth
 
