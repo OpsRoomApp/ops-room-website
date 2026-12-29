@@ -4,6 +4,10 @@ import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import Reveal from '../components/Reveal.jsx';
+import StatusBoardMini from '../components/StatusBoardMini.jsx';
+import HearTheCrew from '../components/HearTheCrew.jsx';
+import TryFirstOfficer from '../components/TryFirstOfficer.jsx';
+import CareerLadder from '../components/CareerLadder.jsx';
 import {
   PRICE_EUR,
   PRICE_SMALL,
@@ -161,6 +165,8 @@ export default function Home() {
             </figure>
           </div>
 
+          <StatusBoardMini />
+
           <div className="home-probar" role="region" aria-label="OPS ROOM Pro">
             <div className="home-probar-main">
               <span className="home-probar-name">OPS ROOM Pro</span>
@@ -176,6 +182,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HearTheCrew />
+
+      <TryFirstOfficer />
 
       {/* 2. The wow: real screens, one after another */}
       <section className="section home-wow" aria-labelledby="wow-title">
@@ -206,6 +216,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CareerLadder />
 
       {/* 3. Free vs Pro */}
       <section className="section home-freepro" id="free-pro" aria-labelledby="freepro-title">

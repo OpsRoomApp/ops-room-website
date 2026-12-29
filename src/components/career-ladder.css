@@ -1,0 +1,275 @@
+/* Career ladder (round 3 home section). Tokens come from src/index.css. */
+
+.career-ladder { border-top: 1px solid var(--border); background: var(--bg-elev); }
+.career-ladder .cl-head { max-width: 720px; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.career-ladder .cl-head h2 { max-width: 18ch; margin-bottom: 0.85rem; }
+.career-ladder .cl-head p { color: var(--text-dim); font-size: 1.0625rem; line-height: 1.55; max-width: 56ch; text-wrap: pretty; }
+
+.career-ladder .cl-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  align-items: start;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Ladder ---------- */
+.career-ladder .cl-ladder { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.career-ladder .cl-ladder li { min-width: 0; }
+
+.career-ladder .cl-step {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.career-ladder .cl-step:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.career-ladder .cl-step:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.career-ladder .cl-step.is-selected {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, rgba(0, 188, 212, 0.1), rgba(0, 188, 212, 0.03)), var(--surface);
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+.career-ladder .cl-step.is-met:not(.is-selected) { border-color: rgba(255, 255, 255, 0.14); }
+
+/* Rank insignia: 1 to 4 stripe bars, optional training mark */
+.career-ladder .cl-insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 46px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  flex: 0 0 auto;
+}
+.career-ladder .cl-stripes { display: flex; flex-direction: column; gap: 3px; }
+.career-ladder .cl-stripe { display: block; width: 22px; height: 3px; border-radius: 1px; background: var(--text-dim); }
+.career-ladder .cl-step.is-selected .cl-stripe { background: var(--acc); }
+.career-ladder .cl-mark {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-left: 1px;
+  border-radius: 1px;
+  background: var(--amber);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+.career-ladder .cl-insignia--lg { width: 56px; height: 38px; padding: 0 9px; }
+.career-ladder .cl-insignia--lg .cl-stripe { width: 28px; height: 4px; }
+.career-ladder .cl-insignia--lg .cl-stripe { background: var(--acc); }
+
+.career-ladder .cl-rank { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.career-ladder .cl-rank-name { font-size: 0.9875rem; font-weight: 600; line-height: 1.3; color: var(--text); }
+.career-ladder .cl-rank-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.career-ladder .cl-dot { color: var(--text-faint); }
+
+.career-ladder .cl-badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.career-ladder .cl-badge--met { color: var(--green); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.09); }
+.career-ladder .cl-badge--next { color: var(--amber); border-color: rgba(245, 166, 35, 0.4); background: rgba(245, 166, 35, 0.09); }
+
+/* ---------- Side: detail + climb ---------- */
+.career-ladder .cl-side { display: flex; flex-direction: column; gap: clamp(0.85rem, 1.8vw, 1.1rem); min-width: 0; }
+
+.career-ladder .cl-detail {
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  min-width: 0;
+}
+.career-ladder .cl-detail-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.career-ladder .cl-seat {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--acc);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.career-ladder .cl-detail h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.15; letter-spacing: -0.015em; }
+
+.career-ladder .cl-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.career-ladder .cl-stats > div { min-width: 0; }
+.career-ladder .cl-stats .cl-wide { grid-column: 1 / -1; }
+.career-ladder .cl-stats dt {
+  margin-bottom: 0.15rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+.career-ladder .cl-stats dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.career-ladder .cl-unit { color: var(--text-dim); font-weight: 400; font-size: 0.85em; }
+.career-ladder .cl-formula {
+  margin-top: 0.95rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.career-ladder .cl-climb {
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  min-width: 0;
+}
+.career-ladder .cl-climb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+.career-ladder .cl-climb-head label { color: var(--text); font-size: 0.9rem; font-weight: 600; }
+.career-ladder .cl-hours {
+  color: var(--acc);
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.career-ladder .cl-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.career-ladder .cl-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+.career-ladder .cl-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+.career-ladder .cl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+.career-ladder .cl-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+.career-ladder .cl-range:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 6px; }
+
+.career-ladder .cl-rail {
+  position: relative;
+  height: 10px;
+  margin: 0.15rem 9px 0;
+}
+.career-ladder .cl-gate-tick {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--border-strong);
+  transform: translateX(-1px);
+}
+.career-ladder .cl-gate-tick.is-met { background: var(--acc); }
+.career-ladder .cl-rail-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-ladder .cl-status {
+  margin-top: 0.7rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.career-ladder .cl-small { margin-top: 0.35rem; color: var(--text-dim); font-size: 0.78rem; line-height: 1.5; text-wrap: pretty; }
+
+.career-ladder .cl-source { margin-top: 1rem; color: var(--text-dim); font-size: 0.78rem; line-height: 1.5; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .career-ladder .cl-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .career-ladder .cl-step { grid-template-columns: 40px minmax(0, 1fr); gap: 0.6rem; padding: 0.6rem 0.65rem; }
+  .career-ladder .cl-insignia { width: 40px; padding: 0 5px; }
+  .career-ladder .cl-stripe { width: 20px; }
+  .career-ladder .cl-badge { grid-column: 2; justify-self: start; }
+  .career-ladder .cl-stats { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+}

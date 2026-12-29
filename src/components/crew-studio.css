@@ -1,0 +1,312 @@
+/* Home page crew studio (round 3): Hear the crew and Try the first officer.
+   Every selector is scoped under .crew-studio. Tokens come from src/index.css. */
+
+.crew-studio .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.crew-studio .section-head p { max-width: 56ch; }
+
+.crew-studio .crew-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* ---------- Hear the crew ---------- */
+
+.crew-studio .crew-hear { max-width: 100%; }
+.crew-studio .crew-rows { list-style: none; margin: 0; padding: 0; }
+.crew-studio .crew-row-item { margin: 0; }
+.crew-studio .crew-row-item + .crew-row-item { border-top: 1px solid var(--border); }
+
+.crew-studio .crew-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.7rem 1rem 0.15rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.crew-studio .crew-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--border);
+}
+.crew-studio .crew-divider + .crew-row-item { border-top: 0; }
+
+.crew-studio .crew-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(96px, 0.8fr) auto;
+  grid-template-areas: 'icon info progress time';
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.65rem 1rem;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+.crew-studio .crew-row:hover { background: rgba(255, 255, 255, 0.035); }
+.crew-studio .crew-row:active { background: rgba(255, 255, 255, 0.06); }
+.crew-studio .crew-row:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 0; }
+.crew-studio .crew-row.is-active { background: var(--acc-soft); }
+.crew-studio .crew-row.is-active:hover { background: rgba(0, 188, 212, 0.16); }
+
+.crew-studio .crew-icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+.crew-studio .crew-row:hover .crew-icon { border-color: rgba(255, 255, 255, 0.24); }
+.crew-studio .crew-row.is-active .crew-icon {
+  color: var(--acc);
+  border-color: rgba(0, 188, 212, 0.5);
+  background: rgba(10, 11, 13, 0.35);
+}
+
+.crew-studio .crew-info {
+  grid-area: info;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.crew-studio .crew-name {
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.crew-studio .crew-meta {
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.crew-studio .crew-progress {
+  grid-area: progress;
+  position: relative;
+  display: block;
+  height: 4px;
+  min-width: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.crew-studio .crew-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 0;
+  border-radius: inherit;
+  background: var(--acc);
+  transition: width 0.12s linear;
+}
+
+.crew-studio .crew-time {
+  grid-area: time;
+  justify-self: end;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.crew-studio .crew-row.is-active .crew-time { color: var(--text-dim); }
+
+.crew-studio .crew-error {
+  margin: 0;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px solid var(--border);
+  color: var(--amber);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* ---------- Try the first officer ---------- */
+
+.crew-studio .crew-try { max-width: 100%; }
+
+.crew-studio .crew-try-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.1rem, 2.5vw, 1.75rem);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.crew-studio .crew-voice-col,
+.crew-studio .crew-fields { min-width: 0; }
+
+.crew-studio .crew-field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.crew-studio .crew-personas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+.crew-studio .crew-persona {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.6rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-elev);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.crew-studio .crew-persona:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.crew-studio .crew-persona:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.crew-studio .crew-persona[aria-pressed="true"] {
+  border-color: rgba(0, 188, 212, 0.55);
+  background: var(--acc-soft);
+}
+.crew-studio .crew-persona-name { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.crew-studio .crew-persona-meta { color: var(--text-dim); font-size: 0.78rem; line-height: 1.3; }
+.crew-studio .crew-persona[aria-pressed="true"] .crew-persona-meta { color: var(--text); }
+
+.crew-studio .crew-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.crew-studio .crew-input-wrap { position: relative; display: block; }
+.crew-studio .crew-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 4.6rem 0 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.14s ease;
+}
+.crew-studio .crew-input::placeholder { color: var(--text-faint); opacity: 1; }
+.crew-studio .crew-input:hover { border-color: rgba(255, 255, 255, 0.22); }
+.crew-studio .crew-input:focus { border-color: var(--acc); }
+.crew-studio .crew-input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.crew-studio .crew-count {
+  position: absolute;
+  right: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.crew-studio .crew-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.crew-studio .crew-examples-label {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  margin-right: 0.1rem;
+}
+.crew-studio .crew-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.3rem 0.75rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: left;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.crew-studio .crew-chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.035); }
+.crew-studio .crew-chip:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.crew-studio .crew-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.15rem;
+}
+.crew-studio .crew-submit { min-height: 44px; min-width: 7.5rem; }
+.crew-studio .crew-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.crew-studio .crew-status {
+  min-height: 1.45em;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.crew-studio .crew-status.is-warn { color: var(--amber); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .crew-studio .crew-try-grid { grid-template-columns: minmax(0, 1fr); }
+  .crew-studio .crew-personas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .crew-studio .crew-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon info time'
+      'icon progress progress';
+    gap: 0.35rem 0.7rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .crew-studio .crew-icon { align-self: center; }
+  .crew-studio .crew-divider { padding-left: 0.8rem; padding-right: 0.8rem; }
+  .crew-studio .crew-error { padding-left: 0.8rem; padding-right: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .crew-studio .crew-actions .crew-submit { width: 100%; }
+}

@@ -47,6 +47,9 @@
   font-size: 0.8125rem;
 }
 
+/* Round 3: live mini status board sits under the hero grid */
+.home-hero .sb-mini { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+
 /* Pro bar under the hero: visible above the fold */
 .home-probar {
   display: flex;
