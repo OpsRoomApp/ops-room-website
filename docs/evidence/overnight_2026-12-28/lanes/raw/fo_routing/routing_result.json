@@ -1,0 +1,499 @@
+{
+ "at": "2026-12-29T03:43:26Z",
+ "key_last4": "G75C",
+ "chats": [
+  {
+   "i": 1,
+   "question": "What should I check before starting engines on a cold morning?",
+   "status": 200,
+   "seconds": 0.63,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 351,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 2,
+   "question": "Give me one short radio call for ready to taxi at a busy airport.",
+   "status": 200,
+   "seconds": 0.65,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 347,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 3,
+   "question": "How do I read a METAR wind of 24012G18KT?",
+   "status": 200,
+   "seconds": 0.47,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 232,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 4,
+   "question": "What is the standard missed approach action if I lose engine power after takeoff?",
+   "status": 200,
+   "seconds": 0.69,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 381,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 5,
+   "question": "How much fuel reserve should I plan for a short VFR flight in Europe?",
+   "status": 200,
+   "seconds": 0.5,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 258,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 6,
+   "question": "What does a squawk of 7500 mean and what should I do?",
+   "status": 200,
+   "seconds": 0.66,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 341,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 7,
+   "question": "Explain the difference between QNH and standard pressure for cruise.",
+   "status": 200,
+   "seconds": 0.5,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 282,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 8,
+   "question": "What should I do if ATC gives me a descent below my minimum safe altitude?",
+   "status": 200,
+   "seconds": 0.61,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 247,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 9,
+   "question": "How do I brief a cabin crew for approach in turbulence?",
+   "status": 200,
+   "seconds": 0.67,
+   "platform": "cerebras",
+   "model_id": "gpt-oss-120b",
+   "upstream_ms": 354,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:ok"
+   ]
+  },
+  {
+   "i": 10,
+   "question": "Give me a short passenger announcement for a short delay on the apron.",
+   "status": 200,
+   "seconds": 0.82,
+   "platform": "cloudflare",
+   "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+   "upstream_ms": 542,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cerebras/gpt-oss-120b:rate_limited",
+    "1:cloudflare/@cf/daily-co/phonellm-mini-alpha-2:ok"
+   ]
+  }
+ ],
+ "forced": [
+  {
+   "phase": "cerebras_off",
+   "i": 1,
+   "status": 200,
+   "seconds": 0.73,
+   "platform": "cloudflare",
+   "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+   "upstream_ms": 439,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cloudflare/@cf/daily-co/phonellm-mini-alpha-2:ok"
+   ]
+  },
+  {
+   "phase": "cerebras_off",
+   "i": 2,
+   "status": 200,
+   "seconds": 0.53,
+   "platform": "cloudflare",
+   "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+   "upstream_ms": 230,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cloudflare/@cf/daily-co/phonellm-mini-alpha-2:ok"
+   ]
+  },
+  {
+   "phase": "cerebras_on",
+   "i": 1,
+   "status": 200,
+   "seconds": 0.49,
+   "platform": "cloudflare",
+   "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+   "upstream_ms": 220,
+   "upstream_status": "success",
+   "attempts": [
+    "0:cloudflare/@cf/daily-co/phonellm-mini-alpha-2:ok"
+   ]
+  }
+ ],
+ "grant": {
+  "status": 200,
+  "ttl": 300
+ },
+ "health": {
+  "model": "auto",
+  "timeout": 8.0
+ },
+ "ok": 10,
+ "total": 10,
+ "reports": [
+  {
+   "status": 200,
+   "ms": 630,
+   "reply": "Make sure the exterior lights are on, the fuel quantity is verified, and the anti\u2011ice is s",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 351
+   },
+   "attempts": [
+    {
+     "request_id": 354,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 5,
+     "duration_ms": 344,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 647,
+   "reply": "\"Tower, N123AB ready for taxi, request departure runway 27, VFR, holding short of taxiway ",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 347
+   },
+   "attempts": [
+    {
+     "request_id": 355,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 344,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 472,
+   "reply": "Sure thing, Captain. That means the wind is from 240 degrees at 12 knots, gusting up to 18",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 232
+   },
+   "attempts": [
+    {
+     "request_id": 356,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 228,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 686,
+   "reply": "We\u2019d pitch for best climb speed, set max thrust, retract gear and flaps per the checklist,",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 381
+   },
+   "attempts": [
+    {
+     "request_id": 357,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 378,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 498,
+   "reply": "For a short VFR trip in Europe you\u2019d want at least a 30\u2011minute reserve for day flights and",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 258
+   },
+   "attempts": [
+    {
+     "request_id": 358,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 2,
+     "duration_ms": 255,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 662,
+   "reply": "7500 is the hijack code; it alerts ATC that we have a security threat. We should notify AT",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 341
+   },
+   "attempts": [
+    {
+     "request_id": 359,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 2,
+     "duration_ms": 337,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 504,
+   "reply": "QNH is the sea\u2011level pressure adjusted to local conditions, used for approach and low\u2011alti",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 282
+   },
+   "attempts": [
+    {
+     "request_id": 360,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 277,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 605,
+   "reply": "We\u2019d let ATC know we can\u2019t go below our minimum safe altitude and request clarification. I",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 247
+   },
+   "attempts": [
+    {
+     "request_id": 361,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 243,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 672,
+   "reply": "Sure thing\u2014let\u2019s remind them to secure the cabin, stow loose items, and advise passengers ",
+   "served": {
+    "platform": "cerebras",
+    "model_id": "gpt-oss-120b",
+    "status": "success",
+    "latency_ms": 354
+   },
+   "attempts": [
+    {
+     "request_id": 362,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 349,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 816,
+   "reply": "Ladies and gentlemen, we're experiencing a short delay on the apron, so we'll be taxiing s",
+   "served": {
+    "platform": "cloudflare",
+    "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+    "status": "success",
+    "latency_ms": 542
+   },
+   "attempts": [
+    {
+     "request_id": 364,
+     "ordinal": 0,
+     "platform": "cerebras",
+     "model_id": "gpt-oss-120b",
+     "outcome": "rate_limited",
+     "start_offset_ms": 7,
+     "duration_ms": 131,
+     "err": "Cerebras API error 429: Requests per minute limit exceeded - too many requests sent."
+    },
+    {
+     "request_id": 364,
+     "ordinal": 1,
+     "platform": "cloudflare",
+     "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+     "outcome": "ok",
+     "start_offset_ms": 140,
+     "duration_ms": 401,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 732,
+   "reply": "Pull the fire handle on the affected engine and check the engine-driven fuel pump switch.",
+   "served": {
+    "platform": "cloudflare",
+    "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+    "status": "success",
+    "latency_ms": 439
+   },
+   "attempts": [
+    {
+     "request_id": 365,
+     "ordinal": 0,
+     "platform": "cloudflare",
+     "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 436,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 526,
+   "reply": "The first thing to check is the engine fire warning system itself \u2014 make sure it's not a f",
+   "served": {
+    "platform": "cloudflare",
+    "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+    "status": "success",
+    "latency_ms": 230
+   },
+   "attempts": [
+    {
+     "request_id": 366,
+     "ordinal": 0,
+     "platform": "cloudflare",
+     "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+     "outcome": "ok",
+     "start_offset_ms": 1,
+     "duration_ms": 227,
+     "err": ""
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "ms": 489,
+   "reply": "Let's keep the climb smooth and steady, no rush \u2014 just a gentle nose up and we'll be cruis",
+   "served": {
+    "platform": "cloudflare",
+    "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+    "status": "success",
+    "latency_ms": 220
+   },
+   "attempts": [
+    {
+     "request_id": 367,
+     "ordinal": 0,
+     "platform": "cloudflare",
+     "model_id": "@cf/daily-co/phonellm-mini-alpha-2",
+     "outcome": "ok",
+     "start_offset_ms": 5,
+     "duration_ms": 214,
+     "err": ""
+    }
+   ]
+  }
+ ]
+}
