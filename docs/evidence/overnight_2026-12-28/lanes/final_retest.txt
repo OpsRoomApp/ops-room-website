@@ -1,0 +1,20 @@
+Lead live retest after deploys 7679144, 049fefd, 6cb2d6c (2026-12-29 ~01:50 UTC)
+
+admin auth (no cookie): GET /api/licenses 401; POST revoke 401; POST extend 401; POST reveal 401; GET /api/stripe/orders 401
+licenses list: 200, 70 rows -> after cleanup 59 rows; full OR- keys in body: 0; key field present: false; ref on all rows: true
+reveal: 200 (key matches last-4), unknown ref 404
+revoke unknown 404; extend unknown 404; extend months=0 400 "Months must be between 1 and 120"
+stripe orders: 1 owner order, no licence_key field, has_licence_key true, masked OR-****-****-****-PN4A; reveal 200; unknown 404
+discord guards with cookie: invalid JSON -> 400 on announcement, automod PUT, staff-allowlist POST/DELETE; assigned_to "abc" -> 400; automod {} -> 400; channel_id "abc" -> 400
+public: /api/community/leaderboard?period=bogus -> 200 period "alltime"; ?period=week -> "week"; /api/unknown -> 404 JSON; support name=123 -> 200 ok:false "Please provide your name."; /api/licence/ping -> 404 JSON (correct host is admin.opsroom.live)
+licence ping (admin host): 200 {"ok":true,"service":"opsroom-licence","schema":1,"kid":"905IU_e1EO4Divxn","old_keys":0}
+admin Playwright 1440/390: Licensing rows 72 -> 59, console errors 0, failed requests 0, em dash 0, overflow false, mobile overflow false, Show reveals OR-YR8G-S0..., Hide restores, search "QA OVERNIGHT" -> 1 row; Orders 1 row masked, Copy button present, console errors 0
+website Playwright: /, /download, /support, /changelog: 0 console errors, no overflow, 0 em dashes, 0.25.1 shown; /pro: h1 "This page does not exist.", /api/pro-page.json {"enabled": false}
+FO relay: /api/fo/health timeout 8.0 configured true upstream true
+FO chat with valid seat token (QA key minted with full Pro flags, then removed):
+  before config fix (timeout 2.8, model auto): 3 of 6 (one 400 was the wrong field name; valid-field runs 3/6)
+  timeout 8, model auto: 4 of 6 (latencies 0.8-6.7 s; two 504 at 8.3 s)
+  timeout 8, model claude-sonnet-4-5: 4 of 8
+  timeout 8, model phonellm-mini-alpha-2: 6 of 8 (three 502/504 on free-provider 429 or hang; direct probes 4/4 at 0.12-0.42 s)
+bot: rebuilt, 39 cogs loaded, 0 failed, slash commands synced; logs show "Pro channel #pro ready"
+licence DB cleanup: 12 QA licences, 3 QA activation rows deleted; 59 licences, 5 activations, 0 alerts remain; 4 tester keys 0 seats; OR-XWX5 keeps 1 seat (app chat)

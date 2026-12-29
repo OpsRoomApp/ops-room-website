@@ -1,0 +1,87 @@
+# Change log: overnight live test campaign, 2026-12-28/29 (UTC)
+
+Every commit, rebuild, deploy, config change and live data change, with the
+defect behind it. Times are UTC on 2026-12-29 unless stated.
+
+## Commits
+
+| Time (UTC) | Repo | Commit | What and why |
+|---|---|---|---|
+| 2026-12-28 23:06 | opsroom-website | 9afb9bc | Earlier DRM round (keys, atomic seats, 14-day tokens, live checks). Pushed with this round. |
+| 02:36 | opsroom-website | 7679144 | Overnight live QA round. Website, admin UI, admin API fixes listed below. |
+| 02:36 | ops-control-bot | 6cb2d6c | `/pro redeem` rejected new 7-group keys; ticket thread permission call crashed (Thread has no set_permissions). |
+| 02:43 | opsroom-website | 049fefd | FO relay read timeout and model from the mounted .env; timeout ceiling 15 s. |
+
+## Website (opsroom.live)
+
+| Time (UTC) | File | Defect | Before | After | Test |
+|---|---|---|---|---|---|
+| ~00:30 | src/pages/Download.jsx | Installer button showed the portable ZIP SHA-256 | Wrong hash next to Installer (.exe) | Uses `installer_sha256` | Live hash matches manifest; website lane evidence |
+| ~00:30 | src/pages/LandingCard.jsx, PilotProfile.jsx | Em dash in page titles | Em dash in `document.title` | Pipe separator | Text scan: 0 em/en dashes in src |
+| ~00:30 | src/components/Footer.jsx, index.css | Footer headings started at h4 (skipped levels) | axe violations on every page | h2 headings, same look | axe-core 20 routes: 0 violations |
+| ~00:30 | src/pages/Contact.jsx, support.css | /support h3 after h1 | axe heading-order violation | h2 | axe clean |
+| ~00:30 | src/index.css | In-text links colour-only | axe link-in-text violation | Underlined | axe clean |
+| ~00:30 | src/pages/Download.jsx | `<aside>` nested in section | axe landmark violation | `div` | axe clean |
+| ~00:30 | src/pages/Changelog.jsx | Changelog note headings started at h3 | axe heading-order violation | Start at h2 | axe clean |
+| 01:37 | docker compose build opsroom-website | Deploy website + admin from repo | Old build | New build, container healthy | Live 5-page Playwright check, 0 console errors |
+
+## Admin panel (admin.opsroom.live)
+
+| Time (UTC) | File | Defect | Before | After | Test |
+|---|---|---|---|---|---|
+| ~00:40 | admin/src/pages/Licensing.jsx | Error banner stayed after success; bad months gave wrong message; Extend shown on revoked keys; stale subtitle; key from API | Stuck banner, mixed licence/license, no search | Validated 1-120, server message, Extend hidden on revoked, search box, one-time generated key notice with Copy | Live Playwright: reveal/hide/search, 0 console errors |
+| 01:36 | admin/src/pages/Licensing.jsx | Show/Revoke/Extend used full key in URL and state | Key sent in URL path | Uses opaque `ref`; Show calls `/api/licenses/reveal` | Live: masked list, Show reveals, Hide restores, search finds 1 row (390 px no overflow) |
+| ~00:40 | admin/src/pages/Orders.jsx | Paid licence keys shown in clear | Key visible | Masked; Show/Copy fetch one key from `/api/stripe/orders/{id}/licence-key` | Live: row shows `OR-****-****-****-PN4A`, Show/Copy present |
+| ~00:40 | admin/src/main.jsx | Session expiry mid-page left a dead page | Stuck on 401 | 401 sends user to /login | Admin lane evidence |
+| ~00:40 | admin/src/pages/Pricing.jsx | "Price (USD)" with EUR value; "Payments off" while live | Wrong label and status | Uses `/api/stripe/status` | Admin lane evidence |
+| ~00:40 | admin/src/pages/Upload.jsx | Release notes label printed twice | Duplicate label | One label | Admin lane evidence |
+| ~00:40 | admin/src/pages/DiscordAdmin.jsx | "SimBrief linked" shown under Announcements | Wrong stat placement | Own stat | Admin lane evidence |
+| ~00:40 | admin/src/pages/{AuditLog,BugReports,Feedback,SupportRequests,DiscordAudit,Dashboard,Health}.jsx | Em/en dashes in UI copy | Dashes in text | Replaced with commas/full stops | Scan + Playwright: 0 dashes on Licensing/Orders |
+| 01:37 | docker compose build opsroom-website | Deploy admin dist (built from repo, not copied) | Old admin | Healthy | Live Playwright screenshots |
+
+## Admin API (opsroom-admin-api)
+
+| Time (UTC) | File | Defect | Before | After | Test |
+|---|---|---|---|---|---|
+| ~00:10 | app_stripe.py | Refunded order received a new active key on webhook replay (High) | Replay minted key, order back to fulfilled | Refunded/charged-back orders never mint or mail; /order and /claim hide key | Live retest on QA order: stays refunded, no new licence; 63 stripe tests |
+| ~00:10 | app_stripe.py | Empty/bad JSON checkout created real live Stripe sessions | 6 pending sessions from bad bodies | 400 bad_request | 27+ tests; live 400 |
+| 01:36 | app_stripe.py | `/api/stripe/orders` returned full licence keys | Full key in JSON | `licence_key_masked` + `has_licence_key`; new `/orders/{id}/licence-key` reveal | Live: no key in list; reveal 200; 401 without cookie |
+| 01:36 | licenses.py | `/api/licenses` returned full keys; Generate key never appeared in list (known-set bug); revoke/extend put key in URL and nginx/uvicorn logs | Plaintext keys in JSON and URLs | Masked + opaque `ref`; `/reveal`; `/revoke` and `/extend` take JSON body; store keys listed | Live: 0 full keys in 70-row list, reveal 200/404, revoke/extend unknown 404, bad months 400; 17 hardening tests |
+| 01:36 | discord.py | Malformed JSON / non-int ids returned 500 on 7 routes; `PUT automod-config` with `{}` wrote a rule | 500 / silent row write | `_json_dict` + `_int_field`, empty automod body 400 | Live 7 cases 400; new test file 5 tests pass |
+| 01:36 | community.py | `period=bogus` echoed with all-time data | Echoed bogus | Normalised to `alltime` | Live 200 `period: alltime` |
+| 01:36 | support.py | Non-string name/email accepted to string coercion | `name: 123` reached email check | Non-string rejected | Live 200 `ok:false`; support smoke 14/14 |
+| 01:30 | nginx.conf | Unknown `/api/*` on opsroom.live returned SPA HTML 200 | HTML 200 | JSON 404 | Live: 404 `{"ok":false,"detail":"not_found"}` |
+| 01:38 | docker compose build admin-api | Deploy | Old image | Healthy | Live retests above |
+| 02:43 | fo_relay.py | FO timeout 2.8 s and model only from container env | 2/11 live chats passed | Reads FO_LLM_TIMEOUT_SECONDS/MODEL from mounted .env, cap 15 s | 26 fo_relay tests; live 6/8 chats after config change |
+
+## Config changes on OCI (host .env, not in git)
+
+| Time (UTC) | Change | Why | Backup |
+|---|---|---|---|
+| 01:42 | `FO_LLM_TIMEOUT_SECONDS=8` added to `/opt/opsroom-website/.env` | 2.8 s cut off working answers (504) | `/home/opc/opsroom-env-backups/env_pre_fo_timeout_*` |
+| 01:45 | `FO_LLM_MODEL=claude-sonnet-4-5` | Tested pin; still 4/8 | `/home/opc/opsroom-env-backups/env_pre_fo_model_*` |
+| 01:47 | `FO_LLM_MODEL=phonellm-mini-alpha-2` | Fast stable FreeLLMAPI model (0.1-0.4 s direct) | Same backup dir |
+| n/a | No change to `pro-page.json` (still `enabled:false`) or version (0.25.1) | Owner rule | |
+
+## Bot (ops-control-bot)
+
+| Time (UTC) | File | Defect | Before | After | Test |
+|---|---|---|---|---|---|
+| 02:36 | src/bot/cogs/pro.py | `/pro redeem` rejected all new 7-group keys (High) | 4-group regex only | Accepts 3-6 groups; hint updated | New test; 35 pro+ticket tests pass |
+| 02:36 | src/bot/cogs/ticket_system.py | `thread.set_permissions` AttributeError; creator cannot post in ticket thread (High) | Exception every new ticket | Falls back to channel permission overwrite endpoint on thread id; creator already added | New unit test; Discord API acceptance not verified live (no ticket opened) |
+| 01:38 | docker compose up -d --build bot | Deploy | Old bot | Healthy, 39 cogs loaded, slash commands synced | Boot log |
+
+## Live data changes
+
+| Time (UTC) | Change | Why | Backup |
+|---|---|---|---|
+| 01:37 | Git pull on OCI (website 7679144, bot 6cb2d6c) after backing up OCI working diff | Deploy workflow: commit, push, pull | `/home/opc/opsqa_backup_20261229T013656Z/website/` |
+| 01:49 | Deleted 12 QA licences, 3 QA activations, 0 alerts from licence DB (only notes `QA %`) | Remove tonight's QA artifacts. Tester keys untouched. | `/home/opc/opsroom-licences/backups/qa_licences_removed_20261229T014907Z.json` |
+| 01:49 | Confirmed tester key OR-XWX5 (app chat seat, 1 used) kept; other 4 tester keys 0 used | Owner rule | n/a |
+
+## Deploys after workflow change
+No built `dist` or `nginx.conf` was copied into a container after 01:36 UTC.
+Both containers and the bot were rebuilt from the pushed commits.
+
+## Known issues left open
+See README.md.
