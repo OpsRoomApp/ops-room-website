@@ -612,6 +612,27 @@ class FoRelayTests(unittest.TestCase):
         self.assertEqual(150, cfg["daily_cap"])
         self.assertEqual(fr.DEFAULT_USAGE_DB, cfg["usage_db"])
 
+    def test_timeout_reads_mounted_env_file(self) -> None:
+        # The Server page edits the host .env; a mounted FO_LLM_TIMEOUT_SECONDS
+        # must win over the process env so a longer budget works without a rebuild.
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, ".env")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("FO_LLM_TIMEOUT_SECONDS=8\n")
+            old = os.environ.get("FO_RELAY_ENV_FILE")
+            old_timeout = os.environ.pop("FO_LLM_TIMEOUT_SECONDS", None)
+            os.environ["FO_RELAY_ENV_FILE"] = path
+            try:
+                cfg = fr._config()
+            finally:
+                if old is None:
+                    os.environ.pop("FO_RELAY_ENV_FILE", None)
+                else:
+                    os.environ["FO_RELAY_ENV_FILE"] = old
+                if old_timeout is not None:
+                    os.environ["FO_LLM_TIMEOUT_SECONDS"] = old_timeout
+        self.assertEqual(8.0, cfg["timeout"])
+
     def test_freellmapi_http_stream_model_auto_and_two_sentence_cap(self) -> None:
         secret = "freellmapi-unified-secret-4242"
         with _MockFreeLLM() as srv, tempfile.TemporaryDirectory() as td:

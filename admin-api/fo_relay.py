@@ -347,7 +347,7 @@ def _config() -> dict[str, Any]:
     key = _runtime_value("FO_LLM_API_KEY")
     mock = _env_bool("FO_LLM_MOCK")
     base_url = _runtime_value("FO_LLM_BASE_URL", DEFAULT_BASE_URL).rstrip("/") or DEFAULT_BASE_URL
-    model = os.environ.get("FO_LLM_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    model = _runtime_value("FO_LLM_MODEL", DEFAULT_MODEL) or DEFAULT_MODEL
     public_keys = _relay_public_keys()
     cfg: dict[str, Any] = {
         "key": key,
@@ -357,7 +357,7 @@ def _config() -> dict[str, Any]:
         "base_url": base_url,
         "model": model,
         "max_tokens": _env_int("FO_LLM_MAX_TOKENS", DEFAULT_MAX_TOKENS, 16, 400),
-        "timeout": _env_float("FO_LLM_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS, 0.5, 10.0),
+        "timeout": _env_float("FO_LLM_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS, 0.5, 15.0),
         "rate_limit": _env_int("FO_LLM_RATE_LIMIT_PER_MIN", DEFAULT_RATE_LIMIT_PER_MIN, 1, 600),
         "daily_cap": _env_int("FO_LLM_DAILY_CAP_PER_LICENCE", DEFAULT_DAILY_CAP_PER_LICENCE, 0, 100000),
         "usage_db": (os.environ.get("FO_LLM_USAGE_DB", DEFAULT_USAGE_DB).strip() or DEFAULT_USAGE_DB),
@@ -389,8 +389,13 @@ def _client_key(request: Request, trust_proxy: bool = False) -> str:
 
 
 def _env_float(name: str, default: float, low: float, high: float) -> float:
+    # The Server page writes the host .env, and Docker restart keeps the old
+    # container env, so a mounted value wins over the process environment.
+    raw = _mounted_env_value(name)
+    if raw is None or not raw.strip():
+        raw = os.environ.get(name, "")
     try:
-        value = float(os.environ.get(name, "").strip() or default)
+        value = float(raw.strip() or default)
     except (TypeError, ValueError):
         value = default
     if value != value or value in (float("inf"), float("-inf")):
