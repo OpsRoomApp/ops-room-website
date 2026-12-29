@@ -94,3 +94,11 @@ Still open after round 2:
   headers); present on HTML documents.
 - Other round 1 open items not in this round (soft-404 done; stale update.json done; see
   list above for the rest): /api/fo/health done, maplibre done, transcripts done.
+
+## Round 3 (deploy 2c61970, 2026-12-29 ~03:05 UTC)
+
+- IP logging audit: `ip_logging.md`. nginx privacy log format (no IP, no query string), uvicorn access log off, raw IPs removed from 6 app log lines and from new support/feedback/bug report rows (`source_ip` is now `h:<16 hex>` salted hash). 21 existing raw-IP rows masked with backups. Live proof (prove.py): this PC's IP 0 hits in opsroom-website, opsroom-admin-api, opsroom-freellmapi, opsroom-stt-relay, ops-control-bot logs; 0 licence keys, 0 JWTs, 0 ORL1/ORP1/ORC1 tokens, 0 64-hex strings; licence DB has no IP column. What remains: Cloudflare at the edge keeps visitor IPs under its own policy; FreeLLMAPI and STT relay containers write some IPv4s in their own logs; old container logs kept old lines until the recreate; Umami keeps its own analytics policy.
+- Verify storm: limiter-rejected attempts now count per key; live one-IP test tripped `abuse:verify_storm` at 44 attempts (19 x 409 + 25 x 429) and the key was revoked; next verify 403 revoked. Garbage keys are not counted.
+- FO relay now reads `X-Opsroom-Grant`; cert mode comes from env or mounted .env for both FO and Pro routes (`LICENCE_GRANT_MODE` still optional; owner has not switched it).
+- Release gate: `release_gate.md` + `tools/release_gate.py` (optional pre-flight and `--expect-required` post-switch), app checklist S1-S7 with exact tests, red-team list, Ghidra procedure on a copy only.
+- Open: real Discord ticket, real card payment, app-side grant/attest/native core build (chat A), Ghidra run when chat A produces the final installer, grant mode switch to required after owner says app is ready.

@@ -68,6 +68,16 @@ publishes the new installer. Old builds do NOT send a grant. Do not switch to
 `required` until the new build is the one users get (or accept that 0.96 Pro calls
 will be refused with `grant_required`).
 
+### Note for whoever runs the script from the test PC
+
+After an abuse test (verify storm, many failed verifies, failed grant or attest
+attempts) the failing IP is blocked by the 20-failures-in-10-minutes limiter
+(`LICENCE_FAIL_LIMIT_10MIN`, HTTP 429 `rate_limited`). A re-run inside that
+window fails on `activate` with 429 and proves nothing. Wait 10 minutes after
+the last failed attempt, then run the script once. Do not re-run it in a loop:
+every failed Pro call inside the window adds another failure and extends the
+block. The server limiter is working as designed; this is not a gate failure.
+
 ## 2. App-side checklist (from drm_round2.md, item by item)
 
 Server side is built and live-tested. Each item below is owned by chat A (app) unless

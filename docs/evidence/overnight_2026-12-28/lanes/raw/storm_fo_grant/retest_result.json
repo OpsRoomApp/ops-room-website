@@ -1,0 +1,63 @@
+{
+ "at": "2026-12-29T03:02:49Z",
+ "db_before": "lic 59 act 4 alerts 0 tel 0 chal 0\ntesters [('21NR', 'active', 6), ('2VJZ', 'active', 6), ('P30N', 'active', 6), ('T7HE', 'active', 6), ('YEFX', 'active', 6)]",
+ "storm_key_last4": "BZJV",
+ "storm": {
+  "statuses": {
+   "409": 19,
+   "429": 25
+  },
+  "db": {
+   "status": "revoked",
+   "revoke_reason": "abuse:verify_storm",
+   "alerts": [
+    "verify_storm",
+    "auto_revoked"
+   ],
+   "active_seats": 0
+  },
+  "after_window": {
+   "status": 403,
+   "error": "revoked"
+  }
+ },
+ "storm_cleanup": {
+  "activations": 1,
+  "licence_alerts": 2,
+  "licence_telemetry": 0,
+  "licence_challenges": 0,
+  "licences": 1
+ },
+ "fo_key_last4": "WM58",
+ "grant": {
+  "status": 429,
+  "ttl": null,
+  "token": false
+ },
+ "fo_with_grant": {
+  "status": 401,
+  "ms": 254,
+  "error": "token_required"
+ },
+ "fo_legacy": {
+  "status": 401,
+  "ms": 383,
+  "error": "token_required"
+ },
+ "fo_bad_grant": {
+  "status": 401,
+  "error": "token_required"
+ },
+ "fo_wrong_device": {
+  "status": 401,
+  "error": "token_required"
+ },
+ "fo_cleanup": {
+  "activations": 0,
+  "licence_alerts": 0,
+  "licence_telemetry": 0,
+  "licence_challenges": 0,
+  "licences": 1
+ },
+ "db_after": "lic 59 act 5 alerts 0 tel 0 chal 0\ntesters [('21NR', 'active', 6), ('2VJZ', 'active', 6), ('P30N', 'active', 6), ('T7HE', 'active', 6), ('YEFX', 'active', 6)]"
+}
