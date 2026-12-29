@@ -1,0 +1,786 @@
+GUILD {'id': '1522060678113001473', 'name': 'OPS ROOM | Operations Centre', 'description': None, 'icon': 'fa0467f65354f42d36e699bf8db3bf67', 'owner_id': '307113452760203266', 'verification_level': 1, 'default_message_notifications': 1, 'explicit_content_filter': 2, 'mfa_level': 0, 'premium_tier': 0, 'premium_subscription_count': 0, 'preferred_locale': 'en-US', 'nsfw_level': 0, 'system_channel_id': None, 'rules_channel_id': '1522225386719809718', 'public_updates_channel_id': '1532756714468675584', 'safety_alerts_channel_id': '1532756714468675584', 'max_members': 25000000, 'features': ['GUILD_SERVER_GUIDE', 'NEWS', 'COMMUNITY', 'GUILD_ONBOARDING_HAS_PROMPTS', 'GUILD_ONBOARDING_EVER_ENABLED', 'TIERLESS_BOOSTING', 'GUILD_ONBOARDING'], 'vanity_url_code': None, 'widget_enabled': False}
+ME {'id': '1532784515418951721', 'username': 'OPS CONTROL', 'bot': True, 'avatar': 'cea3e9b323b7edf8d82a7260a5afd2d9'} bot_member roles ['1532786008926589008'] pending False joined 2026-07-31T16:24:22.366000+00:00
+INVITES [{"type": 0, "code": "Dv6fNAjhAt", "inviter": {"id": "307113452760203266", "username": "exzonom", "avatar": "8045d9d3eaed6c918c8376c1d57d16b6", "discriminator": "0", "public_flags": 128, "flags": 128, "banner": null, "accent_color": null, "global_name": "Exzonom", "avatar_decoration_data": {"asset": "a_26bc424aca3f6400c09c4dfa9eff5686", "sku_id": "1572317684375232582", "expires_at": 1801789200}, "collectibles": {"nameplate": {"sku_id": "1382845914225442886", "asset": "nameplates/nameplates_v3/bonsai/", "label": "COLLECTIBLES_NAMEPLATES_VOL_3_BONSAI_A11Y", "palette": "bubble_gum"}}, "display_name_styles": null, "banner_color": null, "clan": null, "primary_guild": null}, "max_age": 0, "created_at": "2026-07-26T10:43:39.985000+00:00", "expires_at": null, "id": "1530888328256421908", "guild": {"id": "1522060678113001473", "name": "OPS ROOM | Operations Centre", "splash": null, "banner": null, "description": null, "icon": "fa0467f65354f42d36e699bf8db3bf67", "features": ["GUILD_ONBOARDING", "TIERLESS_BOOSTING", "COMMUNITY", "NEWS", "GUILD_ONBOARDING_HAS_PROMPTS", "GUILD_ONBOARDING_EVER_ENABLED", "GUILD_SERVER_GUIDE"], "verification_level": 1, "vanity_url_code": null, "nsfw_level": 0, "nsfw": false, "premium_subscription_count": 0, "premium_tier": 0}, "guild_id": "1522060678113001473", "channel": {"id": "1522222613991260403", "type": 0, "name": "arrivals"}, "uses": 126, "max_uses": 0, "temporary": false}, {"type": 0, "code": "GkjQk47QXn", "inviter": {"id": "350213550788050944", "use
+WIDGET {"message": "Widget Disabled", "code": 50004}
+DB TABLES ['users', 'guild_settings', 'notams', 'sqlite_sequence', 'announcements', 'logs', 'simbrief_accounts', 'bugs', 'tickets', 'flight_logs', 'events', 'discord_announcements', 'discord_channels', 'airport_preferences', 'notifications', 'weather_cache', 'api_logs', 'staff_allowlist', 'moderation_cases', 'appeals', 'vatsim_events', 'automod_config', 'pending_actions', 'vatsim_links', 'vatsim_tracking', 'community_flights', 'community_live', 'app_links', 'release_autopost', 'member_joins', 'auto_roles', 'photo_entries', 'photo_vote_messages', 'photo_weeks', 'photo_winners', 'photo_settings', 'feature_requests', 'feature_votes', 'feature_settings', 'bug_fix_notices', 'community_milestones', 'auto_responses', 'career_public']
+db_tickets {"cols": ["id", "user_id", "username", "category", "description", "status", "thread_id", "created_at", "updated_at", "channel_id", "subject", "assigned_to", "priority", "closed_by", "closed_at", "transcript_status", "transcript_filename", "transcript_channel_id", "transcript_message_id", "transcript_dm_sent", "transcript_error", "close_reason", "transcript_url", "is_thread", "last_activity_at"], "rows": [["17", "648779249775280138", "Slw.Froggy", "support", "Help i cant write", "closed", "None", "2026-12-29T00:33:11.583665+00:00", "2026-12-29T13:07:08.260236+00:00", "1587267194474201122", "Ban", "307113452760203266", "Critical", "648779249775280138", "2026-12-29T13:07:06.422749+00:00", "delivered", "ticket-17-slwfroggy-20261229-130706.html", "1532835195844038666", "1587456935702175898", "1", "None", "Byes", "https://opsroom.live/transcripts/17", "1", "2026-12-29T13:05:27.273883+00:00"], ["16", "648779249775280138", "Slw.Froggy", "support", "Describe ur issue in detail, Add relevant information.", "closed", "None", "2026-12-28T01:51:19.343221+00:00", "2026-12-28T02:08:16.332212+00:00", "1586924471208382485", "Brief description of your issue", "307113452760203266", "Low, Normal or High", "1011606113545879622", "2026-12-28T02:08:15.252092+00:00", "delivered", "ticket-14-slwfroggy-20261228-020815.html", "1532835195844038666", "1586928742390046766", "1", "None", "Fix, thanks", "https://opsroom.live/transcripts/16", "1", "2026-12-28T02:08:15.459972+00:00"], ["13", "815396060238708746", "Valor", "support", "It keep saying connection interrupt and keep disconnecting from FSIUPC7", "open", "None", "2026-08-31T03:09:54.547847+00:00", "2026-09-01T08:03:56.585375+00:00", "1543820096722567218", "Why it keep disconnect from FSIUPC7", "307113452760203266", "Normal", "None", "None", "None", "None", "None", "None", "0", "None", "None", "None", "0", "None"], ["12", "1226103930535153744", "ZoidZen", "support", "Not able to select custom RAAS voicepack , gives me timeout when i click set folder", "closed", "None", "2026-08-17T12:46:50.530755+00:00", "2026-08-17T12:59:59.402101+00:00", "1538891856924909579", "Not able to select custom RAAS voicepack", "307113452760203266", "Normal", "307113452760203266", "2026-08-17T12:59:56.970601+00:00", "delivered", "ticket-12-zoidzen-20260817-125956.html", "1532835195844038666", "1538895159482253354", "1", "None", "Resolved", "https://opsroom.live/transcripts/12", "0", "None"], ["11", "1453040782113243157", "Denis", "support", "it dont let
+db_guild_settings {"cols": ["guild_id", "key", "value", "updated_by", "updated_at"], "rows": [["1522060678113001473", "last_announced_release_version", "0.25.1", "None", "2026-08-15T13:23:44.853937+00:00"], ["1522060678113001473", "verify_message", "{\"channel_id\": 1536723890259099839, \"message_id\": 1536772819843686501}", "None", "2026-08-11T16:26:32.214929+00:00"]], "count": 2}
+db_staff_allowlist {"cols": ["id", "provider", "identifier", "display", "added_by", "added_at"], "rows": [["3", "discord", "695626080752500866", "McFly", "307113452760203266", "2026-09-01T10:16:04.830641+00:00"], ["2", "discord", "307113452760203266", "None", "None", "2026-08-02T09:11:28.860375+00:00"], ["1", "github", "exzonom", "exzonom", "None", "2026-08-02T08:58:49.174174+00:00"]], "count": 3}
+
+EVERYONE PERMS 422218975743041 ['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'CHANGE_NICKNAME', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK']
+
+ROLES (high->low):
+   29 1522236548005892196 'Operations Director' color=10181046 hoist=True mention=False managed=False perms=['CREATE_INSTANT_INVITE', 'KICK_MEMBERS', 'BAN_MEMBERS', 'ADMINISTRATOR', 'MANAGE_CHANNELS', 'MANAGE_GUILD', 'ADD_REACTIONS', 'VIEW_AUDIT_LOG', 'PRIORITY_SPEAKER', 'STREAM', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_TTS_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'MENTION_EVERYONE', 'USE_EXTERNAL_EMOJIS', 'VIEW_GUILD_INSIGHTS', 'CONNECT', 'SPEAK', 'MUTE_MEMBERS', 'DEAFEN_MEMBERS', 'MOVE_MEMBERS', 'USE_VAD', 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'MANAGE_ROLES', 'MANAGE_WEBHOOKS', 'MANAGE_GUILD_EXPRESSIONS', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'USE_EXTERNAL_STICKERS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'MODERATE_MEMBERS', 'USE_SOUNDBOARD', 'CREATE_GUILD_EXPRESSIONS', 'CREATE_EVENTS', 'USE_EXTERNAL_SOUNDS', 'SEND_VOICE_MESSAGES']
+   28 1532786008926589008 'OPS CONTROL' color=0 hoist=True mention=True managed=True perms=['CREATE_INSTANT_INVITE', 'KICK_MEMBERS', 'BAN_MEMBERS', 'ADMINISTRATOR', 'MANAGE_CHANNELS', 'MANAGE_GUILD', 'ADD_REACTIONS', 'VIEW_AUDIT_LOG', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_TTS_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'MENTION_EVERYONE', 'USE_EXTERNAL_EMOJIS', 'VIEW_GUILD_INSIGHTS', 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'MANAGE_ROLES', 'MANAGE_WEBHOOKS', 'MANAGE_GUILD_EXPRESSIONS', 'USE_APPLICATION_COMMANDS', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'USE_EXTERNAL_STICKERS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'MODERATE_MEMBERS', 'VIEW_CREATOR_MONETIZATION_ANALYTICS', 'CREATE_GUILD_EXPRESSIONS', 'CREATE_EVENTS', 'SEND_VOICE_MESSAGES']
+   27 1522239628298424430 'System Admin' color=15844367 hoist=True mention=False managed=False perms=['CREATE_INSTANT_INVITE', 'KICK_MEMBERS', 'BAN_MEMBERS', 'MANAGE_CHANNELS', 'ADD_REACTIONS', 'VIEW_AUDIT_LOG', 'PRIORITY_SPEAKER', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'SPEAK', 'MUTE_MEMBERS', 'DEAFEN_MEMBERS', 'MOVE_MEMBERS', 'USE_VAD', 'CHANGE_NICKNAME', 'MANAGE_NICKNAMES', 'MANAGE_GUILD_EXPRESSIONS', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS', 'MODERATE_MEMBERS', 'CREATE_GUILD_EXPRESSIONS', 'CREATE_EVENTS']
+   26 1522239714164478033 'Developer' color=7799300 hoist=True mention=False managed=False perms=['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'PRIORITY_SPEAKER', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'USE_EXTERNAL_EMOJIS', 'CONNECT', 'SPEAK', 'USE_VAD', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'MANAGE_EVENTS', 'CREATE_PUBLIC_THREADS', 'USE_EXTERNAL_STICKERS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'CREATE_EVENTS']
+   25 1522240043685646348 'Beta Coordinator' color=8396628 hoist=True mention=True managed=False perms=['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'PRIORITY_SPEAKER', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'USE_VAD', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'MANAGE_EVENTS', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'CREATE_EVENTS']
+   24 1522239890597740544 'Moderator' color=54527 hoist=True mention=True managed=False perms=['CREATE_INSTANT_INVITE', 'KICK_MEMBERS', 'BAN_MEMBERS', 'VIEW_AUDIT_LOG', 'PRIORITY_SPEAKER', 'VIEW_CHANNEL', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'USE_EXTERNAL_EMOJIS', 'CONNECT', 'SPEAK', 'MUTE_MEMBERS', 'DEAFEN_MEMBERS', 'MOVE_MEMBERS', 'USE_VAD', 'MANAGE_NICKNAMES', 'MANAGE_GUILD_EXPRESSIONS', 'USE_APPLICATION_COMMANDS', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'USE_EXTERNAL_STICKERS', 'USE_EMBEDDED_ACTIVITIES', 'MODERATE_MEMBERS', 'CREATE_GUILD_EXPRESSIONS', 'CREATE_EVENTS']
+   23 1522239775099322459 'Support Dispatch' color=5889364 hoist=True mention=True managed=False perms=['CREATE_INSTANT_INVITE', 'PRIORITY_SPEAKER', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'CONNECT', 'SPEAK', 'USE_VAD', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'MODERATE_MEMBERS']
+   22 1532760666233110749 '-------------' color=0 hoist=False mention=False managed=False perms=[]
+   21 1522240977979576351 'Content Creator' color=16711680 hoist=True mention=False managed=False perms=['USE_APPLICATION_COMMANDS']
+   20 1522241111798841486 'Supporter' color=15277667 hoist=True mention=False managed=False perms=['USE_APPLICATION_COMMANDS']
+   19 1532761317876961400 'Server Booster' color=16023551 hoist=False mention=False managed=True perms=['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'STREAM', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'SPEAK', 'USE_VAD', 'CHANGE_NICKNAME', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS', 'USE_EMBEDDED_ACTIVITIES', 'USE_SOUNDBOARD', 'USE_EXTERNAL_SOUNDS']
+   18 1522240748420989169 'Verified Tester' color=10379360 hoist=True mention=False managed=False perms=['USE_APPLICATION_COMMANDS']
+   17 1522240651368992918 'Public Beta' color=5410816 hoist=False mention=False managed=False perms=['USE_APPLICATION_COMMANDS']
+   16 1522240839806488586 'Contributor' color=2031360 hoist=False mention=False managed=False perms=['USE_APPLICATION_COMMANDS']
+   15 1532769094011588850 'Member' color=7504859 hoist=True mention=False managed=False perms=['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'SPEAK', 'USE_VAD', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS']
+   14 1532760785137303663 '-------------' color=0 hoist=False mention=False managed=False perms=[]
+   13 1522242332051902495 'MSFS 2020' color=7642109 hoist=False mention=False managed=False perms=[]
+   12 1522242451816054814 'MSFS 2024' color=20141 hoist=False mention=False managed=False perms=[]
+   11 1522243082488385556 'VATSIM Pilot' color=4804041 hoist=False mention=False managed=False perms=[]
+   10 1522243190709682266 'Streamer' color=9520895 hoist=True mention=False managed=False perms=[]
+    9 1532761035302502460 '-------------' color=0 hoist=False mention=False managed=False perms=[]
+    8 1522243311417426045 'Dispatch' color=1752220 hoist=False mention=False managed=False perms=[]
+    7 1522333693014839296 'Briefing' color=7716481 hoist=False mention=False managed=False perms=[]
+    6 1522333870526169221 'VATSIM FIDS' color=5262626 hoist=False mention=False managed=False perms=[]
+    5 1522334694484738130 'Ground Control' color=5675425 hoist=False mention=False managed=False perms=[]
+    4 1522334774746812558 'Performance' color=8934011 hoist=False mention=False managed=False perms=[]
+    3 1522334893349015752 'Camera and Charts' color=6408541 hoist=False mention=False managed=False perms=[]
+    2 1522335128137891892 'OBS Tools' color=12415769 hoist=False mention=False managed=False perms=[]
+    1 1522335332140454069 'Live Map' color=11812157 hoist=False mention=False managed=False perms=[]
+    1 1586740511526359091 'Pro' color=15250506 hoist=True mention=True managed=False perms=[]
+    1 1586775033559257159 'Now Flying' color=2278750 hoist=True mention=False managed=False perms=[]
+    1 1586775040102244493 'Butter' color=16436245 hoist=True mention=False managed=False perms=[]
+    1 1586775041352138867 'Photographer of the Week' color=15485081 hoist=True mention=False managed=False perms=[]
+    0 1522060678113001473 '@everyone' color=0 hoist=False mention=False managed=False perms=['CREATE_INSTANT_INVITE', 'ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'CHANGE_NICKNAME', 'USE_APPLICATION_COMMANDS', 'REQUEST_TO_SPEAK']
+
+CHANNELS:
+  [category] pos= 0 1522060679106920519 #'00 | RECEPTION' parent=- nsfw=None slow=None topic=None
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+  [20] pos= 0 1568039830376419361 #'server-hub' parent=- nsfw=None slow=None topic=None
+  [category] pos= 1 1522222802944393449 #'01 | PUBLIC OPS FLOOR' parent=- nsfw=None slow=None topic=None
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [category] pos= 2 1586763606933111004 #'02 | PRO' parent=- nsfw=None slow=None topic=None
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Pro type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [category] pos= 3 1522222893902336193 #'03 | SUPPORT DESK' parent=- nsfw=None slow=None topic=None
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [category] pos= 4 1522223597282922657 #'04 | PUBLIC BETA' parent=- nsfw=None slow=None topic=None
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [category] pos= 5 1522223687716175942 #'05 | LIVE OPERATIONS' parent=- nsfw=None slow=None topic=None
+  [category] pos= 6 1522060679106920520 #'VOICE | OPERATIONS' parent=- nsfw=None slow=None topic=None
+  [category] pos= 7 1522223768787746928 #'06 | CREW AREA' parent=- nsfw=None slow=None topic=None
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [category] pos= 8 1532835008186683463 #'07 | TICKETS AND SUPPORT' parent=- nsfw=None slow=None topic=None
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+  [category] pos= 9 1586769463402041386 #'99 | ARCHIVE' parent=- nsfw=None slow=None topic=None
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 0 1536709558704283800 #'decoy-ops' parent=#00 | RECEPTION nsfw=False slow=0 topic='Bait channel for scammers. Any message here gets a timeout.'
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'USE_EXTERNAL_EMOJIS', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'USE_EXTERNAL_STICKERS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+  [text] pos= 1 1522222613991260403 #'arrivals' parent=#00 | RECEPTION nsfw=False slow=0 topic='Welcome posts for new members.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+  [text] pos= 2 1522225386719809718 #'rules' parent=#00 | RECEPTION nsfw=False slow=0 topic='Server rules and how to appeal.'
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+  [news] pos= 3 1522225431242080377 #'announcements' parent=#00 | RECEPTION nsfw=False slow=0 topic='Official OPS ROOM announcements.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES'] deny=['MENTION_EVERYONE']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+  [text] pos= 4 1522225534514499724 #'downloads' parent=#00 | RECEPTION nsfw=False slow=0 topic='OPS ROOM download links.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+  [text] pos= 5 1522225470089855146 #'release-notes' parent=#00 | RECEPTION nsfw=False slow=0 topic='Release notes for each OPS ROOM version.'
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+  [text] pos= 6 1538901155583889488 #'roadmap' parent=#00 | RECEPTION nsfw=False slow=0 topic='What is in progress and what comes next.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+  [text] pos= 7 1538004661741822023 #'resources' parent=#00 | RECEPTION nsfw=False slow=0 topic='Guides, links and useful resources.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'MENTION_EVERYONE'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+  [text] pos= 8 1532758789223219282 #'choose-roles' parent=#00 | RECEPTION nsfw=False slow=0 topic='Pick your simulator and role labels here.'
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+  [text] pos= 9 1536723890259099839 #'verification' parent=#00 | RECEPTION nsfw=False slow=0 topic='Click Verify Me to unlock the server.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+  [voice] pos= 0 1522060679106920522 #'Dispatch Desk' parent=#VOICE | OPERATIONS nsfw=False slow=0 topic=None
+  [voice] pos= 1 1522224068731080745 #'Ramp Control' parent=#VOICE | OPERATIONS nsfw=False slow=0 topic=None
+  [voice] pos= 2 1522224140071731303 #'Briefing Room' parent=#VOICE | OPERATIONS nsfw=False slow=0 topic=None
+  [voice] pos= 3 1522224184615370953 #'Quiet Cockpit' parent=#VOICE | OPERATIONS nsfw=False slow=0 topic=None
+  [text] pos= 0 1522225570711077034 #'general' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='General chat about OPS ROOM and flight sim.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+  [text] pos= 1 1522225608468463627 #'msfs-chat' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='Chat about Microsoft Flight Simulator.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 2 1586775026944974902 #'xplane-chat' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='X-Plane 12 talk: setups, addons and support.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 3 1522225708892688506 #'vatsim-ops' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='VATSIM flights, events and online ATC talk.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 4 1522225757806526585 #'screenshots-and-setups' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='Share screenshots and your simulator setup.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'ATTACH_FILES', 'CONNECT'] deny=[]
+  [text] pos= 5 1522225823053119559 #'videos-and-streams' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='Share clips and streams. No spam.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 6 1586775030325313773 #'photo-of-the-week' parent=#01 | PUBLIC OPS FLOOR nsfw=False slow=0 topic='One screenshot per member each week. Voting opens Monday.'
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=15 1522225886282121447 #'submit-ticket' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Open a support ticket with the buttons below.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Server Booster type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL', 'SEND_MESSAGES']
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=['SEND_MESSAGES']
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [text] pos=16 1532821560535027823 #'support-general' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Ask quick support questions here.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'ATTACH_FILES'] deny=[]
+  [text] pos=17 1522225913847353484 #'known-issues' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Known issues and current workarounds.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [forum] pos=18 1522234381157007450 #'installation-help' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Help with installing and updating OPS ROOM.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [forum] pos=19 1522234516922433661 #'feedback-and-feature-requests' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Share feedback and suggest new features.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [forum] pos=20 1522234428515156028 #'bugs' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Report bugs in OPS ROOM. Template: Sim (MSFS 2020 / MSFS 2024 / X-Plane 12) - OPS ROOM version - What happened - What you expected.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [text] pos=40 1586787091650445362 #'planned-features' parent=#03 | SUPPORT DESK nsfw=False slow=0 topic='Feature requests that reached 10 votes. The bot keeps this list updated.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_THREADS'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL'] deny=[]
+  [text] pos=22 1522234994775294143 #'beta-notams' parent=#04 | PUBLIC BETA nsfw=False slow=0 topic='Notices for public beta testers.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=24 1522235073787859156 #'test-reports' parent=#04 | PUBLIC BETA nsfw=False slow=0 topic='Test results and reports from the beta.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=25 1522235254587261119 #'update-discussion' parent=#04 | PUBLIC BETA nsfw=False slow=0 topic='Talk about the latest beta updates.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [forum] pos=26 1522235203182002217 #'compatibility-reports' parent=#04 | PUBLIC BETA nsfw=False slow=0 topic='Report what works and what breaks with sims and addons.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [forum] pos=27 1586787088295010370 #'beta-feedback-forum' parent=#04 | PUBLIC BETA nsfw=False slow=0 topic='Beta feedback by simulator. New post for each report; tag your simulator. Older posts stay in #beta-feedback.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=27 1522235406819786782 #'atis-metar-notams' parent=#05 | LIVE OPERATIONS nsfw=False slow=0 topic='Live ATIS, METAR and NOTAM posts.'
+  [text] pos=28 1533396716873842868 #'vatsim-events' parent=#05 | LIVE OPERATIONS nsfw=False slow=0 topic='VATSIM events posted by the bot.'
+      overwrite @Server Booster type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Content Creator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Contributor type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=[] deny=['SEND_MESSAGES', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Supporter type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Verified Tester type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Public Beta type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Member type=0 allow=[] deny=['SEND_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+  [text] pos=29 1533447716359639131 #'live-ops' parent=#05 | LIVE OPERATIONS nsfw=False slow=0 topic='Takeoff and landing posts from the community.'
+  [text] pos=41 1586959452907503769 #'career-ladder' parent=#05 | LIVE OPERATIONS nsfw=False slow=0 topic='Career rank-ups posted automatically by OPS CONTROL. Every promotion at OPS ROOM appears here.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=[] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES']
+      overwrite @Beta Coordinator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Moderator type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @Support Dispatch type=0 allow=[] deny=['SEND_MESSAGES']
+      overwrite @everyone type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'READ_MESSAGE_HISTORY'] deny=['SEND_MESSAGES', 'MANAGE_MESSAGES', 'EMBED_LINKS', 'ATTACH_FILES', 'MANAGE_THREADS', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+  [text] pos=33 1522235575090806784 #'staff-briefing' parent=#06 | CREW AREA nsfw=False slow=0 topic='Notes and tasks for staff.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=34 1522235620397678632 #'moderation-log' parent=#06 | CREW AREA nsfw=False slow=0 topic='Moderation actions and automod warnings.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=37 1522235736479502456 #'release-planning' parent=#06 | CREW AREA nsfw=False slow=0 topic='Planning and discussion for the next release.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=38 1532756714468675584 #'moderator-only' parent=#06 | CREW AREA nsfw=False slow=0 topic='Staff-only moderation notes and alerts.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=39 1532821757181034568 #'logs' parent=#06 | CREW AREA nsfw=False slow=0 topic='Bot logs: starts, stops, joins and leaves.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL'] deny=[]
+      overwrite member:689215496910143623 type=1 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=30 1532835195844038666 #'tickets' parent=#07 | TICKETS AND SUPPORT nsfw=False slow=0 topic='Transcripts of closed support tickets.'
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 0 1586740512872857680 #'pro' parent=#02 | PRO nsfw=False slow=0 topic='Pro announcements, release notes and chat.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Pro type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 1 1586763609424269417 #'pro-support' parent=#02 | PRO nsfw=False slow=0 topic='Quick help for Pro members. Ask here and staff will reply.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Pro type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=42 1586959454606328018 #'pro-lounge' parent=#02 | PRO nsfw=False slow=0 topic='Pro chat: talk with other Pro members.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Pro type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=43 1586959456833638400 #'pro-preview' parent=#02 | PRO nsfw=False slow=0 topic='Early looks at upcoming builds and packs for Pro members.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Pro type=0 allow=['ADD_REACTIONS', 'VIEW_CHANNEL', 'SEND_MESSAGES', 'ATTACH_FILES', 'READ_MESSAGE_HISTORY', 'CREATE_PUBLIC_THREADS', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [forum] pos= 0 1532859145202565220 #'support' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Archived support forum, kept for history.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 1 1532835252970586213 #'bug-reports' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Old bug report feed, kept for history.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 2 1522235656158445589 #'support-log' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Old support log, kept for history.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 3 1543820096722567218 #'ticket-13-valor' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Old support ticket channel, kept for history.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos= 4 1522235694620344381 #'tickets' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Staff notes about support tickets.'
+      overwrite @OPS CONTROL type=0 allow=['VIEW_CHANNEL', 'SEND_MESSAGES', 'SEND_MESSAGES_IN_THREADS'] deny=[]
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['VIEW_CHANNEL']
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @System Admin type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Operations Director type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+  [text] pos=23 1522235025712742471 #'beta-feedback' parent=#99 | ARCHIVE nsfw=False slow=0 topic='Archived beta feedback (read only, history kept). New reports: #beta-feedback-forum. Feedback from public beta testers.'
+      overwrite @Developer type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Content Creator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Support Dispatch type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @everyone type=0 allow=[] deny=['SEND_MESSAGES', 'CREATE_PUBLIC_THREADS', 'CREATE_PRIVATE_THREADS', 'SEND_MESSAGES_IN_THREADS']
+      overwrite @Contributor type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Moderator type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Supporter type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Public Beta type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Verified Tester type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+      overwrite @Beta Coordinator type=0 allow=['VIEW_CHANNEL', 'MANAGE_MESSAGES', 'READ_MESSAGE_HISTORY', 'CONNECT', 'MANAGE_EVENTS', 'MANAGE_THREADS', 'CREATE_EVENTS'] deny=[]
+      overwrite @Member type=0 allow=['VIEW_CHANNEL', 'CONNECT'] deny=[]
+
+ENV ID MAP:
+  ARRIVALS_CHANNEL_ID=1522222613991260403 -> channel:#arrivals
+  BETA_COORDINATOR_ROLE_ID=1522240043685646348 -> role:Beta Coordinator
+  BUG_FORUM_CHANNEL_ID=1522234428515156028 -> channel:#bugs
+  BUG_REPORTS_CHANNEL_ID=1522234428515156028 -> channel:#bugs
+  BUTTER_ROLE_ID=1586775040102244493 -> role:Butter
+  CAREER_LADDER_CHANNEL_ID=1586959452907503769 -> channel:#career-ladder
+  CLIENT_ID=1532784515418951721 -> NOT a role/channel/guild in this guild
+  DEVELOPER_ROLE_ID=1522239714164478033 -> role:Developer
+  DISCORD_ANNOUNCEMENT_CHANNEL=1522225431242080377 -> channel:#announcements
+  FLIGHTS_CHANNEL_ID=1533447716359639131 -> channel:#live-ops
+  GUILD_ID=1522060678113001473 -> GUILD
+  LOG_CHANNEL_ID=1532821757181034568 -> channel:#logs
+  MODERATOR_ROLE_ID=1522239890597740544 -> role:Moderator
+  MOD_LOG_CHANNEL_ID=1522235620397678632 -> channel:#moderation-log
+  NOW_FLYING_ROLE_ID=1586775033559257159 -> role:Now Flying
+  OPS_CONTROL_ROLE_ID=1532786008926589008 -> role:OPS CONTROL
+  OWNER_USER_ID=307113452760203266 -> NOT a role/channel/guild in this guild
+  PHOTOGRAPHER_ROLE_ID=1586775041352138867 -> role:Photographer of the Week
+  PHOTO_CHANNEL_ID=1586775030325313773 -> channel:#photo-of-the-week
+  PLANNED_FEATURES_CHANNEL_ID=1586787091650445362 -> channel:#planned-features
+  PRO_CHANNEL_ID=1586740512872857680 -> channel:#pro
+  PRO_ROLE_ID=1586740511526359091 -> role:Pro
+  PUBLIC_BETA_ROLE_ID=1522240651368992918 -> role:Public Beta
+  SCAMBAIT_CHANNEL_ID=1536709558704283800 -> channel:#decoy-ops
+  STREAMER_ROLE_ID=1522243190709682266 -> role:Streamer
+  SUPPORT_CATEGORY_ID=1532835008186683463 -> channel:#07 | TICKETS AND SUPPORT
+  SUPPORT_DISPATCH_ROLE_ID=1522239775099322459 -> role:Support Dispatch
+  TICKET_PANEL_CHANNEL_ID=1522225886282121447 -> channel:#submit-ticket
+  TICKET_TRANSCRIPT_CHANNEL_ID=1532835195844038666 -> channel:#tickets
+  VATSIM_EVENTS_CHANNEL_ID=1533396716873842868 -> channel:#vatsim-events
+  VATSIM_TRACKER_CHANNEL_ID=1533447716359639131 -> channel:#live-ops
+  VERIFIED_TESTER_ROLE_ID=1522240748420989169 -> role:Verified Tester
+  VERIFY_CHANNEL_ID=1536723890259099839 -> channel:#verification
+  VERIFY_MEMBER_ROLE_ID=1532769094011588850 -> role:Member
+
+MESSAGES/PINS with links or key text:
+  #arrivals (1522222613991260403) msg 1587437633997512735 author=OPS CONTROL pinned=False ts=2026-12-29T11:50:25.110000+00:00
+     text: **<@1379341264088072203>** has arrived. Welcome to OPS ROOM. Please verify in <#1536723890259099839> to unlock full server access.
+  #arrivals (1522222613991260403) msg 1586824664431206582 author=OPS CONTROL pinned=False ts=2026-12-27T19:14:41.777000+00:00
+     text: **<@648779249775280138>** has arrived. Welcome to OPS ROOM. Please verify in <#1536723890259099839> to unlock full server access.
+  #arrivals (1522222613991260403) msg 1583115572239925298 author=OPS CONTROL pinned=False ts=2026-12-17T13:36:05.287000+00:00
+     text: **<@1414171905132331008>** has arrived. Welcome to OPS ROOM. Please verify in <#1536723890259099839> to unlock full server access.
+  #arrivals (1522222613991260403) msg 1579284869681512648 author=OPS CONTROL pinned=False ts=2026-12-06T23:54:14.626000+00:00
+     text: **<@496807512452890644>** has arrived. Welcome to OPS ROOM. Please verify in <#1536723890259099839> to unlock full server access.
+  #arrivals (1522222613991260403) msg 1579137470086389780 author=OPS CONTROL pinned=False ts=2026-12-06T14:08:31.824000+00:00
+     text: **<@1565405389594566720>** has arrived. Welcome to OPS ROOM. Please verify in <#1536723890259099839> to unlock full server access.
+  #rules (1522225386719809718) msg 1537211822011191326 author=OPS CONTROL pinned=False ts=2026-08-12T21:30:58.382000+00:00
+     text: # :clipboard: SERVER RULES |  | **1. Be respectful.** | No harassment, hate speech, discrimination, or personal attacks. Treat others how you'd want to be treated. |  | **2. Keep it family-friendly.** | No NSFW, gore, or otherwise inappropriate content anywhere in the server. |  | **3. No spam or self-promotion.** | No unsolicited DMs, link dumping, or advertising other servers, products, or services without staff approval. |  | **4. No piracy.** | No discussion or distribution of cracked, pirated, or otherwise illegal software or addons. |  | **5. Follow Discord's rules.** | You must comply with Discord's Terms of Service and Community Guidelines at all times. |  | **6. Keep channels on-topic.** | Use the right channel for th
+     links: ['https://opsroom.live/appeal']
+  #release-notes (1522225470089855146) msg 1538176369501016065 author=OPS CONTROL pinned=False ts=2026-08-15T13:23:44.424000+00:00
+     text: 
+     embed: OPS ROOM v0.25.1 Released | **OPS ROOM v0.25.1 Release Notes** | **Hotfix** | - Fixed a Windows startup crash affecting some systems when OPS ROOM enumerated printers through the native spooler API. | - Printer discovery now runs only when requested and uses a safer Windows fallback path. | - Added watchdog logging for unexpected native process exits, including the Windows process exit code.
+  #release-notes (1522225470089855146) msg 1538058354193080342 author=OPS CONTROL pinned=False ts=2026-08-15T05:34:47.382000+00:00
+     text: 
+     embed:  | previews render exactly as they will print. | - LAN / tablet access defaults to **on** for fresh installs and migrates once. | - Flight phase detection hardened (no phase jumping on climb, correct | landing classification, recovered takeoffs). | --- | **Other fixes in this release** | - RAAS / NOTAM closure-alert de-duplication. | - GSX auto engine-start no longer probes a non-existent engine. | - Live OFP "stand
+  #release-notes (1522225470089855146) msg 1538058350317539379 author=OPS CONTROL pinned=False ts=2026-08-15T05:34:46.458000+00:00
+     text: 
+     embed:  | the desktop app, a browser, or an iPad over the local network. | **Map & weather** | - **RainViewer precipitation layer**, server-cached so the live radar renders | without per-user calls. | - NOTAM layer is now visible and clickable (was previously invisible). | - OpenAIP airspace and local surface data (taxiways, aprons, stands) for | zoomed-in maps. | **GSX / Ground Control** | - Operator selection priority is
+  #release-notes (1522225470089855146) msg 1538058346014449745 author=OPS CONTROL pinned=False ts=2026-08-15T05:34:45.432000+00:00
+     text: 
+     embed:  | - Live simulator weight (gross + derived ZFW) fills with a note when it | deviates from the plan; weights follow the Host KG/LB preference. | **Live OFP: dispatch board (new)** | - Planned vs actual **times, fuel and weights** with a delta column. | - Auto-fills actuals from the simulator, GSX and the Fenix EFB loadsheet: | ZFW, TOW, LDW, PAX, bag/cargo and fuel at every phase. | - Recovers PAX / bag / payloa
+  #release-notes (1522225470089855146) msg 1538058341782126714 author=OPS CONTROL pinned=False ts=2026-08-15T05:34:44.423000+00:00
+     text: 
+     embed: OPS ROOM v0.25.0 Released | **OPS ROOM v0.25.0 Release Notes** | **Bug reports go straight to OPS ROOM** | - The in-app **Report Bug** flow now sends reports (and optional diagnostic | files) directly to the OPS ROOM server instead of a third-party script, | where the team can review and act on them. | - Existing installs switch over automatically on next launch, nothing to | configure. | Everything new in this release. OPS ROOM has grown
+  #downloads (1522225534514499724) msg 1538176370583142453 author=OPS CONTROL pinned=False ts=2026-08-15T13:23:44.682000+00:00
+     text: 
+     embed: OPS ROOM v0.25.1 - Downloads | 
+  #general (1522225570711077034) msg 1587267985993638031 author=OPS CONTROL pinned=False ts=2026-12-29T00:36:17.874000+00:00
+     text: Unmuted <@648779249775280138>.
+  #screenshots-and-setups (1522225757806526585) msg 1586928100216672502 author=OPS CONTROL pinned=False ts=2026-12-28T02:05:42.790000+00:00
+     text: Unmuted <@648779249775280138>.
+  #videos-and-streams (1522225823053119559) msg 1580975092819693623 author=f7r.json pinned=False ts=2026-12-11T15:50:35.225000+00:00
+     text: https://klipy.com/gifs/ronaldo-sigma
+     links: ['https://klipy.com/gifs/ronaldo-sigma']
+  #submit-ticket (1522225886282121447) msg 1586774402727411763 author=OPS CONTROL pinned=False ts=2026-12-27T15:54:58.453000+00:00
+     text: probe-public-thread
+  #submit-ticket (1522225886282121447) msg 1532857311293604024 author=OPS CONTROL pinned=False ts=2026-07-31T21:07:42.124000+00:00
+     text: 
+     embed: OPS ROOM Support | Need assistance? Create a ticket and our team will help you. |  | **Create Support Ticket** - General help, installation, account, or technical issues. | **Report Bug** - Report a problem with OPS ROOM software.
+     components: [{"type": 1, "id": 1, "components": [{"type": 2, "id": 2, "custom_id": "support:create_ticket", "style": 1, "label": "Create Support Ticket"}, {"type": 2, "id": 3, "custom_id": "support:report_bug", "style": 4, "label": "Report Bug"}]}]
+  #atis-metar-notams (1522235406819786782) msg 1557019563642847242 author=OPS CONTROL pinned=False ts=2026-10-06T13:19:51.997000+00:00
+     text: 
+     embed: ATIS -- EDDF | ```DEP-ATIS EDDF D METAR 061250 | RWY 07C 18 | ACFT DEPARTING RWY18 EXPECT POSSIBLE DEPARTURE FROM INTERSECTION M, TORA 3454 METERS. IF UNABLE, ADVISE TWR ON INITIAL CONTACT | ACDM IN PROGRESS. REPORT TOBT AT VATS.IM/VDGS | TRL 60 | VRB03KT CAVOK T23 DP08 QNH1018 | TREND NOSIG```
+  #atis-metar-notams (1522235406819786782) msg 1533086973114192113 author=OPS CONTROL pinned=False ts=2026-08-01T12:20:17.769000+00:00
+     text: 
+     embed: METAR -- EDDF | ```METAR EDDF 011150Z AUTO 07007KT 340V100 CAVOK 24/13 Q1018 NOSIG```
+  #staff-briefing (1522235575090806784) msg 1587267098655334512 author=OPS CONTROL pinned=False ts=2026-12-29T00:32:46.316000+00:00
+     text: Removed timeout from <@648779249775280138>.
+  #moderation-log (1522235620397678632) msg 1587267990041268409 author=OPS CONTROL pinned=False ts=2026-12-29T00:36:18.839000+00:00
+     text: 
+     embed: Moderation: UNMUTE | **Target:** slw.froggy (648779249775280138) | **Reason:** Mute removed | **By:** <@1011606113545879622>
+  #moderation-log (1522235620397678632) msg 1587267605578649663 author=OPS CONTROL pinned=False ts=2026-12-29T00:34:47.176000+00:00
+     text: 
+     embed: Moderation: UNMUTE | **Target:** slw.froggy (648779249775280138) | **Reason:** Mute removed | **By:** <@307113452760203266>
+  #moderation-log (1522235620397678632) msg 1587267100928508007 author=OPS CONTROL pinned=False ts=2026-12-29T00:32:46.858000+00:00
+     text: 
+     embed: Moderation: UNTIMEOUT | **Target:** slw.froggy (648779249775280138) | **Reason:** Timeout removed | **By:** <@307113452760203266>
+  #moderation-log (1522235620397678632) msg 1587266794891120641 author=OPS CONTROL pinned=False ts=2026-12-29T00:31:33.893000+00:00
+     text: 
+     embed: Moderation: SCAMBAIT_TIMEOUT | **Target:** slw.froggy (648779249775280138) | **Reason:** Sent a message in the restricted channel #decoy-ops (scambait) | **By:** <@1532784515418951721>
+  #moderation-log (1522235620397678632) msg 1587079508517851289 author=OPS CONTROL pinned=False ts=2026-12-28T12:07:21.342000+00:00
+     text: 
+     embed: Moderation: AUTOMOD_WARN | **Target:** f7r.json (1112817268234129559) | **Reason:** [excessive_caps] 100% uppercase | **By:** <@1532784515418951721>
+  #choose-roles (1532758789223219282) msg 1537244010836394055 author=OPS CONTROL pinned=False ts=2026-08-12T23:38:52.796000+00:00
+     text: 
+     embed: OPS ROOM - Select Your Roles | Click a button to add a role. Click it again to remove it. |  | **Simulators:** MSFS 2020 | MSFS 2024 | **Role labels:** VATSIM Pilot, OBS Tools, Camera and Charts, Performance, Ground Control, VATSIM FIDS, Briefing, Dispatch, Live Map
+     components: [{"type": 1, "id": 1, "components": [{"type": 2, "id": 2, "custom_id": "role:id:1522242332051902495", "style": 2, "label": "MSFS 2020"}, {"type": 2, "id": 3, "custom_id": "role:id:1522242451816054814", "style": 2, "label": "MSFS 2024"}, {"type": 2, "id": 4, "custom_id": "role:id:1522243082488385556", "style": 2, "label": "VATSIM Pilot"}, {"type": 2, "id": 5, "custom_id": "role:id:1522335128137891892", "style": 2, "label": "OBS Tools"}]}, {"type": 1, "id": 6, "components": [{"type": 2, "id": 7, "
+  #logs (1532821757181034568) msg 1587456941691637940 author=OPS CONTROL pinned=False ts=2026-12-29T13:07:08.423000+00:00
+     text: 
+     embed: Support Ticket Closed | 
+  #logs (1532821757181034568) msg 1587437633171230844 author=OPS CONTROL pinned=False ts=2026-12-29T11:50:24.913000+00:00
+     text: 
+     embed: Member Joined | 
+  #logs (1532821757181034568) msg 1587283580206321796 author=OPS CONTROL pinned=False ts=2026-12-29T01:38:15.824000+00:00
+     text: 
+     embed: OPS CONTROL Online | 
+  #logs (1532821757181034568) msg 1587283557628379158 author=OPS CONTROL pinned=False ts=2026-12-29T01:38:10.441000+00:00
+     text: 
+     embed: OPS CONTROL Offline | 
+  #logs (1532821757181034568) msg 1587267206633365565 author=OPS CONTROL pinned=False ts=2026-12-29T00:33:12.060000+00:00
+     text: 
+     embed: Support Ticket Created | 
+  #tickets (1532835195844038666) msg 1587456935702175898 author=OPS CONTROL pinned=False ts=2026-12-29T13:07:06.995000+00:00
+     text: 
+     embed: Ticket #17 Closed | 
+  #tickets (1532835195844038666) msg 1586928742390046766 author=OPS CONTROL pinned=False ts=2026-12-28T02:08:15.896000+00:00
+     text: 
+     embed: Ticket #14 Closed | 
+  #tickets (1532835195844038666) msg 1538895159482253354 author=OPS CONTROL pinned=False ts=2026-08-17T12:59:57.310000+00:00
+     text: 
+     embed: Ticket #12 Closed | 
+  #tickets (1532835195844038666) msg 1538149856886001665 author=OPS CONTROL pinned=False ts=2026-08-15T11:38:23.324000+00:00
+     text: 
+     embed: Ticket #11 Closed | 
+  #bug-reports (1532835252970586213) msg 1532861523150503967 author=OPS CONTROL pinned=False ts=2026-07-31T21:24:26.309000+00:00
+     text: 
+     embed: New Bug Report | 
+     components: [{"type": 1, "id": 1, "components": [{"type": 2, "id": 2, "custom_id": "bug:escalate_support", "style": 1, "label": "Create Support Ticket"}]}]
+  #vatsim-events (1533396716873842868) msg 1587227308664823809 author=OPS CONTROL pinned=False ts=2026-12-28T21:54:39.643000+00:00
+     text: 
+     embed: MONCTON MONDAYS | **Starts:** <t:1798498800:f> | **Ends:** <t:1798513200:f> | **Airports:** CYYG » CYGR » CYQX |  | **Moncton Mondays** is VATNA's longest running weekly event! **CZQM/QX** provides full coverage ATC every Monday evening, beginning at 2300Z, encompassing over six terminal zones and dozens of smaller fields. |  | Each Monday airports including Halifax Standfield International(**CYHZ**), Greater Moncton Roméo LeB
+  #vatsim-events (1533396716873842868) msg 1587223533866590330 author=OPS CONTROL pinned=False ts=2026-12-28T21:39:39.661000+00:00
+     text: 
+     embed: MONCTON MONDAYS | **Starts:** <t:1798498800:f> | **Ends:** <t:1798513200:f> | **Airports:** CYYG » CYGR » CYQX |  | **Moncton Mondays** is VATNA's longest running weekly event! **CZQM/QX** provides full coverage ATC every Monday evening, beginning at 2300Z, encompassing over six terminal zones and dozens of smaller fields. |  | Each Monday airports including Halifax Standfield International(**CYHZ**), Greater Moncton Roméo LeB
+  #vatsim-events (1533396716873842868) msg 1587159360763863111 author=OPS CONTROL pinned=False ts=2026-12-28T17:24:39.601000+00:00
+     text: 
+     embed: Nürnberg Monday | **Starts:** <t:1798482600:f> | **Ends:** <t:1798493400:f> | **Airports:** EDDN |  | The week has just started for most of us so it's a good time to not over-do it and refresh ourselves right away with a nice evening online as our crew at Nuremberg, EDDN is waiting for you like every week. it's always a great mixture of mainly holiday-bound mid-range airliners, VFR traffic buzzing through the CTR, a bunch 
+  #vatsim-events (1533396716873842868) msg 1587155586129330237 author=OPS CONTROL pinned=False ts=2026-12-28T17:09:39.658000+00:00
+     text: 
+     embed: Nürnberg Monday | **Starts:** <t:1798482600:f> | **Ends:** <t:1798493400:f> | **Airports:** EDDN |  | The week has just started for most of us so it's a good time to not over-do it and refresh ourselves right away with a nice evening online as our crew at Nuremberg, EDDN is waiting for you like every week. it's always a great mixture of mainly holiday-bound mid-range airliners, VFR traffic buzzing through the CTR, a bunch 
+  #vatsim-events (1533396716873842868) msg 1587151811045892157 author=OPS CONTROL pinned=False ts=2026-12-28T16:54:39.608000+00:00
+     text: 
+     embed: Vectors to Copenhagen | **Starts:** <t:1798480800:f> | **Ends:** <t:1798491600:f> | **Airports:** EKCH |  | VATSIM Scandinavia invites you to Vectors to Copenhagen; an evening dedicated to structured, high-quality operations into Denmark's capital. |  | From **18:00z to 21:00z**, enjoy three hours of full ATC coverage as you arrive at or depart from Copenhagen Airport (EKCH). Whether you're planning an early arrival for a smooth des
+     links: ['https://wiki.vatsim-scandinavia.org/books/danish-air', 'https://wiki.vatsim-scandinavia.org/books/danish-airports-charts/page/airport-charts']
+  #live-ops (1533447716359639131) msg 1587174753725186171 author=OPS CONTROL pinned=False ts=2026-12-28T18:25:49.569000+00:00
+     text: 
+     embed: ✈️ Takeoff - MSR612 | 
+  #live-ops (1533447716359639131) msg 1587154407059886201 author=OPS CONTROL pinned=False ts=2026-12-28T17:04:58.546000+00:00
+     text: 
+     embed: 🛬 Landing - SWR115Y | **Route:** LSZH (Zürich) → EGLL (London Heathrow) | **Aircraft:** A320 · G-FENX | **Landing rate **-1997 fpm** · 1.05 G · 159 kt**
+  #live-ops (1533447716359639131) msg 1587132375794581619 author=OPS CONTROL pinned=False ts=2026-12-28T15:37:25.883000+00:00
+     text: 
+     embed: ✈️ Takeoff - SWR115Y | 
+  #live-ops (1533447716359639131) msg 1587116553974059021 author=OPS CONTROL pinned=False ts=2026-12-28T14:34:33.667000+00:00
+     text: 
+     embed: 🛬 Landing - EDW44DE | **Route:** LSZH (Zürich) → LEPA (Palma de Mallorca) | **Aircraft:** A359 · G-NULR | **Landing rate **-16 fpm** · 1.00 G · 431 kt**
+  #live-ops (1533447716359639131) msg 1587116230425444484 author=OPS CONTROL pinned=False ts=2026-12-28T14:33:16.527000+00:00
+     text: 
+     embed: 🛬 Landing - N600SB | **Route:** EFHK (Helsinki Vantaa) → EFRO (Rovaniemi) | **Aircraft:** GLEX · N600SB | **Landing rate **-280 fpm** · 1.04 G · 91 kt**
+  #decoy-ops (1536709558704283800) msg 1536773036299001968 author=OPS CONTROL pinned=False ts=2026-08-11T16:27:23.716000+00:00
+     text: 
+     embed: Restricted Channel - Do Not Send Messages | This channel is monitored. **Any message posted here results in an automatic suspension of your ability to send messages in this server.** |  | If you believe this was a mistake, appeal here: https://opsroom.live/appeal
+     links: ['https://opsroom.live/appeal']
+  #verification (1536723890259099839) msg 1536772819843686501 author=OPS CONTROL pinned=False ts=2026-08-11T16:26:32.109000+00:00
+     text: 
+     embed: Verify to Unlock OPS ROOM | Welcome! Click the button below to verify your account and receive the Member role with full server access.
+     components: [{"type": 1, "id": 1, "components": [{"type": 2, "id": 2, "custom_id": "verify:grant", "style": 3, "label": "Verify Me"}]}]
+  #resources (1538004661741822023) msg 1554826045025427620 author=royale2072 pinned=False ts=2026-09-30T12:03:36.405000+00:00
+     text: ahttps://flightsim.to/addon/115825/oans-btv-for-fenix-a320-21-19 | the same for fenix a320
+     links: ['https://flightsim.to/addon/115825/oans-btv-for-fenix-a320-21-19']
+  #resources (1538004661741822023) msg 1554825938569797646 author=royale2072 pinned=False ts=2026-09-30T12:03:11.024000+00:00
+     text: https://flightsim.to/addon/115176/free-oans-anf-btv-for-msfs2020-and-msfs2024 | Aircraft that officially support it + free charts ^
+     links: ['https://flightsim.to/addon/115176/free-oans-anf-btv-for-msfs2020-and-msfs2024']
+  #roadmap (1538901155583889488) msg 1586827387017105460 author=OPS CONTROL pinned=False ts=2026-12-27T19:25:30.892000+00:00
+     text: 
+     embed: OPS ROOM Roadmap Updated | Current Sprint: v0.26 Development · revision 33
+  #roadmap (1538901155583889488) msg 1539709637669163080 author=OPS CONTROL pinned=False ts=2026-08-19T18:56:24.042000+00:00
+     text: 
+     embed: OPS ROOM Roadmap Updated | Current Sprint: v0.26 Development · revision 30
+  #ticket-13-valor (1543820096722567218) msg 1544256484286799882 author=OPS CONTROL pinned=False ts=2026-09-01T08:03:56.752000+00:00
+     text: Ticket claimed by <@307113452760203266>.
+  #career-ladder (1586959452907503769) msg 1587065338435076226 author=OPS CONTROL pinned=False ts=2026-12-28T11:11:02.931000+00:00
+     text: <@307113452760203266> just made First Officer at Lufthansa. | Second Officer is behind you. Senior First Officer is next, so keep logging your flights in OPS ROOM.
+  PINS #staff-briefing count=1
+     pin None None 

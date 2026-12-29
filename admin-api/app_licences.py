@@ -233,6 +233,13 @@ def normalize_key(raw: Any) -> str:
     return key if KEY_RE.match(key) else ""
 
 
+def _activation_enabled() -> bool:
+    """Public activation switch. Default false: only existing seats may refresh."""
+    return os.environ.get("LICENCE_ACTIVATION_ENABLED", "false").strip().lower() in (
+        "1", "true", "yes", "on"
+    )
+
+
 def _connect() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH), timeout=15)
@@ -1392,8 +1399,17 @@ async def activate(request: Request):
                 deny = ("revoked", 403)
             else:
                 existing = _find_activation(conn, key, der)
-                nonce = _issue_nonce()
-                if existing is not None:
+                if existing is None and not _activation_enabled():
+                    # Sales/activation closed: no new seat or first activation.
+                    # An already activated PC still refreshes its nonce below.
+                    conn.rollback()
+                    deny = ("activation_closed", 403)
+                    nonce = ""
+                else:
+                    nonce = _issue_nonce()
+                if deny is not None:
+                    pass
+                elif existing is not None:
                     conn.execute(
                         "UPDATE activations SET nonce=?, nonce_issued_at=? WHERE licence_key=? AND seat_index=?",
                         (nonce, _now(), key, existing["seat_index"]),

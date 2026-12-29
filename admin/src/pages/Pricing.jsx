@@ -76,12 +76,14 @@ export default function Pricing() {
 
       <Section
         title="Checkout"
-        actions={checkout?.enabled ? <Badge tone="ok">Stripe {checkout.mode}</Badge> : <Badge tone="warn">Payments off</Badge>}
+        actions={checkout?.enabled ? <Badge tone="ok">Stripe {checkout.mode}</Badge> : <Badge tone="warn">Pro sales closed</Badge>}
       >
         <p className="dim" style={{ fontSize: '13px', margin: 0 }}>
           {checkout?.enabled
             ? `Stripe checkout is live in ${checkout.mode} mode. Price: ${checkout.price || 'not set'}.`
-            : 'Stripe checkout is off. Set STRIPE_SECRET_KEY and STRIPE_PRICE_CENTS on the Server page to turn it on.'}
+            : checkout?.sales_open === false
+              ? `Pro sales are closed. Checkout is off${checkout?.mode && checkout.mode !== 'none' ? ` (Stripe key present, ${checkout.mode} mode)` : ''}. New Pro purchases are blocked and new licence activations are closed. Existing licences keep working.`
+              : 'Stripe checkout is off. Set STRIPE_SECRET_KEY and STRIPE_PRICE_CENTS on the Server page to turn it on.'}
         </p>
       </Section>
 

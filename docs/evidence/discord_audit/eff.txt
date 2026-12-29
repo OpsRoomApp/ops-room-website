@@ -1,0 +1,206 @@
+=== @everyone (unverified) effective VIEW/SEND-ish per channel ===
+#server-hub                   view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#decoy-ops                    view=Y send=Y manage_msgs=Y manage_threads=Y attach=Y embed=Y mentionall=n
+#arrivals                     view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#rules                        view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#announcements                view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#downloads                    view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#release-notes                view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#roadmap                      view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#resources                    view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#choose-roles                 view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#verification                 view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#Dispatch Desk                view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#Ramp Control                 view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#Briefing Room                view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#Quiet Cockpit                view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#general                      view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#msfs-chat                    view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#xplane-chat                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#vatsim-ops                   view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#screenshots-and-setups       view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#videos-and-streams           view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#photo-of-the-week            view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#submit-ticket                view=n send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#support-general              view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#known-issues                 view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#installation-help            view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#feedback-and-feature-requests view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#bugs                         view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#planned-features             view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#beta-notams                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#test-reports                 view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#update-discussion            view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#compatibility-reports        view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#beta-feedback-forum          view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#atis-metar-notams            view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#vatsim-events                view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#live-ops                     view=Y send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#career-ladder                view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#staff-briefing               view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#moderation-log               view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#release-planning             view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#moderator-only               view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#logs                         view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#tickets                      view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#pro                          view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#pro-support                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#pro-lounge                   view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#pro-preview                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#support                      view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#bug-reports                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#support-log                  view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#ticket-13-valor              view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#tickets                      view=n send=Y manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+#beta-feedback                view=Y send=n manage_msgs=n manage_threads=n attach=n embed=n mentionall=n
+=== Member effective (VIEW/SEND/MANAGE/ATTACH/EMBED) ===
+#server-hub                   ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#decoy-ops                    ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,MANAGE_MESSAGES,MANAGE_THREADS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#arrivals                     VIEW_CHANNEL
+#rules                        VIEW_CHANNEL
+#announcements                VIEW_CHANNEL
+#downloads                    VIEW_CHANNEL
+#release-notes                VIEW_CHANNEL
+#roadmap                      VIEW_CHANNEL
+#resources                    VIEW_CHANNEL
+#choose-roles                 VIEW_CHANNEL
+#verification                 VIEW_CHANNEL
+#Dispatch Desk                ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#Ramp Control                 ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#Briefing Room                ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#Quiet Cockpit                ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#general                      ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#msfs-chat                    ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#xplane-chat                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#vatsim-ops                   ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#screenshots-and-setups       ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#videos-and-streams           ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#photo-of-the-week            ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#submit-ticket                ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#support-general              ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#known-issues                 ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#installation-help            ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#feedback-and-feature-requests ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#bugs                         ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#planned-features             ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#beta-notams                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#test-reports                 ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#update-discussion            ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#compatibility-reports        ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#beta-feedback-forum          ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#atis-metar-notams            ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#vatsim-events                VIEW_CHANNEL
+#live-ops                     ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS,VIEW_CHANNEL
+#career-ladder                VIEW_CHANNEL
+#staff-briefing               ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#moderation-log               ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#release-planning             ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#moderator-only               ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#logs                         ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#tickets                      ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#pro                          ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#pro-support                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#pro-lounge                   ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#pro-preview                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#support                      ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#bug-reports                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#support-log                  ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#ticket-13-valor              ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#tickets                      ATTACH_FILES,CREATE_PUBLIC_THREADS,EMBED_LINKS,SEND_MESSAGES,SEND_MESSAGES_IN_THREADS
+#beta-feedback                ATTACH_FILES,EMBED_LINKS,VIEW_CHANNEL
+=== Pro effective view ===
+#server-hub                   view=Y send=Y
+#decoy-ops                    view=Y send=Y
+#arrivals                     view=Y send=n
+#rules                        view=Y send=n
+#announcements                view=Y send=n
+#downloads                    view=Y send=n
+#release-notes                view=Y send=n
+#roadmap                      view=Y send=n
+#resources                    view=Y send=n
+#choose-roles                 view=Y send=n
+#verification                 view=Y send=n
+#Dispatch Desk                view=Y send=Y
+#Ramp Control                 view=Y send=Y
+#Briefing Room                view=Y send=Y
+#Quiet Cockpit                view=Y send=Y
+#general                      view=Y send=Y
+#msfs-chat                    view=n send=Y
+#xplane-chat                  view=n send=Y
+#vatsim-ops                   view=n send=Y
+#screenshots-and-setups       view=n send=Y
+#videos-and-streams           view=n send=Y
+#photo-of-the-week            view=n send=Y
+#submit-ticket                view=n send=n
+#support-general              view=n send=Y
+#known-issues                 view=n send=Y
+#installation-help            view=n send=Y
+#feedback-and-feature-requests view=n send=Y
+#bugs                         view=n send=Y
+#planned-features             view=n send=Y
+#beta-notams                  view=n send=Y
+#test-reports                 view=n send=Y
+#update-discussion            view=n send=Y
+#compatibility-reports        view=n send=Y
+#beta-feedback-forum          view=n send=Y
+#atis-metar-notams            view=Y send=Y
+#vatsim-events                view=Y send=n
+#live-ops                     view=Y send=Y
+#career-ladder                view=Y send=n
+#staff-briefing               view=n send=Y
+#moderation-log               view=n send=Y
+#release-planning             view=n send=Y
+#moderator-only               view=n send=Y
+#logs                         view=n send=Y
+#tickets                      view=n send=Y
+#pro                          view=Y send=Y
+#pro-support                  view=Y send=Y
+#pro-lounge                   view=Y send=Y
+#pro-preview                  view=Y send=Y
+#support                      view=n send=Y
+#bug-reports                  view=n send=Y
+#support-log                  view=n send=Y
+#ticket-13-valor              view=n send=Y
+#tickets                      view=n send=Y
+#beta-feedback                view=Y send=n
+
+=== choose-roles message components ===
+[('MSFS 2020', 'role:id:1522242332051902495'), ('MSFS 2024', 'role:id:1522242451816054814'), ('VATSIM Pilot', 'role:id:1522243082488385556'), ('OBS Tools', 'role:id:1522335128137891892')]
+[('Camera and Charts', 'role:id:1522334893349015752'), ('Performance', 'role:id:1522334774746812558'), ('Ground Control', 'role:id:1522334694484738130'), ('VATSIM FIDS', 'role:id:1522333870526169221')]
+[('Briefing', 'role:id:1522333693014839296'), ('Dispatch', 'role:id:1522243311417426045'), ('Live Map', 'role:id:1522335332140454069')]
+
+=== all roles order summary ===
+29 Operations Director color 0x9b59b6 hoist True mention False managed False
+28 OPS CONTROL color 0x0 hoist True mention True managed True
+27 System Admin color 0xf1c40f hoist True mention False managed False
+26 Developer color 0x770204 hoist True mention False managed False
+25 Beta Coordinator color 0x801f54 hoist True mention True managed False
+24 Moderator color 0xd4ff hoist True mention True managed False
+23 Support Dispatch color 0x59dd54 hoist True mention True managed False
+22 ------------- color 0x0 hoist False mention False managed False
+21 Content Creator color 0xff0000 hoist True mention False managed False
+20 Supporter color 0xe91e63 hoist True mention False managed False
+19 Server Booster color 0xf47fff hoist False mention False managed True
+18 Verified Tester color 0x9e6060 hoist True mention False managed False
+17 Public Beta color 0x529000 hoist False mention False managed False
+16 Contributor color 0x1eff00 hoist False mention False managed False
+15 Member color 0x7283db hoist True mention False managed False
+14 ------------- color 0x0 hoist False mention False managed False
+13 MSFS 2020 color 0x749bfd hoist False mention False managed False
+12 MSFS 2024 color 0x4ead hoist False mention False managed False
+11 VATSIM Pilot color 0x494dc9 hoist False mention False managed False
+10 Streamer color 0x9146ff hoist True mention False managed False
+9 ------------- color 0x0 hoist False mention False managed False
+8 Dispatch color 0x1abc9c hoist False mention False managed False
+7 Briefing color 0x75be81 hoist False mention False managed False
+6 VATSIM FIDS color 0x504d22 hoist False mention False managed False
+5 Ground Control color 0x5699a1 hoist False mention False managed False
+4 Performance color 0x88527b hoist False mention False managed False
+3 Camera and Charts color 0x61c95d hoist False mention False managed False
+2 OBS Tools color 0xbd7319 hoist False mention False managed False
+1 Live Map color 0xb43d3d hoist False mention False managed False
+1 Pro color 0xe8b44a hoist True mention True managed False
+1 Now Flying color 0x22c55e hoist True mention False managed False
+1 Butter color 0xfacc15 hoist True mention False managed False
+1 Photographer of the Week color 0xec4899 hoist True mention False managed False
+0 @everyone color 0x0 hoist False mention False managed False

@@ -33,6 +33,7 @@ DB_FILE = TMP / "licences.sqlite3"
 NO_ENV_FILE = str(TMP / "no-mounted.env")
 os.environ["LICENCE_DB_PATH"] = str(DB_FILE)
 os.environ["LICENCE_SIGNING_KEY"] = str(TMP / "signing.key")
+os.environ["LICENCE_ACTIVATION_ENABLED"] = "true"
 os.environ.pop("LICENCE_OLD_VERIFY_KEYS", None)
 os.environ["LICENCE_NONCE_TTL_MINUTES"] = "30"
 os.environ["LICENCE_RATE_LIMIT_IP_PER_MIN"] = "100000"

@@ -27,6 +27,7 @@ stored only for delivery.  Client IPs are kept as a salted in-memory hash for
 the rate limiter only: never logged, never written to disk.
 
 Environment:
+  PRO_CHECKOUT_ENABLED   "true" opens checkout; default false (sales closed)
   STRIPE_SECRET_KEY      Stripe API key (sk_test_... / sk_live_...); empty = off
   STRIPE_WEBHOOK_SECRET  Stripe webhook signing secret (whsec_...)
   STRIPE_PRICE_CENTS     price in cents (default 2499)
@@ -182,6 +183,11 @@ def _db_path() -> str:
 
 def _stripe_secret() -> str:
     return _env("STRIPE_SECRET_KEY")
+
+
+def _checkout_enabled() -> bool:
+    """Pro sales switch. Default false: checkout stays closed even with a key."""
+    return _env("PRO_CHECKOUT_ENABLED", "false").lower() in ("1", "true", "yes", "on")
 
 
 def _webhook_secret() -> str:
@@ -490,6 +496,8 @@ async def checkout(request: Request):
         return https
     if not _stripe_secret():
         return _err(503, "stripe_not_configured")
+    if not _checkout_enabled():
+        return _err(503, "checkout_closed")
     if not _checkout_ip.allow("ip:" + _client_key(request)):
         return _json({"ok": False, "error": "rate_limited"}, 429, {"Retry-After": "60"})
     try:
@@ -877,7 +885,14 @@ async def checkout_status(request: Request):
         mode = "test"
     cents = _price_cents()
     price = f"{cents // 100}.{cents % 100:02d} {_currency().upper()}"
-    return _json({"ok": True, "enabled": bool(key), "mode": mode, "price": price})
+    sales_open = _checkout_enabled()
+    return _json({
+        "ok": True,
+        "enabled": bool(key) and sales_open,
+        "sales_open": sales_open,
+        "mode": mode,
+        "price": price,
+    })
 
 
 # --------------------------------------------------------------------------- admin (session required)
@@ -975,6 +990,8 @@ async def admin_resend_email(session_id: str, request: Request, _session: dict =
         return _err(503, "unavailable")
     if row is None:
         return _err(404, "not_found")
+    if row["revoked_at"] is not None or row["status"] in ("refunded", "charged_back"):
+        return _err(409, "revoked")
     if row["status"] != "fulfilled" or not row["licence_key"]:
         return _err(409, "not_fulfilled")
     if not row["email"]:
@@ -1210,10 +1227,11 @@ def _active_pro_row(conn: sqlite3.Connection, discord_id: int) -> Optional[sqlit
           AND o.licence_key IS NOT NULL AND o.licence_key <> ''
           AND o.revoked_at IS NULL
           AND l.status = 'active'
+          AND (l.expires_at IS NULL OR l.expires_at > ?)
         ORDER BY o.paid_at ASC
         LIMIT 1
         """,
-        (discord_id,),
+        (discord_id, _now()),
     ).fetchone()
 
 
@@ -1300,6 +1318,8 @@ async def discord_redeem(request: Request):
                 return _json({"ok": False, "error": "not_fulfilled"})
             if str(lic["plan"] or "") != "pro" or str(lic["status"] or "") != "active":
                 return _json({"ok": False, "error": "revoked"})
+            if lic["expires_at"] is not None and int(lic["expires_at"] or 0) <= now:
+                return _json({"ok": False, "error": "expired"})
             if str(lic["note"] or "") != _licence_note_for(session_id):
                 return _json({"ok": False, "error": "revoked"})
             cur = conn.execute(
@@ -1346,7 +1366,7 @@ async def discord_pro_status(request: Request, discord_id: int = 0):
             gift = conn.execute(
                 "SELECT g.created_at FROM pro_gifts g "
                 "JOIN licences l ON l.licence_key = g.licence_key "
-                "WHERE g.discord_id = ? AND l.status = 'active' AND l.expires_at > ? LIMIT 1",
+                "WHERE g.discord_id = ? AND l.status = 'active' AND (l.expires_at IS NULL OR l.expires_at > ?) LIMIT 1", 
                 (discord_id, _now()),
             ).fetchone()
         finally:
@@ -1379,14 +1399,17 @@ async def discord_pro_members(request: Request):
                       AND o.licence_key IS NOT NULL AND o.licence_key <> ''
                       AND o.revoked_at IS NULL
                       AND l.status = 'active'
+                      AND (l.expires_at IS NULL OR l.expires_at > ?)
                     UNION
                     SELECT g.discord_id AS discord_id FROM pro_gifts g
                     JOIN licences l ON l.licence_key = g.licence_key
                     WHERE g.discord_id IS NOT NULL
                       AND l.status = 'active'
+                      AND (l.expires_at IS NULL OR l.expires_at > ?)
                 )
                 ORDER BY discord_id ASC
-                """
+                """,
+                (_now(), _now()),
             ).fetchall()
         finally:
             conn.close()

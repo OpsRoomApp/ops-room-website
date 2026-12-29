@@ -71,6 +71,7 @@ class StripeTestCase(unittest.TestCase):
         self._env: dict[str, str | None] = {}
         for name, value in (
             ("LICENCE_DB_PATH", str(self.db)),
+            ("PRO_CHECKOUT_ENABLED", "true"),
             ("STRIPE_SECRET_KEY", "sk_test_fake_058"),
             ("STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET),
             ("STRIPE_PRICE_CENTS", None),
@@ -150,6 +151,24 @@ class CheckoutTests(StripeTestCase):
         self.assertEqual(len(orders), 1)
         self.assertEqual(orders[0]["status"], "pending")
         self.assertEqual(orders[0]["amount_cents"], 2499)
+
+    def test_checkout_closed_when_flag_off_or_missing(self):
+        for value in (None, "false", "0"):
+            if value is None:
+                os.environ.pop("PRO_CHECKOUT_ENABLED", None)
+            else:
+                os.environ["PRO_CHECKOUT_ENABLED"] = value
+            r = self.client.post("/api/stripe/checkout", json={})
+            self.assertEqual(r.status_code, 503, r.text)
+            self.assertEqual(r.json(), {"ok": False, "error": "checkout_closed"})
+            st_body = self.client.get("/api/stripe/status").json()
+            self.assertTrue(st_body["ok"])
+            self.assertFalse(st_body["enabled"])
+            self.assertFalse(st_body["sales_open"])
+            self.assertEqual(st_body["mode"], "test")
+            self.assertEqual(st_body["price"], "24.99 EUR")
+        self.assertEqual(len(self.stripe_calls), 0)
+        self.assertEqual(len(self._rows("SELECT * FROM stripe_orders")), 0)
 
     def test_bad_claim_token_rejected(self):
         r = self.client.post("/api/stripe/checkout", json={"claim_token": "short"})
@@ -398,6 +417,7 @@ class OrderClaimStatusTests(StripeTestCase):
         r = self.client.get("/api/stripe/status")
         body = r.json()
         self.assertTrue(body["enabled"])
+        self.assertTrue(body["sales_open"])
         self.assertEqual(body["mode"], "test")
         self.assertEqual(body["price"], "24.99 EUR")
         self.assertNotIn("19.99", body["price"])
@@ -470,6 +490,22 @@ class AdminTests(StripeTestCase):
             self.assertIn("https://opsroom.live/pro/thanks?session_id=cs_test_058", sent[0]["html"])
             self.assertIn(key, sent[0]["text"])
             self.assertEqual(self.client.post("/api/stripe/orders/nope/resend-email").status_code, 404)
+        finally:
+            self.app.dependency_overrides.clear()
+
+    def test_resend_email_refused_for_revoked_order(self):
+        self._checkout(email="buyer@example.com")
+        raw = _event("cs_test_058", email="buyer@example.com")
+        self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        conn = st._connect()
+        conn.execute("UPDATE stripe_orders SET status='refunded', revoked_at=? WHERE session_id='cs_test_058'", (int(time.time()),))
+        conn.commit()
+        conn.close()
+        self.app.dependency_overrides[auth.verify_session] = lambda: {"sub": "github:exzonom"}
+        try:
+            r = self.client.post("/api/stripe/orders/cs_test_058/resend-email")
+            self.assertEqual(r.status_code, 409)
+            self.assertEqual(r.json()["error"], "revoked")
         finally:
             self.app.dependency_overrides.clear()
 

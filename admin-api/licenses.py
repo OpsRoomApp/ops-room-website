@@ -128,6 +128,7 @@ def _read_app_licences() -> list[dict[str, Any]]:
                 keys = set(r.keys())
                 out.append({
                     "key": r["licence_key"],
+                    "licence_id": r["licence_id"],
                     "key_masked": _mask_key(r["licence_key"]),
                     "tier": r["plan"],
                     "status": status,

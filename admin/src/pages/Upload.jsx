@@ -68,9 +68,9 @@ export default function Upload() {
 
     try {
       const resp = await fetch(API, { method: 'POST', credentials: 'include', body: form });
-      const body = await resp.json();
+      const body = await resp.json().catch(() => ({}));
       if (!resp.ok) {
-        setError(body.detail || 'Upload failed');
+        setError(body.detail || `Upload failed (HTTP ${resp.status})`);
       } else {
         setResult(body);
         setFile(null);
@@ -98,9 +98,9 @@ export default function Upload() {
 
     try {
       const resp = await fetch(INSTALLER_API, { method: 'POST', credentials: 'include', body: form });
-      const body = await resp.json();
+      const body = await resp.json().catch(() => ({}));
       if (!resp.ok) {
-        setInstError(body.detail || 'Upload failed');
+        setInstError(body.detail || `Upload failed (HTTP ${resp.status})`);
       } else {
         setInstResult(body);
         setInstFile(null);

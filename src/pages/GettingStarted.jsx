@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
@@ -9,7 +8,31 @@ import './getting-started.css';
  * Setup Guide: six steps from download to a live Status Board on Windows.
  * Every step uses real labels from the installer, the first-run page, the
  * Host status console and the app. Screens are real captures.
+ * X-Plane 12 and MSFS 2020/2024 have their own connection cards.
  */
+
+const SIM_CARDS = [
+  {
+    id: 'msfs',
+    tag: 'Microsoft Flight Simulator',
+    title: 'MSFS 2020 and 2024',
+    body: 'Install FSUIPC 7 or 8 before your first flight. SimConnect works as a fallback for basic data. GSX Pro, Ground Control, the EFB app and the in-sim toolbar panel are MSFS only.',
+    points: ['FSUIPC 7 or 8', 'SimConnect fallback', 'All 16 modules'],
+    shot: 'flight-deck.png',
+    w: 2880,
+    h: 1800,
+  },
+  {
+    id: 'xplane',
+    tag: 'X-Plane 12',
+    title: 'X-Plane 12',
+    body: 'No FSUIPC needed. X-Plane 12 connects through its local API. Load a flight, allow local traffic in the X-Plane Network settings, and pick X-Plane 12 in Settings › Simulator.',
+    points: ['X-Plane local API', 'No FSUIPC', 'Telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning'],
+    shot: 'live-map-096.png',
+    w: 1600,
+    h: 1000,
+  },
+];
 
 const STEPS = [
   {
@@ -35,40 +58,30 @@ const STEPS = [
       <>For X-Plane 12, pick <strong>X-Plane 12</strong> in Settings &rsaquo; Simulator and allow local traffic in the X-Plane Network settings.</>,
     ],
     fixes: [
-      {
-        p: 'FSUIPC does not show up.',
-        f: 'In MSFS, confirm it is installed in your sim folder and that it runs with MSFS before you start OPS ROOM.',
-      },
+      { p: 'FSUIPC does not show up.', f: 'In MSFS, confirm it is installed in your sim folder and that it runs with MSFS before you start OPS ROOM.' },
+      { p: 'X-Plane 12 is not detected.', f: 'Load a flight first, allow local traffic in the X-Plane Network settings, then check the local API port in Settings › Simulator.' },
     ],
   },
   {
     id: 'download',
     rail: 'Download and verify',
     title: 'Download and verify.',
-    intro:
-      'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer.',
+    intro: 'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer.',
     actionsLabel: 'What to click',
     actions: [
       <><Link to="/download">Open the Downloads page</Link> and download the installer.</>,
       'Compare the SHA-256 on the page with the file before you run it.',
     ],
     fixes: [
-      {
-        p: 'Hash mismatch.',
-        f: 'Download the file again from opsroom.live/download.',
-      },
-      {
-        p: 'No admin rights.',
-        f: 'Use the portable ZIP. It needs no installation.',
-      },
+      { p: 'Hash mismatch.', f: 'Download the file again from opsroom.live/download.' },
+      { p: 'No admin rights.', f: 'Use the portable ZIP. It needs no installation.' },
     ],
   },
   {
     id: 'install',
     rail: 'Run the installer',
     title: 'Run the installer.',
-    intro:
-      'Run the EXE as a standard user. No admin prompt appears. OPS ROOM installs into your user profile and adds the shortcuts.',
+    intro: 'Run the EXE as a standard user. No admin prompt appears. OPS ROOM installs into your user profile and adds the shortcuts.',
     actionsLabel: 'What to click',
     actions: [
       <>Double-click <strong>OPS_ROOM_Setup_&lt;version&gt;.exe</strong>.</>,
@@ -78,44 +91,22 @@ const STEPS = [
     files: {
       heading: 'Where files go',
       items: [
-        {
-          path: '%LOCALAPPDATA%\\Programs\\OPS ROOM',
-          note: 'The installed app.',
-        },
-        {
-          path: 'Desktop and Start Menu',
-          note: 'Shortcuts named OPS ROOM. They start OpsRoom.Launcher.exe.',
-        },
-        {
-          path: '%LOCALAPPDATA%\\Ops Room',
-          note: 'Your settings.json, logs and WebView2 data.',
-        },
+        { path: '%LOCALAPPDATA%\\Programs\\OPS ROOM', note: 'The installed app.' },
+        { path: 'Desktop and Start Menu', note: 'Shortcuts named OPS ROOM. They start OpsRoom.Launcher.exe.' },
+        { path: '%LOCALAPPDATA%\\Ops Room', note: 'Your settings.json, logs and WebView2 data.' },
       ],
     },
     fixes: [
-      {
-        p: 'Windows warns about an unknown app.',
-        f: 'Check the file hash against the SHA-256 on the Downloads page. The source code is public at github.com/OpsRoomApp.',
-      },
-      {
-        p: 'WebView2 is missing.',
-        f: 'The installer adds it automatically. Without WebView2, OPS ROOM opens in your default browser.',
-      },
+      { p: 'Windows warns about an unknown app.', f: 'Check the file hash against the SHA-256 on the Downloads page. The source code is public at github.com/OpsRoomApp.' },
+      { p: 'WebView2 is missing.', f: 'The installer adds it automatically. Without WebView2, OPS ROOM opens in your default browser.' },
     ],
   },
   {
     id: 'first-run',
     rail: 'First-run setup',
     title: 'First run: choose how OPS ROOM starts.',
-    intro:
-      'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app.',
-    figure: {
-      src: '/screenshots/setup-first-run.png',
-      alt: 'OPS ROOM first-run setup: How should OPS ROOM start?',
-      w: 1100,
-      h: 1040,
-      narrow: true,
-    },
+    intro: 'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app.',
+    figure: { src: '/screenshots/setup-first-run.png', alt: 'OPS ROOM first-run setup: How should OPS ROOM start?', w: 1100, h: 1040, narrow: true },
     actionsLabel: 'What to click',
     actions: [
       <><strong>App window</strong> (Recommended) opens OPS ROOM in its own desktop window. <strong>Browser</strong> opens it in your default browser. <strong>Notification area (tray)</strong> keeps it in the tray.</>,
@@ -130,28 +121,16 @@ const STEPS = [
       h: 1000,
     },
     fixes: [
-      {
-        p: 'The app window does not open.',
-        f: 'Install the WebView2 runtime, or pick Browser mode.',
-      },
-      {
-        p: 'The simulator folder is not found.',
-        f: 'Check that MSFS is installed, or leave the simulator toggle off and start OPS ROOM yourself.',
-      },
+      { p: 'The app window does not open.', f: 'Install the WebView2 runtime, or pick Browser mode.' },
+      { p: 'The simulator folder is not found.', f: 'Check that MSFS is installed, or leave the simulator toggle off and start OPS ROOM yourself.' },
     ],
   },
   {
     id: 'connect',
     rail: 'Connect apps',
     title: 'Connect apps and the host console.',
-    intro:
-      'The Host status console reports the local service and every connection. Accounts and integrations are set in Settings.',
-    figure: {
-      src: '/screenshots/setup-host-console.png',
-      alt: 'OPS ROOM Host status console with system connections and tablet and LAN access',
-      w: 1400,
-      h: 900,
-    },
+    intro: 'The Host status console reports the local service and every connection. Accounts and integrations are set in Settings.',
+    figure: { src: '/screenshots/setup-host-console.png', alt: 'OPS ROOM Host status console with system connections and tablet and LAN access', w: 1400, h: 900 },
     actionsLabel: 'What to click',
     actions: [
       <>Open <strong>Settings › Integrations</strong> and enter your SimBrief pilot ID or username.</>,
@@ -161,26 +140,16 @@ const STEPS = [
       <>For a tablet or second screen on the same network, scan the QR code in the host console or press <strong>Copy LAN address</strong>.</>,
     ],
     fixes: [
-      {
-        p: 'The tablet cannot connect.',
-        f: 'Use the same network, turn on LAN and tablet access in Settings, and use the address the host console shows.',
-      },
-      {
-        p: 'CPDLC logon failing.',
-        f: 'Hoppie logon codes rotate. Put the current code in Settings.',
-      },
-      {
-        p: 'Charts missing.',
-        f: 'Reconnect in Briefing › Charts and check the connection in Settings › Diagnostics.',
-      },
+      { p: 'The tablet cannot connect.', f: 'Use the same network, turn on LAN and tablet access in Settings, and use the address the host console shows.' },
+      { p: 'CPDLC logon failing.', f: 'Hoppie logon codes rotate. Put the current code in Settings.' },
+      { p: 'Charts missing.', f: 'Reconnect in Briefing › Charts and check the connection in Settings › Diagnostics.' },
     ],
   },
   {
     id: 'fly',
     rail: 'Start the simulator',
     title: 'Start the simulator and check telemetry.',
-    intro:
-      'Start Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch stays in a waiting state.',
+    intro: 'Start Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch stays in a waiting state.',
     figure: {
       src: '/screenshots/flight-deck.png',
       alt: 'OPS ROOM Status Board with an active flight, aircraft position and advisories',
@@ -193,38 +162,15 @@ const STEPS = [
       <>Open <strong>Status Board</strong> for the aircraft, airport and phase, or <strong>Flight Watch</strong> for live telemetry.</>,
     ],
     fixes: [
-      {
-        p: 'Simulator not detected.',
-        f: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Start OPS ROOM after the simulator is in a flight.',
-      },
-      {
-        p: 'Telemetry rate is low.',
-        f: 'OPS ROOM prefers exclusive FSUIPC access. Close other tools that share the offset table.',
-      },
-      {
-        p: 'Fenix adapter is silent.',
-        f: 'Turn telemetry export on in the Fenix settings, then restart OPS ROOM.',
-      },
-      {
-        p: 'PMDG 777 adapter is silent.',
-        f: 'Accept the 777 SDK EULA once.',
-      },
-      {
-        p: 'FIDS or Live Map is empty.',
-        f: 'Set your VATSIM credentials in Settings. The other modules work offline.',
-      },
+      { p: 'Simulator not detected.', f: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Start OPS ROOM after the simulator is in a flight.' },
+      { p: 'Telemetry rate is low.', f: 'OPS ROOM prefers exclusive FSUIPC access. Close other tools that share the offset table.' },
+      { p: 'Fenix adapter is silent.', f: 'Turn telemetry export on in the Fenix settings, then restart OPS ROOM.' },
+      { p: 'PMDG 777 adapter is silent.', f: 'Accept the 777 SDK EULA once.' },
+      { p: 'FIDS or Live Map is empty.', f: 'Set your VATSIM credentials in Settings. The other modules work offline.' },
     ],
     next: true,
   },
 ];
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" focusable="false">
-      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function Figure({ src, alt, caption, w, h, narrow }) {
   const file = src.replace(/^\/screenshots\//, '');
@@ -246,41 +192,6 @@ function Figure({ src, alt, caption, w, h, narrow }) {
 }
 
 export default function GettingStarted() {
-  const [step, setStep] = useState(0);
-  const [visited, setVisited] = useState(() => new Set([0]));
-  const layoutRef = useRef(null);
-  const railRef = useRef(null);
-  const panelRef = useRef(null);
-  const headingRef = useRef(null);
-  const total = STEPS.length;
-  const active = STEPS[step];
-  const lastIndex = total - 1;
-
-  // On a phone the rail is a sticky strip under the header, so the new step
-  // must land right below it (the panel, not the top of the layout), and the
-  // active chip scrolls into the middle of the chip row.
-  const go = (i, { focusHeading = false } = {}) => {
-    if (i < 0 || i >= total || i === step) return;
-    setVisited((prev) => {
-      const next = new Set(prev);
-      next.add(step);
-      next.add(i);
-      return next;
-    });
-    setStep(i);
-    const reduce = Boolean(
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
-    window.requestAnimationFrame(() => {
-      panelRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      if (window.matchMedia('(max-width: 900px)').matches) {
-        const chip = railRef.current?.querySelector('.gs-rail-item.is-current');
-        chip?.scrollIntoView({ inline: 'center', block: 'nearest' });
-      }
-      if (focusHeading) headingRef.current?.focus({ preventScroll: true });
-    });
-  };
-
   return (
     <>
       <SEO
@@ -291,141 +202,132 @@ export default function GettingStarted() {
 
       <section className="page">
         <div className="container">
-          <div className="page-head">
+          <div className="page-head gs-head">
+            <p className="hero-eyebrow">Setup guide</p>
             <h1>Set up OPS ROOM.</h1>
             <p className="lead">
-              Six steps from download to a live Status Board on Windows 10 or 11.
+              Six steps from download to a live Status Board on Windows 10 or 11. Works with MSFS 2020, MSFS 2024 and X-Plane 12.
             </p>
+            <ol className="gs-jump" aria-label="Setup steps">
+              {STEPS.map((s, i) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="gs-jump-link">
+                    <span className="gs-jump-num">{String(i + 1).padStart(2, '0')}</span>
+                    {s.rail}
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="gs-layout" id="setup" ref={layoutRef}>
-            <aside className="gs-rail" aria-label="Setup progress" ref={railRef}>
-              <div className="gs-progress">
-                <span className="gs-progress-label">Setup progress</span>
-                <div className="gs-progress-meta">
-                  <span>Step {step + 1} of {total}</span>
-                </div>
-                <div
-                  className="gs-bar"
-                  role="progressbar"
-                  aria-label="Steps seen"
-                  aria-valuemin={0}
-                  aria-valuemax={total}
-                  aria-valuenow={visited.size}
-                >
-                  <span className="gs-bar-fill" style={{ width: `${(visited.size / total) * 100}%` }} />
-                </div>
-              </div>
-
-              <ol className="gs-rail-list">
-                {STEPS.map((s, i) => {
-                  const isCurrent = i === step;
-                  const isDone = visited.has(i) && !isCurrent;
-                  const cls = `gs-rail-item${isCurrent ? ' is-current' : ''}${isDone ? ' is-done' : ''}`;
-                  return (
-                    <li key={s.id}>
-                      <button
-                        type="button"
-                        className={cls}
-                        aria-label={`Step ${i + 1}: ${s.rail}`}
-                        aria-current={isCurrent ? 'step' : undefined}
-                        onClick={() => go(i)}
-                      >
-                        <span className="gs-marker" aria-hidden="true">
-                          {isDone ? <CheckIcon /> : i + 1}
-                        </span>
-                        <span className="gs-rail-title">{s.rail}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </aside>
-
-            <div className="gs-panel" role="region" aria-label={`Step ${step + 1} of ${total}: ${active.rail}`} ref={panelRef}>
-              <article key={active.id} className="gs-step" aria-labelledby="gs-step-title">
-                <h2 id="gs-step-title" tabIndex={-1} ref={headingRef}>{active.title}</h2>
-                <p className="gs-intro">{active.intro}</p>
-
-                {active.figure && <Figure {...active.figure} />}
-
-                {active.card && (
-                  <div className="gs-card">
-                    <h3>{active.card.heading}</h3>
-                    <dl className="gs-kv">
-                      {active.card.rows.map(([label, value]) => (
-                        <div key={label} className="gs-kv-row">
-                          <dt>{label}</dt>
-                          <dd>{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
+          {/* Pick your simulator first */}
+          <section className="gs-sims" id="simulators" aria-labelledby="gs-sims-title">
+            <h2 id="gs-sims-title">Pick your simulator.</h2>
+            <div className="gs-sim-grid">
+              {SIM_CARDS.map((card) => (
+                <article key={card.id} className={`gs-sim-card gs-sim-card--${card.id}`}>
+                  <div className="gs-sim-thumb">
+                    <img
+                      src={shotWebp(card.shot, 800)}
+                      srcSet={shotWebpSet(card.shot)}
+                      sizes="(max-width: 860px) calc(100vw - 42px), 540px"
+                      alt=""
+                      width={card.w}
+                      height={card.h}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                )}
-
-                {active.actions && (
-                  <section className="gs-block">
-                    <h3>{active.actionsLabel || 'What to click'}</h3>
-                    <ol className="gs-actions">
-                      {active.actions.map((a, i) => <li key={i}>{a}</li>)}
-                    </ol>
-                  </section>
-                )}
-
-                {active.files && (
-                  <div className="gs-card gs-card--paths">
-                    <h3>{active.files.heading}</h3>
-                    <ul className="gs-paths">
-                      {active.files.items.map((f) => (
-                        <li key={f.path}>
-                          <code className="gs-path">{f.path}</code>
-                          <span className="gs-path-note">{f.note}</span>
-                        </li>
-                      ))}
+                  <div className="gs-sim-body">
+                    <span className={`pill${card.id === 'xplane' ? ' pill--acc' : ''}`}>{card.tag}</span>
+                    <h3>{card.title}</h3>
+                    <p>{card.body}</p>
+                    <ul className="gs-sim-points">
+                      {card.points.map((p) => <li key={p}>{p}</li>)}
                     </ul>
                   </div>
-                )}
+                </article>
+              ))}
+            </div>
+          </section>
 
-                {active.figure2 && <Figure {...active.figure2} />}
+          {/* Six steps as a vertical timeline */}
+          <div className="gs-steps" id="setup">
+            {STEPS.map((step, idx) => (
+              <article key={step.id} id={step.id} className="gs-step" aria-labelledby={`gs-${step.id}-title`}>
+                <div className="gs-step-rail" aria-hidden="true">
+                  <span className="gs-step-num">{String(idx + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="gs-step-main">
+                  <span className="gs-step-kicker">Step {idx + 1} of {STEPS.length} · {step.rail}</span>
+                  <h2 id={`gs-${step.id}-title`}>{step.title}</h2>
+                  <p className="gs-intro">{step.intro}</p>
 
-                {active.fixes && (
-                  <section className="gs-fixes">
-                    <h3>If it does not work</h3>
-                    <ul>
-                      {active.fixes.map((f) => (
-                        <li key={f.p}><strong>{f.p}</strong> {f.f}</li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
+                  {step.figure && <Figure {...step.figure} />}
 
-                {active.next && (
-                  <div className="gs-next">
-                    <div className="gs-next-links">
-                      <Link to="/documentation" className="text-link">Reference guides</Link>
-                      <Link to="/flight" className="text-link">One flight, start to finish</Link>
-                      <Link to="/airline-packs" className="text-link">Airline packs</Link>
+                  {step.card && (
+                    <div className="gs-card">
+                      <h3>{step.card.heading}</h3>
+                      <dl className="gs-kv">
+                        {step.card.rows.map(([label, value]) => (
+                          <div key={label} className="gs-kv-row">
+                            <dt>{label}</dt>
+                            <dd>{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
                     </div>
-                    <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-                  </div>
-                )}
-
-                <div className="gs-nav">
-                  {step > 0 ? (
-                    <button type="button" className="btn btn-secondary" onClick={() => go(step - 1, { focusHeading: true })}>
-                      Back
-                    </button>
-                  ) : (
-                    <span aria-hidden="true" />
                   )}
-                  {step < lastIndex && (
-                    <button type="button" className="btn btn-primary" onClick={() => go(step + 1, { focusHeading: true })}>
-                      Next step
-                    </button>
+
+                  {step.actions && (
+                    <section className="gs-block">
+                      <h3>{step.actionsLabel || 'What to click'}</h3>
+                      <ol className="gs-actions">
+                        {step.actions.map((a, i) => <li key={i}>{a}</li>)}
+                      </ol>
+                    </section>
+                  )}
+
+                  {step.files && (
+                    <div className="gs-card gs-card--paths">
+                      <h3>{step.files.heading}</h3>
+                      <ul className="gs-paths">
+                        {step.files.items.map((f) => (
+                          <li key={f.path}>
+                            <code className="gs-path">{f.path}</code>
+                            <span className="gs-path-note">{f.note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {step.figure2 && <Figure {...step.figure2} />}
+
+                  {step.fixes && (
+                    <section className="gs-fixes">
+                      <h3>If it does not work</h3>
+                      <ul>
+                        {step.fixes.map((f) => (
+                          <li key={f.p}><strong>{f.p}</strong> {f.f}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {step.next && (
+                    <div className="gs-next">
+                      <div className="gs-next-links">
+                        <Link to="/documentation" className="text-link">Reference guides</Link>
+                        <Link to="/flight" className="text-link">One flight, start to finish</Link>
+                        <Link to="/features" className="text-link">All 16 modules</Link>
+                      </div>
+                      <Link to="/download" className="btn btn-primary">Download free</Link>
+                    </div>
                   )}
                 </div>
               </article>
-            </div>
+            ))}
           </div>
         </div>
       </section>

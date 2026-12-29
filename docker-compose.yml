@@ -130,6 +130,11 @@ services:
       - LICENCE_GRANT_MODE=${LICENCE_GRANT_MODE:-optional}
       # Pro checkout (round 0.58.0): Stripe Checkout 24.99 EUR one-time + key mail.
       # Empty keys = checkout stays closed (503 stripe_not_configured).
+      # Pro sales are OFF until PRO_CHECKOUT_ENABLED=true (default false) and
+      # public new-key activation is OFF until LICENCE_ACTIVATION_ENABLED=true.
+      # Existing activated licences still verify, refresh and deactivate.
+      - PRO_CHECKOUT_ENABLED=${PRO_CHECKOUT_ENABLED:-false}
+      - LICENCE_ACTIVATION_ENABLED=${LICENCE_ACTIVATION_ENABLED:-false}
       - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
       # Optional Stripe test-mode key, read only by the admin Billing test card.
       - STRIPE_TEST_SECRET_KEY=${STRIPE_TEST_SECRET_KEY:-}

@@ -2,25 +2,25 @@ import { useId, useRef, useState } from 'react';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './hero-gallery.css';
 
-// Real panels from the current build (same captions as the Screenshots page).
+// Real panels from the current 0.96 build, captured at the app's own 1600 px layout.
 const SHOTS = [
   {
-    file: 'flight-deck.png',
-    label: 'Status board',
-    tab: 'Status board',
-    note: 'Live flight state, OFP, position and advisories in one board.',
+    file: 'live-map-096.png',
+    label: 'Live map',
+    tab: 'Live map',
+    note: 'Ownship, VATSIM traffic, navaids and airspace layers on one map.',
   },
   {
-    file: 'briefing.png',
-    label: 'Briefing',
-    tab: 'Briefing',
-    note: 'Charts, weather pack, route, METAR and TAF, signed.',
-  },
-  {
-    file: 'career.png',
-    label: 'Career and finances',
+    file: 'career-096.png',
+    label: 'Career',
     tab: 'Career',
     note: 'Rank, pay, reputation, contract and type ratings.',
+  },
+  {
+    file: 'crew-096.png',
+    label: 'Crew',
+    tab: 'Crew',
+    note: 'First officer crew roster with voices, chemistry and callouts.',
   },
 ];
 
@@ -59,8 +59,8 @@ export default function HeroGallery() {
           srcSet={shotWebpSet(shot.file)}
           sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) 505px, (max-width: 1280px) 552px, 608px"
           alt={`OPS ROOM ${shot.label} panel`}
-          width="2880"
-          height="1800"
+          width="1600"
+          height="1000"
           loading={active === 0 ? 'eager' : 'lazy'}
           fetchPriority={active === 0 ? 'high' : undefined}
           decoding="async"
@@ -90,8 +90,8 @@ export default function HeroGallery() {
               className="hg-thumb"
               src={shotWebp(s.file, 400)}
               alt=""
-              width="2880"
-              height="1800"
+              width="1600"
+              height="1000"
               loading="lazy"
               decoding="async"
             />

@@ -9,6 +9,10 @@ const FAQS = [
     a: 'Microsoft Flight Simulator 2020 and 2024, and X-Plane 12 (12.1.1 or later). Pick your simulator in Settings › Simulator. MSFS uses FSUIPC 7 or 8, with SimConnect as a fallback. X-Plane 12 connects through its local API: load a flight and allow local traffic in the X-Plane Network settings.'
   },
   {
+    q: 'How do I connect X-Plane 12?',
+    a: 'Install OPS ROOM on the same PC as X-Plane 12 and open Settings › Simulator. Pick X-Plane 12, load a flight in X-Plane, and allow local traffic in the X-Plane Network settings. No FSUIPC is needed. Telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning work on X-Plane 12.'
+  },
+  {
     q: 'Which features are MSFS only?',
     a: 'GSX Pro and Ground Control, the MSFS 2024 EFB app, the in-sim toolbar panel, the aircraft adapters (Fenix, PMDG, iniBuilds, FBW) and in-sim replay. On X-Plane 12 you get telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning.'
   },
@@ -74,7 +78,7 @@ const FAQS = [
   },
   {
     q: 'Is OPS ROOM free?',
-    a: `OPS ROOM is free in public beta. VATSIM features stay free forever. 6 announcement packs are free: DLH, BAW, UAE, BWA, QXE, VOZ. Pro is €24.99 once, not a subscription, for up to 6 PCs, and adds first officer and cabin crew voices, 140 more packs, pilot career, cloud logbook and streamer kit.`
+    a: `OPS ROOM is free. VATSIM features stay free forever. 6 announcement packs are free: DLH, BAW, UAE, BWA, QXE, VOZ. Pro is coming soon. When it opens it will cost €24.99 including VAT, once, not a subscription, for up to 6 PCs, and will add first officer and cabin crew voices, 140 more packs, pilot career, cloud logbook and streamer kit. Checkout and activation are not open yet.`
   }
 ];
 

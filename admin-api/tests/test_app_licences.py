@@ -32,6 +32,7 @@ TMP.joinpath("signing.key").write_bytes(
 DB_FILE = TMP / "licences.sqlite3"
 os.environ["LICENCE_DB_PATH"] = str(DB_FILE)
 os.environ["LICENCE_SIGNING_KEY"] = str(TMP / "signing.key")
+os.environ["LICENCE_ACTIVATION_ENABLED"] = "true"
 os.environ.pop("LICENCE_OLD_VERIFY_KEYS", None)
 os.environ["LICENCE_NONCE_TTL_MINUTES"] = "30"
 os.environ["LICENCE_RATE_LIMIT_IP_PER_MIN"] = "1000"
@@ -464,6 +465,40 @@ class TestEntitlementHelpers(Base):
     def test_proof_message_exact_format(self):
         msg = lic._proof_message("OR-AAAA-BBBB-CCCC-DDDD", "PUBKEY", "1766000000", "NONCE1234567890ab")
         self.assertEqual(msg, b"OR-Pro\nOR-AAAA-BBBB-CCCC-DDDD\nPUBKEY\n1766000000\nNONCE1234567890ab")
+
+    def test_activation_gate_blocks_new_seat_but_allows_existing_seat_refresh(self):
+        priv, pub = _device()
+        self.assertEqual(_activate(KEY, pub).status_code, 200)
+        os.environ["LICENCE_ACTIVATION_ENABLED"] = "false"
+        try:
+            # Same PC refreshes its nonce (existing active seat): allowed.
+            r = _activate(KEY, pub)
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertTrue(r.json()["ok"])
+            # New PC / first activation: refused with activation_closed.
+            _, other = _device()
+            r2 = _activate(KEY, other)
+            self.assertEqual(r2.status_code, 403)
+            self.assertEqual(r2.json()["error"], "activation_closed")
+            # Default is closed when the env var is absent.
+            os.environ.pop("LICENCE_ACTIVATION_ENABLED", None)
+            r3 = _activate(KEY, other)
+            self.assertEqual(r3.status_code, 403)
+            self.assertEqual(r3.json()["error"], "activation_closed")
+        finally:
+            os.environ["LICENCE_ACTIVATION_ENABLED"] = "true"
+
+    def test_verify_keeps_working_when_activation_closed(self):
+        priv, pub = _device()
+        r = _activate(KEY, pub)
+        nonce = r.json()["next_nonce"]
+        os.environ["LICENCE_ACTIVATION_ENABLED"] = "false"
+        try:
+            rv = _verify(KEY, priv, pub, nonce)
+            self.assertEqual(rv.status_code, 200, rv.text)
+            self.assertTrue(rv.json()["ok"])
+        finally:
+            os.environ["LICENCE_ACTIVATION_ENABLED"] = "true"
 
     def test_error_status_map(self):
         self.assertEqual(lic.entitlement_error_status("bad_signature"), 401)

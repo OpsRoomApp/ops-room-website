@@ -1,0 +1,154 @@
+{
+ "counts": {
+  "approximate_member_count": 101,
+  "approximate_presence_count": 24
+ },
+ "onboarding_status": 200,
+ "onboarding": {
+  "guild_id": "1522060678113001473",
+  "prompts": [
+   {
+    "id": "1533080319370989680",
+    "title": "Which sim do you use?",
+    "options": [
+     {
+      "id": "1533080319370989683",
+      "title": "MSFS 2020",
+      "description": "",
+      "emoji": {
+       "id": null,
+       "name": null,
+       "animated": false
+      },
+      "role_ids": [
+       "1522242332051902495"
+      ],
+      "channel_ids": []
+     },
+     {
+      "id": "1533080319370989684",
+      "title": "MSFS 2024",
+      "description": "",
+      "emoji": {
+       "id": null,
+       "name": null,
+       "animated": false
+      },
+      "role_ids": [
+       "1522242451816054814"
+      ],
+      "channel_ids": []
+     }
+    ],
+    "single_select": false,
+    "required": false,
+    "in_onboarding": true,
+    "type": 0
+   }
+  ],
+  "default_channel_ids": [
+   "1522223687716175942",
+   "1522060679106920519",
+   "1522225570711077034",
+   "1522222613991260403",
+   "1522225386719809718"
+  ],
+  "enabled": true,
+  "mode": 1,
+  "below_requirements": false,
+  "responses": [],
+  "onboarding_prompts_seen": {},
+  "onboarding_responses_seen": {}
+ },
+ "welcome_screen_status": 404,
+ "welcome_screen": {
+  "message": "Unknown Guild Welcome Screen",
+  "code": 10069
+ },
+ "chan_1587267194474201122": {
+  "status": 200,
+  "name": "ticket-15-slwfroggy-ban",
+  "type": 12,
+  "parent_id": "1522225886282121447",
+  "thread_metadata": {
+   "archived": true,
+   "archive_timestamp": "2026-12-29T13:07:09.246000+00:00",
+   "auto_archive_duration": 10080,
+   "locked": true,
+   "create_timestamp": "2026-12-29T00:33:09.161000+00:00",
+   "invitable": false
+  }
+ },
+ "chan_1586924471208382485": {
+  "status": 200,
+  "name": "ticket-14-slwfroggy-brief-description-of-your-issue",
+  "type": 12,
+  "parent_id": "1522225886282121447",
+  "thread_metadata": {
+   "archived": true,
+   "archive_timestamp": "2026-12-28T02:08:16.742000+00:00",
+   "auto_archive_duration": 10080,
+   "locked": true,
+   "create_timestamp": "2026-12-28T01:51:17.567000+00:00",
+   "invitable": false
+  }
+ },
+ "chan_1522060679106920522": {
+  "status": 200,
+  "name": "Dispatch Desk",
+  "type": 2,
+  "parent_id": "1522060679106920520",
+  "thread_metadata": null
+ },
+ "announcements": [
+  {
+   "content": "Sneak peek of the new Career Mode, coming with the new update!",
+   "embeds": []
+  },
+  {
+   "content": "",
+   "embeds": []
+  },
+  {
+   "content": "Hello @everyone ,\n\nI am currently working on the update. I apologize for all this delay, I have been a bit busy with the life outside this. But, I am now working and the update is now coming along very nicely. I have added A TON of new features and refreshed the UI a bit. I will be testing it thoroughly before the release so that the bugs and issues can be minimized. I have also ported the backend to a different architecture so that the app consumes less resources and feels fast. \n\nI wish you all a very happy holiday season and a merry christmas!\n\nThank you all for your support, and I promise this update will be awesome haha :))\n\nHere's a little sneak peek:",
+   "embeds": []
+  }
+ ],
+ "downloads": [
+  {
+   "content": "",
+   "embeds": [
+    {
+     "title": "OPS ROOM v0.25.1 - Downloads",
+     "description": null,
+     "url": "https://opsroom.live/downloads",
+     "fields": [
+      {
+       "name": "Installer",
+       "value": "[OPS_ROOM_Setup_0.25.1.exe](https://opsroom.live/downloads/OPS_ROOM_Setup_0.25.1.exe)",
+       "inline": false
+      },
+      {
+       "name": "ZIP archive",
+       "value": "[Download ZIP](https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip)",
+       "inline": false
+      },
+      {
+       "name": "Downloads page",
+       "value": "[opsroom.live/downloads](https://opsroom.live/downloads)",
+       "inline": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "inviter_350213550788050944": {
+  "status": 200,
+  "roles": [
+   "1532769094011588850",
+   "1522242451816054814"
+  ],
+  "nick": null
+ }
+}

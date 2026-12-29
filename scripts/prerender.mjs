@@ -36,6 +36,7 @@ const ROUTES = [
   '/screenshots',
   '/demo',
   '/getting-started',
+  '/pro',
   '/documentation',
   '/download',
   '/changelog',

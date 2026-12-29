@@ -346,9 +346,19 @@ async def assign_ticket(
     assigned_to = _int_field(body.get("assigned_to", 0), "assigned_to")
 
     with _db_session() as conn:
+        row = conn.execute("SELECT id, channel_id FROM tickets WHERE id = ?", (ticket_id,)).fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Ticket not found")
         conn.execute(
             "UPDATE tickets SET assigned_to = ?, updated_at = ? WHERE id = ?",
             (assigned_to, _now_iso(), ticket_id),
+        )
+        _validate_pending_schema(conn)
+        conn.execute(
+            "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
+            ("ticket_assign", json.dumps({
+                "ticket_id": ticket_id, "channel_id": row["channel_id"], "assigned_to": assigned_to,
+            }), _now_iso()),
         )
 
     return {"ok": True, "ticket_id": ticket_id, "assigned_to": assigned_to}
@@ -366,9 +376,19 @@ async def close_ticket(
 ):
     """Close a support ticket. Does not affect the bugs table."""
     with _db_session() as conn:
+        row = conn.execute("SELECT id, channel_id FROM tickets WHERE id = ?", (ticket_id,)).fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Ticket not found")
         conn.execute(
             "UPDATE tickets SET status = 'closed', updated_at = ? WHERE id = ?",
             (_now_iso(), ticket_id),
+        )
+        _validate_pending_schema(conn)
+        conn.execute(
+            "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
+            ("ticket_close", json.dumps({
+                "ticket_id": ticket_id, "channel_id": row["channel_id"],
+            }), _now_iso()),
         )
 
     return {"ok": True, "ticket_id": ticket_id, "status": "closed"}
@@ -405,9 +425,19 @@ async def reopen_ticket(
     _session: dict = Depends(verify_session),
 ):
     with _db_session() as conn:
+        row = conn.execute("SELECT id, channel_id FROM tickets WHERE id = ?", (ticket_id,)).fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Ticket not found")
         conn.execute(
             "UPDATE tickets SET status = 'open', updated_at = ? WHERE id = ?",
             (_now_iso(), ticket_id),
+        )
+        _validate_pending_schema(conn)
+        conn.execute(
+            "INSERT INTO pending_actions (action_type, payload_json, status, created_at) VALUES (?, ?, 'pending', ?)",
+            ("ticket_reopen", json.dumps({
+                "ticket_id": ticket_id, "channel_id": row["channel_id"],
+            }), _now_iso()),
         )
 
     return {"ok": True, "ticket_id": ticket_id, "status": "open"}

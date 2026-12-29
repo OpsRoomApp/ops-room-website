@@ -207,7 +207,13 @@ export default function Orders() {
               <Stat
                 label="Stripe"
                 value={<Badge tone={modeTone}>{mode === 'none' ? 'not configured' : mode}</Badge>}
-                sub={enabled ? 'Checkout is open' : 'Stripe keys are not set on the server yet.'}
+                sub={
+                  enabled
+                    ? 'Checkout is open'
+                    : mode === 'none'
+                      ? 'Stripe keys are not set on the server yet.'
+                      : 'Pro sales are closed. Checkout is off. Existing licences keep working.'
+                }
               />
               <Stat label="Price" value={status?.price || '24.99 EUR'} sub="One-time payment" />
               <Stat

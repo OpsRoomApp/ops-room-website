@@ -7,7 +7,15 @@ import { shotWebp } from '../config/shots.js';
 import HeroGallery from '../components/HeroGallery.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
-import { PRICE_LINE, PRO_LEADS, FREE_PACKS_LINE, PACKS_LOOK_LINE } from '../data/proOffer.js';
+import {
+  PRICE_LINE,
+  PRO_LEADS,
+  PRO_COMING_SOON,
+  FREE_PACKS_LINE,
+  PACKS_LOOK_LINE,
+  SIMS,
+  XPLANE_LINE,
+} from '../data/proOffer.js';
 import './home.css';
 
 // Modules by group. The full explorer with screenshots lives on /features.
@@ -24,8 +32,8 @@ const MODULE_TOTAL = MODULE_GROUPS.reduce((n, g) => n + g.names.length, 0);
 // Real panels not shown in the hero gallery.
 const PROOF_SHOTS = [
   { file: 'black-box.png', label: 'Black Box', desc: 'Records every flight and replays it with landing analysis.' },
-  { file: 'live-map.png', label: 'Live map', desc: 'Ownship, VATSIM traffic and your route in one view.' },
   { file: 'dispatch.png', label: 'Dispatch', desc: 'SimBrief OFP, route, fuel and loadsheet before departure.' },
+  { file: 'flight-watch.png', label: 'Flight Watch', desc: 'Live telemetry, fuel and phase changes in flight.' },
   { file: 'logbook.png', label: 'Logbook', desc: 'Every flight logged with stats, PDF and CSV export.' },
 ];
 
@@ -43,9 +51,7 @@ function useProFlag() {
 }
 
 // MapLibre is about 270 KB and is not needed for the first screen. Load the map
-// module and its data only when the section comes near the viewport. The
-// placeholder reuses the real panel classes so the height matches and there is
-// no layout shift. It renders the same markup during prerender (show=false).
+// module and its data only when the section comes near the viewport.
 const LazyCommunityMap = lazy(() => import('../components/CommunityMap.jsx'));
 
 function MapPlaceholder() {
@@ -151,21 +157,30 @@ export default function Home() {
     <div className="home">
       <SEO title={PAGE_TITLES.home} description={SITE.description} path="/" />
 
-      {/* Hero: promise left, real product panel right */}
+      {/* Hero: promise left, real 0.96 product panel right */}
       <section className="home-hero">
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
+            <p className="hero-eyebrow">Flight operations suite for Windows</p>
             <h1>Run the whole flight, from dispatch to debrief.</h1>
             <p className="lead">
               A free desktop suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
-              Dispatch, briefing, Black Box replay, flight watch and your logbook in one app.
+              One app for dispatch, briefing, Black Box replay, flight watch and your logbook.
             </p>
+            <ul className="sim-row" aria-label="Supported simulators">
+              {SIMS.map((sim) => (
+                <li key={sim} className="sim-chip">
+                  <span className="sim-chip-dot" aria-hidden="true" />
+                  {sim}
+                </li>
+              ))}
+            </ul>
             <div className="btn-row">
-              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
+              <Link to="/download" className="btn btn-primary">Download free</Link>
               <Link to="/demo" className="btn btn-secondary">Open the live demo</Link>
             </div>
             <div className="home-hero-meta">
-              <span className="small faint">Version {version} · Free · Windows 10 and 11</span>
+              <span className="small faint">Version {version} · Free · Windows 10 and 11 · No account needed</span>
             </div>
           </div>
           <div className="home-hero-shot">
@@ -203,31 +218,55 @@ export default function Home() {
             ))}
           </ol>
           <div className="home-proof-links">
-            <Link to="/flight" className="text-link">One flight, start to finish</Link>
             <Link to="/features" className="text-link">Explore all {MODULE_TOTAL} modules</Link>
-            <Link to="/screenshots" className="text-link">All 13 screenshots</Link>
+            <Link to="/flight" className="text-link">One flight, start to finish</Link>
+            <Link to="/screenshots" className="text-link">All screenshots</Link>
           </div>
         </div>
       </section>
 
-      {/* Free and Pro: short lines, same facts as the Pro page. */}
-      <section className="section" id="free-pro">
+      {/* Simulator support: MSFS and X-Plane 12 */}
+      <section className="section home-sims" id="simulators">
         <div className="container">
           <Reveal className="section-head">
-            <h2>VATSIM features stay free forever.</h2>
+            <h2>MSFS 2020, MSFS 2024 and X-Plane 12.</h2>
           </Reveal>
-          <div className="home-pro-card">
-            <p className="home-price-line">{PRICE_LINE}</p>
-            <ul className="home-pro-list">
-              {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
-            </ul>
-            <p className="home-pro-line">{FREE_PACKS_LINE}</p>
-            <p className="home-pro-line">{PACKS_LOOK_LINE}</p>
-            <div className="home-offer-actions">
-              {proOn && (
-                <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
-              )}
-              <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
+          <div className="sim-panel">
+            <div className="sim-panel-col sim-panel-col--msfs">
+              <div className="sim-panel-head">
+                <img
+                  src={shotWebp('flight-deck.png', 400)}
+                  alt=""
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="sim-panel-body">
+                <span className="pill">Microsoft Flight Simulator</span>
+                <h3>MSFS 2020 and 2024</h3>
+                <p>Full module set with FSUIPC 7 or 8, or SimConnect as a fallback. The EFB app and the in-sim toolbar panel run on MSFS only.</p>
+                <Link to="/features" className="text-link">See every module</Link>
+              </div>
+            </div>
+            <div className="sim-panel-col">
+              <div className="sim-panel-head">
+                <img
+                  src={shotWebp('live-map-096.png', 400)}
+                  alt=""
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="sim-panel-body">
+                <span className="pill pill--acc">X-Plane 12</span>
+                <h3>X-Plane 12 support</h3>
+                <p>{XPLANE_LINE}</p>
+                <Link to="/getting-started" className="text-link">X-Plane 12 setup</Link>
+              </div>
             </div>
           </div>
         </div>
@@ -250,6 +289,33 @@ export default function Home() {
           <div className="home-more">
             <Link to="/features" className="btn btn-secondary">Explore all {MODULE_TOTAL} modules</Link>
             <Link to="/flight" className="btn btn-ghost">Read one flight</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Free and Pro: short lines, same facts as the Pro page */}
+      <section className="section" id="free-pro">
+        <div className="container">
+          <Reveal className="section-head">
+            <h2>{PRO_COMING_SOON} The free app stays free.</h2>
+            <p>VATSIM features stay free forever. Pro is the optional one-time licence that adds the voices, packs and pilot tools.</p>
+          </Reveal>
+          <div className="home-pro-card">
+            <div className="home-pro-top">
+              <span className="pill pill--acc">Pro preview</span>
+              <p className="home-price-line">{PRICE_LINE}</p>
+            </div>
+            <ul className="home-pro-list">
+              {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <p className="home-pro-line">{FREE_PACKS_LINE}</p>
+            <p className="home-pro-line">{PACKS_LOOK_LINE}</p>
+            <div className="home-offer-actions">
+              {proOn && (
+                <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
+              )}
+              <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
+            </div>
           </div>
         </div>
       </section>

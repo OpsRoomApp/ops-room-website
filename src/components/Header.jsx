@@ -7,9 +7,9 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
  */
 const NAV_LINKS = [
   { to: '/features', label: 'Modules' },
-  { to: '/flight', label: 'Flight story' },
-  { to: '/airline-packs', label: 'Airline packs' },
   { to: '/getting-started', label: 'Setup' },
+  { to: '/pro', label: 'Pro', soon: true },
+  { to: '/flight', label: 'Flight story' },
   { to: '/demo', label: 'Live demo' },
 ];
 
@@ -17,6 +17,7 @@ const MORE_GROUPS = [
   {
     label: 'Resources',
     links: [
+      { to: '/airline-packs', label: 'Airline packs' },
       { to: '/documentation', label: 'Documentation' },
       { to: '/screenshots', label: 'Screenshots' },
       { to: '/faq', label: 'FAQ' },
@@ -103,6 +104,7 @@ export default function Header() {
               className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
             >
               {l.label}
+              {l.soon && <span className="site-link-tag">Soon</span>}
             </NavLink>
           ))}
           <Link to="/download" className="site-link site-link--mobile">Download</Link>

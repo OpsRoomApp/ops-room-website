@@ -311,6 +311,18 @@ class RedeemTests(ProDiscordTestCase):
         row = self._rows("SELECT discord_id FROM stripe_orders WHERE session_id=?", (SESSION_ID,))[0]
         self.assertEqual(row["discord_id"], DISCORD_ID)
 
+    def test_expired_licence_is_not_pro_and_cannot_redeem(self):
+        self._make_order()
+        conn = st._connect()
+        conn.execute("UPDATE licences SET expires_at=? WHERE licence_key=?", (int(time.time()) - 10, KEY))
+        conn.commit()
+        conn.close()
+        self.assertEqual(self._status().json()["pro"], False)
+        self.assertEqual(self._members().json()["discord_ids"], [])
+        r = self._redeem()
+        self.assertEqual(r.json(), {"ok": False, "error": "expired"})
+        self.assertIsNone(self._rows("SELECT discord_id FROM stripe_orders")[0]["discord_id"])
+
     def test_redeem_refunded_order_rejected(self):
         now = int(time.time())
         self._make_order(status="refunded", revoked_at=now, revoked_reason="refunded")

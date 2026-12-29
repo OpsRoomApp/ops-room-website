@@ -28,14 +28,20 @@ export default function Footer() {
             <p className="footer-about">
               A free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
             </p>
+            <ul className="footer-sims" aria-label="Supported simulators">
+              <li>MSFS 2020</li>
+              <li>MSFS 2024</li>
+              <li>X-Plane 12</li>
+            </ul>
           </div>
           <div className="footer-col">
             <h2>Product</h2>
             <ul>
               <li><Link to="/features">Modules</Link></li>
+              <li><Link to="/getting-started">Setup Guide</Link></li>
+              <li><Link to="/pro">Pro (coming soon)</Link></li>
               <li><Link to="/flight">Flight story</Link></li>
               <li><Link to="/airline-packs">Airline packs</Link></li>
-              <li><Link to="/getting-started">Setup Guide</Link></li>
               <li><Link to="/demo">Live Demo</Link></li>
               <li><Link to="/download">Downloads</Link></li>
             </ul>
