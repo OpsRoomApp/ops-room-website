@@ -1,0 +1,28 @@
+{
+ "pages": [
+  {
+   "tab": "all",
+   "rows": 62,
+   "console_errors": [],
+   "failed_requests": [],
+   "em_or_en_dash": false,
+   "overflow_1440": false,
+   "first_key_masked": true,
+   "tabs": [
+    "All\n62",
+    "Active\n6",
+    "Expired\n1",
+    "Revoked\n55",
+    "Client reports\n0"
+   ],
+   "has_reports_tab": true,
+   "reports_empty_or_table": true,
+   "reports_has_key_column": false,
+   "console_errors_after_reports": [],
+   "reveal_works": true,
+   "hide_restores": true,
+   "revoked_rows": 55,
+   "overflow_390": false
+  }
+ ]
+}

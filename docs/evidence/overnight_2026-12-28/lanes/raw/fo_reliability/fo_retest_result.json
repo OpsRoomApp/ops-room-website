@@ -1,0 +1,100 @@
+{
+ "key_last4": "RW7E",
+ "at": "2026-12-29T02:18:44Z",
+ "activate": {
+  "status": 200,
+  "token": true
+ },
+ "health": [
+  {
+   "status": 200,
+   "ms": 309,
+   "upstream_ready": true,
+   "timeout": 8.0,
+   "model": "phonellm-mini-alpha-2"
+  },
+  {
+   "status": 200,
+   "ms": 286,
+   "upstream_ready": true,
+   "timeout": 8.0,
+   "model": "phonellm-mini-alpha-2"
+  }
+ ],
+ "chats": [
+  {
+   "i": 1,
+   "status": 200,
+   "ms": 436,
+   "text": "Good morning, Captain \u2014 ready for a smooth climb out today."
+  },
+  {
+   "i": 2,
+   "status": 200,
+   "ms": 737,
+   "text": "It's a clear morning at 15 degrees with light winds, so we should have"
+  },
+  {
+   "i": 3,
+   "status": 200,
+   "ms": 1017,
+   "text": "When you line up for departure, do a quick cross-check of your takeoff"
+  },
+  {
+   "i": 4,
+   "status": 200,
+   "ms": 723,
+   "text": "Absolutely, ready for pushback. Just let me know when you'd like me to"
+  },
+  {
+   "i": 5,
+   "status": 200,
+   "ms": 745,
+   "text": "Sure, here's one: \"What do you call a pilot who never lost a passenger"
+  },
+  {
+   "i": 6,
+   "status": 200,
+   "ms": 762,
+   "text": "Thanks for flying with us, have a great day!"
+  },
+  {
+   "i": 7,
+   "status": 200,
+   "ms": 814,
+   "text": "Before takeoff, check your flight plan, fuel, and weather, and make su"
+  },
+  {
+   "i": 8,
+   "status": 200,
+   "ms": 700,
+   "text": "Smooth as glass, no bumps to report. We're cruising at 37,000 feet on "
+  },
+  {
+   "i": 9,
+   "status": 200,
+   "ms": 521,
+   "text": "Sure, it's \"cabin secure.\" Just a quick reminder before we head out."
+  },
+  {
+   "i": 10,
+   "status": 200,
+   "ms": 491,
+   "text": "Staying ahead of the aircraft is about anticipating the next step befo"
+  }
+ ],
+ "ok": 10,
+ "total": 10,
+ "ok_ms": [
+  436,
+  491,
+  521,
+  700,
+  723,
+  737,
+  745,
+  762,
+  814,
+  1017
+ ]
+}

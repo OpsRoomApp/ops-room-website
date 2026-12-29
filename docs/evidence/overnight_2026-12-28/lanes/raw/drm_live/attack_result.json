@@ -1,0 +1,1124 @@
+{
+ "at": "2026-12-29T02:26:30Z",
+ "sections": {
+  "A": {
+   "activate": {
+    "ok": true,
+    "status": 200,
+    "ms": 311,
+    "seat": null,
+    "token_prefix": "ORL1."
+   },
+   "verify": {
+    "ok": true,
+    "status": 200,
+    "err": "",
+    "ms": 338
+   },
+   "activate_second_seat": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "legacy_voice_key_plus_device_no_grant": {
+    "ok": true,
+    "status": 200,
+    "err": "",
+    "ms": 336
+   }
+  },
+  "B": {
+   "grant_issue": {
+    "ok": true,
+    "status": 200,
+    "ms": 369,
+    "ttl": 300,
+    "seat": 1,
+    "cache_control": "no-store",
+    "payload_keys": [
+     "dph",
+     "exp",
+     "flags",
+     "iat",
+     "jti",
+     "kref",
+     "lid",
+     "plan",
+     "seat",
+     "typ",
+     "v"
+    ]
+   },
+   "grant_has_no_raw_key": {
+    "ok": true,
+    "kref_prefix": "efff0a",
+    "dph_prefix": "fbbe44"
+   },
+   "grant_same_nonce": {
+    "ok": true,
+    "first": 200,
+    "second": 409,
+    "err": "replayed"
+   },
+   "voice_grant_key_device": {
+    "ok": true,
+    "status": 200,
+    "err": "",
+    "ms": 284
+   },
+   "sync_grant_full_proof": {
+    "ok": true,
+    "status": 200,
+    "err": "",
+    "ms": 195
+   },
+   "grant_without_device_header": {
+    "ok": true,
+    "status": 403,
+    "err": "bad_grant"
+   },
+   "tampered_grant_payload": {
+    "ok": true,
+    "status": 403,
+    "err": "bad_grant"
+   },
+   "grant_with_other_device_header": {
+    "ok": true,
+    "status": 403,
+    "err": "bad_grant"
+   },
+   "activate_K2": {
+    "ok": true,
+    "status": 200
+   },
+   "grant_from_other_licence": {
+    "ok": true,
+    "status": 403,
+    "err": "bad_grant"
+   },
+   "deactivate_K2": {
+    "ok": true,
+    "status": 200
+   },
+   "grant_after_deactivate": {
+    "ok": true,
+    "status": 403,
+    "err": "not_activated"
+   },
+   "new_grant_after_deactivate": {
+    "ok": true,
+    "status": 403,
+    "err": "not_activated"
+   },
+   "activate_K5": {
+    "ok": true,
+    "status": 200
+   },
+   "voice_K5_before_revoke": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "admin_revoke_K5_with_reason": {
+    "ok": true,
+    "status": 200
+   },
+   "grant_stops_after_revoke": {
+    "ok": true,
+    "status": 403,
+    "err": "revoked"
+   },
+   "new_grant_after_revoke": {
+    "ok": true,
+    "status": 403,
+    "err": "revoked"
+   }
+  },
+  "C": {
+   "challenge": {
+    "ok": true,
+    "status": 200,
+    "kid": "905IU_e1EO4Divxn",
+    "prefix": "ORC1."
+   },
+   "attest_counter_1": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "attest_same_jti_replay": {
+    "ok": true,
+    "status": 409,
+    "err": "bad_challenge"
+   },
+   "attest_counter_rollback_1": {
+    "ok": true,
+    "status": 409,
+    "err": "counter_rollback"
+   },
+   "attest_counter_2": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "attest_bad_signature": {
+    "ok": true,
+    "status": 401,
+    "err": "bad_signature"
+   },
+   "challenge_unknown_key_no_oracle": {
+    "ok": true,
+    "status": 200
+   },
+   "attest_challenge_device_mismatch": {
+    "ok": true,
+    "status": 403,
+    "err": "revoked"
+   }
+  },
+  "D": {
+   "activate_K6": {
+    "ok": true,
+    "status": 200
+   },
+   "telemetry_tamper_and_crash": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "telemetry_unknown_type_only": {
+    "ok": true,
+    "status": 400,
+    "err": "bad_request"
+   },
+   "telemetry_20_events_truncated_to_16": {
+    "ok": true,
+    "status": 200,
+    "accepted": 16
+   },
+   "telemetry_bad_signature": {
+    "ok": true,
+    "status": 401,
+    "err": "bad_signature"
+   },
+   "telemetry_oversize_body": {
+    "ok": true,
+    "status": 400,
+    "err": "bad_request"
+   },
+   "admin_list_FLAGGED_tamper_for_K6": {
+    "ok": true,
+    "flagged": true,
+    "alerts_breakdown": {
+     "tamper": 1
+    }
+   },
+   "telemetry_second_integrity": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "telemetry_revoked_key_known_device": {
+    "ok": true,
+    "status": 200,
+    "err": ""
+   },
+   "admin_telemetry_masked_rows": {
+    "ok": true,
+    "rows": 20,
+    "sample": [
+     {
+      "key_masked": "OR-****-****-****-K26Z",
+      "kind": "crash",
+      "code": "after_revoke",
+      "count": 1
+     },
+     {
+      "key_masked": "OR-****-****-****-K26Z",
+      "kind": "integrity",
+      "code": "manifest_mismatch",
+      "count": 1
+     },
+     {
+      "key_masked": "OR-****-****-****-K26Z",
+      "kind": "crash",
+      "code": "c0",
+      "count": 1
+     },
+     {
+      "key_masked": "OR-****-****-****-K26Z",
+      "kind": "crash",
+      "code": "c1",
+      "count": 1
+     }
+    ]
+   },
+   "admin_telemetry_needs_session": {
+    "ok": true,
+    "status": 401
+   }
+  },
+  "E": {
+   "seat_churn_auto_revoke": {
+    "ok": true,
+    "status": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "abuse:seat_churn",
+     "revoked_at": 1798511289,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alert_kinds": [
+     "seat_churn",
+     "auto_revoked"
+    ],
+    "after_status": 403,
+    "after_err": "revoked"
+   },
+   "many_devices_24h_auto_revoke": {
+    "ok": true,
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     403
+    ],
+    "last_err": "revoked",
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "abuse:many_devices",
+     "revoked_at": 1798511423,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alert_kinds": [
+     "many_devices",
+     "many_devices_24h",
+     "auto_revoked"
+    ]
+   },
+   "verify_storm_from_one_ip": {
+    "ok": true,
+    "status_counts": {
+     "403": 6,
+     "429": 39
+    },
+    "first_errors": [
+     "not_activated",
+     "not_activated",
+     "not_activated"
+    ],
+    "last_error": "rate_limited",
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alert_kinds": []
+   }
+  },
+  "F": {
+   "no_full_key_or_secret_in_logs_or_admin_json": {
+    "ok": true,
+    "logs": {
+     "admin-api": {
+      "full_qa_key_hits": 0,
+      "ORP1_hits": 0,
+      "ORC1_hits": 0,
+      "PRIVATE_KEY_hits": 0,
+      "JWT_SECRET_hits": 0,
+      "lines": 302
+     },
+     "website": {
+      "full_qa_key_hits": 0,
+      "ORP1_hits": 0,
+      "ORC1_hits": 0,
+      "PRIVATE_KEY_hits": 0,
+      "JWT_SECRET_hits": 0,
+      "lines": 323
+     }
+    },
+    "full_key_in_admin_list": false
+   },
+   "grant_response_no_store": {
+    "ok": true,
+    "cache_control": "no-store",
+    "hsts": null
+   },
+   "fo_health_two_calls": {
+    "ok": true,
+    "calls": [
+     {
+      "status": 200,
+      "ms": 442,
+      "ready": true,
+      "model": "phonellm-mini-alpha-2",
+      "timeout": 8.0
+     },
+     {
+      "status": 200,
+      "ms": 217,
+      "ready": true,
+      "model": "phonellm-mini-alpha-2",
+      "timeout": 8.0
+     }
+    ]
+   }
+  },
+  "G": {
+   "qa_rows_removed_and_counts_restored": {
+    "ok": true,
+    "before": {
+     "licences": 68,
+     "activations": 4,
+     "licence_alerts": 0,
+     "licence_telemetry": 0,
+     "licence_challenges": 0
+    },
+    "final": {
+     "licences": 61,
+     "activations": 4,
+     "licence_alerts": 0,
+     "licence_telemetry": 0,
+     "licence_challenges": 1
+    },
+    "tester_same": true
+   }
+  }
+ },
+ "keys": {
+  "VF66": "OR-****-****-****-VF66",
+  "1MWY": "OR-****-****-****-1MWY",
+  "S9VP": "OR-****-****-****-S9VP",
+  "PGXS": "OR-****-****-****-PGXS",
+  "N8PB": "OR-****-****-****-N8PB",
+  "K26Z": "OR-****-****-****-K26Z",
+  "9TF1": "OR-****-****-****-9TF1"
+ },
+ "db_before": {
+  "counts": {
+   "licences": 68,
+   "activations": 4,
+   "licence_alerts": 0,
+   "licence_telemetry": 0,
+   "licence_challenges": 0
+  },
+  "tester": {
+   "T7HE": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "YEFX": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "2VJZ": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "P30N": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "21NR": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   }
+  },
+  "qa": {
+   "VF66": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "1MWY": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "S9VP": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "PGXS": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "N8PB": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "K26Z": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "9TF1": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "grant_payload_shape": {
+  "typ": "grant",
+  "v": 1,
+  "plan": "pro",
+  "seat": 1,
+  "iat": 1798511202,
+  "exp": 1798511502,
+  "jti": "-N986KzLWYFEqnnf"
+ },
+ "revoked_row_found": true,
+ "K1_after_C": {
+  "activations": [
+   [
+    1,
+    null,
+    2,
+    1798511210
+   ],
+   [
+    2,
+    null,
+    0,
+    null
+   ]
+  ],
+  "challenges_used_total": [
+   5,
+   2
+  ]
+ },
+ "churn_seq_statuses": [
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200,
+  200
+ ],
+ "K4_error_detail": "revoked",
+ "fo_health": [
+  {
+   "status": 200,
+   "ms": 442,
+   "ready": true,
+   "model": "phonellm-mini-alpha-2",
+   "timeout": 8.0
+  },
+  {
+   "status": 200,
+   "ms": 217,
+   "ready": true,
+   "model": "phonellm-mini-alpha-2",
+   "timeout": 8.0
+  }
+ ],
+ "db_after_attack": {
+  "counts": {
+   "licences": 68,
+   "activations": 14,
+   "licence_alerts": 6,
+   "licence_telemetry": 20,
+   "licence_challenges": 6
+  },
+  "tester": {
+   "T7HE": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "YEFX": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "2VJZ": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "P30N": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "21NR": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   }
+  },
+  "qa": {
+   "VF66": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [
+     [
+      1,
+      null,
+      2,
+      1798511210
+     ],
+     [
+      2,
+      null,
+      0,
+      null
+     ]
+    ],
+    "challenges": [
+     5,
+     2
+    ]
+   },
+   "1MWY": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "S9VP": {
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "abuse:seat_churn",
+     "revoked_at": 1798511289,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [
+     [
+      "seat_churn",
+      "20 seat changes in 10 min",
+      1798511289
+     ],
+     [
+      "auto_revoked",
+      "abuse:seat_churn",
+      1798511289
+     ]
+    ],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "PGXS": {
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "abuse:many_devices",
+     "revoked_at": 1798511423,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [
+     [
+      "many_devices",
+      "more distinct devices than seats activated in the burst window",
+      1798511421
+     ],
+     [
+      "many_devices_24h",
+      "12 distinct devices in 24 h",
+      1798511423
+     ],
+     [
+      "auto_revoked",
+      "abuse:many_devices",
+      1798511423
+     ]
+    ],
+    "telemetry": [],
+    "activations": [
+     [
+      1,
+      1798511423,
+      0,
+      null
+     ],
+     [
+      2,
+      1798511423,
+      0,
+      null
+     ],
+     [
+      3,
+      1798511423,
+      0,
+      null
+     ],
+     [
+      4,
+      1798511423,
+      0,
+      null
+     ],
+     [
+      5,
+      1798511423,
+      0,
+      null
+     ],
+     [
+      6,
+      1798511423,
+      0,
+      null
+     ]
+    ],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "N8PB": {
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "qa-drm-r2",
+     "revoked_at": 1798511207,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [
+     [
+      1,
+      1798511207,
+      0,
+      null
+     ]
+    ],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "K26Z": {
+    "licence": {
+     "status": "revoked",
+     "revoke_reason": "qa-drm-r2",
+     "revoked_at": 1798511216,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [
+     [
+      "tamper",
+      "telemetry",
+      1798511213
+     ]
+    ],
+    "telemetry": [
+     [
+      "crash",
+      "0xC0000005",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "after_revoke",
+      "0.96.0",
+      1
+     ],
+     [
+      "crash",
+      "c0",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c1",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c10",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c11",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c12",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c13",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c14",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c15",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c2",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c3",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c4",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c5",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c6",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c7",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c8",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "crash",
+      "c9",
+      "0.96.0-qa",
+      1
+     ],
+     [
+      "integrity",
+      "manifest_mismatch",
+      "0.96.0",
+      1
+     ],
+     [
+      "tamper",
+      "hook.Detours",
+      "0.96.0-qa",
+      1
+     ]
+    ],
+    "activations": [
+     [
+      1,
+      1798511216,
+      0,
+      null
+     ]
+    ],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "9TF1": {
+    "licence": {
+     "status": "active",
+     "revoke_reason": null,
+     "revoked_at": null,
+     "note": "QA DRM R2 - REVOKE AFTER"
+    },
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "cleanup": {
+  "removed": {
+   "activations": 10,
+   "licence_alerts": 6,
+   "licence_telemetry": 20,
+   "licence_challenges": 5,
+   "store_serials": 0,
+   "licences": 7
+  }
+ },
+ "db_final": {
+  "counts": {
+   "licences": 61,
+   "activations": 4,
+   "licence_alerts": 0,
+   "licence_telemetry": 0,
+   "licence_challenges": 1
+  },
+  "tester": {
+   "T7HE": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "YEFX": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "2VJZ": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "P30N": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   },
+   "21NR": {
+    "status": "active",
+    "seats": 6,
+    "active_seats": 0
+   }
+  },
+  "qa": {
+   "VF66": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "1MWY": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "S9VP": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "PGXS": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "N8PB": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "K26Z": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   },
+   "9TF1": {
+    "licence": null,
+    "alerts": [],
+    "telemetry": [],
+    "activations": [],
+    "challenges": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

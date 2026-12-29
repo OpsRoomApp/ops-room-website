@@ -72,3 +72,25 @@ Live targets: opsroom.live (build 0.25.1, `/api/pro-page.json` = `{"enabled": fa
 - `BRIEF.md`: shared lane brief.
 - `lanes/website.md`, `lanes/admin.md`, `lanes/licence.md`, `lanes/apis.md`, `lanes/stripe-bot.md`, `lanes/perf.md`: per-lane matrices and raw logs under `lanes/raw/`.
 - `lanes/final_retest.txt`, `lanes/final_review/`: lead live retests after the 01:36-02:00 UTC deploys.
+
+## Round 2 closed items (deploy add222b, 2026-12-29 ~03:25 UTC)
+
+Closed and verified live: HSTS on both hosts; real 404 for
+unknown public routes; /update.json now 302 to /api/update.json (stale 0.25.0 file
+removed, site stays 0.25.1); /api/fo/health 20 s cache; /transcripts/<bad-id> no fetch
+and 404 JSON; maplibre no longer in first paint (loads on scroll, no shift); FO chat
+10/10 live with pinned model phonellm-mini-alpha-2 (0.44-1.02 s). The earlier note
+"FO 6 of 8" is superseded by a container remount bug: the model pin in host .env never
+reached the running container because a single-file bind mount kept the old inode.
+
+Still open after round 2:
+- Real Discord ticket permission check (High, needs a real ticket) and real card payment
+  test (owner).
+- LICENCE_GRANT_MODE stays optional until chat A ships grant support; FO two-way chat
+  has its own token check and does not read X-Opsroom-Grant yet.
+- verify storm from a single source IP hits the per-IP lockout before the 40-per-5-min
+  per-key rule; raise it by counting limiter-rejected attempts later (server stays safe).
+- HSTS is absent on /api/licence/* JSON responses (those locations set their own
+  headers); present on HTML documents.
+- Other round 1 open items not in this round (soft-404 done; stale update.json done; see
+  list above for the rest): /api/fo/health done, maplibre done, transcripts done.

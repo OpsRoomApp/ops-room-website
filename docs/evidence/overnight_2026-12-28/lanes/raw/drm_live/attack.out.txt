@@ -1,0 +1,53 @@
+minted QA keys: OR-****-****-****-VF66, OR-****-****-****-1MWY, OR-****-****-****-S9VP, OR-****-****-****-PGXS, OR-****-****-****-N8PB, OR-****-****-****-K26Z, OR-****-****-****-9TF1
+PASS A.activate {"status": 200, "ms": 311, "seat": null, "token_prefix": "ORL1."}
+PASS A.verify {"status": 200, "err": "", "ms": 338}
+PASS A.activate_second_seat {"status": 200, "err": ""}
+PASS A.legacy_voice_key_plus_device_no_grant {"status": 200, "err": "", "ms": 336}
+PASS B.grant_issue {"status": 200, "ms": 369, "ttl": 300, "seat": 1, "cache_control": "no-store", "payload_keys": ["dph", "exp", "flags", "iat", "jti", "kref", "lid", "plan", "seat", "typ", "v"]}
+PASS B.grant_has_no_raw_key {"kref_prefix": "efff0a", "dph_prefix": "fbbe44"}
+PASS B.grant_same_nonce {"first": 200, "second": 409, "err": "replayed"}
+PASS B.voice_grant_key_device {"status": 200, "err": "", "ms": 284}
+PASS B.sync_grant_full_proof {"status": 200, "err": "", "ms": 195}
+PASS B.grant_without_device_header {"status": 403, "err": "bad_grant"}
+PASS B.tampered_grant_payload {"status": 403, "err": "bad_grant"}
+PASS B.grant_with_other_device_header {"status": 403, "err": "bad_grant"}
+PASS B.activate_K2 {"status": 200}
+PASS B.grant_from_other_licence {"status": 403, "err": "bad_grant"}
+PASS B.deactivate_K2 {"status": 200}
+PASS B.grant_after_deactivate {"status": 403, "err": "not_activated"}
+PASS B.new_grant_after_deactivate {"status": 403, "err": "not_activated"}
+PASS B.activate_K5 {"status": 200}
+PASS B.voice_K5_before_revoke {"status": 200, "err": ""}
+PASS B.admin_revoke_K5_with_reason {"status": 200}
+PASS B.grant_stops_after_revoke {"status": 403, "err": "revoked"}
+PASS B.new_grant_after_revoke {"status": 403, "err": "revoked"}
+PASS C.challenge {"status": 200, "kid": "905IU_e1EO4Divxn", "prefix": "ORC1."}
+PASS C.attest_counter_1 {"status": 200, "err": ""}
+PASS C.attest_same_jti_replay {"status": 409, "err": "bad_challenge"}
+PASS C.attest_counter_rollback_1 {"status": 409, "err": "counter_rollback"}
+PASS C.attest_counter_2 {"status": 200, "err": ""}
+PASS C.attest_bad_signature {"status": 401, "err": "bad_signature"}
+PASS C.challenge_unknown_key_no_oracle {"status": 200}
+PASS C.attest_challenge_device_mismatch {"status": 403, "err": "revoked"}
+PASS D.activate_K6 {"status": 200}
+PASS D.telemetry_tamper_and_crash {"status": 200, "err": ""}
+PASS D.telemetry_unknown_type_only {"status": 400, "err": "bad_request"}
+PASS D.telemetry_20_events_truncated_to_16 {"status": 200, "accepted": 16}
+PASS D.telemetry_bad_signature {"status": 401, "err": "bad_signature"}
+PASS D.telemetry_oversize_body {"status": 400, "err": "bad_request"}
+PASS D.admin_list_FLAGGED_tamper_for_K6 {"flagged": true, "alerts_breakdown": {"tamper": 1}}
+PASS D.telemetry_second_integrity {"status": 200, "err": ""}
+PASS D.telemetry_revoked_key_known_device {"status": 200, "err": ""}
+PASS D.admin_telemetry_masked_rows {"rows": 20, "sample": [{"key_masked": "OR-****-****-****-K26Z", "kind": "crash", "code": "after_revoke", "count": 1}, {"key_masked": "OR-****-****-****-K26Z", "kind": "integrity", "code": "manifest_mismatch", "count": 1}, {"key_masked": "O
+PASS D.admin_telemetry_needs_session {"status": 401}
+PASS E.seat_churn_auto_revoke {"status": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200], "licence": {"status": "revoked", "revoke_reason": "abuse:seat_churn", "revoked_at": 1798511289, "note": "QA DRM R2 - REVOKE AFT
+PASS E.many_devices_24h_auto_revoke {"statuses": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 403], "last_err": "revoked", "licence": {"status": "revoked", "revoke_reason": "abuse:many_devices", "revoked_at": 1798511423, "note": "QA DR
+PASS E.verify_storm_from_one_ip {"status_counts": {"403": 6, "429": 39}, "first_errors": ["not_activated", "not_activated", "not_activated"], "last_error": "rate_limited", "licence": {"status": "active", "revoke_reason": null, "revoked_at": null, "note": "QA DRM R2 - REVO
+PASS F.no_full_key_or_secret_in_logs_or_admin_json {"logs": {"admin-api": {"full_qa_key_hits": 0, "ORP1_hits": 0, "ORC1_hits": 0, "PRIVATE_KEY_hits": 0, "JWT_SECRET_hits": 0, "lines": 302}, "website": {"full_qa_key_hits": 0, "ORP1_hits": 0, "ORC1_hits": 0, "PRIVATE_KEY_hits": 0, "JWT_SECRET
+PASS F.grant_response_no_store {"cache_control": "no-store", "hsts": null}
+PASS F.fo_health_two_calls {"calls": [{"status": 200, "ms": 442, "ready": true, "model": "phonellm-mini-alpha-2", "timeout": 8.0}, {"status": 200, "ms": 217, "ready": true, "model": "phonellm-mini-alpha-2", "timeout": 8.0}]}
+CLEANUP removed: {"removed": {"activations": 10, "licence_alerts": 6, "licence_telemetry": 20, "licence_challenges": 5, "store_serials": 0, "licences": 7}}
+DB final counts: {"licences": 61, "activations": 4, "licence_alerts": 0, "licence_telemetry": 0, "licence_challenges": 1}
+Tester keys after: {"T7HE": {"status": "active", "seats": 6, "active_seats": 0}, "YEFX": {"status": "active", "seats": 6, "active_seats": 0}, "2VJZ": {"status": "active", "seats": 6, "active_seats": 0}, "P30N": {"status": "active", "seats": 6, "active_seats": 0}, "21NR": {"status": "active", "seats": 6, "active_seats": 0}}
+PASS G.qa_rows_removed_and_counts_restored {"before": {"licences": 68, "activations": 4, "licence_alerts": 0, "licence_telemetry": 0, "licence_challenges": 0}, "final": {"licences": 61, "activations": 4, "licence_alerts": 0, "licence_telemetry": 0, "licence_challenges": 1}, "tester_
+FAILS: none

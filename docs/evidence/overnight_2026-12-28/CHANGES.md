@@ -85,3 +85,22 @@ Both containers and the bot were rebuilt from the pushed commits.
 
 ## Known issues left open
 See README.md.
+
+## Round 2 (2026-12-29 02:15-03:45 UTC), deploy add222b
+
+| Time (UTC) | File | Defect or task | Before | After | Test |
+|---|---|---|---|---|---|
+| 02:50 | nginx.conf | HSTS on opsroom.live and admin.opsroom.live | No HSTS header | Strict-Transport-Security max-age=31536000; includeSubDomains on both 443 blocks and /pro | Live header check both hosts, http to https still 301, all pages 200 |
+| 03:00 | nginx.conf | Soft-404 for unknown routes (Low SEO) | 200 HTML for any path | 404 with SPA shell (error_page 404 /index.html); real routes and dynamic /f /profile /transcripts /pro/thanks stay 200 | Live: 21 known routes 200, unknown 404, /pro still NotFound |
+| 03:00 | public/update.json, nginx.conf | Stale manifest (0.25.0) at /update.json | File 0.25.0 vs /api/update.json 0.25.1 vs site 0.25.1 | File deleted; /update.json 302 to /api/update.json; no version change | Live: /update.json 302, manifest 0.25.1 |
+| 03:00 | scripts/prerender.mjs | /discord is a real route but was not prerendered (would 404 after the fix) | Missing static HTML | Added to prerender list (19 routes) | npm run build, live /discord 200 |
+| 02:40 | src/pages/Home.jsx, CommunityMap.jsx, home.css | maplibre 270 KB gz loaded at first paint (Low) | maplibre request at first paint | React.lazy + IntersectionObserver (400 px), same height | First paint 571,846 JS bytes, no maplibre; on scroll maplibre + canvas load, height 466.375 to 466.375 px, no console error |
+| 02:40 | src/pages/Transcript.jsx, admin-api/transcripts.py | /transcripts/<bad-id> sent 422 and logged console error | Fetch + 422 | Non-digit id: no fetch, expired state; API returns 404 JSON for bad id | 4 new tests; Playwright 0 failed API calls, 0 console errors |
+| 02:30 | admin-api/fo_relay.py | /api/fo/health probed upstream every call (Low) | One probe per call | 20 s in-process cache (FO_HEALTH_CACHE_SECONDS 5..120), config fields live | Unit tests probe-once/expiry/url; live 442 ms then 217 ms |
+| 02:30 | OCI .env (no edit) | FO 504s: model pin never reached the relay | Container single-file bind mount kept old inode (claude-sonnet-4-5) | Container recreate on deploy remounted .env (phonellm-mini-alpha-2) | /api/fo/health model now phonellm-mini-alpha-2 |
+| 03:05 | live config decision | nvidia / z-ai/glm-5.3-flash hanging fallback | Fallback route consumed 8 s | No toggle: pinned model (phonellm-mini-alpha-2) does not use nvidia; nvidia stays as fallback | Direct 10/10 OK 0.11-0.47 s, zero nvidia attempts; live 10/10 OK 0.44-1.02 s |
+| 03:20 | admin-api/app_licences.py | DRM round 2 server half: ORP1 grants, attestation challenge/counter, abuse detection with auto-revoke reason, telemetry endpoint, migrations | No grants, no attestation, no tamper telemetry | Endpoints /api/licence/grant, /attest/challenge, /attest, /telemetry; alerts many_devices_24h, many_ips, seat_churn, verify_storm, tamper, auto_revoked | 23 new tests; live 48 checks see drm_round2.md |
+| 03:20 | admin-api/licence_guard.py | Pro routes read X-Opsroom-Grant; LICENCE_GRANT_MODE optional/required/off | Key + proof only | Grant verified live on every Pro call; optional default keeps 0.96 app working | 15 new tests; live voice and sync with grant 200, bad grant 403 |
+| 03:20 | admin-api/licenses.py, admin/src/pages/Licensing.jsx | Admin: revoke reason, alert breakdown badges, Client reports tab | No reason, no telemetry | Reason shown, 5th tab "Client reports" masked rows, empty state | 20 tests; live 1440/390 no console errors, no overflow, reveal works |
+| 03:25 | OCI deploy | Pull add222b, rebuild admin-api and opsroom-website, recreate | Old containers | Both healthy; DB migration added columns and 2 tables | Startup log clean, PRAGMA and counts checked |
+| 03:30 | licence DB cleanup | Deleted 2 QA FO R2 keys (revoked, 0 seats) and QA DRM R2 rows | 61 licences | 59 licences, 4 activations, 0 alerts, 0 telemetry, 0 challenges | Backup /opt/opsroom-licences/backups/qa_fo_r2_removed_*.json; tester keys T7HE/YEFX/2VJZ/P30N/21NR unchanged |
