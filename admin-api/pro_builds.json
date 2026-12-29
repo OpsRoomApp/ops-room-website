@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "version": "0.99.0",
+    "opsroom_dll_sha256": "c7010e5921568c5fec6ce3d712769651d89074f8c661a9b2b4af8366856e360f",
+    "windows_dll_sha256": "f387156995eb21ca2e2e8037cdc101a2e24cf4bb0ab5cf76fde0eafcc1b9dd38",
+    "native_core_sha256": "9caa1fd25f8b81d8666fe09dbc0f50bc0d361667c45eacdab1cd0dd8ba1b3161"
+  }
+]
