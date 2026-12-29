@@ -1,0 +1,12 @@
+STR param_1,undefined4 *param_2)
+STR param_1,char *param_2)
+STR param_1,undefined2 *param_2,int param_3)
+STR 285bfb2f3 :: OPSROOM-ORP1-FEATURE
+STR 285c03340 :: terminate called recursively
+STR 285c03398 :: terminate called without an active exception
+STR 285c033e0 :: not enough space for format expansion (Please submit full bug report at https://gcc.gnu.org/bugs/):
+STR 285c061c0 :: Mingw-w64 runtime failure:
+STR 285c06260 ::   Unknown pseudo relocation protocol version %d.
+STR 285c06298 ::   Unknown pseudo relocation bit size %d.
+STR 285c062c8 :: %d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p.
+STR 285c06320 :: runtime error %d

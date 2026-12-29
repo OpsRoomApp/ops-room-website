@@ -1,0 +1,3 @@
+[2026-12-29 08:23:51] [INFO] [server] starting OPS ROOM 0.96.0 C# server on port 14808
+[2026-12-29 08:35:58] [INFO] [server] starting OPS ROOM 0.96.0 C# server on port 14808
+[2026-12-29 08:35:58] [WARN] [licence.integrity] native_hash_native_check

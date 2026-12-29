@@ -1,0 +1,292 @@
+STR param_1,undefined4 *param_2)
+STR param_1,char *param_2)
+STR param_1,undefined2 *param_2,int param_3)
+STR 285bfa020 :: OPSROOM-NATIVE-CORE-V1
+STR 285bfb000 :: SHA256
+STR 285bfb028 :: ECDSA_P256
+STR 285bfb03e :: Export Policy
+STR 285bfb05a :: ECCPUBLICBLOB
+STR 285bfb0d8 :: 00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
+STR 285bfb1a8 :: MS_PLATFORM_CRYPTO_PROVIDER
+STR 285bfb1e0 :: Microsoft Software Key Storage Provider
+STR 285bfb230 :: 0123456789abcdef
+STR 285bfb2bd :: grant
+STR 285bfb2d1 :: attest
+STR 285bfb2d8 :: challenge
+STR 285bfb2eb :: "flags"
+STR 285bfb2f3 :: OPSROOM-ORP1-FEATURE
+STR 285bfb30c :: {"ok":true,"typ":"
+STR 285bfb31f :: ","lid":"
+STR 285bfb329 :: ","plan":"
+STR 285bfb334 :: ","seat":
+STR 285bfb33e :: ,"exp":
+STR 285bfb346 :: ,"flags":
+STR 285bfb350 :: ,"claims":"
+STR 285c03340 :: terminate called recursively
+STR 285c03360 :: terminate called after throwing an instance of '
+STR 285c03398 :: terminate called without an active exception
+STR 285c033c6 ::   what():  
+STR 285c033e0 :: not enough space for format expansion (Please submit full bug report at https://gcc.gnu.org/bugs/):
+STR 285c03449 :: 0123456789
+STR 285c0360d :: string::string
+STR 285c03640 :: std::bad_alloc
+STR 285c03650 :: std::bad_array_new_length
+STR 285c03670 :: std::bad_cast
+STR 285c03680 :: std::bad_typeid
+STR 285c036ad :: (anonymous namespace)
+STR 285c036c8 :: decltype(auto)
+STR 285c03934 :: decltype(nullptr)
+STR 285c03946 :: string literal
+STR 285c03965 :: {default arg#
+STR 285c03980 :: template parameter object for 
+STR 285c0399f :: initializer for module 
+STR 285c039b7 :: vtable for 
+STR 285c039c3 :: VTT for 
+STR 285c039cc :: construction vtable for 
+STR 285c039ea :: typeinfo for 
+STR 285c039f8 :: typeinfo name for 
+STR 285c03a0b :: typeinfo fn for 
+STR 285c03a1c :: non-virtual thunk to 
+STR 285c03a32 :: virtual thunk to 
+STR 285c03a44 :: covariant return thunk to 
+STR 285c03a5f :: java Class for 
+STR 285c03a6f :: guard variable for 
+STR 285c03a83 :: TLS init function for 
+STR 285c03a9a :: TLS wrapper function for 
+STR 285c03ab4 :: reference temporary #
+STR 285c03ad0 :: hidden alias for 
+STR 285c03ae2 :: transaction clone for 
+STR 285c03af9 :: non-transaction clone for 
+STR 285c03b14 :: operator
+STR 285c03b1d :: operator 
+STR 285c03b46 :: false
+STR 285c03b51 :: java resource 
+STR 285c03b60 :: decltype (
+STR 285c03b74 :: {parm#
+STR 285c03b7b :: global constructors keyed to 
+STR 285c03b99 :: global destructors keyed to 
+STR 285c03bc1 :: {unnamed type#
+STR 285c03bda ::  [clone 
+STR 285c03be3 :: [friend]
+STR 285c03bec :: typename
+STR 285c03bf5 :: template
+STR 285c03bfe ::  class
+STR 285c03c05 ::  requires 
+STR 285c03da8 ::  restrict
+STR 285c03db2 ::  volatile
+STR 285c03dbc ::  const
+STR 285c03dc3 ::  transaction_safe
+STR 285c03dd5 ::  noexcept
+STR 285c03ddf ::  throw
+STR 285c03de9 ::  _Complex
+STR 285c03df3 ::  _Imaginary
+STR 285c03e03 ::  __vector(
+STR 285c03ee8 :: this 
+STR 285c03ef1 :: _GLOBAL_
+STR 285c03f0a :: std::allocator
+STR 285c03f19 :: allocator
+STR 285c03f42 :: std::string
+STR 285c03f97 :: std::istream
+STR 285c03fa8 :: std::basic_istream<char, std::char_traits<char> >
+STR 285c03fda :: basic_istream
+STR 285c03fe8 :: std::ostream
+STR 285c03ff8 :: std::basic_ostream<char, std::char_traits<char> >
+STR 285c0402a :: basic_ostream
+STR 285c04038 :: std::iostream
+STR 285c04048 :: std::basic_iostream<char, std::char_traits<char> >
+STR 285c0407b :: basic_iostream
+STR 285c04241 :: alignof 
+STR 285c0424d :: co_await 
+STR 285c0425d :: const_cast
+STR 285c0427e :: [...]=
+STR 285c04288 :: delete[] 
+STR 285c04295 :: dynamic_cast
+STR 285c042ad :: delete 
+STR 285c04309 :: operator"" 
+STR 285c0433d :: new[]
+STR 285c0435b :: noexcept
+STR 285c043a8 :: reinterpret_cast
+STR 285c043c7 :: sizeof...
+STR 285c043d7 :: static_cast
+STR 285c043ed :: sizeof 
+STR 285c043fb :: throw
+STR 285c04404 :: throw 
+STR 285c04b10 :: signed char
+STR 285c04b21 :: boolean
+STR 285c04b33 :: double
+STR 285c04b3a :: long double
+STR 285c04b46 :: float
+STR 285c04b4c :: __float128
+STR 285c04b57 :: unsigned char
+STR 285c04b69 :: unsigned int
+STR 285c04b76 :: unsigned
+STR 285c04b84 :: unsigned long
+STR 285c04b92 :: __int128
+STR 285c04b9b :: unsigned __int128
+STR 285c04bad :: short
+STR 285c04bb3 :: unsigned short
+STR 285c04bcf :: long long
+STR 285c04bd9 :: unsigned long long
+STR 285c04bec :: decimal32
+STR 285c04bf6 :: decimal64
+STR 285c04c00 :: decimal128
+STR 285c04c10 :: char8_t
+STR 285c04c18 :: char16_t
+STR 285c04c21 :: char32_t
+STR 285c04c2a :: _Float
+STR 285c04c31 :: std::bfloat16_t
+STR 285c050e0 :: __gnu_cxx::__concurrence_lock_error
+STR 285c05108 :: __gnu_cxx::__concurrence_unlock_error
+STR 285c0512e :: GLIBCXX_TUNABLES
+STR 285c0513f :: obj_size
+STR 285c05148 :: obj_count
+STR 285c05152 :: glibcxx.eh_pool
+STR 285c05170 :: std::exception
+STR 285c0517f :: std::bad_exception
+STR 285c05390 :: random_device: rdrand failed
+STR 285c053ad :: random_device: rand_s failed
+STR 285c053ca :: random_device: rdseed failed
+STR 285c053ea :: default
+STR 285c053f2 :: rdseed
+STR 285c053f9 :: rdrand
+STR 285c05406 :: rand_s
+STR 285c05410 :: random_device::random_device(const std::string&): unsupported token
+STR 285c05458 :: random_device::random_device(const std::string&): device not available
+STR 285c054e0 :: random_device could not be read
+STR 285c05550 :: generic
+STR 285c05558 :: system
+STR 285c06132 :: Unknown error code
+STR 285c06145 :: Unknown error
+STR 285c061c0 :: Mingw-w64 runtime failure:
+STR 285c061e0 :: Address %p has no image-section
+STR 285c06200 ::   VirtualQuery failed for %d bytes at address %p
+STR 285c06238 ::   VirtualProtect failed with code 0x%x
+STR 285c06260 ::   Unknown pseudo relocation protocol version %d.
+STR 285c06298 ::   Unknown pseudo relocation bit size %d.
+STR 285c062c8 :: %d bit pseudo relocation at %p out of range, targeting %p, yielding the value %p.
+STR 285c06320 :: runtime error %d
+STR 285c0634d :: GetHandleInformation
+STR 285c06362 :: GetTickCount64
+STR 285c06371 :: SetThreadDescription
+STR 285c06388 :: GetSystemTimePreciseAsFileTime
+STR 285c06a00 :: N10__cxxabiv115__forced_unwindE
+STR 285c06a20 :: N10__cxxabiv117__class_type_infoE
+STR 285c06a60 :: N10__cxxabiv119__foreign_exceptionE
+STR 285c06aa0 :: N10__cxxabiv120__si_class_type_infoE
+STR 285c06ae0 :: *N12_GLOBAL__N_121system_error_categoryE
+STR 285c06b20 :: *N12_GLOBAL__N_122generic_error_categoryE
+STR 285c06b60 :: N9__gnu_cxx24__concurrence_lock_errorE
+STR 285c06ba0 :: N9__gnu_cxx26__concurrence_unlock_errorE
+STR 285c06be0 :: NSt3_V214error_categoryE
+STR 285c06c00 :: St10bad_typeid
+STR 285c06c10 :: St11logic_error
+STR 285c06c20 :: St11range_error
+STR 285c06c30 :: St12domain_error
+STR 285c06c50 :: St12length_error
+STR 285c06c70 :: St12out_of_range
+STR 285c06c90 :: St12system_error
+STR 285c06cb0 :: St13bad_exception
+STR 285c06cd0 :: St13runtime_error
+STR 285c06cf0 :: St14overflow_error
+STR 285c06d10 :: St15underflow_error
+STR 285c06d30 :: St16invalid_argument
+STR 285c06d50 :: St20bad_array_new_length
+STR 285c06d70 :: St8bad_cast
+STR 285c06d80 :: St9bad_alloc
+STR 285c06d90 :: St9exception
+STR 285c06da0 :: St9type_info
+STR 285c07360 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c073b0 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c07400 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c07450 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c074a0 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c074f0 :: GCC: (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0
+STR 285c0f099 :: orc_hash_file
+STR 285c0f0a7 :: orc_init
+STR 285c0f0b0 :: orc_integrity_file
+STR 285c0f0c3 :: orc_integrity_match
+STR 285c0f0d7 :: orc_key_name
+STR 285c0f0e4 :: orc_sign_der
+STR 285c0f0f1 :: orc_verify_ed25519
+STR 285c0f104 :: orc_verify_token
+STR 285c0f115 :: orc_version
+STR 285c10692 :: CloseHandle
+STR 285c106a0 :: CreateEventA
+STR 285c106b0 :: CreateFileW
+STR 285c106be :: DeleteCriticalSection
+STR 285c106d6 :: EnterCriticalSection
+STR 285c106ee :: FormatMessageA
+STR 285c10700 :: GetCurrentThreadId
+STR 285c10716 :: GetLastError
+STR 285c10726 :: GetModuleHandleA
+STR 285c1073a :: GetProcAddress
+STR 285c1074c :: GetSystemTimeAsFileTime
+STR 285c10766 :: GetTickCount
+STR 285c10776 :: InitializeCriticalSection
+STR 285c10792 :: LeaveCriticalSection
+STR 285c107aa :: LocalFree
+STR 285c107b6 :: QueryPerformanceCounter
+STR 285c107d0 :: QueryPerformanceFrequency
+STR 285c107ec :: RaiseException
+STR 285c107fe :: ReadFile
+STR 285c1080a :: RtlCaptureContext
+STR 285c1081e :: RtlLookupFunctionEntry
+STR 285c10838 :: RtlUnwindEx
+STR 285c10846 :: RtlVirtualUnwind
+STR 285c1085a :: SetEvent
+STR 285c10866 :: Sleep
+STR 285c1086e :: TlsGetValue
+STR 285c1087c :: VirtualProtect
+STR 285c1088e :: VirtualQuery
+STR 285c1089e :: WaitForMultipleObjects
+STR 285c108b8 :: WaitForSingleObject
+STR 285c108ce :: strtoul
+STR 285c108d8 :: getenv
+STR 285c108e2 :: calloc
+STR 285c108f4 :: malloc
+STR 285c108fe :: realloc
+STR 285c10908 :: memchr
+STR 285c10912 :: memcmp
+STR 285c1091c :: memcpy
+STR 285c10926 :: memmove
+STR 285c10930 :: strchr
+STR 285c1093a :: _errno
+STR 285c10944 :: _execute_onexit_table
+STR 285c1095c :: _exit
+STR 285c10964 :: _initialize_onexit_table
+STR 285c10980 :: _initterm
+STR 285c1098c :: _initterm_e
+STR 285c1099a :: _register_onexit_function
+STR 285c109b6 :: abort
+STR 285c109be :: strerror
+STR 285c109ca :: __acrt_iob_func
+STR 285c109dc :: __stdio_common_vfprintf
+STR 285c109f6 :: __stdio_common_vsprintf
+STR 285c10a10 :: _read
+STR 285c10a18 :: fputc
+STR 285c10a20 :: fputs
+STR 285c10a28 :: fwrite
+STR 285c10a32 :: _stricmp
+STR 285c10a3e :: memset
+STR 285c10a48 :: strcmp
+STR 285c10a52 :: strlen
+STR 285c10a5c :: strncmp
+STR 285c10a66 :: wcslen
+STR 285c10a70 :: wcsncpy
+STR 285c10a7a :: rand_s
+STR 285c10a84 :: BCryptCloseAlgorithmProvider
+STR 285c10aa4 :: BCryptCreateHash
+STR 285c10ab8 :: BCryptDestroyHash
+STR 285c10acc :: BCryptFinishHash
+STR 285c10ae0 :: BCryptHash
+STR 285c10aee :: BCryptHashData
+STR 285c10b00 :: BCryptOpenAlgorithmProvider
+STR 285c10b1e :: NCryptCreatePersistedKey
+STR 285c10b3a :: NCryptDeleteKey
+STR 285c10b4c :: NCryptExportKey
+STR 285c10b5e :: NCryptFinalizeKey
+STR 285c10b72 :: NCryptFreeObject
+STR 285c10b86 :: NCryptOpenKey
+STR 285c10b96 :: NCryptOpenStorageProvider
+STR 285c10bb2 :: NCryptSetProperty
+STR 285c10bc6 :: NCryptSignHash

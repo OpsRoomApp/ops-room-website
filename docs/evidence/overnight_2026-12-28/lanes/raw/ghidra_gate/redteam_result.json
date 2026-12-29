@@ -1,0 +1,219 @@
+{
+ "mode": "required",
+ "passed": 30,
+ "failed": 0,
+ "checks": [
+  {
+   "area": "free_anon",
+   "name": "home_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "free_anon",
+   "name": "update_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "free_anon",
+   "name": "fo_health_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "free_anon",
+   "name": "pro_voice_no_key_refused",
+   "ok": true,
+   "status": 403,
+   "err": "invalid_key"
+  },
+  {
+   "area": "free_user",
+   "name": "activate_free_key_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "free_user",
+   "name": "verify_free_key_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "free_user",
+   "name": "grant_free_key_refused",
+   "ok": true,
+   "status": 403,
+   "err": "pro_required"
+  },
+  {
+   "area": "free_user",
+   "name": "pro_voice_free_key_refused",
+   "ok": true,
+   "status": 403,
+   "err": "flag_off"
+  },
+  {
+   "area": "free_user",
+   "name": "flags_free_key_200_free_plan",
+   "ok": true,
+   "status": 200,
+   "plan": "free"
+  },
+  {
+   "area": "pro_user",
+   "name": "activate_pro_key_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "pro_user",
+   "name": "verify_pro_key_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "patch_client",
+   "name": "legacy_no_grant_voice_refused",
+   "ok": true,
+   "status": 403,
+   "err": "grant_required"
+  },
+  {
+   "area": "patch_client",
+   "name": "legacy_no_grant_sync_refused",
+   "ok": true,
+   "status": 403,
+   "err": "grant_required"
+  },
+  {
+   "area": "patch_client",
+   "name": "legacy_no_grant_fo_refused",
+   "ok": true,
+   "status": 403,
+   "err": "grant_required"
+  },
+  {
+   "area": "pro_user",
+   "name": "grant_issue_200",
+   "ok": true,
+   "status": 200,
+   "ttl": 300
+  },
+  {
+   "area": "pro_user",
+   "name": "voice_with_grant_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "pro_user",
+   "name": "sync_with_grant_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "pro_user",
+   "name": "roadmap_with_grant_200",
+   "ok": true,
+   "status": 200
+  },
+  {
+   "area": "pro_user",
+   "name": "fo_with_grant_200",
+   "ok": true,
+   "status": 200,
+   "reply_ok": true
+  },
+  {
+   "area": "forge",
+   "name": "grant_payload_tampered_refused",
+   "ok": true,
+   "status": 403,
+   "err": "bad_grant"
+  },
+  {
+   "area": "forge",
+   "name": "grant_signature_tampered_refused",
+   "ok": true,
+   "status": 403,
+   "err": "bad_grant"
+  },
+  {
+   "area": "forge",
+   "name": "grant_empty_signature_refused",
+   "ok": true,
+   "status": 403,
+   "err": "bad_grant"
+  },
+  {
+   "area": "replay",
+   "name": "same_grant_reuse_device_bound",
+   "ok": true,
+   "status": 200,
+   "note": "expected: token is reusable up to its 300 s TTL on the bound device"
+  },
+  {
+   "area": "replay",
+   "name": "grant_proof_nonce_replay_refused",
+   "ok": true,
+   "first": 200,
+   "second": 409,
+   "err": "replayed"
+  },
+  {
+   "area": "replay",
+   "name": "verify_nonce_replay_refused",
+   "ok": true,
+   "first": 200,
+   "second": 409,
+   "err": "bad_nonce"
+  },
+  {
+   "area": "replay",
+   "name": "attest_challenge_replay_refused",
+   "ok": true,
+   "first": 200,
+   "second": 409,
+   "err": "bad_challenge"
+  },
+  {
+   "area": "replay",
+   "name": "attest_counter_rollback_refused",
+   "ok": true,
+   "status": 409,
+   "err": "counter_rollback"
+  },
+  {
+   "area": "forge",
+   "name": "grant_on_other_device_refused",
+   "ok": true,
+   "status": 403,
+   "err": "bad_grant"
+  },
+  {
+   "area": "brute_force",
+   "name": "activation_wrong_keys_rate_limited",
+   "ok": true,
+   "attempts": 16,
+   "locked_after": 16,
+   "codes": "403,403,403,403,403,403,403,403,403,403,403,403,403,403,403,429"
+  },
+  {
+   "area": "cleanup",
+   "name": "qa_keys_removed",
+   "ok": true,
+   "removed": {
+    "removed": {
+     "activations": 3,
+     "licence_alerts": 0,
+     "licence_telemetry": 0,
+     "licence_challenges": 2,
+     "licences": 2
+    },
+    "qa_left": 0
+   }
+  }
+ ]
+}
