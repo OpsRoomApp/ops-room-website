@@ -1,0 +1,360 @@
+before snapshot captured
+role X-Plane 12 already exists id=1587482885911220416
+OPS CONTROL: cannot edit (bot's own top role, 403); owner must toggle in UI
+Pro: mentionable=false
+role positions set: 32 roles below OPS CONTROL
+guild: description set
+guild: item 10 skipped (#announcements is not a valid channel for these settings)
+#beta-feedback: @everyone deny VIEW_CHANNEL added
+onboarding: X-Plane 12 option present
+#downloads embed link fixed
+#choose-roles panel updated: 12 buttons in 3 rows
+stray message already gone
+pinned rules (1537211822011191326)
+pinned verification (1536772819843686501)
+pinned choose-roles (1537244010836394055)
+pinned submit-ticket panel (1532857311293604024)
+pinned downloads (1538176370583142453)
+server-hub: type=20 parent_id=None archived=False overwrites=0
+VERIFY {
+ "ok": true,
+ "failures": [],
+ "xplane_role_id": "1587482885911220416",
+ "ops_control_editable_by_bot": false,
+ "ops_control_mentionable": true,
+ "role_positions": [
+  {
+   "position": 34,
+   "name": "Operations Director",
+   "id": "1522236548005892196"
+  },
+  {
+   "position": 33,
+   "name": "OPS CONTROL",
+   "id": "1532786008926589008"
+  },
+  {
+   "position": 32,
+   "name": "System Admin",
+   "id": "1522239628298424430"
+  },
+  {
+   "position": 31,
+   "name": "Developer",
+   "id": "1522239714164478033"
+  },
+  {
+   "position": 30,
+   "name": "Beta Coordinator",
+   "id": "1522240043685646348"
+  },
+  {
+   "position": 29,
+   "name": "Moderator",
+   "id": "1522239890597740544"
+  },
+  {
+   "position": 28,
+   "name": "Support Dispatch",
+   "id": "1522239775099322459"
+  },
+  {
+   "position": 27,
+   "name": "-------------",
+   "id": "1532760666233110749"
+  },
+  {
+   "position": 26,
+   "name": "Content Creator",
+   "id": "1522240977979576351"
+  },
+  {
+   "position": 25,
+   "name": "Supporter",
+   "id": "1522241111798841486"
+  },
+  {
+   "position": 24,
+   "name": "Server Booster",
+   "id": "1532761317876961400"
+  },
+  {
+   "position": 23,
+   "name": "Verified Tester",
+   "id": "1522240748420989169"
+  },
+  {
+   "position": 22,
+   "name": "Public Beta",
+   "id": "1522240651368992918"
+  },
+  {
+   "position": 21,
+   "name": "Contributor",
+   "id": "1522240839806488586"
+  },
+  {
+   "position": 20,
+   "name": "Pro",
+   "id": "1586740511526359091"
+  },
+  {
+   "position": 19,
+   "name": "Now Flying",
+   "id": "1586775033559257159"
+  },
+  {
+   "position": 18,
+   "name": "Butter",
+   "id": "1586775040102244493"
+  },
+  {
+   "position": 17,
+   "name": "Photographer of the Week",
+   "id": "1586775041352138867"
+  },
+  {
+   "position": 16,
+   "name": "Member",
+   "id": "1532769094011588850"
+  },
+  {
+   "position": 15,
+   "name": "-------------",
+   "id": "1532760785137303663"
+  },
+  {
+   "position": 14,
+   "name": "MSFS 2020",
+   "id": "1522242332051902495"
+  },
+  {
+   "position": 13,
+   "name": "MSFS 2024",
+   "id": "1522242451816054814"
+  },
+  {
+   "position": 12,
+   "name": "X-Plane 12",
+   "id": "1587482885911220416"
+  },
+  {
+   "position": 11,
+   "name": "VATSIM Pilot",
+   "id": "1522243082488385556"
+  },
+  {
+   "position": 10,
+   "name": "Streamer",
+   "id": "1522243190709682266"
+  },
+  {
+   "position": 9,
+   "name": "-------------",
+   "id": "1532761035302502460"
+  },
+  {
+   "position": 8,
+   "name": "Dispatch",
+   "id": "1522243311417426045"
+  },
+  {
+   "position": 7,
+   "name": "Briefing",
+   "id": "1522333693014839296"
+  },
+  {
+   "position": 6,
+   "name": "VATSIM FIDS",
+   "id": "1522333870526169221"
+  },
+  {
+   "position": 5,
+   "name": "Ground Control",
+   "id": "1522334694484738130"
+  },
+  {
+   "position": 4,
+   "name": "Performance",
+   "id": "1522334774746812558"
+  },
+  {
+   "position": 3,
+   "name": "Camera and Charts",
+   "id": "1522334893349015752"
+  },
+  {
+   "position": 2,
+   "name": "OBS Tools",
+   "id": "1522335128137891892"
+  },
+  {
+   "position": 1,
+   "name": "Live Map",
+   "id": "1522335332140454069"
+  },
+  {
+   "position": 0,
+   "name": "@everyone",
+   "id": "1522060678113001473"
+  }
+ ],
+ "guild": {
+  "id": "1522060678113001473",
+  "name": "OPS ROOM | Operations Centre",
+  "description": "OPS ROOM | Operations Centre. Flight simulation operations tools for MSFS 2020, MSFS 2024 and X-Plane 12.",
+  "verification_level": 1,
+  "mfa_level": 0,
+  "public_updates_channel_id": "1532756714468675584",
+  "safety_alerts_channel_id": "1532756714468675584",
+  "rules_channel_id": "1522225386719809718",
+  "system_channel_id": null
+ },
+ "blocked": {
+  "item_10": "Discord rejects #announcements (type 5) for public_updates_channel_id and safety_alerts_channel_id; only Text channels (type 0) are accepted. Both stay at #moderator-only (1532756714468675584).",
+  "item_7_ops_control_mentionable": "OPS CONTROL is the bot's own managed top role; Discord returns 403 when the bot tries to edit it. Administrator is kept. Owner must toggle 'Allow anyone to @mention this role' off in Server Settings > Roles."
+ },
+ "onboarding_prompt": {
+  "id": "1533080319370989680",
+  "title": "Which sim do you use?",
+  "options": [
+   {
+    "id": "1533080319370989683",
+    "title": "MSFS 2020",
+    "description": "",
+    "emoji": {
+     "id": null,
+     "name": null,
+     "animated": false
+    },
+    "role_ids": [
+     "1522242332051902495"
+    ],
+    "channel_ids": []
+   },
+   {
+    "id": "1533080319370989684",
+    "title": "MSFS 2024",
+    "description": "",
+    "emoji": {
+     "id": null,
+     "name": null,
+     "animated": false
+    },
+    "role_ids": [
+     "1522242451816054814"
+    ],
+    "channel_ids": []
+   },
+   {
+    "id": "1587483888085893242",
+    "title": "X-Plane 12",
+    "description": "",
+    "emoji": {
+     "id": null,
+     "name": null,
+     "animated": false
+    },
+    "role_ids": [
+     "1587482885911220416"
+    ],
+    "channel_ids": []
+   }
+  ],
+  "single_select": false,
+  "required": false,
+  "in_onboarding": true,
+  "type": 0
+ },
+ "chooser_labels": [
+  "MSFS 2020",
+  "MSFS 2024",
+  "X-Plane 12",
+  "VATSIM Pilot",
+  "OBS Tools",
+  "Camera and Charts",
+  "Performance",
+  "Ground Control",
+  "VATSIM FIDS",
+  "Briefing",
+  "Dispatch",
+  "Live Map"
+ ],
+ "chooser_custom_ids": [
+  "role:id:1522242332051902495",
+  "role:id:1522242451816054814",
+  "role:id:1587482885911220416",
+  "role:id:1522243082488385556",
+  "role:id:1522335128137891892",
+  "role:id:1522334893349015752",
+  "role:id:1522334774746812558",
+  "role:id:1522334694484738130",
+  "role:id:1522333870526169221",
+  "role:id:1522333693014839296",
+  "role:id:1522243311417426045",
+  "role:id:1522335332140454069"
+ ],
+ "downloads_embed": [
+  {
+   "type": "rich",
+   "url": "https://opsroom.live/download",
+   "title": "OPS ROOM v0.25.1 - Downloads",
+   "color": 2450411,
+   "fields": [
+    {
+     "name": "Installer",
+     "value": "[OPS_ROOM_Setup_0.25.1.exe](https://opsroom.live/downloads/OPS_ROOM_Setup_0.25.1.exe)",
+     "inline": false
+    },
+    {
+     "name": "ZIP archive",
+     "value": "[Download ZIP](https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip)",
+     "inline": false
+    },
+    {
+     "name": "Downloads page",
+     "value": "[opsroom.live/download](https://opsroom.live/download)",
+     "inline": false
+    }
+   ],
+   "content_scan_version": 0
+  }
+ ],
+ "pins": {
+  "rules": {
+   "channel_id": "1522225386719809718",
+   "message_id": "1537211822011191326",
+   "pinned": true
+  },
+  "verification": {
+   "channel_id": "1536723890259099839",
+   "message_id": "1536772819843686501",
+   "pinned": true
+  },
+  "choose-roles": {
+   "channel_id": "1532758789223219282",
+   "message_id": "1537244010836394055",
+   "pinned": true
+  },
+  "submit-ticket panel": {
+   "channel_id": "1522225886282121447",
+   "message_id": "1532857311293604024",
+   "pinned": true
+  },
+  "downloads": {
+   "channel_id": "1522225534514499724",
+   "message_id": "1538176370583142453",
+   "pinned": true
+  }
+ },
+ "server_hub": {
+  "id": "1568039830376419361",
+  "name": "server-hub",
+  "type": 20,
+  "parent_id": null,
+  "position": 0,
+  "flags": 0,
+  "permission_overwrites": [],
+  "thread_metadata": null
+ }
+}
