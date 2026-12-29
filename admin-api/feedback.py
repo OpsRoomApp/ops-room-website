@@ -48,7 +48,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from auth import verify_session
-from clientip import client_ip
+from clientip import client_ip, ip_ref
 from config import FEEDBACK_DB, FEEDBACK_RATE_LIMIT_PER_MIN, LOG_FILE
 
 _log = logging.getLogger(__name__)
@@ -187,7 +187,7 @@ async def ingest_feedback(request: Request):
     init_db()
     ip = client_ip(request)
     if _rate_limited(ip):
-        _log.warning("Feedback form rate limited for %s", ip[:40])
+        _log.warning("Feedback form rate limited")
         return JSONResponse(
             {"ok": False, "error": "Too many submissions from this address. Try again later."},
             status_code=200,
@@ -229,7 +229,8 @@ async def ingest_feedback(request: Request):
             conn.execute(
                 "INSERT INTO feedback (id, received_at, kind, title, description, contact, source, status, source_ip) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?)",
-                (feedback_id, now, kind, title, description, contact, source, ip[:120]),
+                # Privacy (round 3): only a salted reference is stored, never the IP.
+                (feedback_id, now, kind, title, description, contact, source, ip_ref(ip)),
             )
             conn.commit()
         finally:

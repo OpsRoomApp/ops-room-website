@@ -279,6 +279,111 @@ def _licence_header(request: Request) -> str:
     return ""
 
 
+GRANT_HEADER = "x-opsroom-grant"
+
+
+def _grant_mode() -> str:
+    """LICENCE_GRANT_MODE for the FO relay: optional (default), required or off.
+
+    Read through _runtime_value so a value edited in the mounted host .env takes
+    effect without a container restart (same rule as FO_LLM_TIMEOUT_SECONDS).
+    """
+    raw = _runtime_value("LICENCE_GRANT_MODE", "optional").strip().lower()
+    return raw if raw in ("optional", "required", "off") else "optional"
+
+
+def _fo_grant_check(request: Request, payload: dict[str, Any]) -> str:
+    """Check X-Opsroom-Grant for FO chat. Returns "" or a licence error code.
+
+    Same rule as licence_guard: a short-lived signed ORP1 grant (see
+    app_licences.issue_grant / verify_grant) must be valid when it is sent, and
+    must be present when LICENCE_GRANT_MODE=required.  The live licence row,
+    the First Officer flag and the seat are still checked on every call; the
+    grant adds signature, key ref, seat and device binding and a short TTL.
+    """
+    mode = _grant_mode()
+    if mode == "off":
+        return ""
+    token = (request.headers.get(GRANT_HEADER) or "").strip()
+    if not token:
+        return "grant_required" if mode == "required" else ""
+    try:
+        import app_licences as _licences
+
+        grant, code = _licences.verify_grant(token)
+    except Exception:  # noqa: BLE001
+        return "bad_grant"
+    if not isinstance(grant, dict):
+        return "grant_expired" if code == "grant_expired" else "bad_grant"
+    now = int(time.time())
+    lid = str(payload.get("lid") or "").strip()
+    try:
+        seat = int(payload.get("seat") or 0)
+    except (TypeError, ValueError):
+        seat = 0
+    if grant.get("typ") != "grant" or grant.get("v") != 1:
+        return "bad_grant"
+    if not lid or seat < 1 or str(grant.get("lid") or "") != lid:
+        return "bad_grant"
+    try:
+        grant_exp = int(grant.get("exp") or 0)
+        grant_seat = int(grant.get("seat") or 0)
+    except (TypeError, ValueError):
+        return "bad_grant"
+    if grant_exp <= now:
+        return "grant_expired"
+    if grant_seat != seat:
+        return "bad_grant"
+    grant_flags = grant.get("flags") if isinstance(grant.get("flags"), list) else []
+    if "pro.first_officer" not in [str(f) for f in grant_flags]:
+        return "flag_off"
+    path = os.environ.get("LICENCE_DB_PATH") or "/opt/opsroom-licences/licences.sqlite3"
+    licence_key = ""
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+        conn.row_factory = sqlite3.Row
+        try:
+            row = conn.execute(
+                "SELECT licence_key, flags, status, expires_at FROM licences WHERE licence_id=?",
+                (lid,),
+            ).fetchone()
+            if row is None or str(row["status"] or "").lower() != "active":
+                return "revoked"
+            try:
+                if int(row["expires_at"] or 0) <= now:
+                    return "revoked"
+            except (TypeError, ValueError):
+                return "revoked"
+            server_flags = row["flags"]
+            if isinstance(server_flags, str):
+                try:
+                    server_flags = json.loads(server_flags)
+                except Exception:  # noqa: BLE001
+                    server_flags = []
+            if not isinstance(server_flags, list) or "pro.first_officer" not in [str(f) for f in server_flags]:
+                return "flag_off"
+            licence_key = str(row["licence_key"] or "").strip().upper()
+            seat_row = conn.execute(
+                "SELECT 1 FROM activations WHERE licence_key=? AND seat_index=? AND revoked_at IS NULL",
+                (str(row["licence_key"]), seat),
+            ).fetchone()
+            if seat_row is None:
+                return "revoked"
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return "revoked"
+    expected_ref = hashlib.sha256(licence_key.encode("utf-8")).hexdigest()[:16]
+    if str(grant.get("kref") or "") != expected_ref:
+        return "bad_grant"
+    device_pk = (request.headers.get("x-device-public-key") or "").strip()
+    if device_pk:
+        expected_dph = hashlib.sha256(device_pk.encode("utf-8")).hexdigest()[:16]
+        if str(grant.get("dph") or "") != expected_dph:
+            return "bad_grant"
+    return ""
+
+
 async def _read_limited_body(request: Request, limit: int) -> bytes | None:
     """Read at most limit bytes; enforce Content-Length before buffering and cap chunked bodies."""
     length_header = (request.headers.get("content-length") or "").strip()
@@ -1006,6 +1111,9 @@ async def fo_chat(request: Request) -> Any:
             if why == "auth_not_configured":
                 code = 503
             return _err(code, why, "A signed OPS ROOM Pro licence is required for two-way chat.")
+        grant_why = _fo_grant_check(request, verified_payload)
+        if grant_why:
+            return _err(403, grant_why, "A valid OPS ROOM Pro grant is required for two-way chat.")
     raw = await _read_limited_body(request, MAX_BODY_BYTES)
     if raw is None:
         return _err(413, "request_too_large", "The conversation request is too large.")

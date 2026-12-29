@@ -1,0 +1,61 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+tester keys present: 5 all active with 6 seats: True
+grant mode: /opt/opsroom-website/.env=optional, admin-api container env=optional
+PASS [A] grant_mode_readable {"env_file": "optional", "container_env": "optional"}
+PASS [A] grant_mode_file_matches_container {"env_file": "optional", "container_env": "optional", "hint": "admin-api needs LICENCE_GRANT_MODE in docker-compose.yml and a container recreate; otherwise only fo_relay sees the file"}
+PASS [A] update_manifest {"status": 200, "version": "0.25.1"}
+PASS [A] fo_health {"status": 200, "model": "phonellm-mini-alpha-2", "timeout": 8.0}
+PASS [A] licence_ping {"status": 200}
+PASS [A] public_keys {"status": 200, "kid": "905IU_e1EO4Divxn"}
+PASS [A] admin_session {"status": 200, "rows": 60}
+PASS [A] free_home
+PASS [A] public_packs_manifest {"status": 200}
+QA keys: K=****-XZJ0 K2=****-4TGA minted=2
+PASS [B] activate {"status": 200, "seat": null, "ms": 272}
+PASS [B] verify {"status": 200, "err": "", "ms": 237}
+PASS [B] grant_issue {"status": 200, "ttl": 300, "seat": 1, "ms": 264}
+PASS [B] grant_no_store {"cache_control": "no-store"}
+PASS [B] grant_no_raw_key_and_bound {"fields": ["dph", "exp", "flags", "iat", "jti", "kref", "lid", "plan", "seat", "typ", "v"]}
+PASS [B] pro_voice_with_grant {"status": 200, "err": "", "ms": 192}
+PASS [B] pro_sync_with_grant {"status": 200, "err": ""}
+PASS [B] pro_roadmap_with_grant {"status": 200, "err": ""}
+PASS [B] pro_fo_chat_with_grant {"status": 200, "err": "", "ms": 514}
+SKIP [B] pro_packs_download_with_grant: no Pro pack in /api/packs/manifest (count 0); Pro pack route is covered by unit tests
+PASS [B] attest_challenge {"status": 200, "kid": "905IU_e1EO4Divxn"}
+PASS [B] attest_counter_1 {"status": 200, "err": ""}
+PASS [B] attest_jti_replay_refused {"status": 409, "err": "bad_challenge"}
+PASS [B] attest_counter_rollback_refused {"status": 409, "err": "counter_rollback"}
+PASS [B] attest_counter_2 {"status": 200, "err": ""}
+PASS [B] attest_bad_signature_refused {"status": 401, "err": "bad_signature"}
+PASS [B] tampered_grant_refused {"status": 403, "err": "bad_grant"}
+PASS [B] grant_without_device_header_refused {"status": 403, "err": "bad_grant"}
+PASS [B] activate_second_seat {"status": 200, "err": ""}
+PASS [B] grant_other_device_refused {"status": 403, "err": "bad_grant"}
+PASS [B] activate_K2 {"status": 200, "err": ""}
+PASS [B] grant_from_other_licence_refused {"status": 403, "err": "bad_grant"}
+PASS [B] deactivate_K2_seat {"status": 200}
+PASS [B] grant_after_deactivate_refused {"status": 403, "err": "not_activated"}
+PASS [B] new_grant_after_deactivate_refused {"status": 403, "err": "not_activated"}
+PASS [B] admin_revoke_K2_with_reason {"status": 200}
+PASS [B] grant_stops_after_revoke {"status": 403, "err": "revoked"}
+PASS [B] new_grant_after_revoke_refused {"status": 403, "err": "revoked"}
+SKIP [B] expired_grant_refused: A grant TTL is 60..300 s and cannot be shortened from outside. Expiry is covered by admin-api/tests/test_drm_round2.py (verify_grant expired -> grant_expired, guard -> 403 grant_expired). Re-run with --expired-token <ORP1...> to test a saved expired token live.
+PASS [B] key_shared_7th_device_refused {"seats_filled": [200, 200, 200, 200], "seventh_status": 409, "seventh_err": "seats_exhausted"}
+PASS [B] telemetry_tamper_accepted {"status": 200, "err": ""}
+PASS [B] admin_flags_tamper {"flagged": true, "alerts_breakdown": {"tamper": 1}}
+PASS [B] admin_telemetry_masked_rows {"rows": 2, "full_key_in_json": false}
+SKIP [C] required_mode_gate: LICENCE_GRANT_MODE=optional; run again with --expect-required after the owner sets required
+cleanup: {"removed": {"activations": 7, "licence_alerts": 1, "licence_telemetry": 2, "licence_challenges": 4, "licences": 2}, "qa_left": 0}
+tester keys present: 5 all active with 6 seats: True
+PASS [D] cleanup_qa_rows_removed {"removed": {"removed": {"activations": 7, "licence_alerts": 1, "licence_telemetry": 2, "licence_challenges": 4, "licences": 2}, "qa_left": 0}}
+PASS [D] tester_keys_unchanged {"before_items": 5, "after_items": 5}
+DB counts before: {"licences": 59, "activations": 4, "licence_alerts": 0, "licence_telemetry": 0, "licence_challenges": 0} after: {"licences": 59, "activations": 4, "licence_alerts": 0, "licence_telemetry": 0, "licence_challenges": 0}
+
+=== RELEASE GATE SUMMARY ===
+mode=optional expect_required=False passed=42 skipped=3 failed=0
+SKIP [B] pro_packs_download_with_grant: no Pro pack in /api/packs/manifest (count 0); Pro pack route is covered by unit tests
+SKIP [B] expired_grant_refused: A grant TTL is 60..300 s and cannot be shortened from outside. Expiry is covered by admin-api/tests/test_drm_round2.py (verify_grant expired -> grant_expired, guard -> 403 grant_expired). Re-run with --expired-token <ORP1...> to test a saved expired token live.
+SKIP [C] required_mode_gate: LICENCE_GRANT_MODE=optional; run again with --expect-required after the owner sets required
+RESULT: PASS

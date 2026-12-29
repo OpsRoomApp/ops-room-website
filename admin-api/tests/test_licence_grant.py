@@ -332,3 +332,23 @@ class GrantGuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_grant_mode_reads_mounted_env_file(tmp_path, monkeypatch):
+    """LICENCE_GRANT_MODE can come from the mounted env file without a rebuild."""
+    import licence_guard
+
+    env_file = tmp_path / "host.env"
+    env_file.write_text("# comment\nFOO=bar\nLICENCE_GRANT_MODE=required\n", encoding="utf-8")
+    monkeypatch.delenv("LICENCE_GRANT_MODE", raising=False)
+    monkeypatch.setenv("SERVER_ENV_FILE", str(env_file))
+    assert licence_guard.grant_mode() == "required"
+    env_file.write_text("LICENCE_GRANT_MODE='off'\n", encoding="utf-8")
+    assert licence_guard.grant_mode() == "off"
+    env_file.write_text("LICENCE_GRANT_MODE=bogus\n", encoding="utf-8")
+    assert licence_guard.grant_mode() == "optional"
+    monkeypatch.setenv("LICENCE_GRANT_MODE", "required")
+    assert licence_guard.grant_mode() == "required"
+    monkeypatch.delenv("LICENCE_GRANT_MODE", raising=False)
+    monkeypatch.setenv("SERVER_ENV_FILE", str(tmp_path / "missing.env"))
+    assert licence_guard.grant_mode() == "optional"

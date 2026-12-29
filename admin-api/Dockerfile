@@ -8,6 +8,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Run with uvicorn
+# Run with uvicorn. --no-access-log (round 3): uvicorn's access line writes the
+# socket address and the query string of every request. Application logs stay
+# on. nginx logs one privacy line per request (no IP, no query string).
 EXPOSE 8000
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "info"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "info", "--no-access-log"]

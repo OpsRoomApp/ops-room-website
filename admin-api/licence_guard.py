@@ -173,8 +173,27 @@ def proof_mode() -> str:
     return mode if mode in ("optional", "required", "off") else "optional"
 
 
+def _mounted_grant_mode() -> str:
+    """Read LICENCE_GRANT_MODE from the mounted env file when it is not in the
+    process environment (same file FO relay reads: SERVER_ENV_FILE or
+    /host-opsroom/.env).  Lets the owner switch the mode without a rebuild."""
+    path = os.environ.get("SERVER_ENV_FILE") or "/host-opsroom/.env"
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                text = line.strip()
+                if not text or text.startswith("#") or "=" not in text:
+                    continue
+                name, _, value = text.partition("=")
+                if name.strip() == "LICENCE_GRANT_MODE":
+                    return value.strip().strip("'").strip('"')
+    except OSError:
+        pass
+    return ""
+
+
 def grant_mode() -> str:
-    mode = (os.environ.get("LICENCE_GRANT_MODE") or "optional").strip().lower()
+    mode = (os.environ.get("LICENCE_GRANT_MODE") or _mounted_grant_mode() or "optional").strip().lower()
     return mode if mode in ("optional", "required", "off") else "optional"
 
 

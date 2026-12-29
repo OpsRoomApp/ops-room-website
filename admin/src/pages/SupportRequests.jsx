@@ -184,7 +184,7 @@ export default function SupportRequests() {
             <Meta label="Name">{detail.name}</Meta>
             <Meta label="Email">{detail.email}</Meta>
             <Meta label="Subject">{detail.subject}</Meta>
-            <Meta label="Source IP">{detail.source_ip}</Meta>
+            <Meta label="Source ref">{detail.source_ip}</Meta>
           </div>
 
           <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>Message</div>

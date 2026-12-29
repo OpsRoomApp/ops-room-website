@@ -629,11 +629,19 @@ def _rate_limited() -> JSONResponse:
 
 def _limit(request: Request, key: str = "") -> Optional[JSONResponse]:
     ip = _client_ip(request)
-    if _fail_limiter.blocked("ip:" + ip) or (key and _fail_limiter.blocked("key:" + key)):
-        return _rate_limited()
-    if not _ip_limiter.allow("ip:" + ip) or (key and not _key_limiter.allow("key:" + key)):
-        return _rate_limited()
-    return None
+    blocked = _fail_limiter.blocked("ip:" + ip) or (key and _fail_limiter.blocked("key:" + key))
+    if not blocked:
+        blocked = not _ip_limiter.allow("ip:" + ip) or (key and not _key_limiter.allow("key:" + key))
+    if not blocked:
+        return None
+    # Round 3: a limiter-rejected request that carries a well-formed licence key
+    # still counts into that key's verify-storm counter.  One source address can
+    # then reach the storm rule (LICENCE_ABUSE_VFAIL_LIMIT_5MIN) even after the
+    # rate limiter has locked it out.  The response stays 429 and garbage keys
+    # (normalize_key returns "") are never counted here.
+    if key:
+        _register_verify_storm(key)
+    return _rate_limited()
 
 
 def _note_failure(request: Request, key: str = "") -> None:

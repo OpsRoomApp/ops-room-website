@@ -59,7 +59,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 
 from auth import verify_session
-from clientip import client_ip
+from clientip import client_ip, ip_ref
 from config import (
     BUG_REPORT_SECRET,
     BUG_REPORTS_DB,
@@ -211,7 +211,7 @@ async def ingest_report(request: Request):
     init_db()
     ip = client_ip(request)
     if _rate_limited(ip):
-        _log.warning("Bug report ingest rate limited for %s", ip[:40])
+        _log.warning("Bug report ingest rate limited")
         return JSONResponse(
             {"ok": False, "error": "Too many reports from this address. Try again later."},
             status_code=200,
@@ -232,7 +232,7 @@ async def ingest_report(request: Request):
 
     provided = str(data.get("secret") or "")
     if not BUG_REPORT_SECRET or not hmac.compare_digest(provided, BUG_REPORT_SECRET):
-        _log.warning("Bug report ingest rejected: bad secret from %s", ip[:40])
+        _log.warning("Bug report ingest rejected: bad secret")
         return JSONResponse({"ok": False, "error": "Invalid report submission secret."}, status_code=200)
 
     report = data.get("report")
@@ -290,7 +290,8 @@ async def ingest_report(request: Request):
         "report_text": str(report.get("reportText") or "")[:MAX_REPORT_TEXT_CHARS],
         "zip_filename": zip_filename,
         "zip_size_bytes": zip_size,
-        "source_ip": ip[:120],
+        # Privacy (round 3): only a salted reference is stored, never the IP.
+        "source_ip": ip_ref(ip),
     }
 
     with _db_lock:

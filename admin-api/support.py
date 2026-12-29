@@ -44,7 +44,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from auth import verify_session
-from clientip import client_ip
+from clientip import client_ip, ip_ref
 from config import LOG_FILE, SUPPORT_DB, SUPPORT_RATE_LIMIT_PER_MIN
 
 _log = logging.getLogger(__name__)
@@ -154,7 +154,7 @@ async def ingest_message(request: Request):
     init_db()
     ip = client_ip(request)
     if _rate_limited(ip):
-        _log.warning("Support form rate limited for %s", ip[:40])
+        _log.warning("Support form rate limited")
         return JSONResponse(
             {"ok": False, "error": "Too many messages from this address. Try again later."},
             status_code=200,
@@ -195,7 +195,8 @@ async def ingest_message(request: Request):
             conn.execute(
                 "INSERT INTO support_messages (id, received_at, name, email, subject, message, status, source_ip) "
                 "VALUES (?, ?, ?, ?, ?, ?, 'new', ?)",
-                (msg_id, now, name, email, subject, message, ip[:120]),
+                # Privacy (round 3): only a salted reference is stored, never the IP.
+                (msg_id, now, name, email, subject, message, ip_ref(ip)),
             )
             conn.commit()
         finally:

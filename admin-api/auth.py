@@ -142,7 +142,7 @@ async def login(request: Request):
     # Rate limit
     ip = client_ip(request)
     if not _rate_limit(f"login:{ip}", RATE_LIMIT_LOGIN_PER_MIN):
-        _log.warning("Rate limit hit for login from %s", ip[:20])
+        _log.warning("Rate limit hit for login")
         raise HTTPException(status_code=429, detail="Too many login attempts. Please wait a minute and try again.")
 
     if not GITHUB_CLIENT_ID:

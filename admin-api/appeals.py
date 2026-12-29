@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
 import os
+import uuid
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -77,7 +78,8 @@ async def submit_appeal(request: Request):
             )
             conn.commit()
             conn.close()
-            _log.info("Appeal submitted by %s (IP: %s)", username or user_id, ip[:20])
+            # Privacy (round 3): no client IP in logs or file names.
+            _log.info("Appeal submitted by %s", username or user_id)
         except Exception:
             _log.exception("Failed to write appeal to DB")
             raise HTTPException(status_code=500, detail="Failed to submit appeal. Please try again later.")
@@ -85,7 +87,7 @@ async def submit_appeal(request: Request):
         # DB not mounted -- fall back to file-based storage
         fallback = Path("/opt/opsroom-appeals")
         fallback.mkdir(parents=True, exist_ok=True)
-        appeal_file = fallback / f"{int(time.time())}-{ip.replace('.','_')[:16]}.json"
+        appeal_file = fallback / f"{int(time.time())}-{uuid.uuid4().hex[:12]}.json"
         import json
         appeal_file.write_text(json.dumps({
             "user_id": user_id,
