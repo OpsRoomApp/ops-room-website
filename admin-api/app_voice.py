@@ -24,14 +24,25 @@ accept either flag; cabin crew pack synthesis (``pack``) needs
 ``pro.voice.cloud`` itself, so a ``pro.first_officer``-only licence cannot
 synthesize packs.  A revoked key gets HTTP 403 and no audio.
 
-Providers: two adapters behind one seam (``_post``), switched on by their keys:
+Providers: three adapters behind one seam (``_post`` for cloud):
   * Azure AI Speech (first slot): ``AZURE_SPEECH_KEY`` + ``AZURE_SPEECH_REGION``
     (default ``westeurope``)
-  * ElevenLabs (second slot): ``ELEVENLABS_API_KEY``
+  * ElevenLabs (second slot): ``ELEVENLABS_API_KEY`` (header ``xi-api-key`` only)
+  * local (third slot): server-side espeak-ng, no key and no cloud call
 ``VOICE_PROVIDER`` (``azure`` | ``elevenlabs``) picks the primary provider when
 both are configured; the first configured provider is the primary.  With no
-provider configured ``/voices`` answers 200 with empty lists and ``/tts``
-answers 503 ``no_provider`` (the app then falls back to its local voice).
+cloud provider configured ``/voices`` answers 200 with empty cloud lists and
+``/tts`` for a cloud voice answers 503 ``no_provider``.  Per-request provider
+switch on /tts and /prewarm: optional ``provider`` field ``elevenlabs`` |
+``azure`` | ``local`` (or ``auto``); for cloud providers ``voice`` may be a bare
+voice id or the old ``<provider>:<voice>`` form.  ``provider=local`` (or a
+``local:...`` voice) uses espeak-ng on the server, is free and is never charged
+to the per-licence cloud fair-use counter.  ElevenLabs model tiers: ``model``
+field ``routine``/``flash`` (default, ``eleven_flash_v2_5``) for routine lines
+and ``hero``/``premium`` (``eleven_multilingual_v2``) for hero lines; both can
+be overridden with ``ELEVENLABS_MODEL_ROUTINE`` / ``ELEVENLABS_MODEL_HERO`` in
+the env or hot key file.  Azure and old clients need no ``model`` field and
+keep the exact previous SSML and cache key.
 
 Naturalness, not theatre: plain neural voices by default.  The default Azure
 SSML is unchanged from round 0.52.0: sentence pauses (``<break time="250ms"/>``
@@ -65,12 +76,13 @@ on 2026-12-26.
 
 Cache: repeated phrases are synthesized once for all users.  The cache lives
 in the licence SQLite file (env LICENCE_DB_PATH, persistent volume on OCI),
-table ``voice_cache``.  The key is
-``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)`` with style
-``neutral``, rate ``-4%``, pitch ``+0Hz`` when the request leaves them out
-(the default key is unchanged from round 0.52.0), the resolved values when it
-sets them, and normalised text (NFC, straight quotes and dashes, collapsed
-whitespace).  The text itself is never stored there.  Rows carry
+table ``voice_cache`` and survives restarts and deploys.  Azure keeps the
+round 0.52.0 key ``sha256(provider|voice|style|rate|pitch|fmt|normalised_text)``
+so the existing Azure cache stays usable.  ElevenLabs and local use
+``sha256(provider|voice|model|style|rate|pitch|fmt|normalised_text)`` so Flash
+and premium audio for the same phrase never collide.  Style ``neutral``, rate
+``-4%``, pitch ``+0Hz`` are the defaults; text is normalised (NFC, straight
+quotes and dashes, collapsed whitespace) and never stored there.  Rows carry
 ``created_at``, ``last_used_at``, ``size_bytes``, ``hits`` and ``pinned``.
 Round 0.55.0 addendum 3 raised the limits so the whole sound bank fits:
 VOICE_CACHE_MAX_ENTRIES default 50000 and VOICE_CACHE_MAX_BYTES default 4 GiB
@@ -93,19 +105,30 @@ The gate is shared with /tts: a /tts cache miss is never delayed, but it books
 the next gate slot so a concurrent prewarm waits after it.
 
 Gates: per-licence rate limit (in-memory sliding window, 90 requests per
-minute, 429 + Retry-After: 60) and per-licence fair-use cap (synthesized
-characters per UTC day, VOICE_FAIR_USE_DAILY_CHARS, default 20000; cache hits
-are free; over the cap answers 429 ``fair_use_cap``).  /prewarm bypasses both
-by design (admin token only).  HTTPS only: the API is bound to loopback behind
-the TLS reverse proxy and no route bypasses it.  Nothing is keyed on or
-logged with an IP.
+minute, 429 + Retry-After: 60) and per-licence cloud fair-use cap (synthesized
+Azure + ElevenLabs characters per UTC day, VOICE_FAIR_USE_DAILY_CHARS, default
+20000; cache hits and local lines are free; over the cap answers 429
+``fair_use_cap``).  Per-licence usage, cap and remaining counts are shown in
+the admin Server page via GET /admin/usage (admin session or X-Admin-Token).
+/prewarm bypasses both by design (admin token only).  HTTPS only: the API is
+bound to loopback behind the TLS reverse proxy and no route bypasses it.
+Nothing is keyed on or logged with an IP.  No key or token is ever put in a
+URL or a log line: provider keys travel in headers only (``xi-api-key``,
+``Ocp-Apim-Subscription-Key``) and admin/test auth is header or session cookie
+only.  POST /test generates a listening-test ZIP (default: Azure, ElevenLabs
+Flash/Premium and local sample lines), stores misses in the cache and logs
+only the character spend summary (no text, key or token).
 
 Endpoints (mounted under /api/voice):
-  GET  /voices   -> {ok, providers, primary, voices, packs, profile, options}
-  POST /tts      -> {text, voice? | pack?, style?, rate?, pitch?} -> audio/wav bytes
-  POST /prewarm  -> {text, voice? | pack?, style?, rate?, pitch?, pin?} -> audio/wav bytes
-                    (header X-Admin-Token = ADMIN_API_TOKEN; no licence)
-  GET  /stats    -> counters and latency (header X-Admin-Token = ADMIN_API_TOKEN)
+  GET  /voices      -> {ok, providers, primary, voices, packs, profile, options, local, elevenlabs_models}
+  POST /tts         -> {text, provider?, voice? | pack?, model?, style?, rate?, pitch?} -> audio/wav bytes
+  POST /prewarm     -> {text, provider?, voice? | pack?, model?, style?, rate?, pitch?, pin?} -> audio/wav bytes
+                       (header X-Admin-Token = ADMIN_API_TOKEN; no licence)
+  GET  /stats       -> counters and latency (header X-Admin-Token = ADMIN_API_TOKEN)
+  GET  /admin/usage -> per-licence cloud character counter/cap, cache and test spend
+                       (admin session cookie or X-Admin-Token)
+  POST /test        -> listening-test ZIP of sample lines + character spend logging
+                       (admin session cookie or X-Admin-Token; no licence)
 """
 
 from __future__ import annotations
@@ -115,15 +138,20 @@ import hashlib
 import hmac
 import io
 import json
+import logging
 import os
 import re
+import shutil
 import sqlite3
+import subprocess
+import tempfile
 import threading
 import time
 import unicodedata
 import urllib.error
 import urllib.request
 import wave
+import zipfile
 from collections import deque
 from pathlib import Path
 from typing import Any, Optional
@@ -143,12 +171,37 @@ CACHE_DAYS = 30
 PROVIDER_LABELS = {
     "azure": "Azure neural voices",
     "elevenlabs": "ElevenLabs voices",
+    "local": "Local voice",
 }
+
+# Per-request provider switch values (besides unset = old auto behaviour).
+REQUEST_PROVIDERS = ("azure", "elevenlabs", "local")
+# Model tiers for ElevenLabs: Flash for routine lines, multilingual v2 for hero lines.
+MODEL_ALIASES = {
+    "routine": "routine", "flash": "routine",
+    "hero": "hero", "premium": "hero",
+}
+LOCAL_VOICES = {
+    "en-gb": {"id": "local:en-gb", "voice": "en-gb", "name": "Local English (UK)", "language": "en-GB"},
+    "en-us": {"id": "local:en-us", "voice": "en-us", "name": "Local English (US)", "language": "en-US"},
+}
+# Default listening-test set: routine lines go to ElevenLabs Flash, the hero line to the premium model.
+TEST_SAMPLE_LINES = (
+    ("routine", "Good evening, this is your first officer speaking."),
+    ("routine", "Cabin crew, prepare for landing."),
+    ("routine", "Line up runway two seven left, wind zero nine zero at five."),
+    ("hero", "Ladies and gentlemen, we have begun our descent. Please return to your seats and fasten your seat belts."),
+)
 
 AZURE_FORMAT = "riff-24khz-16bit-mono-pcm"
 AZURE_USER_AGENT = "OPSROOM-Voice/1.0"
-ELEVEN_MODEL = "eleven_multilingual_v2"
+ELEVEN_MODEL_ROUTINE = "eleven_flash_v2_5"
+ELEVEN_MODEL_HERO = "eleven_multilingual_v2"
 ELEVEN_SAMPLE_RATE = 24000
+LOCAL_MODEL = "espeak-ng"
+LOCAL_TTS_BIN_DEFAULT = "espeak-ng"
+LOCAL_DEFAULT_VOICE = "en-gb"
+LOCAL_SAMPLE_WPM = 158  # espeak-ng default 165 wpm with the -4% profile
 
 # Voice profile shared by both providers.  Kept in the cache key so a future
 # change to the tune can never serve stale audio.
@@ -174,10 +227,12 @@ _ENV_KEYS = (
     "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "VOICE_PROVIDER",
     "AZURE_SPEECH_ENDPOINT", "VOICE_CACHE_MAX_ENTRIES", "VOICE_CACHE_MAX_BYTES",
     "VOICE_FAIR_USE_DAILY_CHARS", "VOICE_PREWARM_MIN_INTERVAL_MS", "VOICE_PREWARM_RETRIES",
-    "VOICE_PREWARM_RETRY_BASE_MS",
+    "VOICE_PREWARM_RETRY_BASE_MS", "ELEVENLABS_MODEL_ROUTINE", "ELEVENLABS_MODEL_HERO",
+    "LOCAL_TTS_BIN",
 )
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
+_log = logging.getLogger(__name__)
 
 _db_lock = threading.Lock()
 _ready: set[str] = set()
@@ -398,6 +453,23 @@ def _ensure_db() -> Path:
             CREATE TABLE IF NOT EXISTS voice_metrics (
                 name  TEXT PRIMARY KEY,
                 value REAL NOT NULL DEFAULT 0
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS voice_test_runs (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                at             INTEGER NOT NULL,
+                providers      TEXT NOT NULL DEFAULT '',
+                lines          INTEGER NOT NULL DEFAULT 0,
+                cloud_chars    INTEGER NOT NULL DEFAULT 0,
+                azure_chars    INTEGER NOT NULL DEFAULT 0,
+                eleven_chars   INTEGER NOT NULL DEFAULT 0,
+                local_lines    INTEGER NOT NULL DEFAULT 0,
+                cache_hits     INTEGER NOT NULL DEFAULT 0,
+                synth_ok       INTEGER NOT NULL DEFAULT 0,
+                synth_fail     INTEGER NOT NULL DEFAULT 0
             )
             """
         )
@@ -689,7 +761,7 @@ def _retryable(detail: str) -> bool:
 
 
 def _prewarm_synthesize(provider: str, voice: str, text: str, style: Optional[str], rate: Optional[str],
-                        pitch: Optional[str], cfg: dict[str, str]) -> tuple[bytes, int, int, float]:
+                        pitch: Optional[str], cfg: dict[str, str], model: Optional[str] = None) -> tuple[bytes, int, int, float]:
     """Synthesize one phrase for the prewarm path with pacing and retries on 429/5xx.
 
     Every real provider request, including a retry, passes the pacing gate, so
@@ -706,7 +778,7 @@ def _prewarm_synthesize(provider: str, voice: str, text: str, style: Optional[st
         waited += _prewarm_pace(cfg)
         attempts += 1
         try:
-            audio = _synthesize(provider, voice, text, style, rate, pitch)
+            audio = _synthesize(provider, voice, text, style, rate, pitch, model=model)
             if not audio or not _is_wav(audio):
                 raise ProviderError("bad_audio")
             return audio, attempts, attempts - 1, waited * 1000.0
@@ -783,6 +855,64 @@ def _configured(provider: str, cfg: Optional[dict[str, str]] = None) -> bool:
     if provider == "elevenlabs":
         return bool((cfg.get("ELEVENLABS_API_KEY") or "").strip())
     return False
+
+
+def _local_available(cfg: Optional[dict[str, str]] = None) -> bool:
+    """True when the server-side local TTS binary (espeak-ng) is installed."""
+    cfg = cfg if cfg is not None else _voice_cfg()
+    binary = (cfg.get("LOCAL_TTS_BIN") or LOCAL_TTS_BIN_DEFAULT).strip() or LOCAL_TTS_BIN_DEFAULT
+    return bool(shutil.which(binary))
+
+
+def _local_voice_name(voice_id: Any) -> Optional[str]:
+    """Resolve a local voice id ("", "local:auto", "local:en-gb", "en-gb") to espeak-ng name."""
+    if not isinstance(voice_id, str):
+        return None
+    value = voice_id.strip().lower()
+    if value in ("", "auto", "local:auto"):
+        return LOCAL_DEFAULT_VOICE
+    if value.startswith("local:"):
+        value = value[6:]
+    return value if value in LOCAL_VOICES else None
+
+
+def _eleven_models(cfg: Optional[dict[str, str]] = None) -> dict[str, str]:
+    cfg = cfg if cfg is not None else _voice_cfg()
+    routine = (cfg.get("ELEVENLABS_MODEL_ROUTINE") or "").strip() or ELEVEN_MODEL_ROUTINE
+    hero = (cfg.get("ELEVENLABS_MODEL_HERO") or "").strip() or ELEVEN_MODEL_HERO
+    return {"routine": routine, "hero": hero}
+
+
+def _model_tier(raw: Any) -> Optional[str]:
+    """Map a request model value (routine|flash|hero|premium) to a tier, else None."""
+    if not isinstance(raw, str):
+        return None
+    return MODEL_ALIASES.get(raw.strip().lower())
+
+
+def _resolve_model(provider: str, body: dict, cfg: dict[str, str]) -> tuple[Optional[str], Optional[str]]:
+    """Resolve the provider model: ElevenLabs tier (routine Flash default, hero premium), local fixed, Azure fixed.
+
+    Azure keeps the legacy cache key and SSML; a model field on Azure or local is refused.
+    Returns (model, error_detail).
+    """
+    raw = body.get("model")
+    if provider == "elevenlabs":
+        if raw is None:
+            return _eleven_models(cfg)["routine"], None
+        tier = _model_tier(raw)
+        if tier is None:
+            return None, "bad_model"
+        return _eleven_models(cfg)[tier], None
+    if provider == "local":
+        if raw is None:
+            return LOCAL_MODEL, None
+        if _model_tier(raw) is None:
+            return None, "bad_model"
+        return None, "bad_request"
+    if raw is not None:
+        return None, "bad_request"
+    return "azure-neural", None
 
 
 def _providers(cfg: Optional[dict[str, str]] = None) -> list[str]:
@@ -881,8 +1011,11 @@ def _azure_synthesize(text: str, voice: str, style: Optional[str] = None, rate: 
     return data
 
 
-def _eleven_synthesize(text: str, voice: str) -> bytes:
-    key = (_voice_cfg().get("ELEVENLABS_API_KEY") or "").strip()
+def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None) -> bytes:
+    cfg = _voice_cfg()
+    key = (cfg.get("ELEVENLABS_API_KEY") or "").strip()
+    model_id = (model or "").strip() or _eleven_models(cfg)["routine"]
+    # The key goes in the xi-api-key header only; the URL carries just the voice id and format.
     url = "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=pcm_24000" % voice
     headers = {
         "xi-api-key": key,
@@ -891,7 +1024,7 @@ def _eleven_synthesize(text: str, voice: str) -> bytes:
     }
     body = json.dumps({
         "text": text,
-        "model_id": ELEVEN_MODEL,
+        "model_id": model_id,
         "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
     }).encode("utf-8")
     try:
@@ -919,12 +1052,47 @@ def _eleven_synthesize(text: str, voice: str) -> bytes:
     return buf.getvalue()
 
 
+def _local_synthesize(text: str, voice: str) -> bytes:
+    """Server-side local voice (espeak-ng): no cloud call, no key, no fair-use charge."""
+    cfg = _voice_cfg()
+    binary = (cfg.get("LOCAL_TTS_BIN") or LOCAL_TTS_BIN_DEFAULT).strip() or LOCAL_TTS_BIN_DEFAULT
+    path_bin = shutil.which(binary)
+    if not path_bin:
+        raise ProviderError("local_unavailable")
+    if voice not in LOCAL_VOICES:
+        raise ProviderError("unknown_voice")
+    tmpdir = tempfile.mkdtemp(prefix="opsroom-voice-")
+    try:
+        text_path = os.path.join(tmpdir, "text.txt")
+        wav_path = os.path.join(tmpdir, "out.wav")
+        with open(text_path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        proc = subprocess.run(
+            [path_bin, "-v", voice, "-s", str(LOCAL_SAMPLE_WPM), "-w", wav_path, "-f", text_path],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=False,
+        )
+        if proc.returncode != 0 or not os.path.exists(wav_path):
+            raise ProviderError("local_failed")
+        data = Path(wav_path).read_bytes()
+        if not _is_wav(data):
+            raise ProviderError("local_bad_audio")
+        return data
+    except ProviderError:
+        raise
+    except Exception:  # noqa: BLE001
+        raise ProviderError("local_failed")
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def _synthesize(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
-                pitch: Optional[str] = None) -> bytes:
+                pitch: Optional[str] = None, model: Optional[str] = None) -> bytes:
     if provider == "azure":
         return _azure_synthesize(text, voice, style=style, rate=rate, pitch=pitch)
     if provider == "elevenlabs":
-        return _eleven_synthesize(text, voice)
+        return _eleven_synthesize(text, voice, model=model)
+    if provider == "local":
+        return _local_synthesize(text, voice)
     raise ProviderError("unknown_provider")
 
 
@@ -1042,11 +1210,13 @@ def _voice_pack_fields(body: dict) -> tuple[str, str, bool]:
     return voice_id, pack_id, bool(voice_id) != bool(pack_id)
 
 
-def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, str, str, str]:
-    """Validate text, voice|pack and voice options for /tts and /prewarm.
+def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, str, str, str, str]:
+    """Validate text, provider, voice|pack, options and model for /tts and /prewarm.
 
-    Returns (text, provider, voice, style, rate, pitch) or raises _RequestError
-    with the same status and short detail both endpoints returned before.
+    ``provider`` (optional) is ``elevenlabs``, ``azure``, ``local`` or ``auto``.
+    With no ``provider`` the old voice-prefix/pack behaviour is unchanged, so
+    existing Azure clients keep working as before.  Returns
+    (text, provider, voice, style, rate, pitch, model) or raises _RequestError.
     """
     text = _clean_text(body.get("text"))
     if text is None:
@@ -1054,25 +1224,61 @@ def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, st
     text = _normalise_text(text)
     if not text or len(text) > MAX_TEXT:
         raise _RequestError(400, "bad_text")
+    raw_provider = body.get("provider")
+    req_provider: Optional[str] = None
+    if raw_provider is not None:
+        if not isinstance(raw_provider, str):
+            raise _RequestError(400, "bad_provider")
+        wanted = raw_provider.strip().lower()
+        if wanted in ("", "auto"):
+            req_provider = None
+        elif wanted in REQUEST_PROVIDERS:
+            req_provider = wanted
+        else:
+            raise _RequestError(400, "bad_provider")
     voice_id, pack_id, fields_ok = _voice_pack_fields(body)
-    if not fields_ok:
+    if not fields_ok and not (req_provider == "local" and not voice_id and not pack_id):
         raise _RequestError(400, "bad_request")
     providers = _providers(cfg)
     if pack_id:
+        if req_provider == "local":
+            raise _RequestError(400, "bad_request")
         pack = _pack_index().get(pack_id)
         if pack is None:
             raise _RequestError(400, "unknown_pack")
-        if not providers:
-            raise _RequestError(503, "no_provider")
-        provider = providers[0]
+        if req_provider is not None:
+            provider = req_provider
+            if provider not in providers:
+                raise _RequestError(503, "no_provider")
+        else:
+            if not providers:
+                raise _RequestError(503, "no_provider")
+            provider = providers[0]
         voice = pack["voices"][provider]
+    elif req_provider == "local" or (req_provider is None and voice_id.lower().startswith("local:")):
+        local_voice = _local_voice_name(voice_id)
+        if local_voice is None:
+            raise _RequestError(400, "unknown_voice")
+        if not _local_available(cfg):
+            raise _RequestError(503, "no_provider")
+        provider, voice = "local", local_voice
     else:
-        entry = _voice_index().get(voice_id)
+        entry = None
+        if req_provider in ("azure", "elevenlabs"):
+            prefix, sep, _rest = voice_id.partition(":")
+            if sep and prefix in ("azure", "elevenlabs", "local"):
+                if prefix == req_provider:
+                    entry = _voice_index().get(voice_id)
+            else:
+                # bare voice id with an explicit provider, e.g. {provider:"azure", voice:"en-GB-RyanNeural"}
+                entry = _voice_index().get(req_provider + ":" + voice_id)
+        else:
+            entry = _voice_index().get(voice_id)
         if entry is None:
             raise _RequestError(400, "unknown_voice")
         provider = entry["provider"]
         voice = entry["voice"]
-        if not providers or provider not in providers:
+        if provider not in providers:
             raise _RequestError(503, "no_provider")
     # Round 0.55.0: optional Azure-only voice options; left out, the round 0.52.0
     # profile (neutral, -4%, +0Hz) applies, so the SSML and the cache key of a
@@ -1080,7 +1286,11 @@ def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, st
     style, rate, pitch, option_error = _resolve_voice_options(provider, voice, pack_id, body)
     if option_error is not None:
         raise _RequestError(400, option_error)
-    return text, provider, voice, style, rate, pitch
+    model, model_error = _resolve_model(provider, body, cfg)
+    if model_error is not None:
+        raise _RequestError(400, model_error)
+    assert model is not None
+    return text, provider, voice, style, rate, pitch, model
 
 
 def _store_cache_row(conn: sqlite3.Connection, cache_key: str, provider: str, voice: str, audio: bytes,
@@ -1113,10 +1323,19 @@ def _store_cache_row(conn: sqlite3.Connection, cache_key: str, provider: str, vo
 
 
 def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
-               pitch: Optional[str] = None) -> str:
-    """sha256(provider|voice|style|rate|pitch|fmt|normalised_text); the text is never stored."""
-    material = "|".join((provider, voice, style or PROFILE_STYLE, rate or PROFILE_RATE, pitch or PROFILE_PITCH, FMT,
-                         _normalise_text(text)))
+               pitch: Optional[str] = None, model: Optional[str] = None) -> str:
+    """sha256 cache key; the text is never stored.
+
+    Azure keeps the legacy 0.52.0 key sha256(provider|voice|style|rate|pitch|fmt|text) so
+    the existing Azure cache stays usable.  ElevenLabs and local include the resolved model:
+    sha256(provider|voice|model|style|rate|pitch|fmt|normalised_text).
+    """
+    profile = (style or PROFILE_STYLE, rate or PROFILE_RATE, pitch or PROFILE_PITCH, FMT, _normalise_text(text))
+    if provider == "azure":
+        material = "|".join((provider, voice) + profile)
+    else:
+        model_value = (model or "").strip() or (ELEVEN_MODEL_ROUTINE if provider == "elevenlabs" else LOCAL_MODEL)
+        material = "|".join((provider, voice, model_value) + profile)
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -1146,6 +1365,13 @@ async def voice_list(request: Request):
                 "rate_percent": [RATE_PERCENT_MIN, RATE_PERCENT_MAX],
                 "pitch_hz": [PITCH_HZ_MIN, PITCH_HZ_MAX],
             },
+            "request_providers": list(REQUEST_PROVIDERS),
+            "local": {
+                "available": _local_available(cfg),
+                "model": LOCAL_MODEL,
+                "voices": list(LOCAL_VOICES.values()),
+            },
+            "elevenlabs_models": _eleven_models(cfg),
         },
         headers={"Cache-Control": "no-store"},
     )
@@ -1171,15 +1397,17 @@ async def voice_tts(request: Request):
         return _fail(403, "flag_off")
     cfg = _voice_cfg()
     try:
-        text, provider, voice, style, rate, pitch = _resolve_request(body, cfg)
+        text, provider, voice, style, rate, pitch, model = _resolve_request(body, cfg)
     except _RequestError as exc:
         return _fail(exc.status, exc.detail)
 
     started = time.perf_counter()
-    cache_key = _cache_key(provider, voice, text, style, rate, pitch)
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model)
     path = _ensure_db()
     cap = _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT)
     day = _utc_day()
+    # Fair-use characters count cloud TTS only (Azure and ElevenLabs); local is free.
+    cloud = provider in ("azure", "elevenlabs")
 
     # -- cache lookup (hits are free: no fair-use charge, no provider call) ------
     conn = _connect(path)
@@ -1222,6 +1450,7 @@ async def voice_tts(request: Request):
                 "X-Voice-Latency-Ms": "%.3f" % latency_ms,
                 "X-Voice-Provider": str(row["provider"]),
                 "X-Voice-Voice": str(row["voice"]),
+                "X-Voice-Model": model,
                 "X-Voice-Style": style,
                 "X-Voice-Rate": rate,
                 "X-Voice-Pitch": pitch,
@@ -1233,23 +1462,24 @@ async def voice_tts(request: Request):
         )
 
     # -- fair-use check and reservation for the characters about to be synthesized
-    charged = len(text)
+    # (cloud TTS only; local voice lines are free and never touch voice_usage).
+    charged = len(text) if cloud else 0
+    over_cap = False
     with _db_lock:
         wconn = _connect(path)
         try:
             used, _requests = _usage_for(wconn, licence_id, day)
-            if used + charged > cap:
+            if cloud and used + charged > cap:
                 _metric_add(wconn, "fair_use_rejected", 1)
                 wconn.commit()
                 over_cap = True
-            else:
+            elif cloud:
                 wconn.execute(
                     "INSERT INTO voice_usage(licence_id, day, chars, requests) VALUES(?,?,?,0) "
                     "ON CONFLICT(licence_id, day) DO UPDATE SET chars = chars + excluded.chars",
                     (licence_id, day, charged),
                 )
                 wconn.commit()
-                over_cap = False
         except sqlite3.Error:
             wconn.rollback()
             return _fail(503, "unavailable")
@@ -1268,7 +1498,7 @@ async def voice_tts(request: Request):
         # never stalls the rest of the admin API (licence check, sync, live pages).
         # The call books a slot in the shared gate; prewarm waits after it.
         _note_provider_call(cfg)
-        audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch)
+        audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch, model)
     except ProviderError:
         audio = b""
     ok = bool(audio) and _is_wav(audio)
@@ -1278,10 +1508,11 @@ async def voice_tts(request: Request):
         with _db_lock:
             wconn = _connect(path)
             try:
-                wconn.execute(
-                    "UPDATE voice_usage SET chars = MAX(0, chars - ?) WHERE licence_id=? AND day=?",
-                    (charged, licence_id, day),
-                )
+                if cloud:
+                    wconn.execute(
+                        "UPDATE voice_usage SET chars = MAX(0, chars - ?) WHERE licence_id=? AND day=?",
+                        (charged, licence_id, day),
+                    )
                 _metric_add(wconn, "tts_requests", 1)
                 _metric_add(wconn, "tts_misses", 1)
                 _metric_add(wconn, "synth_fail", 1)
@@ -1299,10 +1530,11 @@ async def voice_tts(request: Request):
             pruned, evicted = _store_cache_row(
                 conn, cache_key, provider, voice, audio, len(text), style, rate, pitch, 0, cfg, preserve_pin=True
             )
-            conn.execute(
-                "UPDATE voice_usage SET requests = requests + 1 WHERE licence_id=? AND day=?",
-                (licence_id, day),
-            )
+            if cloud:
+                conn.execute(
+                    "UPDATE voice_usage SET requests = requests + 1 WHERE licence_id=? AND day=?",
+                    (licence_id, day),
+                )
             _metric_add(conn, "tts_requests", 1)
             _metric_add(conn, "tts_misses", 1)
             _metric_add(conn, "synth_ok", 1)
@@ -1328,6 +1560,7 @@ async def voice_tts(request: Request):
             "X-Voice-Latency-Ms": "%.3f" % latency_ms,
             "X-Voice-Provider": provider,
             "X-Voice-Voice": voice,
+            "X-Voice-Model": model,
             "X-Voice-Style": style,
             "X-Voice-Rate": rate,
             "X-Voice-Pitch": pitch,
@@ -1361,12 +1594,12 @@ async def voice_prewarm(request: Request):
         return _fail(400, "bad_request")
     cfg = _voice_cfg()
     try:
-        text, provider, voice, style, rate, pitch = _resolve_request(body, cfg)
+        text, provider, voice, style, rate, pitch, model = _resolve_request(body, cfg)
     except _RequestError as exc:
         return _fail(exc.status, exc.detail)
 
     started = time.perf_counter()
-    cache_key = _cache_key(provider, voice, text, style, rate, pitch)
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model)
     path = _ensure_db()
     conn = _connect(path)
     try:
@@ -1379,6 +1612,7 @@ async def voice_prewarm(request: Request):
     base_headers = {
         "X-Voice-Provider": provider,
         "X-Voice-Voice": voice,
+        "X-Voice-Model": model,
         "X-Voice-Style": style,
         "X-Voice-Rate": rate,
         "X-Voice-Pitch": pitch,
@@ -1423,7 +1657,7 @@ async def voice_prewarm(request: Request):
     synth_started = time.perf_counter()
     try:
         audio, attempts, retries, waited_ms = await asyncio.to_thread(
-            _prewarm_synthesize, provider, voice, text, style, rate, pitch, cfg
+            _prewarm_synthesize, provider, voice, text, style, rate, pitch, cfg, model
         )
     except _PrewarmFailure as exc:
         latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
@@ -1486,6 +1720,364 @@ async def voice_prewarm(request: Request):
     return Response(content=audio, media_type="audio/wav", headers=headers)
 
 
+DEFAULT_TEST_VOICES = {
+    "azure": "en-GB-RyanNeural",
+    "elevenlabs": "Xb7hH8MSUJpSbSDYk0k2",
+    "local": LOCAL_DEFAULT_VOICE,
+}
+
+
+def _session_valid(request: Request) -> bool:
+    """True when the admin panel session cookie is valid (no token needed for admin UI calls)."""
+    try:
+        from auth import verify_session
+        verify_session(request)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _admin_or_session(request: Request) -> tuple[bool, Optional[JSONResponse]]:
+    """Admin token header (scripts/prewarm) or a valid admin panel session (UI); never a query token."""
+    token = (os.environ.get("ADMIN_API_TOKEN") or "").strip()
+    given = (request.headers.get("x-admin-token") or "").strip()
+    if token and given and hmac.compare_digest(given, token):
+        return True, None
+    if _session_valid(request):
+        return True, None
+    if not token:
+        return False, _fail(404, "not_found")
+    return False, _fail(401, "unauthorized")
+
+
+def _masked_licence(note: Any, licence_key: Any) -> str:
+    text = str(note or "").strip()
+    if text:
+        return text[:80]
+    key = str(licence_key or "").strip()
+    return ("..." + key[-4:]) if key else "unknown"
+
+
+def _voice_usage_payload(day: Optional[str]) -> tuple[int, dict]:
+    """Per-licence cloud TTS character counter and fair-use cap for the admin panel."""
+    cfg = _voice_cfg()
+    chosen = (day or "").strip() or _utc_day()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", chosen):
+        return 400, {"ok": False, "detail": "bad_day"}
+    cap = _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT)
+    path = _ensure_db()
+    conn = _connect(path)
+    try:
+        rows = conn.execute(
+            "SELECT u.licence_id, u.chars, u.requests, l.licence_key, l.note, l.plan, l.status "
+            "FROM voice_usage u LEFT JOIN licences l ON l.licence_id = u.licence_id "
+            "WHERE u.day=? ORDER BY u.chars DESC, u.requests DESC LIMIT 200",
+            (chosen,),
+        ).fetchall()
+        cache_row = conn.execute(
+            "SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(size_bytes, bytes)), 0) AS b, "
+            "COALESCE(SUM(CASE WHEN pinned = 1 THEN 1 ELSE 0 END), 0) AS p FROM voice_cache"
+        ).fetchone()
+        metrics = {str(r["name"]): float(r["value"]) for r in conn.execute("SELECT name, value FROM voice_metrics")}
+    finally:
+        conn.close()
+    licences = []
+    total_chars = 0
+    total_requests = 0
+    for row in rows:
+        chars = int(row["chars"] or 0)
+        requests = int(row["requests"] or 0)
+        total_chars += chars
+        total_requests += requests
+        licences.append({
+            "licence_id": str(row["licence_id"]),
+            "label": _masked_licence(row["note"], row["licence_key"]),
+            "plan": str(row["plan"] or "") if row["plan"] is not None else "",
+            "status": str(row["status"] or "") if row["status"] is not None else "",
+            "chars": chars,
+            "requests": requests,
+            "cap": cap,
+            "remaining": max(0, cap - chars),
+            "percent": round(100.0 * chars / cap, 1) if cap > 0 else 0.0,
+        })
+    providers = _providers(cfg)
+    return 200, {
+        "ok": True,
+        "day": chosen,
+        "fair_use_daily_chars": cap,
+        "providers_configured": providers,
+        "primary": providers[0] if providers else None,
+        "local": {"available": _local_available(cfg), "model": LOCAL_MODEL},
+        "elevenlabs_models": _eleven_models(cfg),
+        "totals": {"chars": total_chars, "requests": total_requests, "licences": len(licences)},
+        "licences": licences,
+        "cache": {
+            "entries": int(cache_row["n"] or 0),
+            "bytes": int(cache_row["b"] or 0),
+            "pinned_entries": int(cache_row["p"] or 0),
+            "max_entries": _cfg_int(cfg, "VOICE_CACHE_MAX_ENTRIES", CACHE_MAX_ENTRIES_DEFAULT),
+            "max_bytes": _cfg_int(cfg, "VOICE_CACHE_MAX_BYTES", CACHE_MAX_BYTES_DEFAULT),
+        },
+        "test": {
+            "runs": int(round(metrics.get("test_requests", 0.0))),
+            "lines": int(round(metrics.get("test_lines", 0.0))),
+            "cloud_chars": int(round(metrics.get("test_cloud_chars", 0.0))),
+            "azure_chars": int(round(metrics.get("test_azure_chars", 0.0))),
+            "elevenlabs_chars": int(round(metrics.get("test_elevenlabs_chars", 0.0))),
+            "local_lines": int(round(metrics.get("test_local_lines", 0.0))),
+            "cache_hits": int(round(metrics.get("test_cache_hits", 0.0))),
+            "synth_ok": int(round(metrics.get("test_synth_ok", 0.0))),
+            "synth_fail": int(round(metrics.get("test_synth_fail", 0.0))),
+            "last_at": int(round(metrics.get("test_last_at", 0.0))) or None,
+        },
+    }
+
+
+@router.get("/admin/usage")
+async def voice_admin_usage(request: Request, day: Optional[str] = None):
+    """Voice relay admin view: per-licence cloud character counter/cap, cache and test spend."""
+    ok, fail = _admin_or_session(request)
+    if not ok:
+        return fail
+    status, payload = _voice_usage_payload(day)
+    return JSONResponse(status_code=status, content=payload, headers={"Cache-Control": "no-store"})
+
+
+@router.post("/test")
+async def voice_test(request: Request):
+    """Generate a small listening-test ZIP of sample lines and log the character spend.
+
+    Auth: X-Admin-Token = ADMIN_API_TOKEN or an admin panel session cookie.  No licence
+    is charged; generated lines that miss the cache are stored in the persistent cache and
+    the cloud characters billed are logged in voice_metrics/voice_test_runs (never the
+    sample text, key or token).
+    """
+    ok, fail = _admin_or_session(request)
+    if not ok:
+        return fail
+    raw_body = await request.body()
+    if len(raw_body) > MAX_BODY:
+        return _fail(400, "bad_request")
+    try:
+        body = json.loads(raw_body.decode("utf-8") or "{}")
+    except Exception:  # noqa: BLE001
+        return _fail(400, "bad_request")
+    if not isinstance(body, dict):
+        return _fail(400, "bad_request")
+    cfg = _voice_cfg()
+    configured = _providers(cfg)
+    raw_provider = body.get("provider")
+    if raw_provider is None:
+        wanted = "all"
+    elif isinstance(raw_provider, str):
+        wanted = raw_provider.strip().lower() or "all"
+    else:
+        return _fail(400, "bad_provider")
+    if wanted == "all":
+        provider_list = list(configured)
+        if _local_available(cfg):
+            provider_list.append("local")
+        if not provider_list:
+            return _fail(503, "no_provider")
+    elif wanted in REQUEST_PROVIDERS:
+        if wanted == "local":
+            if not _local_available(cfg):
+                return _fail(503, "no_provider")
+        elif wanted not in configured:
+            return _fail(503, "no_provider")
+        provider_list = [wanted]
+    else:
+        return _fail(400, "bad_provider")
+    model_override: Optional[str] = None
+    if body.get("model") is not None:
+        model_override = _model_tier(body.get("model"))
+        if model_override is None:
+            return _fail(400, "bad_model")
+    raw_voice = body.get("voice")
+    if raw_voice is not None and not isinstance(raw_voice, str):
+        return _fail(400, "bad_request")
+    voice_override = (raw_voice or "").strip()
+    if voice_override and len(provider_list) != 1:
+        return _fail(400, "bad_request")
+    raw_lines = body.get("lines")
+    if raw_lines is None:
+        lines = list(TEST_SAMPLE_LINES)
+    else:
+        if not isinstance(raw_lines, list) or not raw_lines or len(raw_lines) > 8:
+            return _fail(400, "bad_lines")
+        lines = []
+        for item in raw_lines:
+            cleaned = _clean_text(item)
+            if cleaned is None:
+                return _fail(400, "bad_text")
+            lines.append(("routine", _normalise_text(cleaned)))
+    jobs = []
+    for provider in provider_list:
+        for line_index, (line_tier, line_text) in enumerate(lines):
+            req_body = {
+                "text": line_text,
+                "provider": provider,
+                "voice": voice_override or DEFAULT_TEST_VOICES[provider],
+            }
+            if provider == "elevenlabs":
+                req_body["model"] = model_override or line_tier
+            try:
+                text, prov, voice, style, rate, pitch, model = _resolve_request(req_body, cfg)
+            except _RequestError as exc:
+                return _fail(exc.status, exc.detail)
+            tier_label = (model_override or line_tier) if prov == "elevenlabs" else ("local" if prov == "local" else "standard")
+            jobs.append((line_index + 1, tier_label, text, prov, voice, style, rate, pitch, model))
+    path = _ensure_db()
+    counts = {"cache_hits": 0, "synth_ok": 0, "synth_fail": 0}
+    provider_chars = {"azure": 0, "elevenlabs": 0}
+    local_lines = 0
+    manifest_lines = []
+    zip_buf = io.BytesIO()
+    with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for index, (line_no, tier_label, text, prov, voice, style, rate, pitch, model) in enumerate(jobs, 1):
+            cloud = prov in ("azure", "elevenlabs")
+            cache_key = _cache_key(prov, voice, text, style, rate, pitch, model=model)
+            conn = _connect(path)
+            try:
+                row = conn.execute("SELECT audio, bytes, created_at FROM voice_cache WHERE cache_key=?", (cache_key,)).fetchone()
+            finally:
+                conn.close()
+            audio = b""
+            cache_status = "miss"
+            chars_billed = 0
+            error_code = ""
+            age = 0
+            if row is not None:
+                audio = bytes(row["audio"])
+                cache_status = "hit"
+                counts["cache_hits"] += 1
+                age = max(0, _now() - int(row["created_at"] or 0))
+                with _db_lock:
+                    wconn = _connect(path)
+                    try:
+                        wconn.execute("UPDATE voice_cache SET hits=hits+1, last_used_at=? WHERE cache_key=?", (time.time(), cache_key))
+                        wconn.commit()
+                    except sqlite3.Error:
+                        wconn.rollback()
+                    finally:
+                        wconn.close()
+            else:
+                try:
+                    audio = await asyncio.to_thread(_synthesize, prov, voice, text, style, rate, pitch, model)
+                except ProviderError:
+                    audio = b""
+                if not audio or not _is_wav(audio):
+                    audio = b""
+                    error_code = "provider_error"
+                    counts["synth_fail"] += 1
+                else:
+                    counts["synth_ok"] += 1
+                    if cloud:
+                        chars_billed = len(text)
+                        provider_chars[prov] = provider_chars.get(prov, 0) + chars_billed
+                        _meter_provider(prov, text, audio)
+                    with _db_lock:
+                        wconn = _connect(path)
+                        try:
+                            _store_cache_row(
+                                wconn, cache_key, prov, voice, audio, len(text), style, rate, pitch, 0, cfg, preserve_pin=True
+                            )
+                            wconn.commit()
+                        except sqlite3.Error:
+                            wconn.rollback()
+                        finally:
+                            wconn.close()
+            if prov == "local":
+                local_lines += 1
+            wav_name = "%02d_%s_%s_%s.wav" % (
+                index, prov, tier_label, re.sub(r"[^A-Za-z0-9_.-]", "_", voice),
+            )
+            if audio:
+                zf.writestr("wav/" + wav_name, audio)
+            manifest_lines.append({
+                "index": index,
+                "line": line_no,
+                "kind": tier_label,
+                "provider": prov,
+                "voice": voice,
+                "model": model,
+                "cache": cache_status,
+                "cache_age_s": age,
+                "chars_requested": len(text),
+                "chars_billed": chars_billed,
+                "seconds": round(_wav_seconds(audio), 3) if audio else 0.0,
+                "bytes": len(audio),
+                "wav": ("wav/" + wav_name) if audio else "",
+                "error": error_code,
+            })
+        cloud_chars = provider_chars.get("azure", 0) + provider_chars.get("elevenlabs", 0)
+        manifest = {
+            "ok": counts["synth_fail"] == 0,
+            "providers": provider_list,
+            "lines": manifest_lines,
+            "spend": {
+                "cloud_chars_billed": cloud_chars,
+                "azure_chars": provider_chars.get("azure", 0),
+                "elevenlabs_chars": provider_chars.get("elevenlabs", 0),
+                "local_lines": local_lines,
+                "chars_requested": sum(item["chars_requested"] for item in manifest_lines),
+                "cache_hits": counts["cache_hits"],
+                "synth_ok": counts["synth_ok"],
+                "synth_fail": counts["synth_fail"],
+            },
+        }
+        zf.writestr("manifest.json", json.dumps(manifest, indent=2))
+    now = _now()
+    with _db_lock:
+        conn = _connect(path)
+        try:
+            _metric_add(conn, "test_requests", 1)
+            _metric_add(conn, "test_lines", len(jobs))
+            _metric_add(conn, "test_cloud_chars", cloud_chars)
+            _metric_add(conn, "test_azure_chars", provider_chars.get("azure", 0))
+            _metric_add(conn, "test_elevenlabs_chars", provider_chars.get("elevenlabs", 0))
+            _metric_add(conn, "test_local_lines", local_lines)
+            _metric_add(conn, "test_cache_hits", counts["cache_hits"])
+            _metric_add(conn, "test_synth_ok", counts["synth_ok"])
+            _metric_add(conn, "test_synth_fail", counts["synth_fail"])
+            conn.execute(
+                "INSERT INTO voice_metrics(name, value) VALUES('test_last_at', ?) "
+                "ON CONFLICT(name) DO UPDATE SET value = excluded.value", (float(now),),
+            )
+            conn.execute(
+                "INSERT INTO voice_test_runs(at, providers, lines, cloud_chars, azure_chars, eleven_chars, "
+                "local_lines, cache_hits, synth_ok, synth_fail) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                (now, ",".join(provider_list), len(jobs), cloud_chars, provider_chars.get("azure", 0),
+                 provider_chars.get("elevenlabs", 0), local_lines, counts["cache_hits"], counts["synth_ok"],
+                 counts["synth_fail"]),
+            )
+            conn.commit()
+        except sqlite3.Error:
+            conn.rollback()
+        finally:
+            conn.close()
+    _log.info(
+        "voice listening test: providers=%s lines=%d cloud_chars=%d azure_chars=%d elevenlabs_chars=%d "
+        "local_lines=%d cache_hits=%d synth_ok=%d synth_fail=%d",
+        ",".join(provider_list), len(jobs), cloud_chars, provider_chars.get("azure", 0),
+        provider_chars.get("elevenlabs", 0), local_lines, counts["cache_hits"], counts["synth_ok"],
+        counts["synth_fail"],
+    )
+    if counts["synth_ok"] == 0 and counts["synth_fail"] > 0:
+        return _fail(502, "provider_error")
+    return Response(
+        content=zip_buf.getvalue(),
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": 'attachment; filename="opsroom-voice-test.zip"',
+            "X-Voice-Test-Lines": str(len(jobs)),
+            "X-Voice-Test-Chars": str(cloud_chars),
+            "X-Voice-Test-Cache-Hits": str(counts["cache_hits"]),
+            "Cache-Control": "no-store",
+        },
+    )
+
+
 @router.get("/stats")
 async def voice_stats(request: Request):
     token = (os.environ.get("ADMIN_API_TOKEN") or "").strip()
@@ -1535,12 +2127,28 @@ async def voice_stats(request: Request):
         if prewarm_counts["prewarm_misses"] > 0 else 0.0,
         "synth_max": round(metrics.get("prewarm_miss_latency_ms_max", 0.0), 3),
     }
+    test_counts = {
+        "runs": int(round(metrics.get("test_requests", 0.0))),
+        "lines": int(round(metrics.get("test_lines", 0.0))),
+        "cloud_chars": int(round(metrics.get("test_cloud_chars", 0.0))),
+        "azure_chars": int(round(metrics.get("test_azure_chars", 0.0))),
+        "elevenlabs_chars": int(round(metrics.get("test_elevenlabs_chars", 0.0))),
+        "local_lines": int(round(metrics.get("test_local_lines", 0.0))),
+        "cache_hits": int(round(metrics.get("test_cache_hits", 0.0))),
+        "synth_ok": int(round(metrics.get("test_synth_ok", 0.0))),
+        "synth_fail": int(round(metrics.get("test_synth_fail", 0.0))),
+        "last_at": int(round(metrics.get("test_last_at", 0.0))) or None,
+    }
     return JSONResponse(
         content={
             "ok": True,
             "providers_configured": providers,
             "primary": providers[0] if providers else None,
             "profile": {"style": PROFILE_STYLE, "rate": PROFILE_RATE, "pitch": PROFILE_PITCH},
+            "request_providers": list(REQUEST_PROVIDERS),
+            "local": {"available": _local_available(cfg), "model": LOCAL_MODEL},
+            "elevenlabs_models": _eleven_models(cfg),
+            "test": test_counts,
             "cache": {
                 "entries": entries,
                 "bytes": total_bytes,

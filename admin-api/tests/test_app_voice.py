@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import logging
 import os
 import sqlite3
@@ -18,6 +19,7 @@ import tempfile
 import time
 import unittest
 import wave
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -1212,6 +1214,387 @@ class VoiceApiTests(unittest.TestCase):
         r = self._tts(key, voice="elevenlabs:Xb7hH8MSUJpSbSDYk0k2")
         self.assertEqual(r.status_code, 200, r.text)
         self.assertNotIn("azure_speech", um.get_month())
+
+    # -- provider switch, ElevenLabs models, local provider, cache, admin view and test endpoint
+
+    def _test_post(self, payload=None, token="admin-test-token-052"):
+        headers = {"X-Admin-Token": token} if token is not None else {}
+        return self.client.post("/api/voice/test", headers=headers, json=payload if payload is not None else {})
+
+    def _mock_local(self):
+        local_calls = []
+
+        def fake_local(text, voice):
+            local_calls.append((text, voice))
+            return WAV
+
+        old_avail = av._local_available
+        old_synth = av._local_synthesize
+        av._local_available = lambda cfg=None: True
+        av._local_synthesize = fake_local
+        return local_calls, old_avail, old_synth
+
+    def test_provider_switch_per_request_and_bare_voice_ids(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        # explicit provider + bare voice id resolves that provider's voice
+        az = self._tts(key, provider="azure", voice="en-GB-RyanNeural", text="Explicit azure.")
+        self.assertEqual(az.status_code, 200, az.text)
+        self.assertEqual(az.headers["x-voice-provider"], "azure")
+        self.assertEqual(az.headers["x-voice-voice"], "en-GB-RyanNeural")
+        self.assertEqual(az.headers["x-voice-model"], "azure-neural")
+        eleven = self._tts(key, provider="elevenlabs", voice="Xb7hH8MSUJpSbSDYk0k2", text="Explicit eleven.")
+        self.assertEqual(eleven.status_code, 200, eleven.text)
+        self.assertEqual(eleven.headers["x-voice-provider"], "elevenlabs")
+        self.assertEqual(eleven.headers["x-voice-voice"], "Xb7hH8MSUJpSbSDYk0k2")
+        self.assertEqual(eleven.headers["x-voice-model"], av.ELEVEN_MODEL_ROUTINE)
+        # auto and the old prefixed form still work
+        auto = self._tts(key, provider="auto", voice="azure:en-GB-RyanNeural", text="Auto form.")
+        self.assertEqual(auto.status_code, 200, auto.text)
+        self.assertEqual(auto.headers["x-voice-provider"], "azure")
+        # invalid provider, mismatched prefix and unconfigured provider
+        bad = self._tts(key, provider="bogus", voice="azure:en-GB-RyanNeural", text="Bad provider.")
+        self.assertEqual(bad.status_code, 400)
+        self.assertEqual(bad.json()["detail"], "bad_provider")
+        mismatch = self._tts(key, provider="azure", voice="elevenlabs:Xb7hH8MSUJpSbSDYk0k2", text="Mismatch.")
+        self.assertEqual(mismatch.status_code, 400)
+        self.assertEqual(mismatch.json()["detail"], "unknown_voice")
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        absent = self._tts(key, provider="elevenlabs", voice="Xb7hH8MSUJpSbSDYk0k2", text="No eleven key.")
+        self.assertEqual(absent.status_code, 503)
+        self.assertEqual(absent.json()["detail"], "no_provider")
+        calls_before = len(self.calls)
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        self.assertEqual(self._tts(key, provider="azure", voice="en-GB-RyanNeural", text="Explicit azure.").headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), calls_before)
+
+    def test_elevenlabs_models_flash_routine_premium_hero_cache_key_and_restart(self):
+        secret = "eleven-secret-model-test-052"
+        os.environ["VOICE_FAIR_USE_DAILY_CHARS"] = "500"
+        self._env(ELEVENLABS_API_KEY=secret)
+        key = self._licence()
+        voice = "elevenlabs:Xb7hH8MSUJpSbSDYk0k2"
+        text = "Routine line from the flight deck."
+        routine = self._tts(key, voice=voice, text=text)
+        self.assertEqual(routine.status_code, 200, routine.text)
+        self.assertEqual(routine.headers["x-voice-cache"], "miss")
+        self.assertEqual(routine.headers["x-voice-model"], "eleven_flash_v2_5")
+        body = json.loads(self.calls[-1]["body"].decode("utf-8"))
+        self.assertEqual(body["model_id"], "eleven_flash_v2_5")
+        # the key is only in the xi-api-key header, never in the URL or response
+        self.assertEqual(self.calls[-1]["headers"]["xi-api-key"], secret)
+        self.assertNotIn(secret, self.calls[-1]["url"])
+        self.assertNotIn(secret, str(self.calls[-1]["headers"].get("Authorization", "")))
+        # hero line -> premium model, new cache key, provider called again
+        hero = self._tts(key, voice=voice, text=text, model="hero")
+        self.assertEqual(hero.status_code, 200, hero.text)
+        self.assertEqual(hero.headers["x-voice-cache"], "miss")
+        self.assertEqual(hero.headers["x-voice-model"], "eleven_multilingual_v2")
+        body = json.loads(self.calls[-1]["body"].decode("utf-8"))
+        self.assertEqual(body["model_id"], "eleven_multilingual_v2")
+        self.assertEqual(len(self.calls), 2)
+        # aliases resolve to the same tiers and are free cache hits
+        self.assertEqual(self._tts(key, voice=voice, text=text, model="flash").headers["x-voice-cache"], "hit")
+        premium = self._tts(key, voice=voice, text=text, model="premium")
+        self.assertEqual(premium.headers["x-voice-cache"], "hit")
+        self.assertEqual(premium.headers["x-voice-model"], "eleven_multilingual_v2")
+        self.assertEqual(len(self.calls), 2)
+        # cache key includes model: same voice/text, different model -> different key
+        k_routine = av._cache_key("elevenlabs", "Xb7hH8MSUJpSbSDYk0k2", text, model="eleven_flash_v2_5")
+        k_hero = av._cache_key("elevenlabs", "Xb7hH8MSUJpSbSDYk0k2", text, model="eleven_multilingual_v2")
+        self.assertNotEqual(k_routine, k_hero)
+        material_hero = "elevenlabs|Xb7hH8MSUJpSbSDYk0k2|eleven_multilingual_v2|neutral|-4%|+0Hz|wav|" + av._normalise_text(text)
+        self.assertEqual(k_hero, hashlib.sha256(material_hero.encode("utf-8")).hexdigest())
+        # persistent cache survives a process restart (same SQLite file, new in-memory state)
+        av._ready.clear()
+        av._reset_env_cache()
+        av._licence_limiter._hits.clear()
+        client2 = TestClient(self.app)
+        again = client2.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                             json={"text": text, "voice": voice, "model": "hero"})
+        self.assertEqual(again.status_code, 200)
+        self.assertEqual(again.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), 2)
+        # two cloud misses charged twice, aliases and restart hits are free
+        rem = int(again.headers["x-voice-fair-use-remaining"])
+        self.assertEqual(rem, 500 - 2 * len(text))
+        # bad model and model on Azure are refused before any provider call
+        self._env(ELEVENLABS_API_KEY=secret, AZURE_SPEECH_KEY="test-key-azure")
+        for payload, detail in (({"model": "ultra"}, "bad_model"), ({"provider": "azure", "voice": "en-GB-RyanNeural", "model": "routine"}, "bad_request")):
+            body_payload = {"text": "Model check.", "voice": voice}
+            body_payload.update(payload)
+            r = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key}, json=body_payload)
+            self.assertEqual(r.status_code, 400)
+            self.assertEqual(r.json()["detail"], detail)
+        self.assertEqual(len(self.calls), 2)
+        # env can override both models
+        self._env(ELEVENLABS_API_KEY=secret, ELEVENLABS_MODEL_ROUTINE="flash_override", ELEVENLABS_MODEL_HERO="hero_override")
+        r = self._tts(key, voice=voice, text="Override routine.")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(json.loads(self.calls[-1]["body"].decode("utf-8"))["model_id"], "flash_override")
+        r = self._tts(key, voice=voice, text="Override hero.", model="hero")
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(json.loads(self.calls[-1]["body"].decode("utf-8"))["model_id"], "hero_override")
+
+    def test_local_provider_is_free_cached_and_needs_no_cloud_key(self):
+        local_calls, old_avail, old_synth = self._mock_local()
+        try:
+            key = self._licence()
+            # no cloud keys at all: local still works and there is no cloud provider call
+            r = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                 json={"text": "Local voice line.", "provider": "local"})
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(r.headers["x-voice-provider"], "local")
+            self.assertEqual(r.headers["x-voice-voice"], "en-gb")
+            self.assertEqual(r.headers["x-voice-model"], "espeak-ng")
+            self.assertEqual(r.headers["x-voice-cache"], "miss")
+            self.assertEqual(r.content, WAV)
+            self.assertEqual(len(local_calls), 1)
+            # same phrase + local:auto is a free cache hit
+            hit = self._tts(key, text="Local voice line.", voice="local:auto", provider="local")
+            self.assertEqual(hit.status_code, 200, hit.text)
+            self.assertEqual(hit.headers["x-voice-cache"], "hit")
+            self.assertEqual(len(local_calls), 1)
+            # local prefix without explicit provider also switches to local
+            pref = self._tts(key, text="Local prefixed line.", voice="local:en-us")
+            self.assertEqual(pref.status_code, 200, pref.text)
+            self.assertEqual(pref.headers["x-voice-provider"], "local")
+            self.assertEqual(pref.headers["x-voice-voice"], "en-us")
+            # local is not charged against the cloud fair-use counter
+            conn = sqlite3.connect(str(self.db))
+            used = conn.execute("SELECT COALESCE(SUM(chars),0) FROM voice_usage").fetchone()[0]
+            conn.close()
+            self.assertEqual(used, 0)
+            self.assertEqual(int(pref.headers["x-voice-fair-use-remaining"]), 20000)
+            # local is always available, even with cloud keys configured; still no cloud call
+            self._env(AZURE_SPEECH_KEY="test-key-azure")
+            self.assertEqual(self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                              json={"text": "Local with cloud on.", "provider": "local", "voice": "en-gb"}).status_code, 200)
+            self.assertEqual(self.calls, [])
+            # validation: unknown local voice, options and model
+            bad = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                   json={"text": "Bad local.", "provider": "local", "voice": "local:fr-fr"})
+            self.assertEqual(bad.status_code, 400)
+            self.assertEqual(bad.json()["detail"], "unknown_voice")
+            style = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                     json={"text": "Bad local.", "provider": "local", "style": "chat"})
+            self.assertEqual(style.status_code, 400)
+            self.assertEqual(style.json()["detail"], "bad_request")
+            model = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                     json={"text": "Bad local.", "provider": "local", "model": "hero"})
+            self.assertEqual(model.status_code, 400)
+            self.assertEqual(model.json()["detail"], "bad_request")
+            # when the binary is missing, local answers 503 no_provider like a missing cloud key
+            av._local_available = lambda cfg=None: False
+            gone = self.client.post("/api/voice/tts", headers={"X-Licence-Key": key},
+                                    json={"text": "No local engine.", "provider": "local"})
+            self.assertEqual(gone.status_code, 503)
+            self.assertEqual(gone.json()["detail"], "no_provider")
+        finally:
+            av._local_available = old_avail
+            av._local_synthesize = old_synth
+
+    def test_fair_use_cap_counts_elevenlabs_cloud_not_local(self):
+        local_calls, old_avail, old_synth = self._mock_local()
+        try:
+            os.environ["VOICE_FAIR_USE_DAILY_CHARS"] = "30"
+            self._env(ELEVENLABS_API_KEY="test-key-eleven")
+            key = self._licence()
+            eleven_voice = "elevenlabs:Xb7hH8MSUJpSbSDYk0k2"
+            # local line longer than the cap is still free
+            local = self._tts(key, provider="local", voice="", text="A local line that is longer than the cloud cap.")
+            self.assertEqual(local.status_code, 200, local.text)
+            self.assertEqual(local.headers["x-voice-fair-use-remaining"], "30")
+            # cloud ElevenLabs line consumes the per-licence counter
+            first = self._tts(key, provider="elevenlabs", voice=eleven_voice, text="First cloud line.")
+            self.assertEqual(first.status_code, 200, first.text)
+            self.assertEqual(first.headers["x-voice-fair-use-remaining"], str(30 - len("First cloud line.")))
+            # new hero model line over the cap is rejected before the provider call
+            calls_before = len(self.calls)
+            over = self._tts(key, provider="elevenlabs", voice=eleven_voice, text="Second cloud line is over.", model="hero")
+            self.assertEqual(over.status_code, 429)
+            self.assertEqual(over.json()["detail"], "fair_use_cap")
+            self.assertEqual(len(self.calls), calls_before)
+            # cached line is still free, local still free
+            self.assertEqual(self._tts(key, provider="elevenlabs", voice=eleven_voice, text="First cloud line.").headers["x-voice-cache"], "hit")
+            self.assertEqual(self._tts(key, provider="local", voice="", text="Another local line.").status_code, 200)
+            self.assertEqual(len(self.calls), calls_before)
+        finally:
+            av._local_available = old_avail
+            av._local_synthesize = old_synth
+
+    def test_listening_test_endpoint_gate_models_zip_and_spend_logging(self):
+        azure_secret = "azure-secret-test-endpoint-052"
+        eleven_secret = "eleven-secret-test-endpoint-052"
+        admin_token = "admin-test-token-052"
+        self._env(AZURE_SPEECH_KEY=azure_secret, ELEVENLABS_API_KEY=eleven_secret)
+        local_calls, old_avail, old_synth = self._mock_local()
+        records = []
+
+        class Capture(logging.Handler):
+            def emit(self, record):
+                records.append(self.format(record))
+
+        handler = Capture()
+        root = logging.getLogger()
+        root.addHandler(handler)
+        old_level = root.level
+        root.setLevel(logging.DEBUG)
+        try:
+            # gate: admin token or admin session only; licence key is not enough
+            self.assertEqual(self._test_post(token=None).status_code, 401)
+            key = self._licence()
+            licensed = self.client.post("/api/voice/test", headers={"X-Licence-Key": key}, json={})
+            self.assertEqual(licensed.status_code, 401)
+            self.assertEqual(self.calls, [])
+            # default: all configured cloud providers + local, 4 sample lines (3 routine + 1 hero)
+            r = self._test_post()
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(r.headers["content-type"], "application/zip")
+            self.assertEqual(r.headers["x-voice-test-lines"], "12")
+            self.assertEqual(r.headers["x-voice-test-cache-hits"], "0")
+            billed = int(r.headers["x-voice-test-chars"])
+            zf = zipfile.ZipFile(io.BytesIO(r.content))
+            names = zf.namelist()
+            manifest = json.loads(zf.read("manifest.json"))
+            self.assertIn("wav/", names[0])
+            self.assertEqual(len([n for n in names if n.endswith(".wav")]), 12)
+            self.assertEqual(manifest["providers"], ["azure", "elevenlabs", "local"])
+            self.assertEqual(len(manifest["lines"]), 12)
+            self.assertEqual(manifest["spend"]["cloud_chars_billed"], billed)
+            self.assertGreater(manifest["spend"]["azure_chars"], 0)
+            self.assertGreater(manifest["spend"]["elevenlabs_chars"], 0)
+            self.assertEqual(manifest["spend"]["local_lines"], 4)
+            self.assertEqual(manifest["spend"]["synth_ok"], 12)
+            self.assertEqual(manifest["spend"]["synth_fail"], 0)
+            # ElevenLabs: routine lines use Flash, the hero line uses the premium model
+            eleven_lines = [item for item in manifest["lines"] if item["provider"] == "elevenlabs"]
+            self.assertEqual([item["kind"] for item in eleven_lines], ["routine", "routine", "routine", "hero"])
+            self.assertEqual([item["model"] for item in eleven_lines], ["eleven_flash_v2_5"] * 3 + ["eleven_multilingual_v2"])
+            azure_lines = [item for item in manifest["lines"] if item["provider"] == "azure"]
+            self.assertEqual([item["model"] for item in azure_lines], ["azure-neural"] * 4)
+            local_lines = [item for item in manifest["lines"] if item["provider"] == "local"]
+            self.assertEqual([item["model"] for item in local_lines], ["espeak-ng"] * 4)
+            self.assertEqual(len(local_calls), 4)
+            # 4 Azure + 4 ElevenLabs provider calls; keys only in their provider headers, never in URLs
+            self.assertEqual(len(self.calls), 8)
+            for call in self.calls:
+                self.assertNotIn(azure_secret, call["url"])
+                self.assertNotIn(eleven_secret, call["url"])
+                self.assertNotIn(azure_secret, call["body"].decode("utf-8", "ignore"))
+                self.assertNotIn(eleven_secret, call["body"].decode("utf-8", "ignore"))
+            azure_calls = [c for c in self.calls if "speech.microsoft.com" in c["url"]]
+            eleven_calls = [c for c in self.calls if "api.elevenlabs.io" in c["url"]]
+            self.assertEqual(len(azure_calls), 4)
+            self.assertEqual(len(eleven_calls), 4)
+            self.assertTrue(all(c["headers"]["Ocp-Apim-Subscription-Key"] == azure_secret for c in azure_calls))
+            self.assertTrue(all(c["headers"]["xi-api-key"] == eleven_secret for c in eleven_calls))
+            # spend is logged in metrics and voice_test_runs, not in any licence fair-use row
+            st = self._stats().json()
+            self.assertEqual(st["test"]["runs"], 1)
+            self.assertEqual(st["test"]["lines"], 12)
+            self.assertEqual(st["test"]["cloud_chars"], billed)
+            self.assertEqual(st["test"]["local_lines"], 4)
+            self.assertEqual(st["test"]["synth_ok"], 12)
+            self.assertEqual(st["test"]["runs"], 1)
+            conn = sqlite3.connect(str(self.db))
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM voice_usage").fetchone()[0], 0)
+            run = conn.execute("SELECT providers, lines, cloud_chars, azure_chars, eleven_chars, local_lines FROM voice_test_runs").fetchall()
+            conn.close()
+            self.assertEqual(len(run), 1)
+            self.assertEqual(run[0][:3], ("azure,elevenlabs,local", 12, billed))
+            # log contains the spend summary, but never keys, the admin token or sample text
+            joined = "\n".join(records)
+            self.assertIn("voice listening test", joined)
+            self.assertIn("cloud_chars=%d" % billed, joined)
+            for secret in (azure_secret, eleven_secret, admin_token, "Good evening, this is your first officer"):
+                self.assertNotIn(secret, joined)
+            # response headers and zip bytes carry no key or token
+            blob = r.content.decode("latin-1", "ignore") + str(r.headers)
+            for secret in (azure_secret, eleven_secret, admin_token):
+                self.assertNotIn(secret, blob)
+            # second run: every line is a cache hit, no provider calls and zero cloud spend
+            r2 = self._test_post()
+            self.assertEqual(r2.status_code, 200, r2.text)
+            self.assertEqual(len(self.calls), 8)
+            self.assertEqual(r2.headers["x-voice-test-cache-hits"], "12")
+            self.assertEqual(r2.headers["x-voice-test-chars"], "0")
+            self.assertEqual(len(local_calls), 4)
+            st2 = self._stats().json()
+            self.assertEqual(st2["test"]["runs"], 2)
+            self.assertEqual(st2["test"]["cloud_chars"], billed)
+            self.assertEqual(st2["test"]["cache_hits"], 12)
+            # explicit provider/model/voice/lines override
+            r3 = self._test_post({"provider": "elevenlabs", "model": "premium", "voice": "Xb7hH8MSUJpSbSDYk0k2", "lines": ["One listener line."]})
+            self.assertEqual(r3.status_code, 200, r3.text)
+            m3 = json.loads(zipfile.ZipFile(io.BytesIO(r3.content)).read("manifest.json"))
+            self.assertEqual(len(m3["lines"]), 1)
+            self.assertEqual(m3["lines"][0]["model"], "eleven_multilingual_v2")
+            self.assertEqual(m3["lines"][0]["kind"], "hero")
+            # validation and missing provider key
+            for payload, detail in (({"model": "ultra"}, "bad_model"), ({"provider": "bogus"}, "bad_provider"),
+                                    ({"lines": []}, "bad_lines"), ({"provider": "all", "voice": "azure:en-GB-RyanNeural"}, "bad_request")):
+                bad = self._test_post(payload)
+                self.assertEqual(bad.status_code, 400, payload)
+                self.assertEqual(bad.json()["detail"], detail)
+            self._env(AZURE_SPEECH_KEY=azure_secret)
+            no_eleven = self._test_post({"provider": "elevenlabs"})
+            self.assertEqual(no_eleven.status_code, 503)
+            self.assertEqual(no_eleven.json()["detail"], "no_provider")
+        finally:
+            root.removeHandler(handler)
+            root.setLevel(old_level)
+            av._local_available = old_avail
+            av._local_synthesize = old_synth
+
+    def test_admin_usage_endpoint_shows_per_licence_counter_and_cap(self):
+        os.environ["VOICE_FAIR_USE_DAILY_CHARS"] = "100"
+        self._env(AZURE_SPEECH_KEY="test-key-azure")
+        key = self._licence()
+        conn = sqlite3.connect(str(self.db))
+        conn.execute("UPDATE licences SET note='Test pilot licence' WHERE licence_key=?", (key,))
+        conn.commit()
+        conn.close()
+        miss = self._tts(key)
+        self.assertEqual(miss.status_code, 200, miss.text)
+        auth = {"X-Admin-Token": "admin-test-token-052"}
+        r = self.client.get("/api/voice/admin/usage", headers=auth)
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertEqual(body["fair_use_daily_chars"], 100)
+        self.assertEqual(body["providers_configured"], ["azure"])
+        self.assertEqual(body["elevenlabs_models"], {"routine": "eleven_flash_v2_5", "hero": "eleven_multilingual_v2"})
+        self.assertEqual(body["totals"]["chars"], len(TEXT))
+        self.assertEqual(body["totals"]["requests"], 1)
+        self.assertEqual(len(body["licences"]), 1)
+        row = body["licences"][0]
+        self.assertEqual(row["label"], "Test pilot licence")
+        self.assertEqual(row["chars"], len(TEXT))
+        self.assertEqual(row["requests"], 1)
+        self.assertEqual(row["cap"], 100)
+        self.assertEqual(row["remaining"], 100 - len(TEXT))
+        self.assertEqual(row["percent"], round(100.0 * len(TEXT) / 100, 1))
+        self.assertEqual(body["cache"]["entries"], 1)
+        self.assertEqual(body["test"]["runs"], 0)
+        self.assertNotIn("test-key-azure", r.text)
+        # day filter validation and auth
+        self.assertEqual(self.client.get("/api/voice/admin/usage?day=2026/01/01", headers=auth).status_code, 400)
+        self.assertEqual(self.client.get("/api/voice/admin/usage", headers=auth).json()["day"], time.strftime("%Y-%m-%d", time.gmtime()))
+        self.assertEqual(self.client.get("/api/voice/admin/usage").status_code, 401)
+        self.assertEqual(self.client.get("/api/voice/admin/usage", headers={"X-Admin-Token": "wrong"}).status_code, 401)
+        # admin panel session cookie path also works without the token header
+        old_session = av._session_valid
+        saved_token = os.environ.pop("ADMIN_API_TOKEN", None)
+        try:
+            av._session_valid = lambda request: True
+            ok = self.client.get("/api/voice/admin/usage")
+            self.assertEqual(ok.status_code, 200)
+            av._session_valid = lambda request: False
+            self.assertEqual(self.client.get("/api/voice/admin/usage").status_code, 404)
+        finally:
+            av._session_valid = old_session
+            if saved_token is not None:
+                os.environ["ADMIN_API_TOKEN"] = saved_token
 
 
 if __name__ == "__main__":

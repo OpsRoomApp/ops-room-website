@@ -11,6 +11,7 @@ import {
 const STATUS_API = '/api/server/status';
 const USAGE_API = '/api/server/usage';
 const FLM_API = '/api/server/freellmapi';
+const VOICE_API = '/api/voice/admin/usage';
 
 const FALLBACK_LABELS = {
   STRIPE_SECRET_KEY: 'Stripe secret key',
@@ -68,6 +69,15 @@ function fmtNumber(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return '-';
   return n.toLocaleString();
+}
+
+function fmtBytes(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return '-';
+  if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(2)} GB`;
+  if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+  if (n >= 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${n} B`;
 }
 
 async function readJson(resp) {
@@ -128,6 +138,10 @@ export default function Server() {
   const [providerDraft, setProviderDraft] = useState('');
   const [unifiedReveal, setUnifiedReveal] = useState('');
 
+  const [voice, setVoice] = useState(null);
+  const [voiceLoading, setVoiceLoading] = useState(true);
+  const [voiceError, setVoiceError] = useState('');
+
   const loadStatus = useCallback(() => {
     setLoading(true);
     setError('');
@@ -183,11 +197,32 @@ export default function Server() {
       .finally(() => setFlmLoading(false));
   }, []);
 
+  const loadVoice = useCallback(() => {
+    setVoiceLoading(true);
+    return fetch(VOICE_API, { credentials: 'include', cache: 'no-store' })
+      .then(async (resp) => {
+        const body = await readJson(resp);
+        if (!resp.ok || body.ok === false) {
+          setVoiceError(errorMessage(body, `HTTP ${resp.status}`));
+          setVoice(null);
+          return;
+        }
+        setVoice(body);
+        setVoiceError('');
+      })
+      .catch(() => {
+        setVoiceError('Voice usage is not reachable.');
+        setVoice(null);
+      })
+      .finally(() => setVoiceLoading(false));
+  }, []);
+
   const refreshAll = useCallback(() => {
     loadStatus();
     loadUsage();
     loadFlm();
-  }, [loadStatus, loadUsage, loadFlm]);
+    loadVoice();
+  }, [loadStatus, loadUsage, loadFlm, loadVoice]);
 
   useEffect(() => {
     refreshAll();
@@ -914,6 +949,64 @@ export default function Server() {
               </div>
             ) : (
               <p className="dim">FreeLLMAPI provider status is not available.</p>
+            )}
+          </Section>
+
+          <Section
+            title="Voice relay"
+            subtitle="Cloud voice providers, ElevenLabs models, persistent cache and per-licence fair use."
+            actions={
+              <button type="button" className="btn btn-sm" onClick={loadVoice} disabled={voiceLoading}>
+                {voiceLoading ? 'Loading…' : 'Refresh'}
+              </button>
+            }
+          >
+            {voiceLoading && !voice ? (
+              <Loading label="Loading voice usage…" />
+            ) : voiceError ? (
+              <div className="server-usage-down" role="status">
+                <Badge tone="warn">unavailable</Badge>
+                <div className="server-usage-down-title">Voice usage is not available.</div>
+                <div className="server-usage-down-detail">{voiceError}</div>
+              </div>
+            ) : voice ? (
+              <>
+                <div className="server-provider-meta mb-1">
+                  <Badge tone={(voice.providers_configured || []).length ? 'ok' : 'neutral'}>
+                    cloud: {(voice.providers_configured || []).join(', ') || 'none'}
+                  </Badge>
+                  <Badge tone={voice.local?.available ? 'ok' : 'neutral'}>
+                    local: {voice.local?.available ? voice.local?.model || 'available' : 'not installed'}
+                  </Badge>
+                  <Badge tone="neutral">fair use {fmtNumber(voice.fair_use_daily_chars)} chars / licence / day</Badge>
+                </div>
+                <div className="server-provider-meta mb-1">
+                  <span>ElevenLabs routine: {voice.elevenlabs_models?.routine || '-'}</span>
+                  <span>hero: {voice.elevenlabs_models?.hero || '-'}</span>
+                  <span>cache: {fmtNumber(voice.cache?.entries)} entries · {fmtBytes(voice.cache?.bytes)} · {fmtNumber(voice.cache?.pinned_entries)} pinned</span>
+                  <span>test spend: {fmtNumber(voice.test?.cloud_chars)} cloud chars ({fmtNumber(voice.test?.azure_chars)} Azure, {fmtNumber(voice.test?.elevenlabs_chars)} ElevenLabs)</span>
+                </div>
+                <div className="section-label">Cloud voice usage today ({voice.day})</div>
+                {(voice.licences || []).length === 0 ? (
+                  <p className="dim server-usage-empty">No cloud voice usage recorded today.</p>
+                ) : (
+                  <div className="server-platform-list">
+                    {(voice.licences || []).map((row) => (
+                      <div className="server-platform-row" key={row.licence_id}>
+                        <span className="server-platform-name">{row.label || row.licence_id}</span>
+                        <span className="server-platform-numbers">
+                          {fmtNumber(row.chars)} / {fmtNumber(row.cap)} chars · {fmtNumber(row.remaining)} left · {fmtNumber(row.requests)} req · {row.percent}%
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="server-edit-hint">
+                  Fair use counts cloud characters per licence per UTC day. Cache hits and local voice lines do not count.
+                </div>
+              </>
+            ) : (
+              <p className="dim">Voice usage is not available.</p>
             )}
           </Section>
 

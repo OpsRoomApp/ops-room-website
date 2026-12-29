@@ -2,6 +2,9 @@ FROM python:3.12-alpine
 
 WORKDIR /app
 
+# Local voice provider (provider=local) runs espeak-ng inside the container.
+RUN apk add --no-cache espeak-ng
+
 # Install only what we need
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
