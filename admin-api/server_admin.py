@@ -30,6 +30,13 @@ from fastapi.responses import JSONResponse
 from auth import verify_session
 
 _log = logging.getLogger(__name__)
+_log.setLevel(logging.INFO)
+if not _log.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     %(message)s"))
+    _log.addHandler(_handler)
+# Server admin audit lines (masked key names only) must reach the container log.
+_log.propagate = False
 router = APIRouter(prefix="/api/server", tags=["server"])
 
 # Managed keys shown on the Server page. Only these names may be edited.
