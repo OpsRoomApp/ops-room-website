@@ -41,6 +41,7 @@ const ROUTES = [
   '/changelog',
   '/support',
   '/contact',
+  '/discord',
   '/faq',
   '/privacy',
   '/appeal',

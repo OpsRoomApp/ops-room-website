@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
 import { shotWebp } from '../config/shots.js';
-import CommunityMap from '../components/CommunityMap.jsx';
 import HeroGallery from '../components/HeroGallery.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
@@ -41,6 +40,72 @@ function useProFlag() {
     return () => { alive = false; };
   }, []);
   return on;
+}
+
+// MapLibre is about 270 KB and is not needed for the first screen. Load the map
+// module and its data only when the section comes near the viewport. The
+// placeholder reuses the real panel classes so the height matches and there is
+// no layout shift. It renders the same markup during prerender (show=false).
+const LazyCommunityMap = lazy(() => import('../components/CommunityMap.jsx'));
+
+function MapPlaceholder() {
+  return (
+    <div className="community-live community-map-panel">
+      <div className="fids-topbar">
+        <div className="fids-eyebrow">
+          <span className="tag-dot" /> OPS ROOM / LIVE NETWORK
+        </div>
+        <div className="fids-clock">
+          <span className="clock-label">LOADING</span>
+        </div>
+      </div>
+      <div className="community-map-stage">
+        <div className="community-map" />
+      </div>
+      <div className="fids-footer">
+        <span><span className="tag-dot" /> OPT-IN COMMUNITY FEED</span>
+        <span className="muted">SOURCE · OPS ROOM</span>
+      </div>
+    </div>
+  );
+}
+
+function DeferredCommunityMap() {
+  const holderRef = useRef(null);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (show) return undefined;
+    const node = holderRef.current;
+    if (!node) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShow(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShow(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [show]);
+
+  return (
+    <div ref={holderRef} className="home-map-holder">
+      {show ? (
+        <Suspense fallback={<MapPlaceholder />}>
+          <LazyCommunityMap />
+        </Suspense>
+      ) : (
+        <MapPlaceholder />
+      )}
+    </div>
+  );
 }
 
 function HomeLeaderboard() {
@@ -196,7 +261,7 @@ export default function Home() {
             <h2>See what other pilots are flying right now.</h2>
           </Reveal>
           <div className="home-live">
-            <CommunityMap />
+            <DeferredCommunityMap />
             <HomeLeaderboard />
           </div>
         </div>

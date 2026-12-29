@@ -35,6 +35,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 ENV_NAMES = (
     "FO_LLM_API_KEY", "FO_LLM_BASE_URL", "FO_LLM_MODEL", "FO_LLM_MOCK",
     "FO_LLM_MAX_TOKENS", "FO_LLM_TIMEOUT_SECONDS", "FO_LLM_RATE_LIMIT_PER_MIN",
+    "FO_HEALTH_CACHE_SECONDS",
     "FO_LLM_DAILY_CAP_PER_LICENCE", "FO_LLM_USAGE_DB",
     "FO_RELAY_PUBLIC_KEYS", "FO_RELAY_PUBLIC_KEY", "FO_RELAY_REQUIRE_AUTH", "FO_RELAY_TRUST_PROXY",
     "BILLING_USAGE_DB", "LICENCE_DB_PATH",
@@ -815,6 +816,8 @@ class FoRelayTests(unittest.TestCase):
             self.assertEqual(1, len(ready_calls))
 
         # After shutdown the probe fails plainly and the relay still answers.
+        # Clear the short health cache first so the probe really runs again.
+        fr.reset_for_tests()
         r2 = self.client.get("/api/fo/health")
         self.assertEqual(200, r2.status_code)
         body2 = r2.json()
@@ -822,6 +825,45 @@ class FoRelayTests(unittest.TestCase):
         self.assertEqual(0, body2["upstream_status"])
         self.assertFalse(body2["upstream_ready"])
         self.assertNotIn(secret, r2.text)
+
+    def test_health_probe_is_cached_within_ttl_and_reprobes_after(self) -> None:
+        from unittest import mock as _mock
+
+        calls = {"n": 0}
+
+        async def fake_probe(base_url: str):
+            calls["n"] += 1
+            return True, 200, True, ""
+
+        os.environ["FO_HEALTH_CACHE_SECONDS"] = "5"
+        with _mock.patch.object(fr, "_probe_upstream", side_effect=fake_probe):
+            r1 = self.client.get("/api/fo/health")
+            r2 = self.client.get("/api/fo/health")
+            self.assertEqual(200, r1.status_code)
+            self.assertEqual(200, r2.status_code)
+            self.assertEqual(1, calls["n"], "two health calls within TTL must probe once")
+            # A different base URL is a different cache entry.
+            with _mock.patch.object(fr, "_config", return_value={**fr._config(), "base_url": "http://other:3001/v1"}):
+                self.client.get("/api/fo/health")
+            self.assertEqual(2, calls["n"])
+            # Force the cache entry to look expired: the next call re-probes.
+            with fr._health_lock:
+                for key, (expiry, result) in list(fr._health_cache.items()):
+                    fr._health_cache[key] = (time.monotonic() - 1.0, result)
+            self.client.get("/api/fo/health")
+            self.assertEqual(3, calls["n"])
+            # reset_for_tests clears the cache.
+            fr.reset_for_tests()
+            self.client.get("/api/fo/health")
+            self.assertEqual(4, calls["n"])
+
+    def test_health_cache_ttl_env_is_clamped(self) -> None:
+        os.environ["FO_HEALTH_CACHE_SECONDS"] = "999"
+        self.assertEqual(120.0, fr._health_cache_seconds())
+        os.environ["FO_HEALTH_CACHE_SECONDS"] = "0"
+        self.assertEqual(5.0, fr._health_cache_seconds())
+        os.environ["FO_HEALTH_CACHE_SECONDS"] = "not-a-number"
+        self.assertEqual(20.0, fr._health_cache_seconds())
 
     def test_real_ip_header_takes_precedence_when_proxy_trusted(self) -> None:
         os.environ["FO_LLM_MOCK"] = "1"

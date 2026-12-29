@@ -90,6 +90,7 @@ DEFAULT_RATE_LIMIT_PER_MIN = 30
 DEFAULT_DAILY_CAP_PER_LICENCE = 150
 DEFAULT_USAGE_DB = "/opt/opsroom-licences/fo_relay_usage.sqlite3"
 HEALTH_PROBE_TIMEOUT_SECONDS = 1.2
+DEFAULT_HEALTH_CACHE_SECONDS = 20.0
 
 
 class UpstreamTimeout(RuntimeError):
@@ -113,15 +114,24 @@ _rate_last_prune = 0.0
 _daily_lock = threading.Lock()
 _daily_mem: dict[tuple[str, str], int] = {}
 
+# Short in-process cache of the FreeLLMAPI /readyz probe so /api/fo/health
+# does not open an HTTP connection on every page view. Loopback only, so a
+# subprocess restart has no external side effect; 20 s is fresh enough for a
+# health badge and removes the per-call load from FreeLLMAPI.
+_health_lock = threading.Lock()
+_health_cache: dict[str, tuple[float, tuple[bool, int, bool, str]]] = {}
+
 
 def reset_for_tests() -> None:
-    """Clear the in-memory rate limiter and daily fallback counters (tests only)."""
+    """Clear the in-memory rate limiter, daily fallback counters and health cache (tests only)."""
     global _rate_last_prune
     with _rate_lock:
         _rate_hits.clear()
         _rate_last_prune = 0.0
     with _daily_lock:
         _daily_mem.clear()
+    with _health_lock:
+        _health_cache.clear()
 
 
 def _b64u_dec(text: str) -> bytes:
@@ -891,6 +901,31 @@ async def _probe_upstream(base_url: str) -> tuple[bool, int, bool, str]:
         return False, 0, False, ""
 
 
+def _health_cache_seconds() -> float:
+    raw = _runtime_value("FO_HEALTH_CACHE_SECONDS", "")
+    try:
+        value = float(raw.strip()) if raw and raw.strip() else DEFAULT_HEALTH_CACHE_SECONDS
+    except (TypeError, ValueError):
+        value = DEFAULT_HEALTH_CACHE_SECONDS
+    if value != value:  # NaN
+        value = DEFAULT_HEALTH_CACHE_SECONDS
+    return max(5.0, min(120.0, value))
+
+
+async def _probe_upstream_cached(base_url: str) -> tuple[bool, int, bool, str]:
+    """Return the upstream probe result from a short cache keyed by base URL."""
+    ttl = _health_cache_seconds()
+    now = time.monotonic()
+    with _health_lock:
+        hit = _health_cache.get(base_url)
+        if hit is not None and hit[0] > now:
+            return hit[1]
+    result = await _probe_upstream(base_url)
+    with _health_lock:
+        _health_cache[base_url] = (time.monotonic() + ttl, result)
+    return result
+
+
 def _sse(event: str, payload: dict[str, Any]) -> str:
     prefix = f"event: {event}\n" if event else ""
     return prefix + "data: " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n\n"
@@ -935,7 +970,7 @@ async def fo_status() -> dict[str, Any]:
 async def fo_health() -> dict[str, Any]:
     """Relay and FreeLLMAPI health. Never returns the API key or full URL secrets."""
     cfg = _config()
-    reachable, status, ready, reason = await _probe_upstream(cfg["base_url"])
+    reachable, status, ready, reason = await _probe_upstream_cached(cfg["base_url"])
     body: dict[str, Any] = {
         "ok": True,
         "configured": cfg["configured"],

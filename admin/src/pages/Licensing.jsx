@@ -16,6 +16,21 @@ const LICENSE_API = '/api/licenses';
 const STATUS_TONE = { active: 'ok', expired: 'warn', revoked: 'err' };
 const MONTHS_MIN = 1;
 const MONTHS_MAX = 120;
+const ALERT_KINDS = ['many_devices', 'many_ips', 'seat_churn', 'verify_storm', 'tamper', 'auto_revoked'];
+const ALERT_TONE = { tamper: 'err', auto_revoked: 'err', verify_storm: 'err' };
+const REPORT_TONE = { tamper: 'err', integrity: 'err', debugger: 'err', hook: 'err', clock: 'warn', crash: 'warn' };
+
+function alertEntries(row) {
+  const breakdown = row.alerts_breakdown && typeof row.alerts_breakdown === 'object' ? row.alerts_breakdown : {};
+  const keys = Array.from(new Set([...Object.keys(breakdown), ...ALERT_KINDS.filter((k) => breakdown[k])]));
+  return keys.filter((k) => breakdown[k]).map((k) => ({ kind: k, count: Number(breakdown[k]) || 0 }));
+}
+
+function fmtStamp(value) {
+  if (!value) return '-';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value).slice(0, 19).replace('T', ' ') : d.toISOString().slice(0, 16).replace('T', ' ');
+}
 
 function maskKey(key) {
   const text = String(key || '').toUpperCase();
@@ -45,6 +60,8 @@ export default function Licensing() {
   const [tab, setTab] = useState('all');
   const [search, setSearch] = useState('');
   const [revealed, setRevealed] = useState({});
+  const [reports, setReports] = useState([]);
+  const [reportsError, setReportsError] = useState('');
 
   const load = () => {
     fetch(LICENSE_API, { credentials: 'include' })
@@ -54,7 +71,15 @@ export default function Licensing() {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => { load(); }, []);
+  const loadReports = () => {
+    setReportsError('');
+    fetch(`${LICENSE_API}/telemetry?limit=50`, { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r)))
+      .then((data) => { setReports(Array.isArray(data.rows) ? data.rows : []); })
+      .catch(() => { setReports([]); setReportsError('Failed to load client reports'); });
+  };
+
+  useEffect(() => { load(); loadReports(); }, []);
 
   const handleGenerate = async () => {
     setGenerating(true);
@@ -181,6 +206,7 @@ export default function Licensing() {
     { id: 'active', label: 'Active', count: active.length },
     { id: 'expired', label: 'Expired', count: expired.length },
     { id: 'revoked', label: 'Revoked', count: revoked.length },
+    { id: 'reports', label: 'Client reports', count: reports.length },
   ];
 
   return (
@@ -281,18 +307,61 @@ export default function Licensing() {
 
           <Toolbar>
             <Tabs tabs={tabs} value={tab} onChange={setTab} />
-            <input
-              type="search"
-              aria-label="Search licences"
-              placeholder="Search key, notes, email or tier..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{ minWidth: '240px', flex: '1 1 240px', maxWidth: '360px' }}
-            />
+            {tab !== 'reports' && (
+              <input
+                type="search"
+                aria-label="Search licences"
+                placeholder="Search key, notes, email or tier..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                style={{ minWidth: '240px', flex: '1 1 240px', maxWidth: '360px' }}
+              />
+            )}
           </Toolbar>
 
-          <Section flush>
-            {visible.length === 0 ? (
+          {tab === 'reports' ? (
+            <Section flush>
+              {reportsError && (
+                <div style={{ padding: 'var(--sp-3)' }}>
+                  <ErrorState message={reportsError} onRetry={loadReports} />
+                </div>
+              )}
+              {reports.length === 0 ? (
+                <EmptyState title="No tamper or crash reports">
+                  Apps that report tampering, crashes or clock changes appear here. Nothing has been reported.
+                </EmptyState>
+              ) : (
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Key</th>
+                        <th>Kind</th>
+                        <th>Code</th>
+                        <th>App version</th>
+                        <th>Count</th>
+                        <th>Last seen</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reports.map((r, i) => (
+                        <tr key={`${r.ref}-${r.kind}-${r.code}-${r.app_version}-${i}`}>
+                          <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{r.key_masked || maskKey(r.ref)}</td>
+                          <td><Badge tone={REPORT_TONE[r.kind] || 'neutral'}>{r.kind || '-'}</Badge></td>
+                          <td className="dim">{r.code || '-'}</td>
+                          <td className="dim" style={{ whiteSpace: 'nowrap' }}>{r.app_version || '-'}</td>
+                          <td className="dim">{r.count}</td>
+                          <td className="dim" style={{ whiteSpace: 'nowrap' }}>{fmtStamp(r.last_at)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </Section>
+          ) : (
+            <Section flush>
+              {visible.length === 0 ? (
               <EmptyState title="No licences here">
                 {licenses.length === 0
                   ? 'No licences have been generated yet. Use the form above to create keys.'
@@ -329,8 +398,20 @@ export default function Licensing() {
                         <td>
                           <Badge tone="accent">{l.tier || 'standard'}</Badge>
                           {l.flagged && <Badge tone="err">flagged</Badge>}
+                          {alertEntries(l).map((a) => (
+                            <span key={a.kind} title={`${a.kind}: ${a.count} in the last 7 days`}>
+                              <Badge tone={ALERT_TONE[a.kind] || 'warn'}>{a.kind} {a.count}</Badge>
+                            </span>
+                          ))}
                         </td>
-                        <td><Badge tone={STATUS_TONE[l.status] || 'neutral'}>{l.status}</Badge></td>
+                        <td>
+                          <Badge tone={STATUS_TONE[l.status] || 'neutral'}>{l.status}</Badge>
+                          {l.status === 'revoked' && (
+                            <div className="dim" title="Revoke reason" style={{ fontSize: 11.5, marginTop: '2px' }}>
+                              {l.revoke_reason || 'admin'}
+                            </div>
+                          )}
+                        </td>
                         <td className="dim">{l.email || '-'}</td>
                         <td className="dim" style={{ whiteSpace: 'nowrap' }}>{l.issued_at?.slice(0, 10) || '-'}</td>
                         <td
@@ -361,7 +442,8 @@ export default function Licensing() {
                 </table>
               </div>
             )}
-          </Section>
+            </Section>
+          )}
         </>
       )}
     </>

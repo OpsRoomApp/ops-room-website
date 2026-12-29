@@ -155,6 +155,8 @@
   gap: 1.5rem;
   align-items: stretch;
 }
+.home-map-holder { min-width: 0; display: flex; flex-direction: column; }
+.home-map-holder > .community-map-panel { flex: 1; }
 .home-live .community-map-panel {
   display: flex; flex-direction: column;
   background: var(--surface);

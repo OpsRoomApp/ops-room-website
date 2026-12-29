@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useCommunityLive } from '../hooks/useCommunity.js';
 
-// MapLibre touches browser globals at module load. Keep the import client-only
-// so Vite's Node prerender can render the homepage without a DOM or WebGL.
-const maplibrePromise =
-  typeof window !== 'undefined'
-    ? import('maplibre-gl').then((module) => module.default || module)
-    : Promise.resolve(null);
+// MapLibre touches browser globals at module load, so it is imported inside the
+// mount effect (never at module load, never during prerender). The home page
+// also lazy-loads this module only when the map section is near the viewport.
+const loadMaplibre = () => import('maplibre-gl').then((module) => module.default || module);
 
 const CARTO_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 const ROUTE_SOURCE_ID = 'opsroom-selected-flight-route';
@@ -198,7 +196,8 @@ export default function CommunityMap() {
     let map = null;
     let styleLoaded = false;
 
-    maplibrePromise
+    if (typeof window === 'undefined') return undefined;
+    loadMaplibre()
       .then((maplibregl) => {
         if (disposed || !containerRef.current || mapRef.current || !maplibregl) return;
         if (typeof maplibregl.supported === 'function' && !maplibregl.supported()) {

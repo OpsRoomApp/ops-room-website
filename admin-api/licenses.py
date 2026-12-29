@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import secrets
 import sqlite3
 import time
@@ -52,6 +53,28 @@ def _public_row(row: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _clean_reason(raw: Any) -> str:
+    """Short, safe revoke reason. Defaults to 'admin'."""
+    text = re.sub(r"[^A-Za-z0-9_.:-]", "", str(raw or "").strip())[:40]
+    return text or "admin"
+
+
+def _iso_from_epoch(value: Any) -> str | None:
+    if value is None or value == "":
+        return None
+    try:
+        return datetime.fromtimestamp(int(value), timezone.utc).isoformat()
+    except (TypeError, ValueError, OSError):
+        return str(value)
+
+
+def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    try:
+        return {str(r[1]) for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+    except sqlite3.Error:
+        return set()
+
+
 def _read_app_licences() -> list[dict[str, Any]]:
     """Read-only list of live app licences (OR- keys) from the licence store."""
     if not APP_LICENCES_DB.is_file():
@@ -62,28 +85,47 @@ def _read_app_licences() -> list[dict[str, Any]]:
         conn = sqlite3.connect(f"file:{APP_LICENCES_DB}?mode=ro", uri=True, timeout=5)
         conn.row_factory = sqlite3.Row
         try:
+            lic_cols = _table_columns(conn, "licences")
+            has_reason = "revoke_reason" in lic_cols
+            has_revoked_at = "revoked_at" in lic_cols
+            select_cols = (
+                "licence_key, licence_id, plan, seats, status, created_at, expires_at, note"
+                + (", revoke_reason" if has_reason else "")
+                + (", revoked_at" if has_revoked_at else "")
+            )
             rows = conn.execute(
-                "SELECT licence_key, licence_id, plan, seats, status, created_at, expires_at, note "
-                "FROM licences ORDER BY created_at DESC"
+                f"SELECT {select_cols} FROM licences ORDER BY created_at DESC"
             ).fetchall()
-            alerts: dict[str, int] = {}
+            alerts: dict[str, dict[str, int]] = {}
             try:
                 for a in conn.execute(
-                    "SELECT licence_key, COUNT(*) AS n FROM licence_alerts "
-                    "WHERE created_at > ? GROUP BY licence_key", (now - 7 * 86400,)
+                    "SELECT licence_key, kind, COUNT(*) AS n FROM licence_alerts "
+                    "WHERE created_at > ? GROUP BY licence_key, kind", (now - 7 * 86400,)
                 ).fetchall():
-                    alerts[str(a["licence_key"])] = int(a["n"])
+                    key = str(a["licence_key"])
+                    kind = str(a["kind"] or "alert")
+                    alerts.setdefault(key, {})[kind] = int(a["n"] or 0)
             except sqlite3.Error:
                 alerts = {}
+            used_by_key: dict[str, int] = {}
+            try:
+                for u in conn.execute(
+                    "SELECT licence_key, COUNT(*) AS n FROM activations "
+                    "WHERE revoked_at IS NULL GROUP BY licence_key"
+                ).fetchall():
+                    used_by_key[str(u["licence_key"])] = int(u["n"] or 0)
+            except sqlite3.Error:
+                pass
             for r in rows:
+                key = str(r["licence_key"])
                 status = str(r["status"] or "active")
                 if status == "active" and int(r["expires_at"] or 0) <= now:
                     status = "expired"
-                used = conn.execute(
-                    "SELECT COUNT(*) AS n FROM activations WHERE licence_key=? AND revoked_at IS NULL",
-                    (r["licence_key"],),
-                ).fetchone()["n"]
+                used = used_by_key.get(key, 0)
                 note = r["note"] or ""
+                breakdown = dict(alerts.get(key, {}))
+                total_alerts = sum(breakdown.values())
+                keys = set(r.keys())
                 out.append({
                     "key": r["licence_key"],
                     "key_masked": _mask_key(r["licence_key"]),
@@ -92,8 +134,11 @@ def _read_app_licences() -> list[dict[str, Any]]:
                     "email": "",
                     "notes": note,
                     "tag": "tester" if "tester" in note.lower() else "",
-                    "flagged": bool(alerts.get(str(r["licence_key"]), 0)),
-                    "alerts": alerts.get(str(r["licence_key"]), 0),
+                    "flagged": bool(total_alerts),
+                    "alerts": total_alerts,
+                    "alerts_breakdown": breakdown,
+                    "revoke_reason": str(r["revoke_reason"] or "") if "revoke_reason" in keys else "",
+                    "revoked_at": _iso_from_epoch(r["revoked_at"]) if "revoked_at" in keys else None,
                     "issued_at": datetime.fromtimestamp(int(r["created_at"]), timezone.utc).isoformat(),
                     "expires_at": datetime.fromtimestamp(int(r["expires_at"]), timezone.utc).isoformat() if r["expires_at"] else None,
                     "activated_at": None,
@@ -122,21 +167,33 @@ def _app_licence_exists(key: str) -> bool:
         return False
 
 
-def _revoke_app_licence(key: str) -> bool:
+def _revoke_app_licence(key: str, reason: str = "admin") -> bool:
     """Revoke a live OR- licence and all its seats (admin action)."""
+    clean_reason = _clean_reason(reason)
     try:
         conn = sqlite3.connect(str(APP_LICENCES_DB), timeout=10)
         try:
             conn.execute("PRAGMA busy_timeout=10000")
             conn.execute("BEGIN IMMEDIATE")
-            cur = conn.execute("UPDATE licences SET status='revoked' WHERE licence_key=?", (key,))
+            cols = _table_columns(conn, "licences")
+            now = int(time.time())
+            sets = ["status='revoked'"]
+            params: list[Any] = []
+            if "revoke_reason" in cols:
+                sets.append("revoke_reason=?")
+                params.append(clean_reason)
+            if "revoked_at" in cols:
+                sets.append("revoked_at=?")
+                params.append(now)
+            params.append(key)
+            cur = conn.execute(f"UPDATE licences SET {', '.join(sets)} WHERE licence_key=?", params)
             if cur.rowcount == 0:
                 conn.rollback()
                 return False
             conn.execute(
                 "UPDATE activations SET revoked_at=?, nonce=NULL, nonce_issued_at=NULL "
                 "WHERE licence_key=? AND revoked_at IS NULL",
-                (int(time.time()), key),
+                (now, key),
             )
             conn.commit()
             return True
@@ -163,7 +220,12 @@ def _extend_app_licence(key: str, months: int) -> Optional[dict[str, Any]]:
             new_exp = base + months * 30 * 86400
             conn.execute("UPDATE licences SET expires_at=? WHERE licence_key=?", (new_exp, key))
             conn.commit()
-            return {"key": key, "expires_at": datetime.fromtimestamp(new_exp, timezone.utc).isoformat()}
+            keys = set(row.keys())
+            return {
+                "key": key,
+                "expires_at": datetime.fromtimestamp(new_exp, timezone.utc).isoformat(),
+                "revoke_reason": str(row["revoke_reason"] or "") if "revoke_reason" in keys else "",
+            }
         finally:
             conn.close()
     except sqlite3.Error:
@@ -264,6 +326,55 @@ async def generate_licenses(body: dict[str, Any], _session: dict = Depends(verif
     return {"ok": True, "generated": len(generated), "licenses": generated}
 
 
+@router.get("/telemetry")
+async def licence_telemetry(limit: int = 50, _session: dict = Depends(verify_session)):
+    """Tamper and crash reports from app clients. Masked keys only, no personal data."""
+    try:
+        limit_n = max(1, min(int(limit), 200))
+    except (TypeError, ValueError):
+        limit_n = 50
+    rows: list[dict[str, Any]] = []
+    try:
+        import app_licences  # local import: the core module may not expose telemetry yet
+        summary = getattr(app_licences, "telemetry_summary", None)
+        if callable(summary):
+            raw_rows = summary(limit=limit_n)
+        else:
+            raw_rows = []
+    except Exception:  # noqa: BLE001
+        raw_rows = []
+    licence_ids: dict[str, str] = {}
+    by_mask: dict[str, tuple[str, str]] = {}
+    for lic in _read_app_licences():
+        raw = str(lic.get("key") or "").strip().upper()
+        licence_ids[raw] = str(lic.get("licence_id") or "")
+        by_mask.setdefault(_mask_key(raw), (raw, licence_ids[raw]))
+    for r in raw_rows or []:
+        if not isinstance(r, dict):
+            continue
+        key = str(r.get("licence_key") or "").strip().upper()
+        masked_in = str(r.get("licence_key_masked") or "")
+        if not key and masked_in:
+            # The core helper returns masked keys only; resolve to ref when the
+            # masked form matches a known licence.
+            hit = by_mask.get(masked_in)
+            if hit:
+                key = hit[0]
+        if not key and not masked_in:
+            continue
+        rows.append({
+            "key_masked": _mask_key(key) if key else masked_in,
+            "ref": _key_ref(key) if key else "",
+            "licence_id": licence_ids.get(key, "") if key else "",
+            "kind": str(r.get("kind") or ""),
+            "code": str(r.get("code") or ""),
+            "app_version": str(r.get("app_version") or ""),
+            "count": int(r.get("count") or 0),
+            "last_at": _iso_from_epoch(r.get("last_at")),
+        })
+    return {"ok": True, "rows": rows[:limit_n]}
+
+
 @router.post("/revoke")
 async def revoke_license(body: dict[str, Any], _session: dict = Depends(verify_session)):
     """Revoke a licence by opaque ref. The key stays out of the URL and logs."""
@@ -272,17 +383,19 @@ async def revoke_license(body: dict[str, Any], _session: dict = Depends(verify_s
     key = _resolve_ref(body.get("ref"))
     if not key:
         raise HTTPException(status_code=404, detail="License not found")
+    reason = _clean_reason(body.get("reason"))
     norm = key.strip().upper()
     if norm.startswith("OR-"):
         if not _app_licence_exists(norm):
             raise HTTPException(status_code=404, detail="License not found")
-        if not _revoke_app_licence(norm):
+        if not _revoke_app_licence(norm, reason):
             raise HTTPException(status_code=503, detail="Licence store unavailable")
-        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "status": "revoked"}}
+        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "status": "revoked", "revoke_reason": reason}}
     licenses = _read()
     for l in licenses:
         if str(l.get("key") or "").strip().upper() == norm:
             l["status"] = "revoked"
+            l["revoke_reason"] = reason
             l["revoked_at"] = datetime.now(timezone.utc).isoformat()
             _write(licenses)
             return {"ok": True, "license": _public_row(l)}
@@ -308,7 +421,7 @@ async def extend_license(body: dict[str, Any], _session: dict = Depends(verify_s
         result = _extend_app_licence(norm, months)
         if result is None:
             raise HTTPException(status_code=404, detail="License not found")
-        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "expires_at": result["expires_at"]}}
+        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "expires_at": result["expires_at"], "revoke_reason": result.get("revoke_reason", "")}}
 
     licenses = _read()
     for l in licenses:

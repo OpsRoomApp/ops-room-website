@@ -41,6 +41,12 @@ export default function Transcript() {
   const [state, setState] = useState({ loading: true, expired: false, error: '', data: null });
 
   useEffect(() => {
+    // A mistyped link (/transcripts/abc) is not a valid ticket id. Do not send
+    // a request that answers 422 and fills the console; show the not-found state.
+    if (!/^[0-9]+$/.test(String(ticketId || ''))) {
+      setState({ loading: false, expired: true, error: '', data: null });
+      return undefined;
+    }
     let cancelled = false;
     fetch(`/api/v1/transcripts/view/${ticketId}`)
       .then(async (resp) => {

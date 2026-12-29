@@ -34,7 +34,30 @@ table on its own.  The checks, in order:
      ``required``            missing proof is refused (403 device_proof_required).
      ``off``                 proof headers are ignored; the seat check still runs.
 
-6. Failure rate limiting: repeated authentication failures from one hashed
+6. Short-lived signed Pro grants (env ``LICENCE_GRANT_MODE``, header
+   ``X-Opsroom-Grant``):
+
+   A grant is an Ed25519-signed ``ORP1`` token issued by the licence service
+   (``POST /api/licence/grant``) for one licence, one seat and one device key.
+   It expires after LICENCE_GRANT_TTL_SECONDS (default 300 s, max 900 s).
+   When a grant header is sent it must verify against the active or an old
+   verify key, and the live checks still run: the licence row must be active
+   and unexpired, the required flag must be in the server flags AND in the
+   grant flags, the grant licence id, key ref (sha256 of the key, first 16
+   hex) and device hash (sha256 of X-Device-Public-Key, first 16 hex) must
+   match, and the grant seat must be the active activation row of that
+   device.  Error codes: ``bad_grant`` (bad format, signature or binding),
+   ``grant_expired`` (ttl over), ``grant_required`` (mode required, no grant
+   header), ``flag_off`` (required flag not in the grant).
+
+   ``LICENCE_GRANT_MODE``:
+     ``optional`` (default)  no grant header: the legacy key + device proof
+                             path above is used; a grant header, if sent,
+                             must be valid.
+     ``required``            no grant header is refused (403 grant_required).
+     ``off``                 the grant header is ignored; legacy path only.
+
+7. Failure rate limiting: repeated authentication failures from one hashed
    client address or one licence key are refused with 429 (Retry-After: 60).
 
 GDPR: the guard stores nothing.  IP addresses are used only as a salted
@@ -148,6 +171,90 @@ def _flags_of(raw: Any) -> list[str]:
 def proof_mode() -> str:
     mode = (os.environ.get("LICENCE_DEVICE_PROOF") or "optional").strip().lower()
     return mode if mode in ("optional", "required", "off") else "optional"
+
+
+def grant_mode() -> str:
+    mode = (os.environ.get("LICENCE_GRANT_MODE") or "optional").strip().lower()
+    return mode if mode in ("optional", "required", "off") else "optional"
+
+
+def _grant_key_ref(key: str) -> str:
+    return hashlib.sha256(str(key).strip().upper().encode("utf-8")).hexdigest()[:16]
+
+
+def _grant_device_hash(device_public_key: str) -> str:
+    return hashlib.sha256(str(device_public_key).strip().encode("utf-8")).hexdigest()[:16]
+
+
+def _check_grant_token(token: str) -> tuple[Optional[dict[str, Any]], str]:
+    """Verify the ORP1 signature and TTL through app_licences (single source of crypto)."""
+    try:
+        import app_licences  # local import: avoids a circular import at module load
+        verify_grant = getattr(app_licences, "verify_grant", None)
+        if not callable(verify_grant):
+            return None, "bad_grant"
+        payload, err = verify_grant(token)
+    except Exception:  # noqa: BLE001
+        return None, "bad_grant"
+    if not isinstance(payload, dict):
+        return None, err or "bad_grant"
+    return payload, ""
+
+
+def verify_grant_payload(
+    payload: dict[str, Any],
+    *,
+    licence_key: str,
+    licence_id: str,
+    plan: str,
+    licence_flags: list[str],
+    required_flags: tuple[str, ...],
+    require_pro: bool,
+    device_public_key: str,
+    activation_row: Any,
+) -> Optional[str]:
+    """Check a signed grant payload against the live licence and device.
+
+    Returns None when the grant is valid for this request, or an error code
+    (``bad_grant``, ``grant_expired``, ``flag_off``).
+    """
+    if not isinstance(payload, dict) or payload.get("typ") != "grant" or payload.get("v") != 1:
+        return "bad_grant"
+    try:
+        exp = int(payload.get("exp") or 0)
+    except (TypeError, ValueError):
+        return "bad_grant"
+    if exp <= _now():
+        return "grant_expired"
+    if str(payload.get("lid") or "") != str(licence_id):
+        return "bad_grant"
+    if str(payload.get("kref") or "") != _grant_key_ref(licence_key):
+        return "bad_grant"
+    grant_flags = payload.get("flags")
+    if not isinstance(grant_flags, list):
+        return "bad_grant"
+    grant_flags_text = [str(flag) for flag in grant_flags]
+    if required_flags and not any(flag in grant_flags_text for flag in required_flags):
+        return "flag_off"
+    if require_pro:
+        grant_plan = str(payload.get("plan") or "").lower()
+        if grant_plan != "pro" and not any(flag.startswith("pro.") for flag in grant_flags_text):
+            return "flag_off"
+    if device_public_key:
+        if str(payload.get("dph") or "") != _grant_device_hash(device_public_key):
+            return "bad_grant"
+    else:
+        return "bad_grant"
+    if activation_row is None:
+        return "bad_grant"
+    try:
+        grant_seat = int(payload.get("seat") or 0)
+        active_seat = int(activation_row["seat_index"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        return "bad_grant"
+    if grant_seat < 1 or grant_seat != active_seat:
+        return "bad_grant"
+    return None
 
 
 def _client_key(request: Request) -> str:
@@ -342,7 +449,7 @@ def verify(
         # Device seat enforcement: at least one active activation row.
         try:
             activations = conn.execute(
-                "SELECT device_salt, device_hash FROM activations WHERE licence_key=? AND revoked_at IS NULL",
+                "SELECT seat_index, device_salt, device_hash FROM activations WHERE licence_key=? AND revoked_at IS NULL",
                 (key,),
             ).fetchall()
         except sqlite3.OperationalError:
@@ -361,6 +468,8 @@ def verify(
         pk_text = present["x-device-public-key"]
         full_any = any(present[n] for n in ("x-licence-timestamp", "x-licence-nonce", "x-licence-signature"))
         full_all = all(present.values())
+        matched_row = None
+        device_der = None
 
         if mode != "off":
             if mode == "required" and not any(present.values()):
@@ -416,6 +525,56 @@ def verify(
                     if _replay_seen(str(matched_row["device_hash"]), nonce_text):
                         return None, _fail_and_record(401, "replay", request, key)
 
+        # Short-lived signed Pro grant (ORP1).  A patched client cannot forge
+        # it, and the live row, seat and flag checks below still run on every
+        # request.  The legacy key + proof path stays for shipped clients in
+        # optional mode; set LICENCE_GRANT_MODE=required once the app ships
+        # grant support.
+        gmode = grant_mode()
+        grant_payload: Optional[dict[str, Any]] = None
+        if gmode != "off":
+            grant_token = (request.headers.get("x-opsroom-grant") or "").strip()
+            if not grant_token:
+                if gmode == "required":
+                    return None, _fail_and_record(403, "grant_required", request, key)
+            else:
+                grant_payload, grant_err = _check_grant_token(grant_token)
+                if grant_payload is None:
+                    code = "grant_expired" if grant_err == "grant_expired" else "bad_grant"
+                    return None, _fail_and_record(403, code, request, key)
+                if not pk_text:
+                    return None, _fail_and_record(403, "bad_grant", request, key)
+                if device_der is None:
+                    device_der = _device_pubkey(pk_text)
+                    if device_der is None:
+                        return None, _fail_and_record(403, "bad_grant", request, key)
+                grant_row = matched_row
+                if grant_row is None:
+                    for act in activations:
+                        try:
+                            expected = str(act["device_hash"] or "")
+                            salt_hex = str(act["device_salt"] or "")
+                            if expected and salt_hex and hmac.compare_digest(_device_hash(salt_hex, device_der), expected):
+                                grant_row = act
+                                break
+                        except (ValueError, TypeError):
+                            continue
+                if grant_row is None:
+                    return None, _fail_and_record(403, "not_activated", request, key)
+                payload_err = verify_grant_payload(
+                    grant_payload,
+                    licence_key=key,
+                    licence_id=str(row["licence_id"]),
+                    plan=str(row["plan"] or ""),
+                    licence_flags=licence_flags,
+                    required_flags=tuple(flags),
+                    require_pro=require_pro,
+                    device_public_key=pk_text,
+                    activation_row=grant_row,
+                )
+                if payload_err:
+                    return None, _fail_and_record(403, payload_err, request, key)
+
         licence = {
             "licence_key": str(row["licence_key"]),
             "licence_id": str(row["licence_id"]),
@@ -424,6 +583,11 @@ def verify(
             "status": str(row["status"] or ""),
             "expires_at": expires_at,
         }
+        if grant_payload is not None:
+            licence["grant"] = {
+                "seat": int(grant_payload.get("seat") or 0),
+                "exp": int(grant_payload.get("exp") or 0),
+            }
         return licence, None
     finally:
         try:

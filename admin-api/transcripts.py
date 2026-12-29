@@ -11,6 +11,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -30,6 +31,28 @@ TRANSCRIPT_RETENTION_DAYS_DEFAULT = int(TRANSCRIPT_RETENTION_DAYS or 14)
 
 def _transcript_path(ticket_id: int) -> Path:
     return STORAGE_ROOT / f"{ticket_id}.json"
+
+
+_TICKET_ID_RE = re.compile(r"^[0-9]{1,18}$")
+
+
+def _valid_ticket_id(raw: object) -> int | None:
+    """Return the numeric ticket id, or None for a malformed id.
+
+    Bad ids must not reach FastAPI's int path converter (which answers 422 and
+    fills the browser console for every mistyped /transcripts/<id> link).
+    """
+    text = str(raw or "").strip()
+    if not _TICKET_ID_RE.match(text):
+        return None
+    return int(text)
+
+
+def _transcript_missing() -> JSONResponse:
+    return JSONResponse(
+        {"ok": False, "expired": True, "message": "This transcript has expired or does not exist."},
+        status_code=404,
+    )
 
 
 def _is_expired(path: Path) -> bool:
@@ -69,13 +92,18 @@ async def store_transcript(request: Request):
 
 
 @router.get("/view/{ticket_id}")
-async def view_transcript(ticket_id: int):
+async def view_transcript(ticket_id: str):
     """Public endpoint to view a transcript by ticket ID.
 
     Returns transcript data as JSON. The frontend renders it as HTML.
     Returns 404 with expired=True when the transcript is missing or past
     its retention window so the frontend can render the "expired" state.
+    A malformed id returns the same 404 (never a 422).
     """
+    numeric_id = _valid_ticket_id(ticket_id)
+    if numeric_id is None:
+        return _transcript_missing()
+    ticket_id = numeric_id
     path = _transcript_path(ticket_id)
     if not path.exists() or _is_expired(path):
         return JSONResponse(
@@ -230,8 +258,12 @@ class _SimplePdf:
 
 
 @router.get("/{ticket_id}/pdf")
-async def transcript_pdf(ticket_id: int):
-    """Server-side PDF export of a transcript (C1)."""
+async def transcript_pdf(ticket_id: str):
+    """Server-side PDF export of a transcript (C1). Malformed ids get 404."""
+    numeric_id = _valid_ticket_id(ticket_id)
+    if numeric_id is None:
+        return _transcript_missing()
+    ticket_id = numeric_id
     path = _transcript_path(ticket_id)
     if not path.exists() or _is_expired(path):
         return JSONResponse(

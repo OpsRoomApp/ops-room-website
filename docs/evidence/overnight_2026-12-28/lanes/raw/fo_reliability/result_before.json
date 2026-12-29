@@ -1,0 +1,78 @@
+{
+ "key": "OR-41GX-MA0P-W66Y-XSFM-N269-HBG2-ZBW0",
+ "rows": [
+  {
+   "i": 1,
+   "status": 504,
+   "ms": 8358,
+   "reply": "error code: 504 ",
+   "error": ""
+  },
+  {
+   "i": 2,
+   "status": 200,
+   "ms": 3763,
+   "reply": "Good question! I'll check the weather display for you.",
+   "error": ""
+  },
+  {
+   "i": 3,
+   "status": 200,
+   "ms": 4833,
+   "reply": "Check your takeoff brief, confirm flap and trim settings, and keep an ",
+   "error": ""
+  },
+  {
+   "i": 4,
+   "status": 200,
+   "ms": 2064,
+   "reply": "Ready when you are. Just need that pushback clearance and we're rollin",
+   "error": ""
+  },
+  {
+   "i": 5,
+   "status": 504,
+   "ms": 8286,
+   "reply": "error code: 504 ",
+   "error": ""
+  },
+  {
+   "i": 6,
+   "status": 200,
+   "ms": 2335,
+   "reply": "Goodbye, and thanks for flying with me today.",
+   "error": ""
+  },
+  {
+   "i": 7,
+   "status": 504,
+   "ms": 8267,
+   "reply": "error code: 504 ",
+   "error": ""
+  },
+  {
+   "i": 8,
+   "status": 200,
+   "ms": 2543,
+   "reply": "Smooth so far, no turbulence to speak of. Cruise",
+   "error": ""
+  },
+  {
+   "i": 9,
+   "status": 504,
+   "ms": 8353,
+   "reply": "error code: 504 ",
+   "error": ""
+  },
+  {
+   "i": 10,
+   "status": 200,
+   "ms": 2494,
+   "reply": "Eyes on the trend, not just the numbers.",
+   "error": ""
+  }
+ ],
+ "ok": 6,
+ "total": 10,
+ "at": "2026-12-29T02:03:16Z"
+}

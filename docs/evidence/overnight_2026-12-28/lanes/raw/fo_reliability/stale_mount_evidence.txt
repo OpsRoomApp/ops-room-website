@@ -1,0 +1,13 @@
+host .env:
+107:FO_LLM_MODEL=phonellm-mini-alpha-2
+container env:
+FO_LLM_TIMEOUT_SECONDS=8
+FO_LLM_MODEL=auto
+mounted /host-opsroom/.env in container:
+107:FO_LLM_MODEL=claude-sonnet-4-5
+container started:
+2026-12-29T01:43:26.754302879Z
+host .env mtime:
+2026-12-29 01:47:07.386283197 +0000
+nvidia hits (last 10m):
+8

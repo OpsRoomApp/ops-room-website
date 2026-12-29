@@ -397,6 +397,7 @@ class AdminPanelTests(unittest.TestCase):
         for path in ("/api/licenses/revoke", "/api/licenses/extend", "/api/licenses/reveal", "/api/licenses/generate"):
             r = self.client.post(path, json={"ref": "x", "months": 1})
             self.assertEqual(r.status_code, 401, path)
+        self.assertEqual(self.client.get("/api/licenses/telemetry").status_code, 401)
 
     def test_admin_list_masks_keys_and_admin_revoke_extends_live_licence(self):
         self.assertEqual(_activate(self.client, self.key, self.pub).status_code, 200)
@@ -427,17 +428,103 @@ class AdminPanelTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/licenses/revoke", json={"ref": "nope"}).status_code, 404)
 
         # Revoke by ref: key and active seats go revoked immediately; extend never un-revokes.
-        r = self.client.post("/api/licenses/revoke", json={"ref": ref})
+        r = self.client.post("/api/licenses/revoke", json={"ref": ref, "reason": "abuse:many_devices"})
         self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(r.json()["license"]["revoke_reason"], "abuse:many_devices")
+        self.assertNotIn(self.key, r.text)
         self.assertEqual(_db_one("SELECT status FROM licences WHERE licence_key=?", (self.key,))["status"], "revoked")
         self.assertIsNotNone(_db_one("SELECT revoked_at FROM activations WHERE licence_key=?", (self.key,))["revoked_at"])
+        lic_cols = {row[1] for row in sqlite3.connect(str(DB_FILE)).execute("PRAGMA table_info(licences)")}
+        if "revoke_reason" in lic_cols:
+            self.assertEqual(_db_one("SELECT revoke_reason FROM licences WHERE licence_key=?", (self.key,))["revoke_reason"], "abuse:many_devices")
         r = self.client.post("/api/licenses/extend", json={"ref": ref, "months": 1})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(_db_one("SELECT status FROM licences WHERE licence_key=?", (self.key,))["status"], "revoked")
+        listed = next(x for x in self.client.get("/api/licenses").json()["licenses"] if x.get("ref") == ref)
+        self.assertEqual(listed["revoke_reason"], "abuse:many_devices")
+        self.assertEqual(self.client.post("/api/licenses/revoke", json={"ref": ref}).json()["license"]["revoke_reason"], "admin")
         # Next check refused.
         r = _verify(self.client, self.key, self.priv, self.pub, "AAAAAAAAAAAAAAAAAAAAAA")
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json()["error"], "revoked")
+
+    def test_reason_cleaning_defaults_and_limits(self):
+        self.assertEqual(admin_licenses._clean_reason(None), "admin")
+        self.assertEqual(admin_licenses._clean_reason(""), "admin")
+        self.assertEqual(admin_licenses._clean_reason("abuse:many_devices"), "abuse:many_devices")
+        self.assertEqual(admin_licenses._clean_reason("bad reason!! <script>"), "badreasonscript")
+        self.assertEqual(admin_licenses._clean_reason("x" * 80), "x" * 40)
+        self.assertEqual(admin_licenses._clean_reason("  !!! "), "admin")
+
+    def test_list_has_revoke_fields_and_alert_breakdown(self):
+        now = int(time.time())
+        _db_exec("INSERT INTO licence_alerts(licence_key, kind, detail, created_at) VALUES (?,?,?,?)",
+                 (self.key, "many_devices", "d", now - 10))
+        _db_exec("INSERT INTO licence_alerts(licence_key, kind, detail, created_at) VALUES (?,?,?,?)",
+                 (self.key, "many_devices", "d", now - 20))
+        _db_exec("INSERT INTO licence_alerts(licence_key, kind, detail, created_at) VALUES (?,?,?,?)",
+                 (self.key, "tamper", "t", now - 30))
+        # An alert older than the 7-day window is not counted.
+        _db_exec("INSERT INTO licence_alerts(licence_key, kind, detail, created_at) VALUES (?,?,?,?)",
+                 (self.key, "seat_churn", "old", now - 9 * 86400))
+        self.client.app.dependency_overrides[admin_licenses.verify_session] = lambda: {"sub": "owner"}
+        r = self.client.get("/api/licenses")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn(self.key, r.text)
+        row = next(x for x in r.json()["licenses"] if x["key_masked"].endswith(self.key[-4:]))
+        self.assertEqual(row["alerts_breakdown"], {"many_devices": 2, "tamper": 1})
+        self.assertTrue(row["flagged"])
+        self.assertEqual(row["alerts"], 3)
+        self.assertEqual(row["revoke_reason"], "")
+        self.assertIsNone(row["revoked_at"])
+
+    def test_telemetry_endpoint_masks_keys_and_tolerates_missing_table(self):
+        self.client.app.dependency_overrides[admin_licenses.verify_session] = lambda: {"sub": "owner"}
+        fake_rows = [{
+            "licence_key": self.key,
+            "kind": "tamper",
+            "code": "integrity_text",
+            "app_version": "0.96.0",
+            "count": 3,
+            "last_at": int(time.time()),
+        }]
+        with mock.patch.object(lic, "telemetry_summary", create=True, return_value=fake_rows):
+            r = self.client.get("/api/licenses/telemetry?limit=10")
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertTrue(body["ok"])
+        self.assertEqual(len(body["rows"]), 1)
+        row = body["rows"][0]
+        self.assertEqual(row["key_masked"], "OR-****-****-****-" + self.key[-4:])
+        self.assertEqual(row["ref"], admin_licenses._key_ref(self.key))
+        self.assertEqual(row["kind"], "tamper")
+        self.assertEqual(row["code"], "integrity_text")
+        self.assertEqual(row["app_version"], "0.96.0")
+        self.assertEqual(row["count"], 3)
+        self.assertTrue(row["last_at"])
+        self.assertNotIn(self.key, r.text)
+        # Real core shape: masked key only and ISO timestamp still resolves to a row.
+        iso_rows = [{
+            "licence_key_masked": "OR-****-****-****-" + self.key[-4:],
+            "kind": "crash",
+            "code": "unhandled",
+            "app_version": "0.96.0",
+            "count": 1,
+            "last_at": "2026-12-29T01:00:00+00:00",
+        }]
+        with mock.patch.object(lic, "telemetry_summary", create=True, return_value=iso_rows):
+            r = self.client.get("/api/licenses/telemetry")
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertEqual(len(body["rows"]), 1)
+        self.assertEqual(body["rows"][0]["ref"], admin_licenses._key_ref(self.key))
+        self.assertEqual(body["rows"][0]["last_at"], "2026-12-29T01:00:00+00:00")
+        self.assertNotIn(self.key, r.text)
+        # A store that has no telemetry table yet must answer with an empty list, not 500.
+        with mock.patch.object(lic, "telemetry_summary", create=True, side_effect=sqlite3.OperationalError("no such table")):
+            r = self.client.get("/api/licenses/telemetry")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"ok": True, "rows": []})
 
     def test_generated_store_key_appears_in_list_masked_only(self):
         import tempfile
