@@ -608,7 +608,7 @@ _public_limiter: _Limiter
 def _reset_limiters() -> None:
     global _ip_limiter, _key_limiter, _fail_limiter, _public_limiter
     _ip_limiter = _Limiter(_env_int("LICENCE_RATE_LIMIT_IP_PER_MIN", 60))
-    _key_limiter = _Limiter(_env_int("LICENCE_RATE_LIMIT_KEY_PER_MIN", 20))
+    _key_limiter = _Limiter(_env_int("LICENCE_RATE_LIMIT_KEY_PER_MIN", 30))
     _fail_limiter = _Limiter(_env_int("LICENCE_FAIL_LIMIT_10MIN", 20), 600.0)
     _public_limiter = _Limiter(_env_int("LICENCE_RATE_LIMIT_PUBLIC_PER_MIN", 120))
 
