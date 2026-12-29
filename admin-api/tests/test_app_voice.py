@@ -596,6 +596,84 @@ class VoiceApiTests(unittest.TestCase):
         self.assertEqual(self._tts(key, text="Rate check.", rate="+20%").status_code, 200)
         self.assertEqual(self._tts(key, text="Rate check.", rate="-20%").status_code, 200)
 
+    def test_first_officer_nationality_voices_listed_and_accepted(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        body = self._voices(key).json()
+        ids = [v["id"] for v in body["voices"]]
+        # the four new ElevenLabs first officer voices are listed for the picker
+        for voice_id in ("elevenlabs:bz9ZKXGSEr9POXBEKWV6", "elevenlabs:zc6OVIjixzOZm19Nn27u",
+                         "elevenlabs:j82rLDtCRC2ARXPn5CQB", "elevenlabs:JT6JlLsNCIFkPtexGwcM"):
+            self.assertIn(voice_id, ids)
+        # the four new Azure accents stay hidden from /voices but /tts accepts them exactly
+        cases = (
+            ("azure:es-ES-XimenaMultilingualNeural", "es-ES", "XimenaMultilingualNeural"),
+            ("azure:en-US-LewisMultilingualNeural", "en-US", "LewisMultilingualNeural"),
+            ("azure:en-IN-NeerjaIndicNeural", "en-IN", "NeerjaIndicNeural"),
+            ("azure:en-GB-EthanNeural", "en-GB", "EthanNeural"),
+        )
+        for voice_id, lang, name in cases:
+            self.assertNotIn(voice_id, ids)
+            r = self._tts(key, text="Nationality check.", voice=voice_id)
+            self.assertEqual(r.status_code, 200, "%s: %s" % (voice_id, r.text))
+            self.assertEqual(r.headers["x-voice-voice"], voice_id.split(":", 1)[1])
+            ssml = self.calls[-1]["body"].decode("utf-8")
+            self.assertIn("xml:lang='%s'" % lang, ssml)
+            self.assertIn("name='%s'" % voice_id.split(":", 1)[1], ssml)
+
+    def test_elevenlabs_speed_option_body_cache_and_errors(self):
+        key = self._licence()
+        self._env(ELEVENLABS_API_KEY="test-key-eleven")
+        voice = "elevenlabs:bz9ZKXGSEr9POXBEKWV6"
+        base = self._tts(key, text="Speed check.", voice=voice)
+        self.assertEqual(base.status_code, 200, base.text)
+        self.assertEqual(base.headers["x-voice-speed"], "")
+        self.assertNotIn("speed", json.loads(self.calls[-1]["body"])["voice_settings"])
+        fast = self._tts(key, text="Speed check.", voice=voice, speed=1.12)
+        self.assertEqual(fast.status_code, 200, fast.text)
+        self.assertEqual(fast.headers["x-voice-cache"], "miss")
+        self.assertEqual(fast.headers["x-voice-speed"], "1.12")
+        self.assertEqual(json.loads(self.calls[-1]["body"])["voice_settings"]["speed"], 1.12)
+        self.assertNotEqual(av._cache_key("elevenlabs", "bz9ZKXGSEr9POXBEKWV6", "Speed check.", model="eleven_flash_v2_5"),
+                            av._cache_key("elevenlabs", "bz9ZKXGSEr9POXBEKWV6", "Speed check.", model="eleven_flash_v2_5", speed="1.12"))
+        # the same speed in string form is a cache hit (no second provider call)
+        calls_before = len(self.calls)
+        again = self._tts(key, text="Speed check.", voice=voice, speed="1.12")
+        self.assertEqual(again.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), calls_before)
+        # 1.0 is the provider default and reuses the plain cache key
+        default = self._tts(key, text="Speed check.", voice=voice, speed=1.0)
+        self.assertEqual(default.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), calls_before)
+        for bad in (0.69, 1.21, "fast", True, 0, 2):
+            r = self._tts(key, text="Speed check.", voice=voice, speed=bad)
+            self.assertEqual(r.status_code, 400, "%r accepted" % (bad,))
+            self.assertEqual(r.json()["detail"], "bad_speed")
+        # speed is an ElevenLabs field only
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        r = self._tts(key, text="Speed check.", voice=AZURE, speed=1.1)
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["detail"], "bad_speed")
+        self.assertEqual(self._tts(key, text="Speed check.", voice=voice, speed=0.70).status_code, 200)
+        self.assertEqual(self._tts(key, text="Speed check.", voice=voice, speed=1.20).status_code, 200)
+
+    def test_prewarm_accepts_elevenlabs_speed_and_shares_the_cache_key(self):
+        key = self._licence()
+        self._env(AZURE_SPEECH_KEY="test-key-azure", ELEVENLABS_API_KEY="test-key-eleven")
+        voice = "elevenlabs:zc6OVIjixzOZm19Nn27u"
+        pre = self._prewarm("Prewarm speed check.", voice=voice, model="routine", speed=1.12)
+        self.assertEqual(pre.status_code, 200, pre.text)
+        self.assertEqual(pre.headers["x-voice-speed"], "1.12")
+        self.assertEqual(json.loads(self.calls[-1]["body"])["voice_settings"]["speed"], 1.12)
+        calls_before = len(self.calls)
+        tts = self._tts(key, text="Prewarm speed check.", voice=voice, model="routine", speed=1.12)
+        self.assertEqual(tts.status_code, 200, tts.text)
+        self.assertEqual(tts.headers["x-voice-cache"], "hit")
+        self.assertEqual(len(self.calls), calls_before)
+        bad = self._prewarm("Prewarm speed check.", voice=voice, speed=1.5)
+        self.assertEqual(bad.status_code, 400)
+        self.assertEqual(bad.json()["detail"], "bad_speed")
+
     def test_pitch_option_changes_ssml_and_cache(self):
         key = self._licence()
         self._env(AZURE_SPEECH_KEY="test-key-azure")

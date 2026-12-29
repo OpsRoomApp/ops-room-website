@@ -219,6 +219,9 @@ PREWARM_RETRIES_DEFAULT = 2
 PREWARM_RETRY_BASE_MS_DEFAULT = 10000
 RATE_PERCENT_MIN = -20
 RATE_PERCENT_MAX = 20
+# ElevenLabs voice_settings.speed range (1.0 is the provider default).
+SPEED_MIN = 0.70
+SPEED_MAX = 1.20
 PITCH_HZ_MIN = -20
 PITCH_HZ_MAX = 20
 _RATE_RE = re.compile(r"^([+-]?)([0-9]{1,2})%$")
@@ -309,6 +312,11 @@ AZURE_UNLISTED_VOICES = [
     _v("azure", "fr-FR-VivienneMultilingualNeural", "Vivienne (multilingual)", "French", "fr-FR", "Female", hidden=True),
     _v("azure", "es-ES-TristanMultilingualNeural", "Tristan (multilingual)", "Spanish", "es-ES", "Male", hidden=True),
     _v("azure", "it-IT-GiuseppeMultilingualNeural", "Giuseppe (multilingual)", "Italian", "it-IT", "Male", hidden=True),
+    # Round 0.98.0 first officer nationality voices: accepted by /tts when named exactly.
+    _v("azure", "es-ES-XimenaMultilingualNeural", "Ximena (multilingual)", "Spanish English (Spain)", "es-ES", "Female", hidden=True),
+    _v("azure", "en-US-LewisMultilingualNeural", "Lewis (multilingual)", "American English", "en-US", "Male", hidden=True),
+    _v("azure", "en-IN-NeerjaIndicNeural", "Neerja Indic", "Indian English", "en-IN", "Female", hidden=True),
+    _v("azure", "en-GB-EthanNeural", "Ethan", "British English", "en-GB", "Male", hidden=True),
 ]
 
 # Styles each Azure voice supports, copied from the live voices/list (StyleList)
@@ -336,6 +344,11 @@ ELEVEN_VOICES = [
     _v("elevenlabs", "pqHfZKP75CvOlQylNhV4", "Bill", "American English", "en-US", "Male"),
     _v("elevenlabs", "nPczCjzI2devNBz1zQrb", "Brian", "American English", "en-US", "Male"),
     _v("elevenlabs", "N2lVS1w4EtoT3dr4eOWO", "Callum", "Transatlantic English", "en-GB", "Male"),
+    # Round 0.98.0 first officer voices from the shared library, picked by nationality.
+    _v("elevenlabs", "bz9ZKXGSEr9POXBEKWV6", "Gigi", "Castilian Spanish English", "en-ES", "Female"),
+    _v("elevenlabs", "zc6OVIjixzOZm19Nn27u", "Frank", "American English", "en-US", "Male"),
+    _v("elevenlabs", "j82rLDtCRC2ARXPn5CQB", "Shivani", "Indian English", "en-IN", "Female"),
+    _v("elevenlabs", "JT6JlLsNCIFkPtexGwcM", "Grant", "British English", "en-GB", "Male"),
 ]
 
 VOICES = AZURE_VOICES + AZURE_UNLISTED_VOICES + ELEVEN_VOICES
@@ -768,7 +781,8 @@ def _retryable(detail: str) -> bool:
 
 
 def _prewarm_synthesize(provider: str, voice: str, text: str, style: Optional[str], rate: Optional[str],
-                        pitch: Optional[str], cfg: dict[str, str], model: Optional[str] = None) -> tuple[bytes, int, int, float]:
+                        pitch: Optional[str], cfg: dict[str, str], model: Optional[str] = None,
+                        speed: Optional[str] = None) -> tuple[bytes, int, int, float]:
     """Synthesize one phrase for the prewarm path with pacing and retries on 429/5xx.
 
     Every real provider request, including a retry, passes the pacing gate, so
@@ -785,7 +799,7 @@ def _prewarm_synthesize(provider: str, voice: str, text: str, style: Optional[st
         waited += _prewarm_pace(cfg)
         attempts += 1
         try:
-            audio = _synthesize(provider, voice, text, style, rate, pitch, model=model)
+            audio = _synthesize(provider, voice, text, style, rate, pitch, model=model, speed=speed)
             if not audio or not _is_wav(audio):
                 raise ProviderError("bad_audio")
             return audio, attempts, attempts - 1, waited * 1000.0
@@ -1018,7 +1032,7 @@ def _azure_synthesize(text: str, voice: str, style: Optional[str] = None, rate: 
     return data
 
 
-def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None) -> bytes:
+def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None, speed: Optional[str] = None) -> bytes:
     cfg = _voice_cfg()
     key = (cfg.get("ELEVENLABS_API_KEY") or "").strip()
     model_id = (model or "").strip() or _eleven_models(cfg)["routine"]
@@ -1029,10 +1043,13 @@ def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None) -> by
         "Content-Type": "application/json",
         "User-Agent": AZURE_USER_AGENT,
     }
+    voice_settings = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
+    if speed:
+        voice_settings["speed"] = float(speed)
     body = json.dumps({
         "text": text,
         "model_id": model_id,
-        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True},
+        "voice_settings": voice_settings,
     }).encode("utf-8")
     try:
         status, _headers, data = _post(url, headers, body)
@@ -1093,11 +1110,11 @@ def _local_synthesize(text: str, voice: str) -> bytes:
 
 
 def _synthesize(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
-                pitch: Optional[str] = None, model: Optional[str] = None) -> bytes:
+                pitch: Optional[str] = None, model: Optional[str] = None, speed: Optional[str] = None) -> bytes:
     if provider == "azure":
         return _azure_synthesize(text, voice, style=style, rate=rate, pitch=pitch)
     if provider == "elevenlabs":
-        return _eleven_synthesize(text, voice, model=model)
+        return _eleven_synthesize(text, voice, model=model, speed=speed)
     if provider == "local":
         return _local_synthesize(text, voice)
     raise ProviderError("unknown_provider")
@@ -1217,13 +1234,13 @@ def _voice_pack_fields(body: dict) -> tuple[str, str, bool]:
     return voice_id, pack_id, bool(voice_id) != bool(pack_id)
 
 
-def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, str, str, str, str]:
-    """Validate text, provider, voice|pack, options and model for /tts and /prewarm.
+def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, str, str, str, str, str]:
+    """Validate text, provider, voice|pack, options, model and speed for /tts and /prewarm.
 
     ``provider`` (optional) is ``elevenlabs``, ``azure``, ``local`` or ``auto``.
     With no ``provider`` the old voice-prefix/pack behaviour is unchanged, so
     existing Azure clients keep working as before.  Returns
-    (text, provider, voice, style, rate, pitch, model) or raises _RequestError.
+    (text, provider, voice, style, rate, pitch, model, speed) or raises _RequestError.
     """
     text = _clean_text(body.get("text"))
     if text is None:
@@ -1297,7 +1314,10 @@ def _resolve_request(body: dict, cfg: dict[str, str]) -> tuple[str, str, str, st
     if model_error is not None:
         raise _RequestError(400, model_error)
     assert model is not None
-    return text, provider, voice, style, rate, pitch, model
+    speed, speed_error = _resolve_speed(provider, pack_id, body)
+    if speed_error is not None:
+        raise _RequestError(400, speed_error)
+    return text, provider, voice, style, rate, pitch, model, speed
 
 
 def _store_cache_row(conn: sqlite3.Connection, cache_key: str, provider: str, voice: str, audio: bytes,
@@ -1329,13 +1349,45 @@ def _store_cache_row(conn: sqlite3.Connection, cache_key: str, provider: str, vo
     return pruned, evicted
 
 
+def _norm_speed(raw: Any) -> Optional[str]:
+    """Normalise an ElevenLabs voice_settings.speed value to two decimals, or None when invalid."""
+    if isinstance(raw, bool) or not isinstance(raw, (int, float, str)):
+        return None
+    try:
+        value = float(raw.strip()) if isinstance(raw, str) else float(raw)
+    except (TypeError, ValueError):
+        return None
+    if value != value or value < SPEED_MIN or value > SPEED_MAX:
+        return None
+    return "%.2f" % value
+
+
+def _resolve_speed(provider: str, pack_id: str, body: dict) -> tuple[str, Optional[str]]:
+    """Optional ElevenLabs speed (0.70..1.20); left out, no speed is sent and the body is unchanged."""
+    raw = body.get("speed")
+    if raw is None:
+        return "", None
+    if provider != "elevenlabs":
+        return "", "bad_speed"
+    speed = _norm_speed(raw)
+    if speed is None:
+        return "", "bad_speed"
+    if pack_id:
+        return "", "bad_request"
+    # An explicit 1.0 is the provider default: treat it as "no speed" so the plain cache key is reused.
+    if speed == "1.00":
+        return "", None
+    return speed, None
+
+
 def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None, rate: Optional[str] = None,
-               pitch: Optional[str] = None, model: Optional[str] = None) -> str:
+               pitch: Optional[str] = None, model: Optional[str] = None, speed: Optional[str] = None) -> str:
     """sha256 cache key; the text is never stored.
 
     Azure keeps the legacy 0.52.0 key sha256(provider|voice|style|rate|pitch|fmt|text) so
     the existing Azure cache stays usable.  ElevenLabs and local include the resolved model:
-    sha256(provider|voice|model|style|rate|pitch|fmt|normalised_text).
+    sha256(provider|voice|model|style|rate|pitch|fmt|normalised_text).  A non-default
+    ElevenLabs speed is appended so lines at different speeds never collide.
     """
     profile = (style or PROFILE_STYLE, rate or PROFILE_RATE, pitch or PROFILE_PITCH, FMT, _normalise_text(text))
     if provider == "azure":
@@ -1343,6 +1395,9 @@ def _cache_key(provider: str, voice: str, text: str, style: Optional[str] = None
     else:
         model_value = (model or "").strip() or (ELEVEN_MODEL_ROUTINE if provider == "elevenlabs" else LOCAL_MODEL)
         material = "|".join((provider, voice, model_value) + profile)
+        speed_value = (speed or "").strip()
+        if provider == "elevenlabs" and speed_value:
+            material += "|speed=" + speed_value
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
@@ -1404,12 +1459,12 @@ async def voice_tts(request: Request):
         return _fail(403, "flag_off")
     cfg = _voice_cfg()
     try:
-        text, provider, voice, style, rate, pitch, model = _resolve_request(body, cfg)
+        text, provider, voice, style, rate, pitch, model, speed = _resolve_request(body, cfg)
     except _RequestError as exc:
         return _fail(exc.status, exc.detail)
 
     started = time.perf_counter()
-    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model)
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model, speed=speed)
     path = _ensure_db()
     cap = _cfg_int(cfg, "VOICE_FAIR_USE_DAILY_CHARS", FAIR_USE_DAILY_DEFAULT)
     day = _utc_day()
@@ -1461,6 +1516,7 @@ async def voice_tts(request: Request):
                 "X-Voice-Style": style,
                 "X-Voice-Rate": rate,
                 "X-Voice-Pitch": pitch,
+                "X-Voice-Speed": speed,
                 "X-Voice-Format": FMT,
                 "X-Voice-Fair-Use-Limit": str(cap),
                 "X-Voice-Fair-Use-Remaining": str(max(0, cap - used)),
@@ -1505,7 +1561,7 @@ async def voice_tts(request: Request):
         # never stalls the rest of the admin API (licence check, sync, live pages).
         # The call books a slot in the shared gate; prewarm waits after it.
         _note_provider_call(cfg)
-        audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch, model)
+        audio = await asyncio.to_thread(_synthesize, provider, voice, text, style, rate, pitch, model, speed)
     except ProviderError:
         audio = b""
     ok = bool(audio) and _is_wav(audio)
@@ -1571,6 +1627,7 @@ async def voice_tts(request: Request):
             "X-Voice-Style": style,
             "X-Voice-Rate": rate,
             "X-Voice-Pitch": pitch,
+            "X-Voice-Speed": speed,
             "X-Voice-Format": FMT,
             "X-Voice-Fair-Use-Limit": str(cap),
             "X-Voice-Fair-Use-Remaining": str(max(0, cap - used_after)),
@@ -1601,12 +1658,12 @@ async def voice_prewarm(request: Request):
         return _fail(400, "bad_request")
     cfg = _voice_cfg()
     try:
-        text, provider, voice, style, rate, pitch, model = _resolve_request(body, cfg)
+        text, provider, voice, style, rate, pitch, model, speed = _resolve_request(body, cfg)
     except _RequestError as exc:
         return _fail(exc.status, exc.detail)
 
     started = time.perf_counter()
-    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model)
+    cache_key = _cache_key(provider, voice, text, style, rate, pitch, model=model, speed=speed)
     path = _ensure_db()
     conn = _connect(path)
     try:
@@ -1623,6 +1680,7 @@ async def voice_prewarm(request: Request):
         "X-Voice-Style": style,
         "X-Voice-Rate": rate,
         "X-Voice-Pitch": pitch,
+        "X-Voice-Speed": speed,
         "X-Voice-Format": FMT,
         "Cache-Control": "no-store",
     }
@@ -1664,7 +1722,7 @@ async def voice_prewarm(request: Request):
     synth_started = time.perf_counter()
     try:
         audio, attempts, retries, waited_ms = await asyncio.to_thread(
-            _prewarm_synthesize, provider, voice, text, style, rate, pitch, cfg, model
+            _prewarm_synthesize, provider, voice, text, style, rate, pitch, cfg, model, speed
         )
     except _PrewarmFailure as exc:
         latency_ms = round((time.perf_counter() - started) * 1000.0, 3)
@@ -1906,6 +1964,19 @@ async def voice_test(request: Request):
     voice_override = (raw_voice or "").strip()
     if voice_override and len(provider_list) != 1:
         return _fail(400, "bad_request")
+    # Optional speed profile for the listening test: Azure SSML rate, ElevenLabs voice speed.
+    test_rate = ""
+    if body.get("rate") is not None:
+        raw_test_rate = body.get("rate")
+        if not isinstance(raw_test_rate, str) or _norm_rate(raw_test_rate) is None or provider_list != ["azure"]:
+            return _fail(400, "bad_rate")
+        test_rate = raw_test_rate.strip()
+    test_speed = ""
+    if body.get("speed") is not None:
+        norm_speed = _norm_speed(body.get("speed"))
+        if norm_speed is None or provider_list != ["elevenlabs"]:
+            return _fail(400, "bad_speed")
+        test_speed = norm_speed
     raw_lines = body.get("lines")
     if raw_lines is None:
         lines = list(TEST_SAMPLE_LINES)
@@ -1928,12 +1999,16 @@ async def voice_test(request: Request):
             }
             if provider == "elevenlabs":
                 req_body["model"] = model_override or line_tier
+                if test_speed:
+                    req_body["speed"] = test_speed
+            if provider == "azure" and test_rate:
+                req_body["rate"] = test_rate
             try:
-                text, prov, voice, style, rate, pitch, model = _resolve_request(req_body, cfg)
+                text, prov, voice, style, rate, pitch, model, speed = _resolve_request(req_body, cfg)
             except _RequestError as exc:
                 return _fail(exc.status, exc.detail)
             tier_label = (model_override or line_tier) if prov == "elevenlabs" else ("local" if prov == "local" else "standard")
-            jobs.append((line_index + 1, tier_label, text, prov, voice, style, rate, pitch, model))
+            jobs.append((line_index + 1, tier_label, text, prov, voice, style, rate, pitch, model, speed))
     path = _ensure_db()
     counts = {"cache_hits": 0, "synth_ok": 0, "synth_fail": 0}
     provider_chars = {"azure": 0, "elevenlabs": 0}
@@ -1941,9 +2016,9 @@ async def voice_test(request: Request):
     manifest_lines = []
     zip_buf = io.BytesIO()
     with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        for index, (line_no, tier_label, text, prov, voice, style, rate, pitch, model) in enumerate(jobs, 1):
+        for index, (line_no, tier_label, text, prov, voice, style, rate, pitch, model, speed) in enumerate(jobs, 1):
             cloud = prov in ("azure", "elevenlabs")
-            cache_key = _cache_key(prov, voice, text, style, rate, pitch, model=model)
+            cache_key = _cache_key(prov, voice, text, style, rate, pitch, model=model, speed=speed)
             conn = _connect(path)
             try:
                 row = conn.execute("SELECT audio, bytes, created_at FROM voice_cache WHERE cache_key=?", (cache_key,)).fetchone()
@@ -1970,7 +2045,7 @@ async def voice_test(request: Request):
                         wconn.close()
             else:
                 try:
-                    audio = await asyncio.to_thread(_synthesize, prov, voice, text, style, rate, pitch, model)
+                    audio = await asyncio.to_thread(_synthesize, prov, voice, text, style, rate, pitch, model, speed)
                 except ProviderError:
                     audio = b""
                 if not audio or not _is_wav(audio):
@@ -2008,6 +2083,8 @@ async def voice_test(request: Request):
                 "provider": prov,
                 "voice": voice,
                 "model": model,
+                "rate": rate,
+                "speed": speed,
                 "cache": cache_status,
                 "cache_age_s": age,
                 "chars_requested": len(text),
