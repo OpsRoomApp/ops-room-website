@@ -1,0 +1,1450 @@
+{
+ "ts": "2026-12-29T11:19:24Z",
+ "fids": {
+  "150:/vatsim-fids": {
+   "docW": 1267,
+   "vw": 1267,
+   "docH": 1133,
+   "vh": 791,
+   "clipped": [
+    {
+     "sel": "div#airportNameFlap.airport-name-flap \"F R A N K F U R T M A I N\"",
+     "sw": 776,
+     "cw": 595,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-word.airport-name \"F R A N K F U R T M A I N\"",
+     "sw": 776,
+     "cw": 595,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"U\"",
+     "sw": 14,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 18,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"W\"",
+     "sw": 38,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-word.small \"E N G M\"",
+     "sw": 132,
+     "cw": 124,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    }
+   ],
+   "outside": [
+    {
+     "sel": "th \"STATUS\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 2 9 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 2 9 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 2 4 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 2 4 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 1 7 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 1 7 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 1 4 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 1 4 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    }
+   ],
+   "emDashes": 0,
+   "rows": [
+    {
+     "cls": "airport-clock-row",
+     "w": 1227,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "top-info-row",
+     "w": 1227,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "table-headline",
+     "w": 1247,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    }
+   ]
+  },
+  "150:/traffic-board": {
+   "docW": 1267,
+   "vw": 1267,
+   "docH": 1133,
+   "vh": 791,
+   "clipped": [
+    {
+     "sel": "div#airportNameFlap.airport-name-flap \"F R A N K F U R T M A I N\"",
+     "sw": 776,
+     "cw": 595,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-word.airport-name \"F R A N K F U R T M A I N\"",
+     "sw": 776,
+     "cw": 595,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"U\"",
+     "sw": 14,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 18,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"W\"",
+     "sw": 38,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-word.small \"E N G M\"",
+     "sw": 132,
+     "cw": 124,
+     "sh": 64,
+     "ch": 64
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    }
+   ],
+   "outside": [
+    {
+     "sel": "th \"STATUS\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 2 9 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 2 9 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 2 4 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 2 4 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 1 7 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 1 7 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "left": 1269,
+     "right": 1294,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-face \"M\"",
+     "left": 1270,
+     "right": 1301,
+     "vw": 1267
+    },
+    {
+     "sel": "td.schedule-status-cell.show-delayed \"D E L A Y E D 1 4 M\"",
+     "left": 1019,
+     "right": 1319,
+     "vw": 1267
+    },
+    {
+     "sel": "span.flap-word.tiny \"D E L A Y E D 1 4 M\"",
+     "left": 1022,
+     "right": 1315,
+     "vw": 1267
+    }
+   ],
+   "emDashes": 0,
+   "rows": [
+    {
+     "cls": "airport-clock-row",
+     "w": 1227,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "top-info-row",
+     "w": 1227,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "table-headline",
+     "w": 1247,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1309,
+     "kids": 7,
+     "overlaps": []
+    }
+   ]
+  },
+  "100:/vatsim-fids": {
+   "docW": 1600,
+   "vw": 1600,
+   "docH": 1339,
+   "vh": 1000,
+   "clipped": [
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"U\"",
+     "sw": 14,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 18,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"W\"",
+     "sw": 38,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    }
+   ],
+   "outside": [],
+   "emDashes": 0,
+   "rows": [
+    {
+     "cls": "airport-clock-row",
+     "w": 1560,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "top-info-row",
+     "w": 1560,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "table-headline",
+     "w": 1580,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    }
+   ]
+  },
+  "100:/traffic-board": {
+   "docW": 1600,
+   "vw": 1600,
+   "docH": 1339,
+   "vh": 1000,
+   "clipped": [
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"U\"",
+     "sw": 14,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 18,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 15,
+     "cw": 11,
+     "sh": 24,
+     "ch": 23
+    },
+    {
+     "sel": "span.flap-char \"W\"",
+     "sw": 38,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 36,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"N\"",
+     "sw": 30,
+     "cw": 27,
+     "sh": 49,
+     "ch": 48
+    },
+    {
+     "sel": "span.flap-char \"M\"",
+     "sw": 31,
+     "cw": 22,
+     "sh": 41,
+     "ch": 40
+    }
+   ],
+   "outside": [],
+   "emDashes": 0,
+   "rows": [
+    {
+     "cls": "airport-clock-row",
+     "w": 1560,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "top-info-row",
+     "w": 1560,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "table-headline",
+     "w": 1580,
+     "kids": 2,
+     "overlaps": []
+    },
+    {
+     "cls": "",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    },
+    {
+     "cls": "data-row",
+     "w": 1580,
+     "kids": 7,
+     "overlaps": []
+    }
+   ]
+  }
+ },
+ "reach": {
+  "150:Live Map": [
+   {
+    "sel": "button#taxiPlot.primary-control \"Show Route\"",
+    "scrolled": true,
+    "after": {
+     "y": 504,
+     "bottom": 538,
+     "stripTop": 761,
+     "overlapStrip": -223,
+     "overlapMast": -460,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "button#taxiClear \"CLEAR\"",
+    "scrolled": true,
+    "after": {
+     "y": 504,
+     "bottom": 538,
+     "stripTop": 761,
+     "overlapStrip": -223,
+     "overlapMast": -460,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "button#taxiListen \"SPEAK\"",
+    "scrolled": true,
+    "after": {
+     "y": 504,
+     "bottom": 538,
+     "stripTop": 761,
+     "overlapStrip": -223,
+     "overlapMast": -460,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Ground Control": [
+   {
+    "sel": "button \"Request Boarding\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "button \"Request Deboarding\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Announcer": [
+   {
+    "sel": "h2 \"CABIN SERVICE TIMELINE PRO\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 418,
+     "stripTop": 761,
+     "overlapStrip": -343,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Logbook": [
+   {
+    "sel": "button#logbookSearch.control-button \"Search\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "a#logbookExportCsv.control-button \"CSV\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "a#logbookExportJson.control-button \"JSON\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "a#logbookExportPdf.control-button \"PDF\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Career": [
+   {
+    "sel": "button.career-btn \"TAKE RATING\"",
+    "scrolled": true,
+    "after": {
+     "y": 385,
+     "bottom": 419,
+     "stripTop": 761,
+     "overlapStrip": -342,
+     "overlapMast": -341,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Settings:Simulator": [
+   {
+    "sel": "button#hostInstallVpilot \"INSTALL / UPDATE BRIDGE\"",
+    "scrolled": true,
+    "after": {
+     "y": 385,
+     "bottom": 419,
+     "stripTop": 761,
+     "overlapStrip": -342,
+     "overlapMast": -341,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "button#hostRemoveVpilot \"REMOVE BRIDGE\"",
+    "scrolled": true,
+    "after": {
+     "y": 385,
+     "bottom": 419,
+     "stripTop": 761,
+     "overlapStrip": -342,
+     "overlapMast": -341,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Settings:Audio and voice": [],
+  "150:Settings:Notifications": [
+   {
+    "sel": "button.primary \"Save system settings\"",
+    "scrolled": true,
+    "after": {
+     "y": 690,
+     "bottom": 724,
+     "stripTop": 761,
+     "overlapStrip": -37,
+     "overlapMast": -646,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   },
+   {
+    "sel": "button#hostReloadSettings \"RELOAD\"",
+    "scrolled": true,
+    "after": {
+     "y": 690,
+     "bottom": 724,
+     "stripTop": 761,
+     "overlapStrip": -37,
+     "overlapMast": -646,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ],
+  "150:Settings:Display": [
+   {
+    "sel": "button#airlineIcaoApply.control-button \"Apply\"",
+    "scrolled": true,
+    "after": {
+     "y": 386,
+     "bottom": 420,
+     "stripTop": 761,
+     "overlapStrip": -341,
+     "overlapMast": -342,
+     "inViewport": true,
+     "hitSelf": true
+    }
+   }
+  ]
+ }
+}

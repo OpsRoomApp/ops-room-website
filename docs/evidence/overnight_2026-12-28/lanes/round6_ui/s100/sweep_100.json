@@ -1,0 +1,1827 @@
+{
+ "tag": "100",
+ "viewport": {
+  "width": 1600,
+  "height": 1000
+ },
+ "dpr": 1,
+ "base": "http://127.0.0.1:18698",
+ "started": "2026-12-29T11:16:12Z",
+ "modules": {
+  "Status": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Status Board"
+    ],
+    "headings": [
+     "Status Board Refresh OFP Reconnect MSFS",
+     "Status Board"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "VATSIM FIDS": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "VATSIM FIDS"
+    ],
+    "headings": [
+     "AIRPORT MOVEMENT DISPLAY VATSIM FIDS SHOW CAMERA PANEL OPEN FIDS",
+     "VATSIM FIDS"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Dispatch": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Dispatch"
+    ],
+    "headings": [
+     "Dispatch VATSIM FLIGHT FINDER",
+     "Dispatch"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Briefing": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Briefing"
+    ],
+    "headings": [
+     "Briefing Refresh OFP Play Briefing Spoken Briefing on Briefing Panel",
+     "Briefing"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Scratchpad": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Scratchpad"
+    ],
+    "headings": [
+     "Scratchpad AUTOSAVE READY Autofill From OFP",
+     "Scratchpad"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Flight Watch": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Flight Watch"
+    ],
+    "headings": [
+     "Flight Watch LIVE 5 HZ Reconnect",
+     "Flight Watch"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Performance": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Performance"
+    ],
+    "headings": [
+     "Performance 55 PROFILES LOADED",
+     "Performance"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Runway Awareness": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Runway Awareness"
+    ],
+    "headings": [
+     "Runway Awareness Disable UNITS: FT M",
+     "Runway Awareness"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Network / Comms": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Network / Comms"
+    ],
+    "headings": [
+     "Network / Comms VATSIM 11:16:17Z REFRESHING...",
+     "Network / Comms"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Live Map": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 1,
+    "h1s": [
+     "Live Map"
+    ],
+    "headings": [
+     "Live Map VATSIM FEED IVAO FEED Refresh",
+     "Live Map"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Datalink": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Datalink"
+    ],
+    "headings": [
+     "Datalink HOPPIE STANDBY Poll now Link test Hoppie log",
+     "Datalink"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Ground Control": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Ground Control"
+    ],
+    "headings": [
+     "Ground Control GSX STANDBY Refresh Release GSX",
+     "Ground Control"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Announcer": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button \"Safety briefing\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 289,
+      "iy": 19,
+      "barTop": 970,
+      "y": 955,
+      "bottom": 989
+     },
+     {
+      "sel": "button \"Crew for takeoff\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 289,
+      "iy": 19,
+      "barTop": 970,
+      "y": 955,
+      "bottom": 989
+     },
+     {
+      "sel": "button \"Cabin lights\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 289,
+      "iy": 3,
+      "barTop": 970,
+      "y": 997,
+      "bottom": 1031
+     },
+     {
+      "sel": "button \"After takeoff\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 289,
+      "iy": 3,
+      "barTop": 970,
+      "y": 997,
+      "bottom": 1031
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Announcer"
+    ],
+    "headings": [
+     "Announcer Pause Mute Stop Refresh Audio packs",
+     "Announcer",
+     "CABIN CREW AND PASSENGERS PRO",
+     "CABIN SERVICE TIMELINE PRO"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Procedures": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button.warning \"Electrical System Abnormal ELECTRICAL · WA\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 326,
+      "iy": 30,
+      "barTop": 970,
+      "y": 933,
+      "bottom": 1009
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Procedures"
+    ],
+    "headings": [
+     "Procedures PARKED · AIRBUS (FENIX STANDARD) Reset phase Reset all",
+     "Procedures"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Logbook": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Logbook"
+    ],
+    "headings": [
+     "Logbook RECORDER ARMED Refresh Start recording Complete flight Scoring",
+     "Logbook"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Black Box": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button#blackBoxPlay.control-button.primary-control \"Play Review\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 98,
+      "iy": 29,
+      "barTop": 970,
+      "y": 965,
+      "bottom": 999
+     },
+     {
+      "sel": "button#blackBoxStop.control-button \"Stop\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 53,
+      "iy": 29,
+      "barTop": 970,
+      "y": 965,
+      "bottom": 999
+     },
+     {
+      "sel": "button#blackBoxReplayStepBack.control-button.blackbox-step-button \"Step -1\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 68,
+      "iy": 29,
+      "barTop": 970,
+      "y": 965,
+      "bottom": 999
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Black Box"
+    ],
+    "headings": [
+     "Black Box READY TO RECORD AUTO-REFRESH Refresh Now",
+     "Black Box"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Career": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button.career-btn \"TAKE RATING\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 104,
+      "iy": 24,
+      "barTop": 970,
+      "y": 976,
+      "bottom": 1010
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Career"
+    ],
+    "headings": [
+     "Career ACTIVE · EUR",
+     "Career"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "OBS Tools": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "OBS Tools"
+    ],
+    "headings": [
+     "OBS Tools BROWSER SOURCE SETUP",
+     "OBS Tools"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "Settings": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  }
+ },
+ "settings_tabs": {
+  "Simulator": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings",
+     "SIMULATOR"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [
+     {
+      "sel": "button.control-button.primary-control \"Open FIDS Camera Panel\"",
+      "bar": "header.masthead",
+      "ix": 175,
+      "iy": 29,
+      "barTop": 0,
+      "y": -5,
+      "bottom": 29
+     }
+    ],
+    "clipped": []
+   }
+  },
+  "Aircraft adapters": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings",
+     "AIRCRAFT ADAPTERS"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Accounts": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "h1 \"Settings\"",
+      "bar": "header.masthead",
+      "ix": 64,
+      "iy": 16,
+      "barTop": 0,
+      "y": -4,
+      "bottom": 16
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [
+     {
+      "sel": "h1 \"Settings\"",
+      "bar": "header.masthead",
+      "ix": 64,
+      "iy": 16,
+      "barTop": 0,
+      "y": -4,
+      "bottom": 16
+     }
+    ],
+    "clipped": []
+   }
+  },
+  "Audio and voice": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button.primary \"Save system settings\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 151,
+      "iy": 15,
+      "barTop": 970,
+      "y": 985,
+      "bottom": 1019
+     },
+     {
+      "sel": "button#hostReloadSettings \"RELOAD\"",
+      "bar": "footer#statusStrip.status-strip",
+      "ix": 74,
+      "iy": 15,
+      "barTop": 970,
+      "y": 985,
+      "bottom": 1019
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings",
+     "AUDIO AND VOICE"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Display": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [
+     {
+      "sel": "button#buyProButton.control-button.primary-control \"BUY PRO, €24.99\"",
+      "bar": "header.masthead",
+      "ix": 129,
+      "iy": 22,
+      "barTop": 0,
+      "y": 22,
+      "bottom": 56
+     }
+    ],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Maps and charts": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Devices": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Notifications": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Maintenance": {
+   "cacheClearPanel": {
+    "visible": true,
+    "hidden": false
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Floating bubble": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  "Legal": {
+   "cacheClearPanel": {
+    "visible": false,
+    "hidden": true
+   },
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "scan_scrolled_bottom": {
+    "overlaps": [],
+    "clipped": []
+   }
+  }
+ },
+ "standalone": {
+  "/first-officer": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Your crew"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/cabin": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Cabin motion"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/streamer": {
+   "status": 404,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/cloud-logbook": {
+   "status": 404,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/dispatch-docs": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Dispatch documents"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/notifications": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Notifications"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/vatsim-fids": {
+   "status": 200,
+   "scan": {
+    "clipped": [
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 15,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"U\"",
+      "sw": 14,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 18,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 15,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 48,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 48,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"O\"",
+      "sw": 27,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 40,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"Q\"",
+      "sw": 32,
+      "cw": 27,
+      "sh": 48,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.blank \"O\"",
+      "sw": 27,
+      "cw": 22,
+      "sh": 40,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"Q\"",
+      "sw": 32,
+      "cw": 27,
+      "sh": 48,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"O\"",
+      "sw": 27,
+      "cw": 22,
+      "sh": 40,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 40,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 48,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 40,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char \"O\"",
+      "sw": 27,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     }
+    ],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1339,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/traffic-board": {
+   "status": 200,
+   "scan": {
+    "clipped": [
+     {
+      "sel": "span.flap-word.big \"9 X W\"",
+      "sw": 238,
+      "cw": 225,
+      "sh": 88,
+      "ch": 87
+     },
+     {
+      "sel": "span.flap-char.spin \"W\"",
+      "sw": 67,
+      "cw": 52,
+      "sh": 87,
+      "ch": 85
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 15,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"U\"",
+      "sw": 14,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 18,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char \"N\"",
+      "sw": 15,
+      "cw": 11,
+      "sh": 24,
+      "ch": 23
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.blank \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"W\"",
+      "sw": 38,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"W\"",
+      "sw": 38,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"Q\"",
+      "sw": 32,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char \"O\"",
+      "sw": 27,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"W\"",
+      "sw": 38,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.blank \"M\"",
+      "sw": 31,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"M\"",
+      "sw": 36,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 26,
+      "cw": 22,
+      "sh": 41,
+      "ch": 40
+     },
+     {
+      "sel": "span.flap-char.spin \"N\"",
+      "sw": 30,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     },
+     {
+      "sel": "span.flap-char.spin \"Q\"",
+      "sw": 32,
+      "cw": 27,
+      "sh": 49,
+      "ch": 48
+     }
+    ],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1339,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/packs": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Theme & airline packs"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1388,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/roadmap": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Roadmap vote"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/voice-training": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Voice training"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/intercom/callers": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/streamer/cabin": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/cabin-overlay": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/obs": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [],
+    "headings": [],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/legal/EULA.html": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "OPS ROOM End User Licence Agreement"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 2156,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/legal/Privacy.html": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "OPS ROOM Privacy Policy"
+    ],
+    "headings": [],
+    "docW": 1600,
+    "docH": 2218,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  },
+  "/cargo": {
+   "status": 200,
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Status Board"
+    ],
+    "headings": [
+     "Status Board Refresh OFP Reconnect MSFS",
+     "Status Board"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   }
+  }
+ },
+ "dialogs": {
+  "see_pro_target": {
+   "url": "http://127.0.0.1:18698/#system",
+   "hash": "#system",
+   "visiblePage": "page-system",
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Settings"
+    ],
+    "headings": [
+     "Settings STORED ON SIMULATOR PC",
+     "Settings",
+     "SIMULATOR"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "licencePanel": {
+    "y": 0,
+    "text": "LICENCE & PROFREE TIER BUY PRO, €24.99 Open the checkout page Cancel LICENCE KEY Activate Check Now Deactivate This PC × The same licence works on up to 6 PCs. Packs"
+   }
+  },
+  "logbook_scoring_rules": {
+   "scan": {
+    "clipped": [],
+    "outside": [],
+    "overlaps": [],
+    "artifacts": [],
+    "filler": [],
+    "emDashes": 0,
+    "enDashes": 0,
+    "h1s": [
+     "Logbook"
+    ],
+    "headings": [
+     "Logbook RECORDER ARMED Refresh Start recording Complete flight Scoring",
+     "Logbook"
+    ],
+    "docW": 1600,
+    "docH": 1000,
+    "vw": 1600,
+    "vh": 1000,
+    "dpr": 1
+   },
+   "text": "Scoring rules Close Score starts at 100. Landing rate, touchdown g-force, runway alignment, bounce events, unstable approach and recorded violations apply proportional deductions. This is a simulator debrief aid, not an operational safety score."
+  }
+ },
+ "env": {
+  "dpr": 1,
+  "vw": 1600,
+  "vh": 1000,
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+  "htmlClass": "opsroom-app-window"
+ },
+ "first_run": {
+  "pro_intro_visible": false,
+  "scan": {
+   "clipped": [],
+   "outside": [],
+   "overlaps": [],
+   "artifacts": [],
+   "filler": [],
+   "emDashes": 0,
+   "enDashes": 0,
+   "h1s": [],
+   "headings": [],
+   "docW": 1600,
+   "docH": 1000,
+   "vw": 1600,
+   "vh": 1000,
+   "dpr": 1
+  },
+  "text": "OPS ROOM PRO × Voices Packs Career profiles Logbook Crew extras CONTINUE",
+  "wizard": []
+ },
+ "home": {
+  "scan": {
+   "clipped": [],
+   "outside": [],
+   "overlaps": [],
+   "artifacts": [],
+   "filler": [],
+   "emDashes": 0,
+   "enDashes": 0,
+   "h1s": [],
+   "headings": [],
+   "docW": 1600,
+   "docH": 1000,
+   "vw": 1600,
+   "vh": 1000,
+   "dpr": 1
+  },
+  "banner": {
+   "banner": {
+    "x": 272,
+    "y": 785,
+    "w": 1056,
+    "h": 52,
+    "bottom": 837,
+    "center": [
+     800,
+     811
+    ],
+    "hit": "pro-banner-text"
+   },
+   "seePro": {
+    "x": 1191,
+    "y": 794,
+    "w": 70,
+    "h": 34,
+    "bottom": 828,
+    "center": [
+     1226,
+     811
+    ],
+    "hit": "pro-banner-link"
+   },
+   "closeX": {
+    "x": 1271,
+    "y": 794,
+    "w": 44,
+    "h": 34,
+    "bottom": 828,
+    "center": [
+     1293,
+     811
+    ],
+    "hit": "pro-banner-x"
+   },
+   "stripTop": 970,
+   "bannerHidden": false
+  }
+ },
+ "errors": [
+  {
+   "page": "/streamer",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "page": "/cloud-logbook",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  }
+ ],
+ "failed": [
+  {
+   "page": "/streamer",
+   "status": 404,
+   "url": "http://127.0.0.1:18698/streamer"
+  },
+  {
+   "page": "/cloud-logbook",
+   "status": 404,
+   "url": "http://127.0.0.1:18698/cloud-logbook"
+  }
+ ],
+ "console_verbose_count": 10,
+ "finished": "2026-12-29T11:17:49Z"
+}

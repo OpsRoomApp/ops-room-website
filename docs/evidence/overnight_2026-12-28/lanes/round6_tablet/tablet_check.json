@@ -1,0 +1,989 @@
+{
+  "generated_utc": "2026-12-29T10:41:13Z",
+  "packages": [
+    {
+      "name": "ops-room-tablet",
+      "dist": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\dist\\simobjects\\ops-room-tablet",
+      "community": "C:\\Users\\badgu\\AppData\\Local\\Packages\\Microsoft.Limitless_8wekyb3d8bbwe\\LocalCache\\Packages\\Community\\ops-room-tablet",
+      "errors": [],
+      "dist_exists": true,
+      "community_exists": true,
+      "dist_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "community_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "missing_in_community": [],
+      "extra_in_community": [],
+      "manifest": {
+        "dist": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        },
+        "community": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        }
+      },
+      "layout_raw": {
+        "dist": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134423998014358464
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 26410,
+              "date": 134429285915935712
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134423998014378448
+            }
+          ]
+        },
+        "community": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134423998014358464
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 26410,
+              "date": 134429285915935712
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134423998014378448
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "file": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+          "dist_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "comm_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "match": true,
+          "dist_size": 688,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 688,
+          "comm_mtime": "2026-12-22T07:56:41Z"
+        },
+        {
+          "file": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+          "dist_sha256": "7a24bc704bed9b2854d2d63726efefa722b01ff7c3adbdc61e83d5a2b1e2d495",
+          "comm_sha256": "7a24bc704bed9b2854d2d63726efefa722b01ff7c3adbdc61e83d5a2b1e2d495",
+          "match": true,
+          "dist_size": 26410,
+          "dist_mtime": "2026-12-28T10:49:51Z",
+          "comm_size": 26410,
+          "comm_mtime": "2026-12-28T10:49:51Z"
+        },
+        {
+          "file": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+          "dist_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "comm_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "match": true,
+          "dist_size": 1086,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 1086,
+          "comm_mtime": "2026-12-22T07:56:41Z"
+        }
+      ],
+      "meta_files": {
+        "manifest.json": {
+          "dist_sha256": "1df0e7ce4ab48d9e1fe8ee8641d739aa1216d722174db70830335ca7282bf50e",
+          "comm_sha256": "1df0e7ce4ab48d9e1fe8ee8641d739aa1216d722174db70830335ca7282bf50e",
+          "match": true
+        },
+        "layout.json": {
+          "dist_sha256": "516c44be0e339749508095cc9851d0f4531f2b15e6863af40fcc53d6e276c907",
+          "comm_sha256": "516c44be0e339749508095cc9851d0f4531f2b15e6863af40fcc53d6e276c907",
+          "match": true
+        }
+      },
+      "layout_check": {
+        "dist": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134423998014358464,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": 0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 26410,
+              "size_actual": 26410,
+              "size_ok": true,
+              "date_raw": 134429285915935712,
+              "date_utc": "2026-12-28T10:49:51Z",
+              "file_mtime_utc": "2026-12-28T10:49:51Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134423998014378448,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        },
+        "community": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134423998014358464,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": 0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 26410,
+              "size_actual": 26410,
+              "size_ok": true,
+              "date_raw": 134429285915935712,
+              "date_utc": "2026-12-28T10:49:51Z",
+              "file_mtime_utc": "2026-12-28T10:49:51Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134423998014378448,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        }
+      },
+      "version_markers": {
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html": {
+          "hits": {},
+          "byte_identical": true
+        },
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg": {
+          "hits": {},
+          "byte_identical": true
+        }
+      }
+    },
+    {
+      "name": "ops-room-efb",
+      "dist": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\dist\\simobjects\\ops-room-efb",
+      "community": "C:\\Users\\badgu\\AppData\\Local\\Packages\\Microsoft.Limitless_8wekyb3d8bbwe\\LocalCache\\Packages\\Community\\ops-room-efb",
+      "errors": [],
+      "dist_exists": true,
+      "community_exists": true,
+      "dist_files": [
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+        "layout.json",
+        "manifest.json"
+      ],
+      "community_files": [
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+        "layout.json",
+        "manifest.json"
+      ],
+      "missing_in_community": [],
+      "extra_in_community": [],
+      "manifest": {
+        "dist": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM EFB",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "OPS ROOM app for the native MSFS 2024 EFB. Opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, datalink, procedures, logbook, black box and more) inside the cockpit tablet, talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        },
+        "community": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM EFB",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "OPS ROOM app for the native MSFS 2024 EFB. Opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, datalink, procedures, logbook, black box and more) inside the cockpit tablet, talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        }
+      },
+      "layout_raw": {
+        "dist": {
+          "content": [
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+              "size": 719,
+              "date": 134423998014718304
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+              "size": 1754,
+              "date": 134423998014718304
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+              "size": 10770,
+              "date": 134423998014718304
+            }
+          ]
+        },
+        "community": {
+          "content": [
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+              "size": 719,
+              "date": 134423998014718304
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+              "size": 1754,
+              "date": 134423998014718304
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+              "size": 10770,
+              "date": 134423998014718304
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "file": "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+          "dist_sha256": "8d62d62ce799ba8d09cc3e801aea880639e5a4df3a52bcae4cd4d213c3f86c60",
+          "comm_sha256": "8d62d62ce799ba8d09cc3e801aea880639e5a4df3a52bcae4cd4d213c3f86c60",
+          "match": true,
+          "dist_size": 719,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 719,
+          "comm_mtime": "2026-12-22T07:56:41Z"
+        },
+        {
+          "file": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+          "dist_sha256": "1d24f59c3191669bd6db4db09656085516e503f9f8397be2c4c29145a2484404",
+          "comm_sha256": "1d24f59c3191669bd6db4db09656085516e503f9f8397be2c4c29145a2484404",
+          "match": true,
+          "dist_size": 1754,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 1754,
+          "comm_mtime": "2026-12-22T07:56:41Z"
+        },
+        {
+          "file": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+          "dist_sha256": "ea7df21e04817b88a85039b8a29198e29971fd68aa3f09e744590751880b4bfe",
+          "comm_sha256": "ea7df21e04817b88a85039b8a29198e29971fd68aa3f09e744590751880b4bfe",
+          "match": true,
+          "dist_size": 10770,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 10770,
+          "comm_mtime": "2026-12-22T07:56:41Z"
+        }
+      ],
+      "meta_files": {
+        "manifest.json": {
+          "dist_sha256": "ccfdb0b0b0bcfb2fe4f8a66584f64222db72cc925c07c0c3e06d08e89fef380e",
+          "comm_sha256": "ccfdb0b0b0bcfb2fe4f8a66584f64222db72cc925c07c0c3e06d08e89fef380e",
+          "match": true
+        },
+        "layout.json": {
+          "dist_sha256": "2a061f8bba1b662dc35e86edeb41211c3a3373a9496ee80b402d9b8b956967be",
+          "comm_sha256": "2a061f8bba1b662dc35e86edeb41211c3a3373a9496ee80b402d9b8b956967be",
+          "match": true
+        }
+      },
+      "layout_check": {
+        "dist": {
+          "entries": [
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+              "exists": true,
+              "size_declared": 719,
+              "size_actual": 719,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+              "exists": true,
+              "size_declared": 1754,
+              "size_actual": 1754,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+              "exists": true,
+              "size_declared": 10770,
+              "size_actual": 10770,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        },
+        "community": {
+          "entries": [
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg",
+              "exists": true,
+              "size_declared": 719,
+              "size_actual": 719,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css",
+              "exists": true,
+              "size_declared": 1754,
+              "size_actual": 1754,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js",
+              "exists": true,
+              "size_declared": 10770,
+              "size_actual": 10770,
+              "size_ok": true,
+              "date_raw": 134423998014718304,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        }
+      },
+      "version_markers": {
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/Assets/app-icon.svg": {
+          "hits": {},
+          "byte_identical": true
+        },
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.css": {
+          "hits": {},
+          "byte_identical": true
+        },
+        "html_ui/efb_ui/efb_apps/OPSRoomEfb/OPSRoomEfb.js": {
+          "hits": {
+            "version": [
+              "iner + App). This is the standard,   // version-stable registration surface shared by every EFB app;",
+              "Efb = Container.instance;   const EfbApiVersion = \"1.0.3\";    class App {     constructor() {       ",
+              "D\", this.name, this.internalName, EfbApiVersion, this.getVersion());       return Promise.resolve();",
+              "is.internalName, EfbApiVersion, this.getVersion());       return Promise.resolve();     }     async ",
+              " : this.options.isFavoritable; }     getVersion() { return \"\"; }   }    // -------------------------"
+            ]
+          },
+          "byte_identical": true
+        }
+      }
+    }
+  ],
+  "msfs2020": [
+    {
+      "name": "msfs2020_store/ops-room-tablet",
+      "dist": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\dist\\simobjects\\ops-room-tablet",
+      "community": "C:\\Users\\badgu\\AppData\\Local\\Packages\\Microsoft.FlightSimulator_8wekyb3d8bbwe\\LocalCache\\Packages\\Community\\ops-room-tablet",
+      "errors": [],
+      "dist_exists": true,
+      "community_exists": true,
+      "dist_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "community_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "missing_in_community": [],
+      "extra_in_community": [],
+      "manifest": {
+        "dist": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        },
+        "community": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.25.0",
+          "minimum_game_version": "1.37.12",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        }
+      },
+      "layout_raw": {
+        "dist": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134423998014358464
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 26410,
+              "date": 134429285915935712
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134423998014378448
+            }
+          ]
+        },
+        "community": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134312212227411264
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 17960,
+              "date": 134312350997768688
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134312166094362048
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "file": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+          "dist_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "comm_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "match": true,
+          "dist_size": 688,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 688,
+          "comm_mtime": "2026-08-14T21:30:08Z"
+        },
+        {
+          "file": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+          "dist_sha256": "7a24bc704bed9b2854d2d63726efefa722b01ff7c3adbdc61e83d5a2b1e2d495",
+          "comm_sha256": "9e1147f82b52ab1269e0916f98ab0d8cb8293f94a83b77fdf992ffe6b810af52",
+          "match": false,
+          "dist_size": 26410,
+          "dist_mtime": "2026-12-28T10:49:51Z",
+          "comm_size": 17960,
+          "comm_mtime": "2026-08-15T02:38:18Z"
+        },
+        {
+          "file": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+          "dist_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "comm_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "match": true,
+          "dist_size": 1086,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 1086,
+          "comm_mtime": "2026-08-14T22:47:02Z"
+        }
+      ],
+      "meta_files": {
+        "manifest.json": {
+          "dist_sha256": "1df0e7ce4ab48d9e1fe8ee8641d739aa1216d722174db70830335ca7282bf50e",
+          "comm_sha256": "7f9d4f9b3a5dce9db97f2b14320178b95bbe65bd76b0ee7d835889e96d64b89f",
+          "match": false
+        },
+        "layout.json": {
+          "dist_sha256": "516c44be0e339749508095cc9851d0f4531f2b15e6863af40fcc53d6e276c907",
+          "comm_sha256": "e0d041833dd0dd64aaa15f6d7398911451863a56e2b13c7d088746c2184fbf89",
+          "match": false
+        }
+      },
+      "layout_check": {
+        "dist": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134423998014358464,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": 0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 26410,
+              "size_actual": 26410,
+              "size_ok": true,
+              "date_raw": 134429285915935712,
+              "date_utc": "2026-12-28T10:49:51Z",
+              "file_mtime_utc": "2026-12-28T10:49:51Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134423998014378448,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        },
+        "community": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134312212227411264,
+              "date_utc": "2026-08-14T22:47:02Z",
+              "file_mtime_utc": "2026-08-14T22:47:02Z",
+              "date_minus_mtime_seconds": 0.741,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 17960,
+              "size_actual": 17960,
+              "size_ok": true,
+              "date_raw": 134312350997768688,
+              "date_utc": "2026-08-15T02:38:19Z",
+              "file_mtime_utc": "2026-08-15T02:38:18Z",
+              "date_minus_mtime_seconds": 1.777,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134312166094362048,
+              "date_utc": "2026-08-14T21:30:09Z",
+              "file_mtime_utc": "2026-08-14T21:30:08Z",
+              "date_minus_mtime_seconds": 1.436,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        }
+      },
+      "version_markers": {
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html": {
+          "hits": {},
+          "byte_identical": false
+        },
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg": {
+          "hits": {},
+          "byte_identical": true
+        }
+      }
+    },
+    {
+      "name": "msfs2020_store/ops-room-efb",
+      "community_exists": false,
+      "community": "C:\\Users\\badgu\\AppData\\Local\\Packages\\Microsoft.FlightSimulator_8wekyb3d8bbwe\\LocalCache\\Packages\\Community\\ops-room-efb"
+    },
+    {
+      "name": "msfs2020_steam_roaming/ops-room-tablet",
+      "dist": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\dist\\simobjects\\ops-room-tablet",
+      "community": "C:\\Users\\badgu\\AppData\\Roaming\\Microsoft Flight Simulator\\Packages\\Community\\ops-room-tablet",
+      "errors": [],
+      "dist_exists": true,
+      "community_exists": true,
+      "dist_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "community_files": [
+        "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+        "layout.json",
+        "manifest.json"
+      ],
+      "missing_in_community": [],
+      "extra_in_community": [],
+      "manifest": {
+        "dist": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.96.0",
+          "minimum_game_version": "1.0.0",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        },
+        "community": {
+          "dependencies": [],
+          "content_type": "MISC",
+          "title": "OPS ROOM Tablet",
+          "manufacturer": "OPS ROOM",
+          "creator": "OPS ROOM",
+          "package_version": "0.25.0",
+          "minimum_game_version": "1.37.12",
+          "release_notes": {
+            "neutral": {
+              "LastUpdate": "In-game tablet panel for MSFS 2020 and MSFS 2024. Adds an OPS ROOM toolbar button that opens the full operations console (status, FIDS, dispatch, briefing, scratchpad, flight watch, live map, datalink, procedures, logbook, black box and more) as a tablet-style panel talking to the OPS ROOM desktop app on localhost."
+            }
+          }
+        }
+      },
+      "layout_raw": {
+        "dist": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134423998014358464
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 26410,
+              "date": 134429285915935712
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134423998014378448
+            }
+          ]
+        },
+        "community": {
+          "content": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "size": 1086,
+              "date": 134312212227411264
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "size": 17960,
+              "date": 134312350997768688
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "size": 688,
+              "date": 134312166094362048
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "file": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+          "dist_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "comm_sha256": "eefc6b563ce52874cac29e17d0cc3dcee888248cc7804e8a9ef5d37cf8df0265",
+          "match": true,
+          "dist_size": 688,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 688,
+          "comm_mtime": "2026-08-14T21:30:08Z"
+        },
+        {
+          "file": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+          "dist_sha256": "7a24bc704bed9b2854d2d63726efefa722b01ff7c3adbdc61e83d5a2b1e2d495",
+          "comm_sha256": "9e1147f82b52ab1269e0916f98ab0d8cb8293f94a83b77fdf992ffe6b810af52",
+          "match": false,
+          "dist_size": 26410,
+          "dist_mtime": "2026-12-28T10:49:51Z",
+          "comm_size": 17960,
+          "comm_mtime": "2026-08-15T02:38:18Z"
+        },
+        {
+          "file": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+          "dist_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "comm_sha256": "0db18b14f63700c559710fa0a402925bb82acf3dfb1ac3efb660c3dffee51f38",
+          "match": true,
+          "dist_size": 1086,
+          "dist_mtime": "2026-12-22T07:56:41Z",
+          "comm_size": 1086,
+          "comm_mtime": "2026-08-14T22:47:02Z"
+        }
+      ],
+      "meta_files": {
+        "manifest.json": {
+          "dist_sha256": "1df0e7ce4ab48d9e1fe8ee8641d739aa1216d722174db70830335ca7282bf50e",
+          "comm_sha256": "7f9d4f9b3a5dce9db97f2b14320178b95bbe65bd76b0ee7d835889e96d64b89f",
+          "match": false
+        },
+        "layout.json": {
+          "dist_sha256": "516c44be0e339749508095cc9851d0f4531f2b15e6863af40fcc53d6e276c907",
+          "comm_sha256": "e0d041833dd0dd64aaa15f6d7398911451863a56e2b13c7d088746c2184fbf89",
+          "match": false
+        }
+      },
+      "layout_check": {
+        "dist": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134423998014358464,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": 0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 26410,
+              "size_actual": 26410,
+              "size_ok": true,
+              "date_raw": 134429285915935712,
+              "date_utc": "2026-12-28T10:49:51Z",
+              "file_mtime_utc": "2026-12-28T10:49:51Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134423998014378448,
+              "date_utc": "2026-12-22T07:56:41Z",
+              "file_mtime_utc": "2026-12-22T07:56:41Z",
+              "date_minus_mtime_seconds": -0.0,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        },
+        "community": {
+          "entries": [
+            {
+              "path": "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg",
+              "exists": true,
+              "size_declared": 1086,
+              "size_actual": 1086,
+              "size_ok": true,
+              "date_raw": 134312212227411264,
+              "date_utc": "2026-08-14T22:47:02Z",
+              "file_mtime_utc": "2026-08-14T22:47:02Z",
+              "date_minus_mtime_seconds": 0.741,
+              "date_valid_range": true
+            },
+            {
+              "path": "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html",
+              "exists": true,
+              "size_declared": 17960,
+              "size_actual": 17960,
+              "size_ok": true,
+              "date_raw": 134312350997768688,
+              "date_utc": "2026-08-15T02:38:19Z",
+              "file_mtime_utc": "2026-08-15T02:38:18Z",
+              "date_minus_mtime_seconds": 1.777,
+              "date_valid_range": true
+            },
+            {
+              "path": "InGamePanels/InGamePanel_OPSRoomTablet.spb",
+              "exists": true,
+              "size_declared": 688,
+              "size_actual": 688,
+              "size_ok": true,
+              "date_raw": 134312166094362048,
+              "date_utc": "2026-08-14T21:30:09Z",
+              "file_mtime_utc": "2026-08-14T21:30:08Z",
+              "date_minus_mtime_seconds": 1.436,
+              "date_valid_range": true
+            }
+          ],
+          "listed_count": 3,
+          "actual_count": 3,
+          "missing_from_layout": [],
+          "layout_extra_files": [],
+          "duplicates": []
+        }
+      },
+      "version_markers": {
+        "html_ui/InGamePanels/OPSRoomTablet/OPSRoomTablet.html": {
+          "hits": {},
+          "byte_identical": false
+        },
+        "html_ui/icons/toolbar/ICON_TOOLBAR_OPS_ROOM.svg": {
+          "hits": {},
+          "byte_identical": true
+        }
+      }
+    },
+    {
+      "name": "msfs2020_steam_roaming/ops-room-efb",
+      "community_exists": false,
+      "community": "C:\\Users\\badgu\\AppData\\Roaming\\Microsoft Flight Simulator\\Packages\\Community\\ops-room-efb"
+    }
+  ]
+}
