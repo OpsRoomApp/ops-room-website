@@ -15,7 +15,7 @@ function Meta({ label, children }) {
   return (
     <div style={{ minWidth: 0 }}>
       <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '—'}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '-'}</div>
     </div>
   );
 }
@@ -189,7 +189,7 @@ export default function SupportRequests() {
 
           <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>Message</div>
           <div style={{ fontSize: 13, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55, marginBottom: 'var(--sp-5)' }}>
-            {detail.message || '—'}
+            {detail.message || '-'}
           </div>
 
           <div className="grid-2">
@@ -253,18 +253,18 @@ export default function SupportRequests() {
                       </td>
                       <td>{statusBadge(item.status)}</td>
                       <td>
-                        <div>{item.name || '—'}</div>
-                        <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>{item.email || '—'}</div>
+                        <div>{item.name || '-'}</div>
+                        <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>{item.email || '-'}</div>
                       </td>
                       <td style={{ maxWidth: '220px' }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {item.subject || '—'}
+                          {item.subject || '-'}
                         </div>
                         <div className="mono-dim" style={{ fontSize: 11 }}>{item.id}</div>
                       </td>
                       <td style={{ maxWidth: '320px' }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-dim)' }}>
-                          {item.message || '—'}
+                          {item.message || '-'}
                         </div>
                       </td>
                       <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
@@ -281,7 +281,7 @@ export default function SupportRequests() {
                 padding: '12px 16px', borderTop: '1px solid var(--border)',
               }}>
                 <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>
-                  {filters.offset + 1}–{Math.min(filters.offset + pageLimit, total)} of {total}
+                  {filters.offset + 1}-{Math.min(filters.offset + pageLimit, total)} of {total}
                 </span>
                 <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
                   <button

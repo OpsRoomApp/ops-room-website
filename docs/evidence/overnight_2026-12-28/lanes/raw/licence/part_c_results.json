@@ -1,0 +1,177 @@
+{
+ "results": [
+  {
+   "test": "FO chat token after revoke refused",
+   "status": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked",
+    "detail": "A signed OPS ROOM Pro licence is required for two-way chat."
+   }
+  },
+  {
+   "test": "FO chat Bearer token after revoke refused",
+   "status": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked",
+    "detail": "A signed OPS ROOM Pro licence is required for two-way chat."
+   }
+  },
+  {
+   "test": "K4 verify after revoke",
+   "status": 403,
+   "ms": 385.0,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "K4 activate after revoke",
+   "status": 403,
+   "ms": 422.8,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "K4 flags after revoke",
+   "status": 403,
+   "ms": 381.8,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "K4 deactivate after revoke",
+   "status": 403,
+   "ms": 593.5,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "K3 verify after revoke",
+   "status": 403,
+   "ms": 416.9,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "K3 activate after revoke",
+   "status": 403,
+   "ms": 357.9,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "unknown key activate",
+   "status": 403,
+   "ms": 353.4,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "unknown key verify",
+   "status": 403,
+   "ms": 395.5,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "unknown key deactivate",
+   "status": 403,
+   "ms": 503.0,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "unknown key flags",
+   "status": 403,
+   "ms": 420.1,
+   "expect": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked"
+   }
+  },
+  {
+   "test": "unknown legacy-format key activate",
+   "status": 429,
+   "ms": 461.0,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": false,
+    "error": "rate_limited"
+   }
+  }
+ ],
+ "timings": [
+  {
+   "label": "unknown key activate",
+   "n": 6,
+   "statuses": [
+    429
+   ],
+   "min_ms": 237.6,
+   "median_ms": 370.0,
+   "max_ms": 680.2
+  },
+  {
+   "label": "revoked key activate",
+   "n": 6,
+   "statuses": [
+    429
+   ],
+   "min_ms": 195.3,
+   "median_ms": 297.1,
+   "max_ms": 342.3
+  },
+  {
+   "label": "missing field (no key)",
+   "n": 6,
+   "statuses": [
+    429
+   ],
+   "min_ms": 188.9,
+   "median_ms": 330.5,
+   "max_ms": 447.0
+  }
+ ]
+}

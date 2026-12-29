@@ -117,6 +117,14 @@ r = client.get("/api/v1/support", params={"status": "open"})
 body = r.json()
 check("status filter", body.get("ok") is True and body.get("total", 0) >= 1, str(body)[:200])
 
+# 11b. non-string field is rejected, not coerced to text
+r = client.post("/api/v1/support", json={"name": 123, "email": "x@example.com", "subject": "s", "message": "this is a long enough message for the test"})
+body = r.json()
+check("non-string name rejected", r.status_code == 200 and body.get("ok") is False and "name" in str(body.get("error", "")).lower(), str(body)[:200])
+r = client.post("/api/v1/support", json={"name": "Jane", "email": 123, "subject": "s", "message": "this is a long enough message for the test"})
+body = r.json()
+check("non-string email rejected", r.status_code == 200 and body.get("ok") is False, str(body)[:200])
+
 # 12. rate limit (isolated IP via header)
 os.environ["SUPPORT_RATE_LIMIT_PER_MIN"] = "2"
 support.SUPPORT_RATE_LIMIT_PER_MIN = 2

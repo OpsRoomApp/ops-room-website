@@ -41,6 +41,13 @@ function deliveryLabel(delivery) {
   return '-';
 }
 
+function maskKey(key) {
+  const text = String(key || '').toUpperCase();
+  if (text.length < 4) return '****';
+  const prefix = text.startsWith('OR-') ? 'OR-' : text.startsWith('OPS') ? 'OPS' : '';
+  return `${prefix}****-****-****-${text.slice(-4)}`;
+}
+
 function statusLabel(order) {
   if (order.status === 'fulfilled') return 'fulfilled';
   return order.status || '-';
@@ -67,6 +74,7 @@ export default function Orders() {
   const [resending, setResending] = useState('');
   const [copied, setCopied] = useState('');
   const [notice, setNotice] = useState('');
+  const [revealed, setRevealed] = useState({});
 
   const load = useCallback(() => {
     setLoading(true);
@@ -111,13 +119,38 @@ export default function Orders() {
     }
   };
 
-  const handleCopy = async (key) => {
+  // The API only returns masked keys. Show / Copy asks for one full key on demand.
+  const revealKey = async (sessionId) => {
+    const resp = await fetch(`${ORDERS_API}/${encodeURIComponent(sessionId)}/licence-key`, {
+      credentials: 'include',
+    });
+    if (!resp.ok) throw new Error('reveal failed');
+    const body = await resp.json();
+    return body.licence_key || '';
+  };
+
+  const handleToggleReveal = async (sessionId) => {
+    if (revealed[sessionId]) {
+      setRevealed((prev) => ({ ...prev, [sessionId]: '' }));
+      return;
+    }
+    setNotice('');
     try {
-      await navigator.clipboard.writeText(key);
-      setCopied(key);
-      setTimeout(() => setCopied((v) => (v === key ? '' : v)), 2000);
+      const key = await revealKey(sessionId);
+      setRevealed((prev) => ({ ...prev, [sessionId]: key }));
     } catch {
-      setNotice('Copy failed. Select the key and copy it by hand.');
+      setNotice('Could not reveal the licence key.');
+    }
+  };
+
+  const handleCopy = async (sessionId) => {
+    try {
+      const key = revealed[sessionId] || (await revealKey(sessionId));
+      await navigator.clipboard.writeText(key);
+      setCopied(sessionId);
+      setTimeout(() => setCopied((v) => (v === sessionId ? '' : v)), 2000);
+    } catch {
+      setNotice('Copy failed. Open Show and copy the key by hand.');
     }
   };
 
@@ -216,16 +249,25 @@ export default function Orders() {
                         <td className="num" style={{ whiteSpace: 'nowrap' }}>{fmtAmount(o)}</td>
                         <td><Badge tone={STATUS_TONE[o.status] || 'neutral'}>{statusLabel(o)}</Badge></td>
                         <td>
-                          {o.licence_key ? (
+                          {o.has_licence_key ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                              <span className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{o.licence_key}</span>
+                              <span className="mono-dim" style={{ whiteSpace: 'nowrap' }}>
+                                {revealed[o.session_id] || o.licence_key_masked || maskKey(o.session_id)}
+                              </span>
                               <button
                                 type="button"
                                 className="btn btn-sm"
-                                onClick={() => handleCopy(o.licence_key)}
+                                onClick={() => handleToggleReveal(o.session_id)}
+                              >
+                                {revealed[o.session_id] ? 'Hide' : 'Show'}
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-sm"
+                                onClick={() => handleCopy(o.session_id)}
                                 aria-label={`Copy licence key for ${o.email || o.session_id}`}
                               >
-                                {copied === o.licence_key ? 'Copied' : 'Copy'}
+                                {copied === o.session_id ? 'Copied' : 'Copy'}
                               </button>
                             </div>
                           ) : (
@@ -242,7 +284,7 @@ export default function Orders() {
                         </td>
                         <td>
                           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                            {o.licence_key && (
+                            {o.has_licence_key && (
                               <button
                                 type="button"
                                 className="btn btn-sm"
@@ -252,7 +294,7 @@ export default function Orders() {
                                 {resending === o.session_id ? 'Sending…' : 'Resend email'}
                               </button>
                             )}
-                            {!o.licence_key && <span className="dim">-</span>}
+                            {!o.has_licence_key && <span className="dim">-</span>}
                           </div>
                         </td>
                       </tr>

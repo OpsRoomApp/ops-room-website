@@ -1,0 +1,6 @@
+{'session_id': 'cs_live_qa_overnight_0001', 'status': 'fulfilled', 'licence_key': 'OR-DC4Z-NY5H-XPHH-XPJB-Z8EQ-4A24-YFHN', 'licence_id': 'lic_0d34875b7d61bffb', 'payment_intent': 'pi_qa_overnight_0001', 'delivery': 'pending', 'delivery_detail': '', 'email': '', 'discord_id': None}
+LIC: {'licence_key': 'OR-DC4Z-NY5H-XPHH-XPJB-Z8EQ-4A24-YFHN', 'licence_id': 'lic_0d34875b7d61bffb', 'plan': 'pro', 'seats': 6, 'status': 'active', 'note': 'Stripe cs_live_qa_overnight_0001', 'expires_at': 2113865645}
+total QA orders: 1
+total QA licences by note: 1
+orders total: 8
+recent real orders (masked, read-only): [('cs_liv...', 'pending', ''), ('cs_liv...', 'pending', 'q***@example.com'), ('cs_liv...', 'pending', 'q***@example.com'), ('cs_liv...', 'pending', ''), ('cs_liv...', 'pending', '')]

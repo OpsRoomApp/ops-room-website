@@ -1,0 +1,405 @@
+{
+ "results": [
+  {
+   "test": "K1 activate (FO flag test)",
+   "status": 200,
+   "ms": 424.3,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6IjVOZlpYMUlsSjFMRU43V1VhN3MwalBrcnAzSU8wNGNEY2stcDRMUDdvdDgiLCJleHAiOjE3OTg3NTk3NzEsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5jYWJpbiIsInByby5kaXZlcnNpb24iLCJwcm8uYmxhY2tib3guY2xvdWQiLCJwcm8ucGFja3MiLCJwcm8uZm8iLCJwcm8uc3luYyIsInByby5saXZlIiwicHJvLnJvYWRtYXAiLCJwcm8udm9pY2Uuc3R0IiwicHJvLnBpcmVwLmV4cG9ydCIsInByby5yb3V0ZSIsInByby5jaGFydHMiLCJwcm8ud2VhdGhlciIsInByby5nc3giXSwiaWF0IjoxNzk4NTAzNzExLCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODc1OTc3MSwibGlkIjoibGljX2FmMmY1ODQ0NWU3Mzc2YmIiLCJwbGFuIjoicHJvIiwic2VhdCI6Miwic2VhdHMiOjYsInYiOjF9.1AZBUp8bJq0uWShrbr9wsJZJuFR8dyVAYyRjCpYOTMJWaigYqtjP5sRnKtZcGAWIr5OlA3KqDyhEe99jadfgBQ",
+    "licence": {
+     "licence_id": "lic_af2f58445e7376bb",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.cabin",
+      "pro.diversion",
+      "pro.blackbox.cloud",
+      "pro.packs",
+      "pro.fo",
+      "pro.sync",
+      "pro.live",
+      "pro.roadmap",
+      "pro.voice.stt",
+      "pro.pirep.export",
+      "pro.route",
+      "pro.charts",
+      "pro.weather",
+      "pro.gsx"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-31T23:29:31Z"
+    },
+    "next_nonce": "iHYPQbakhKcd2hGyxRC6SLuJN_iDX5EST0AcFH7eeog",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "FO token without pro.first_officer refused",
+   "status": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "pro_required",
+    "detail": "A signed OPS ROOM Pro licence is required for two-way chat."
+   }
+  },
+  {
+   "test": "K1 deactivate (FO flag test)",
+   "status": 200,
+   "ms": 373.7,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "released_seat": 2
+   }
+  },
+  {
+   "test": "K4 activate D2",
+   "status": 200,
+   "ms": 228.0,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6Ik8tYWdkMjVpZHBCckhyczVncUFaZTRsYS1TVUJCbHZQdHlUU2VnX05wS1kiLCJleHAiOjE3OTg1ODk5MjgsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5wcm9maWxlIiwicHJvLmZpcnN0X29mZmljZXIiLCJwcm8uY2FiaW5fc2ltdWxhdGlvbiIsInByby5nc3hfYXV0b21hdGlvbiIsInByby5jbG91ZF9sb2dib29rIiwicHJvLmNhcmVlciIsInByby5zdHJlYW1lcl9raXQiLCJwcm8uYmxhY2tib3hfZXhwb3J0X2xvbmciLCJwcm8udGhlbWVfcGFja3MiLCJwcm8uc2VhdHNfMiIsInByby5lYXJseV9hY2Nlc3MiLCJwcm8uZmxlZXQiLCJwcm8udGF4aV9ndWlkYW5jZSIsInByby5kaXZlcnNpb24iXSwiaWF0IjoxNzk4NTAzNzEyLCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODU4OTkyOCwibGlkIjoibGljXzkxZjQxNzA3NmNlMzM5ZmQiLCJwbGFuIjoicHJvIiwic2VhdCI6Miwic2VhdHMiOjYsInYiOjF9.lzcB5zSYawE8EPTQa5XUDwfPS4d8-BRkKx-qiCNA-tR3joJJTjj4GlVr8sJvJUvphD_IxBCItqad01p2_8d7AA",
+    "licence": {
+     "licence_id": "lic_91f417076ce339fd",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.profile",
+      "pro.first_officer",
+      "pro.cabin_simulation",
+      "pro.gsx_automation",
+      "pro.cloud_logbook",
+      "pro.career",
+      "pro.streamer_kit",
+      "pro.blackbox_export_long",
+      "pro.theme_packs",
+      "pro.seats_2",
+      "pro.early_access",
+      "pro.fleet",
+      "pro.taxi_guidance",
+      "pro.diversion"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:48Z"
+    },
+    "next_nonce": "MSN_P1MyAHU4MorOasszORGkPZML8xjxW2apPLheHAA",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K4 verify D2",
+   "status": 200,
+   "ms": 379.6,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6Ik8tYWdkMjVpZHBCckhyczVncUFaZTRsYS1TVUJCbHZQdHlUU2VnX05wS1kiLCJleHAiOjE3OTg1ODk5MjgsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5wcm9maWxlIiwicHJvLmZpcnN0X29mZmljZXIiLCJwcm8uY2FiaW5fc2ltdWxhdGlvbiIsInByby5nc3hfYXV0b21hdGlvbiIsInByby5jbG91ZF9sb2dib29rIiwicHJvLmNhcmVlciIsInByby5zdHJlYW1lcl9raXQiLCJwcm8uYmxhY2tib3hfZXhwb3J0X2xvbmciLCJwcm8udGhlbWVfcGFja3MiLCJwcm8uc2VhdHNfMiIsInByby5lYXJseV9hY2Nlc3MiLCJwcm8uZmxlZXQiLCJwcm8udGF4aV9ndWlkYW5jZSIsInByby5kaXZlcnNpb24iXSwiaWF0IjoxNzk4NTAzNzEyLCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODU4OTkyOCwibGlkIjoibGljXzkxZjQxNzA3NmNlMzM5ZmQiLCJwbGFuIjoicHJvIiwic2VhdCI6Miwic2VhdHMiOjYsInYiOjF9.lzcB5zSYawE8EPTQa5XUDwfPS4d8-BRkKx-qiCNA-tR3joJJTjj4GlVr8sJvJUvphD_IxBCItqad01p2_8d7AA",
+    "licence": {
+     "licence_id": "lic_91f417076ce339fd",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.profile",
+      "pro.first_officer",
+      "pro.cabin_simulation",
+      "pro.gsx_automation",
+      "pro.cloud_logbook",
+      "pro.career",
+      "pro.streamer_kit",
+      "pro.blackbox_export_long",
+      "pro.theme_packs",
+      "pro.seats_2",
+      "pro.early_access",
+      "pro.fleet",
+      "pro.taxi_guidance",
+      "pro.diversion"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:48Z"
+    },
+    "next_nonce": "9KRozSH5jC_DHPVf6UTbM9NdUPyvVzQbW6dyqdt6poU",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K4 deactivate D2",
+   "status": 200,
+   "ms": 359.2,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "released_seat": 2
+   }
+  },
+  {
+   "test": "FO seatless token refused",
+   "status": 403,
+   "ok": true,
+   "body": {
+    "ok": false,
+    "error": "revoked",
+    "detail": "A signed OPS ROOM Pro licence is required for two-way chat."
+   }
+  },
+  {
+   "test": "K4 activate D3",
+   "status": 200,
+   "ms": 260.4,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6ImlTOFVXNW91WUY0OWVveklmZEJ4YUwwbGl1bTlwNmhhTzdBM3VobHo5UjgiLCJleHAiOjE3OTg1ODk5MjgsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5wcm9maWxlIiwicHJvLmZpcnN0X29mZmljZXIiLCJwcm8uY2FiaW5fc2ltdWxhdGlvbiIsInByby5nc3hfYXV0b21hdGlvbiIsInByby5jbG91ZF9sb2dib29rIiwicHJvLmNhcmVlciIsInByby5zdHJlYW1lcl9raXQiLCJwcm8uYmxhY2tib3hfZXhwb3J0X2xvbmciLCJwcm8udGhlbWVfcGFja3MiLCJwcm8uc2VhdHNfMiIsInByby5lYXJseV9hY2Nlc3MiLCJwcm8uZmxlZXQiLCJwcm8udGF4aV9ndWlkYW5jZSIsInByby5kaXZlcnNpb24iXSwiaWF0IjoxNzk4NTAzNzEzLCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODU4OTkyOCwibGlkIjoibGljXzkxZjQxNzA3NmNlMzM5ZmQiLCJwbGFuIjoicHJvIiwic2VhdCI6Miwic2VhdHMiOjYsInYiOjF9.3S1plpjFk_2VpFtIzvhUAilxDJDEY7zC-_yqzhoSbpMayoNpgfZB_15DMlYoQzI-JHK2y9hfa8MOORTJIJPpBg",
+    "licence": {
+     "licence_id": "lic_91f417076ce339fd",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.profile",
+      "pro.first_officer",
+      "pro.cabin_simulation",
+      "pro.gsx_automation",
+      "pro.cloud_logbook",
+      "pro.career",
+      "pro.streamer_kit",
+      "pro.blackbox_export_long",
+      "pro.theme_packs",
+      "pro.seats_2",
+      "pro.early_access",
+      "pro.fleet",
+      "pro.taxi_guidance",
+      "pro.diversion"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:48Z"
+    },
+    "next_nonce": "MFQCMU5mZt-VAiIA-HCt-7y2bUmUl6S38pnlgYcaoe8",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "FO token after licence revoke refused",
+   "status": 504,
+   "ok": false,
+   "body": {
+    "ok": false,
+    "error": "upstream_timeout",
+    "detail": "The First Officer took too long to answer. Use one-way chatter."
+   }
+  },
+  {
+   "test": "K4 verify after revoke",
+   "status": 200,
+   "ms": 322.3,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6ImlTOFVXNW91WUY0OWVveklmZEJ4YUwwbGl1bTlwNmhhTzdBM3VobHo5UjgiLCJleHAiOjE3OTg1ODk5MjgsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5wcm9maWxlIiwicHJvLmZpcnN0X29mZmljZXIiLCJwcm8uY2FiaW5fc2ltdWxhdGlvbiIsInByby5nc3hfYXV0b21hdGlvbiIsInByby5jbG91ZF9sb2dib29rIiwicHJvLmNhcmVlciIsInByby5zdHJlYW1lcl9raXQiLCJwcm8uYmxhY2tib3hfZXhwb3J0X2xvbmciLCJwcm8udGhlbWVfcGFja3MiLCJwcm8uc2VhdHNfMiIsInByby5lYXJseV9hY2Nlc3MiLCJwcm8uZmxlZXQiLCJwcm8udGF4aV9ndWlkYW5jZSIsInByby5kaXZlcnNpb24iXSwiaWF0IjoxNzk4NTAzNzE4LCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODU4OTkyOCwibGlkIjoibGljXzkxZjQxNzA3NmNlMzM5ZmQiLCJwbGFuIjoicHJvIiwic2VhdCI6Miwic2VhdHMiOjYsInYiOjF9.Ks0vghbY9H5rlPq04y8k8CKtV6w-_MJAZ7eucPNt8zoUAXB80UIopxapWJncWjcP0lIw30R0x-1EBPJ5LPutCQ",
+    "licence": {
+     "licence_id": "lic_91f417076ce339fd",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.profile",
+      "pro.first_officer",
+      "pro.cabin_simulation",
+      "pro.gsx_automation",
+      "pro.cloud_logbook",
+      "pro.career",
+      "pro.streamer_kit",
+      "pro.blackbox_export_long",
+      "pro.theme_packs",
+      "pro.seats_2",
+      "pro.early_access",
+      "pro.fleet",
+      "pro.taxi_guidance",
+      "pro.diversion"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:48Z"
+    },
+    "next_nonce": "51qLJ79v6RmzCNs0Rr8WUyjFTrvIv46xEzNAldnJJxA",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K4 activate after revoke",
+   "status": 200,
+   "ms": 304.0,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6IkRybEtZbTBqaHVHaTM3MVpLR2xQcV9KRzBaYW9fWUpaZm16MzYzQlJyUlEiLCJleHAiOjE3OTg1ODk5MjgsImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby52b2ljZS5wcm9maWxlIiwicHJvLmZpcnN0X29mZmljZXIiLCJwcm8uY2FiaW5fc2ltdWxhdGlvbiIsInByby5nc3hfYXV0b21hdGlvbiIsInByby5jbG91ZF9sb2dib29rIiwicHJvLmNhcmVlciIsInByby5zdHJlYW1lcl9raXQiLCJwcm8uYmxhY2tib3hfZXhwb3J0X2xvbmciLCJwcm8udGhlbWVfcGFja3MiLCJwcm8uc2VhdHNfMiIsInByby5lYXJseV9hY2Nlc3MiLCJwcm8uZmxlZXQiLCJwcm8udGF4aV9ndWlkYW5jZSIsInByby5kaXZlcnNpb24iXSwiaWF0IjoxNzk4NTAzNzE5LCJraWQiOiI5MDVJVV9lMUVPNERpdnhuIiwibGV4cCI6MTc5ODU4OTkyOCwibGlkIjoibGljXzkxZjQxNzA3NmNlMzM5ZmQiLCJwbGFuIjoicHJvIiwic2VhdCI6Mywic2VhdHMiOjYsInYiOjF9.2dttpoT-9l_fyr0hcm4v5Zd07QBYMLuSrRPobQkz_16LbGknt2juXqwxvXgjKrnudo71jEnyTmDWLdjsbLM9Cw",
+    "licence": {
+     "licence_id": "lic_91f417076ce339fd",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.voice.profile",
+      "pro.first_officer",
+      "pro.cabin_simulation",
+      "pro.gsx_automation",
+      "pro.cloud_logbook",
+      "pro.career",
+      "pro.streamer_kit",
+      "pro.blackbox_export_long",
+      "pro.theme_packs",
+      "pro.seats_2",
+      "pro.early_access",
+      "pro.fleet",
+      "pro.taxi_guidance",
+      "pro.diversion"
+     ],
+     "seat": 3,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:48Z"
+    },
+    "next_nonce": "2ruZ1WovGW0IhCgyyKzgKxbRiZgLdSg1AAAbQZm98k4",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K4 flags after revoke",
+   "status": 200,
+   "ms": 210.5,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "licence_id": "lic_91f417076ce339fd",
+    "plan": "pro",
+    "flags": [
+     "pro.voice.cloud",
+     "pro.voice.profile",
+     "pro.first_officer",
+     "pro.cabin_simulation",
+     "pro.gsx_automation",
+     "pro.cloud_logbook",
+     "pro.career",
+     "pro.streamer_kit",
+     "pro.blackbox_export_long",
+     "pro.theme_packs",
+     "pro.seats_2",
+     "pro.early_access",
+     "pro.fleet",
+     "pro.taxi_guidance",
+     "pro.diversion"
+    ],
+    "seat": 2,
+    "seats": 6,
+    "expires_at": "2026-12-30T00:18:48Z",
+    "ok": true
+   }
+  },
+  {
+   "test": "K4 deactivate after revoke",
+   "status": 200,
+   "ms": 295.6,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": true,
+    "released_seat": 2
+   }
+  },
+  {
+   "test": "K3 activate D2",
+   "status": 200,
+   "ms": 328.8,
+   "expect": 200,
+   "ok": true,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6Ink0X2x1M1hodEpIbXhLY0VFQjNyM2U3WkE3R2Vyajl6SWRDU3UwdjZsQ0EiLCJleHAiOjE3OTg1ODk4ODksImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby5mbyIsInByby5zeW5jIl0sImlhdCI6MTc5ODUwMzcxOSwia2lkIjoiOTA1SVVfZTFFTzREaXZ4biIsImxleHAiOjE3OTg1ODk4ODksImxpZCI6ImxpY185MGY4MTMzNjI1ODBlNjg0IiwicGxhbiI6InBybyIsInNlYXQiOjIsInNlYXRzIjo2LCJ2IjoxfQ.dqrwOXEJaR59v6ha3QazsL-0ApzQX2uvggUbjyucfJGpjhvhMyZiR0EDm2W4z5tpARQIiPDjy5Nts3pOq972Dw",
+    "licence": {
+     "licence_id": "lic_90f813362580e684",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.fo",
+      "pro.sync"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:09Z"
+    },
+    "next_nonce": "yfSkaplyppIpZk-SRtp2XzEAJbqhM1HaPnLveVi6Dj4",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K3 verify after revoke",
+   "status": 200,
+   "ms": 233.8,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6Ink0X2x1M1hodEpIbXhLY0VFQjNyM2U3WkE3R2Vyajl6SWRDU3UwdjZsQ0EiLCJleHAiOjE3OTg1ODk4ODksImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby5mbyIsInByby5zeW5jIl0sImlhdCI6MTc5ODUwMzcyMSwia2lkIjoiOTA1SVVfZTFFTzREaXZ4biIsImxleHAiOjE3OTg1ODk4ODksImxpZCI6ImxpY185MGY4MTMzNjI1ODBlNjg0IiwicGxhbiI6InBybyIsInNlYXQiOjIsInNlYXRzIjo2LCJ2IjoxfQ._-NJqkBeiEc2gq6xC609CGOOsLt1vsY6xP9t7yKCow5xTdjq9TMKShIL3OUbDjQJ4fngbkaIdC9WHb1RHQ4GAw",
+    "licence": {
+     "licence_id": "lic_90f813362580e684",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.fo",
+      "pro.sync"
+     ],
+     "seat": 2,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:09Z"
+    },
+    "next_nonce": "Cx2Jrsj2mqAhATgdTK6bUIs-mwEvBiZP1RlvS9SUFSk",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  },
+  {
+   "test": "K3 activate after revoke",
+   "status": 200,
+   "ms": 222.8,
+   "expect": 403,
+   "ok": false,
+   "body": {
+    "ok": true,
+    "token": "ORL1.eyJkayI6Ii1GMUFMTk54ZmNXWjF4cUkycnpETXJ2YTNzbEdEVExtYklIWXJMNmtqTWciLCJleHAiOjE3OTg1ODk4ODksImZsYWdzIjpbInByby52b2ljZS5jbG91ZCIsInByby5mbyIsInByby5zeW5jIl0sImlhdCI6MTc5ODUwMzcyMSwia2lkIjoiOTA1SVVfZTFFTzREaXZ4biIsImxleHAiOjE3OTg1ODk4ODksImxpZCI6ImxpY185MGY4MTMzNjI1ODBlNjg0IiwicGxhbiI6InBybyIsInNlYXQiOjMsInNlYXRzIjo2LCJ2IjoxfQ.u9s0nTVLTUnvwEUSP5FUZD2QFEkLYEsxcIwXxEkde8lbXhBjG0JNHN97otyLmeS1AtIBfGG-Mkj1qlz6RxkPCw",
+    "licence": {
+     "licence_id": "lic_90f813362580e684",
+     "plan": "pro",
+     "flags": [
+      "pro.voice.cloud",
+      "pro.fo",
+      "pro.sync"
+     ],
+     "seat": 3,
+     "seats": 6,
+     "expires_at": "2026-12-30T00:18:09Z"
+    },
+    "next_nonce": "Kqq1j5XuYligmsT_JmanyNHDnf_CkLoMEtJgajQOI_E",
+    "next_check_hours": 72,
+    "grace_days": 14
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "width_360": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ],
+ "width_390": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ],
+ "width_820": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ],
+ "width_1280": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ],
+ "width_1440": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ],
+ "width_1920": [
+  {
+   "route": "/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.sr-only \"[Status board]\" 93>1"
+   ]
+  },
+  {
+   "route": "/getting-started/",
+   "overflowX": 0,
+   "clipped": [],
+   "clippedText": [
+    "span.gs-progress-label \"[Setup progress]\" 112>1"
+   ]
+  }
+ ]
+}

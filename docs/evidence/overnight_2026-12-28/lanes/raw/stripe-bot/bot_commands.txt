@@ -1,0 +1,53 @@
+total commands: 63
+unguarded: 37
+per cog: {'admin.py': 3, 'announce.py': 1, 'atis.py': 1, 'betatester.py': 1, 'bugs.py': 1, 'community.py': 3, 'feedback.py': 1, 'help_cog.py': 1, 'logbook.py': 2, 'moderation.py': 10, 'notam_external.py': 1, 'ops_dashboard.py': 2, 'preferences.py': 4, 'profile.py': 2, 'purge.py': 1, 'quick_replies.py': 3, 'randomroute.py': 1, 'releases.py': 3, 'roles_cog.py': 2, 'rules.py': 3, 'sigmet.py': 1, 'simbrief.py': 2, 'status.py': 2, 'support.py': 1, 'ticket_system.py': 3, 'vatsim.py': 2, 'vatsim_tracker.py': 3, 'verify.py': 1, 'weather.py': 1, 'welcome.py': 1}
+--- unguarded ---
+  atis.py atis
+  betatester.py betatester
+  bugs.py bug-legacy
+  community.py leaderboard
+  community.py link-app
+  community.py flight-visibility
+  feedback.py feedback
+  logbook.py logbook
+  notam_external.py notam-external
+  ops_dashboard.py ops-status
+  ops_dashboard.py airport-status
+  preferences.py airport-add
+  preferences.py airport-remove
+  preferences.py preferences
+  preferences.py preferences-set
+  profile.py profile
+  profile.py profile-set
+  purge.py purge
+  randomroute.py randomroute
+  releases.py latest
+  releases.py changelog
+  releases.py roadmap
+  roles_cog.py roles
+  sigmet.py sigmet
+  simbrief.py link-simbrief
+  simbrief.py ofp
+  status.py status
+  status.py ping
+  support.py support-legacy
+  ticket_system.py support
+  ticket_system.py bug
+  vatsim.py vatsim-status
+  vatsim.py flightwatch
+  vatsim_tracker.py vatsim-set
+  vatsim_tracker.py vatsim-unset
+  vatsim_tracker.py vatsim-linked
+  weather.py metar
+----
+eb83fd5 Round 7: career rank card matched to the approved cream/navy mock
+0861466 Round 6: career ladder with rank card, ticket thread attachments, Pro channels tidy
+9fd7ca1 Round 5: prepared Pro gift command, tests and dry-run evidence
+ M assets/airline-logos/DLH.png
+?? .env.bak_round2_20261227
+?? .env.bak_round3_20261227
+?? .env.bak_tidy_20261227
+?? assets/airline-logos/AAA.png
+?? assets/airline-logos/AAB.png
+?? assets/airline-logos/AAC.png
+?? assets/airline-logos/AAD.png

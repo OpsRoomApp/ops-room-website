@@ -22,7 +22,7 @@ export default function LandingCard() {
   return (
     <>
       <SEO
-        title={payload.callsign ? `${payload.callsign} Landing Report — OPS ROOM` : 'Landing Report — OPS ROOM'}
+        title={payload.callsign ? `${payload.callsign} Landing Report | OPS ROOM` : 'Landing Report | OPS ROOM'}
         description="A shared OPS ROOM landing report card: landing rate, touchdown G and speed, flight result and the final approach profile."
         path={`f/${id}`}
       />

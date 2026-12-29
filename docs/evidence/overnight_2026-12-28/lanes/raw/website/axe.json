@@ -1,0 +1,193 @@
+{
+ "/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/features/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/flight/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/airline-packs/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/screenshots/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/demo/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/getting-started/": [],
+ "/documentation/": [],
+ "/download/": [
+  {
+   "id": "landmark-complementary-is-top-level",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    "aside :: <aside class=\"dl-aside\">"
+   ]
+  },
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "n": 1,
+   "sample": [
+    ".callout > a[href$=\"getting-started\"][data-discover=\"true\"] :: <a href=\"/getting-started\" data-discover=\"true\">Setup Guide</a>"
+   ]
+  }
+ ],
+ "/changelog/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    "article:nth-child(1) > .cl-body.prose > h3 :: <h3>Hotfix</h3>"
+   ]
+  }
+ ],
+ "/support/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 2,
+   "sample": [
+    ".sup-channel:nth-child(1) > h3 :: <h3>Email support</h3>",
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/discord/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  },
+  {
+   "id": "link-in-text-block",
+   "impact": "serious",
+   "n": 2,
+   "sample": [
+    ".faint > a[href$=\"support\"][data-discover=\"true\"] :: <a href=\"/support\" data-discover=\"true\">Support</a>",
+    ".faint > a[href=\"mailto:support@opsroom.live\"] :: <a href=\"mailto:support@opsroom.live\">support@opsroom.live</a>"
+   ]
+  }
+ ],
+ "/faq/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/privacy/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/appeal/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/leaderboard/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/efb-apps/": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/press/": [],
+ "/pro": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ],
+ "/nonexistent-qa-page": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "sample": [
+    ".footer-col:nth-child(2) > h4 :: <h4>Product</h4>"
+   ]
+  }
+ ]
+}

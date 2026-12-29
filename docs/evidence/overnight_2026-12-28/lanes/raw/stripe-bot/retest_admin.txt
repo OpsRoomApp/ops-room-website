@@ -1,0 +1,10 @@
+admin_orders_ok: 200 keys: ['ok', 'orders'] orders: 2 order_fields: ['session_id', 'email', 'amount_cents', 'currency', 'status', 'licence_key', 'licence_id', 'delivery', 'delivery_detail', 'created_at', 'paid_at', 'claimed_at', 'discord_id', 'revoked_at', 'revoked_reason']
+order_statuses: {'refunded', 'pending'} masked? emails present in payload (not printed)
+admin_orders_bad_limit: 422 '{"detail":[{"type":"int_parsing","loc":["query","limit"],"msg":"Input should be '
+admin_orders_limit_0: 200 '{"ok":true,"orders":[{"session_id":"cs_live_ag4Dfy6sRnvc4SVKoAZupLf2A3jvyWkoKGDD'
+admin_orders_limit_huge: 200 '{"ok":true,"orders":[{"session_id":"cs_live_ag4Dfy6sRnvc4SVKoAZupLf2A3jvyWkoKGDD'
+admin_resend_unknown: 404 '{"ok":false,"error":"not_found"}'
+admin_resend_refunded_qa: 409 '{"ok":false,"error":"not_fulfilled"}'
+admin_resend_empty_sid: 400 '{"ok":false,"error":"bad_request"}'
+discord_status_with_admin_cookie: 401 '{"ok":false,"error":"unauthorized"}'
+gift_apply_with_admin_cookie: 401 '{"ok":false,"error":"unauthorized"}'

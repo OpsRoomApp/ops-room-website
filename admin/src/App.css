@@ -527,6 +527,15 @@ code {
   line-height: 18px;
 }
 
+.notice {
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--acc);
+  border-radius: var(--r-md);
+  background: var(--surface-2, var(--surface));
+  font-size: 13px;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;

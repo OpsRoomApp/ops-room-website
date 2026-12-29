@@ -6,6 +6,7 @@ a simple JSON file alongside the releases catalog.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import secrets
@@ -32,6 +33,23 @@ def _mask_key(key: str) -> str:
         return "****"
     prefix = text[:3] if text.startswith(("OR-", "OPS")) else ""
     return prefix + "****-****-****-" + text[-4:]
+
+
+def _key_ref(key: str) -> str:
+    """Opaque, stable reference for a licence key. Safe to show in the admin UI
+    and to use in URLs: the full key never leaves the API unless revealed."""
+    norm = str(key or "").strip().upper()
+    return hashlib.sha256(("opsroom-licence:" + norm).encode("utf-8")).hexdigest()[:16]
+
+
+def _public_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Admin list view of a licence: never contains the full key."""
+    out = dict(row)
+    key = str(out.pop("key", "") or "")
+    if not out.get("key_masked"):
+        out["key_masked"] = _mask_key(key)
+    out["ref"] = _key_ref(key)
+    return out
 
 
 def _read_app_licences() -> list[dict[str, Any]]:
@@ -177,8 +195,41 @@ def _generate_key() -> str:
 async def list_licenses(_session: dict = Depends(verify_session)):
     store = _read()
     app_rows = _read_app_licences()
-    known = {l.get("key") for l in store}
-    return {"licenses": app_rows + [l for l in store if l.get("key") not in known]}
+    app_keys = {str(r.get("key") or "").strip().upper() for r in app_rows}
+    out = [_public_row(r) for r in app_rows]
+    for entry in store:
+        key = str(entry.get("key") or "").strip().upper()
+        if key and key in app_keys:
+            continue
+        out.append(_public_row(entry))
+    return {"licenses": out}
+
+
+def _resolve_ref(ref: Any) -> str | None:
+    """Return the full key for an opaque ref, or None when it is unknown."""
+    ref = str(ref or "").strip().lower()
+    if not ref:
+        return None
+    for row in _read_app_licences():
+        key = str(row.get("key") or "")
+        if _key_ref(key) == ref:
+            return key
+    for entry in _read():
+        key = str(entry.get("key") or "")
+        if key and _key_ref(key) == ref:
+            return key
+    return None
+
+
+@router.post("/reveal")
+async def reveal_license(body: dict[str, Any], _session: dict = Depends(verify_session)):
+    """Return one full licence key on explicit admin request (Show / Copy)."""
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="JSON object expected")
+    key = _resolve_ref(body.get("ref"))
+    if not key:
+        raise HTTPException(status_code=404, detail="License not found")
+    return {"ref": _key_ref(key), "key": key, "key_masked": _mask_key(key)}
 
 
 @router.post("/generate")
@@ -213,43 +264,55 @@ async def generate_licenses(body: dict[str, Any], _session: dict = Depends(verif
     return {"ok": True, "generated": len(generated), "licenses": generated}
 
 
-@router.post("/{key}/revoke")
-async def revoke_license(key: str, _session: dict = Depends(verify_session)):
-    norm = str(key or "").strip().upper()
+@router.post("/revoke")
+async def revoke_license(body: dict[str, Any], _session: dict = Depends(verify_session)):
+    """Revoke a licence by opaque ref. The key stays out of the URL and logs."""
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="JSON object expected")
+    key = _resolve_ref(body.get("ref"))
+    if not key:
+        raise HTTPException(status_code=404, detail="License not found")
+    norm = key.strip().upper()
     if norm.startswith("OR-"):
         if not _app_licence_exists(norm):
             raise HTTPException(status_code=404, detail="License not found")
         if not _revoke_app_licence(norm):
             raise HTTPException(status_code=503, detail="Licence store unavailable")
-        return {"ok": True, "license": {"key": norm, "status": "revoked"}}
+        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "status": "revoked"}}
     licenses = _read()
     for l in licenses:
-        if l.get("key") == key:
+        if str(l.get("key") or "").strip().upper() == norm:
             l["status"] = "revoked"
             l["revoked_at"] = datetime.now(timezone.utc).isoformat()
             _write(licenses)
-            return {"ok": True, "license": l}
+            return {"ok": True, "license": _public_row(l)}
     raise HTTPException(status_code=404, detail="License not found")
 
 
-@router.post("/{key}/extend")
-async def extend_license(key: str, body: dict[str, Any], _session: dict = Depends(verify_session)):
+@router.post("/extend")
+async def extend_license(body: dict[str, Any], _session: dict = Depends(verify_session)):
+    """Extend a licence by opaque ref. The key stays out of the URL and logs."""
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="JSON object expected")
     try:
         months = int(body.get("months", 12))
     except (TypeError, ValueError):
         raise HTTPException(status_code=400, detail="Months must be between 1 and 120")
     if months < 1 or months > 120:
         raise HTTPException(status_code=400, detail="Months must be between 1 and 120")
-    norm = str(key or "").strip().upper()
+    key = _resolve_ref(body.get("ref"))
+    if not key:
+        raise HTTPException(status_code=404, detail="License not found")
+    norm = key.strip().upper()
     if norm.startswith("OR-"):
         result = _extend_app_licence(norm, months)
         if result is None:
             raise HTTPException(status_code=404, detail="License not found")
-        return {"ok": True, "license": result}
+        return {"ok": True, "license": {"ref": _key_ref(norm), "key_masked": _mask_key(norm), "expires_at": result["expires_at"]}}
 
     licenses = _read()
     for l in licenses:
-        if l.get("key") == key:
+        if str(l.get("key") or "").strip().upper() == norm:
             # Extend or set expiry
             from datetime import timedelta
             try:
@@ -261,5 +324,5 @@ async def extend_license(key: str, body: dict[str, Any], _session: dict = Depend
                 l["status"] = "active"
             l["extended_at"] = datetime.now(timezone.utc).isoformat()
             _write(licenses)
-            return {"ok": True, "license": l}
+            return {"ok": True, "license": _public_row(l)}
     raise HTTPException(status_code=404, detail="License not found")

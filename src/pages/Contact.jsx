@@ -49,15 +49,15 @@ export default function Support() {
 
           <div className="sup-channels">
             <div className="sup-channel">
-              <h3>Email support</h3>
+              <h2>Email support</h2>
               <a href="mailto:support@opsroom.live">support@opsroom.live</a>
             </div>
             <div className="sup-channel">
-              <h3>Documentation</h3>
+              <h2>Documentation</h2>
               <Link to="/documentation">Open the documentation</Link>
             </div>
             <div className="sup-channel">
-              <h3>Community</h3>
+              <h2>Community</h2>
               <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Join the Discord</a>
             </div>
           </div>

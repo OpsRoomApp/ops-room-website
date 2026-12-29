@@ -22,7 +22,7 @@ function Meta({ label, children }) {
   return (
     <div style={{ minWidth: 0 }}>
       <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '—'}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '-'}</div>
     </div>
   );
 }
@@ -188,7 +188,7 @@ export default function Feedback() {
 
           <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>Description</div>
           <div style={{ fontSize: 13, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55, marginBottom: 'var(--sp-5)' }}>
-            {detail.description || '—'}
+            {detail.description || '-'}
           </div>
 
           <div className="grid-2">
@@ -250,7 +250,7 @@ export default function Feedback() {
                     <td>{kindBadge(item.kind)}</td>
                     <td>{statusBadge(item.status)}</td>
                     <td>
-                      <div>{item.title || '—'}</div>
+                      <div>{item.title || '-'}</div>
                       <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>{item.id}</div>
                     </td>
                     <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>

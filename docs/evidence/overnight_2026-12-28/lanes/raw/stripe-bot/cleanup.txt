@@ -1,0 +1,7 @@
+deleted orders (prefix match): 8
+remaining orders: 1
+deleted QA licences: 2
+orphan activations removed: 0
+remaining: [('cs_test_a0mSoOLRVkhum1mNrjEuuIxSdhEPkUbY8dXZwzxYV0RB3ZCFXrExu4x4Lr', 'fulfilled', 'n***')]
+QA orders left: 0
+QA licences left: 0

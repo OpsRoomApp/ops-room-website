@@ -495,9 +495,9 @@ async def checkout(request: Request):
     try:
         body = await request.json()
     except Exception:  # noqa: BLE001
-        body = {}
+        return _err(400, "bad_request")
     if not isinstance(body, dict):
-        body = {}
+        return _err(400, "bad_request")
     email = str(body.get("email") or "").strip()
     if email and (len(email) > 200 or not EMAIL_RE.match(email)):
         return _err(400, "bad_email")
@@ -593,8 +593,19 @@ def _fulfil_order(
                     (session_id, claim_token or None, email, customer_name, amount, currency, now, payment_intent),
                 )
                 row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
-            if row["status"] == "fulfilled" and row["licence_key"]:
+            # A refunded or charged-back order never gets a key again, even when the
+            # original checkout.session.completed event is delivered again. A row that
+            # already has a licence key is reused, never re-minted.
+            if row["revoked_at"] is not None or row["status"] in ("refunded", "charged_back"):
                 conn.commit()
+                return dict(row)
+            if row["licence_key"]:
+                if row["status"] != "fulfilled":
+                    conn.execute("UPDATE stripe_orders SET status='fulfilled' WHERE session_id=?", (session_id,))
+                    conn.commit()
+                    row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
+                else:
+                    conn.commit()
                 return dict(row)
             # Create the licence (same defaults as tools/licence_admin.py issue).
             licence_key = ""
@@ -723,7 +734,8 @@ async def webhook(request: Request):
 
     licence_key = str(order.get("licence_key") or "")
     to_email = str(order.get("email") or "")
-    if licence_key and to_email and order.get("delivery") not in ("sent",):
+    revoked = order.get("revoked_at") is not None or order.get("status") in ("refunded", "charged_back")
+    if licence_key and to_email and not revoked and order.get("delivery") not in ("sent",):
         try:
             result = app_mail.send_key_email(
                 to_email, licence_key, session_id, _public_base(), str(order.get("customer_name") or "")
@@ -739,6 +751,7 @@ async def webhook(request: Request):
 
 @router.get("/order")
 async def order_lookup(request: Request, session_id: str = ""):
+    # Public thank-you lookup. Refunded orders never return a licence key.
     https = _https_error(request)
     if https:
         return https
@@ -757,7 +770,12 @@ async def order_lookup(request: Request, session_id: str = ""):
         return _err(503, "unavailable")
     if row is None:
         return _err(404, "not_found")
-    paid = row["status"] == "fulfilled" and bool(row["licence_key"])
+    paid = (
+        row["status"] == "fulfilled"
+        and bool(row["licence_key"])
+        and row["revoked_at"] is None
+        and row["status"] not in ("refunded", "charged_back")
+    )
     return _json(
         {
             "ok": True,
@@ -799,7 +817,7 @@ async def claim_lookup(request: Request, token: str = ""):
         return _err(503, "unavailable")
     if row is None:
         return _json({"ok": True, "status": "pending"})
-    if row["status"] != "fulfilled" or not row["licence_key"]:
+    if row["status"] != "fulfilled" or not row["licence_key"] or row["revoked_at"] is not None:
         return _json({"ok": True, "status": "pending"})
     return _json(
         {
@@ -865,6 +883,37 @@ async def checkout_status(request: Request):
 # --------------------------------------------------------------------------- admin (session required)
 
 
+def _mask_key(key: str) -> str:
+    """Mask a licence key for the admin orders list (last 4 characters only)."""
+    text = str(key or "").strip().upper()
+    if len(text) < 4:
+        return "****"
+    prefix = text[:3] if text.startswith(("OR-", "OPS")) else ""
+    return prefix + "****-****-****-" + text[-4:]
+
+
+@router.get("/orders/{session_id}/licence-key")
+async def admin_order_licence_key(session_id: str, request: Request, _session: dict = Depends(verify_session)):
+    """Return the full licence key for one order on explicit admin request."""
+    https = _https_error(request)
+    if https:
+        return https
+    try:
+        conn = _connect()
+        try:
+            row = conn.execute(
+                "SELECT licence_key FROM stripe_orders WHERE session_id=?", (session_id,)
+            ).fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return _err(503, "unavailable")
+    if row is None:
+        return _err(404, "not_found")
+    key = str(row["licence_key"] or "")
+    return _json({"ok": True, "licence_key": key, "licence_key_masked": _mask_key(key) if key else ""})
+
+
 @router.get("/orders")
 async def admin_orders(request: Request, limit: int = 100, _session: dict = Depends(verify_session)):
     https = _https_error(request)
@@ -891,7 +940,8 @@ async def admin_orders(request: Request, limit: int = 100, _session: dict = Depe
             "amount_cents": int(r["amount_cents"] or 0),
             "currency": r["currency"],
             "status": r["status"],
-            "licence_key": r["licence_key"],
+            "licence_key_masked": _mask_key(r["licence_key"]) if r["licence_key"] else "",
+            "has_licence_key": bool(r["licence_key"]),
             "licence_id": r["licence_id"],
             "delivery": r["delivery"],
             "delivery_detail": r["delivery_detail"],

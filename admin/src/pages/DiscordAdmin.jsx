@@ -249,7 +249,8 @@ export default function DiscordAdmin() {
               <Stat label="Beta testers" value={status.beta_testers} />
               <Stat label="Bugs reported" value={status.bugs_reported} />
               <Stat label="Active NOTAMs" value={status.active_notams} />
-              <Stat label="Announcements" value={status.announcements_sent} sub={`${status.simbrief_linked} SimBrief linked`} />
+              <Stat label="Announcements" value={status.announcements_sent} />
+              <Stat label="SimBrief linked" value={status.simbrief_linked} />
             </div>
           </Section>
         </>

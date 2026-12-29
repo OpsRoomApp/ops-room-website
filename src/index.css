@@ -169,6 +169,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   font-size: 0.9375rem;
 }
 .callout strong { color: var(--text); }
+.callout a, .faint a { text-decoration: underline; text-decoration-color: rgba(0, 188, 212, 0.4); text-underline-offset: 3px; }
 
 .note {
   border: 1px solid var(--border);
@@ -300,7 +301,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 .footer-brand img { width: 28px; height: 28px; border-radius: 6px; }
 .footer-brand span { font-weight: 600; font-size: 0.95rem; }
 .footer-about { color: var(--text-dim); font-size: 0.875rem; line-height: 1.55; max-width: 34ch; }
-.footer-col h4 { font-size: 0.8125rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
+.footer-col h2 { font-size: 0.8125rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
 .footer-col a, .footer-col span { color: var(--text-dim); font-size: 0.875rem; }
 .footer-col a { transition: color 0.15s ease; }

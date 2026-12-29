@@ -1,0 +1,918 @@
+{
+ "started_utc": "2026-12-29T01:06:05Z",
+ "targets": [
+  {
+   "name": "site_home",
+   "url": "https://opsroom.live/",
+   "samples": 40,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 409.8443000111729,
+    "bytes": 18431,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e6789c6cc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 40
+   },
+   "errors": 0,
+   "p50": 143.4,
+   "p95": 332.4,
+   "p99": 424.2,
+   "max": 424.2,
+   "min": 81.1,
+   "avg": 156.0,
+   "err_samples": []
+  },
+  {
+   "name": "site_features",
+   "url": "https://opsroom.live/features",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 209.59520002361387,
+    "bytes": 18605,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e6847fbbc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 347.6,
+   "p95": 858.8,
+   "p99": 873.3,
+   "max": 873.3,
+   "min": 169.8,
+   "avg": 380.5,
+   "err_samples": []
+  },
+  {
+   "name": "site_download",
+   "url": "https://opsroom.live/download/",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 131.6284000640735,
+    "bytes": 11176,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e691db81c09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 158.0,
+   "p95": 224.8,
+   "p99": 227.1,
+   "max": 227.1,
+   "min": 76.5,
+   "avg": 150.4,
+   "err_samples": []
+  },
+  {
+   "name": "site_changelog",
+   "url": "https://opsroom.live/changelog",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 194.4262000033632,
+    "bytes": 9496,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e697dfbdc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 359.8,
+   "p95": 473.0,
+   "p99": 536.2,
+   "max": 536.2,
+   "min": 218.0,
+   "avg": 360.3,
+   "err_samples": []
+  },
+  {
+   "name": "site_faq",
+   "url": "https://opsroom.live/faq",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 251.09250005334616,
+    "bytes": 25469,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e6a65ccdc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 478.6,
+   "p95": 831.5,
+   "p99": 836.0,
+   "max": 836.0,
+   "min": 275.3,
+   "avg": 496.5,
+   "err_samples": []
+  },
+  {
+   "name": "site_pro",
+   "url": "https://opsroom.live/pro",
+   "samples": 10,
+   "conc": 2,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 92.85379992797971,
+    "bytes": 18431,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "zstd",
+    "content-type": "text/html",
+    "cf-ray": "a714e6b7389dc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 86.2,
+   "p95": 185.6,
+   "p99": 185.6,
+   "max": 185.6,
+   "min": 78.3,
+   "avg": 115.0,
+   "err_samples": []
+  },
+  {
+   "name": "site_update_json",
+   "url": "https://opsroom.live/api/update.json",
+   "samples": 30,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 161.5910999244079,
+    "bytes": 1442,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-cache",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e6bb9957c09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 30
+   },
+   "errors": 0,
+   "p50": 108.0,
+   "p95": 150.6,
+   "p99": 196.7,
+   "max": 196.7,
+   "min": 86.3,
+   "avg": 113.7,
+   "err_samples": []
+  },
+  {
+   "name": "site_health",
+   "url": "https://opsroom.live/health",
+   "samples": 30,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 97.98580000642687,
+    "bytes": 3,
+    "ct": "application/octet-stream"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-type": "application/octet-stream",
+    "cf-ray": "a714e6c21e8fc09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 30
+   },
+   "errors": 0,
+   "p50": 81.8,
+   "p95": 101.2,
+   "p99": 101.9,
+   "max": 101.9,
+   "min": 70.8,
+   "avg": 84.8,
+   "err_samples": []
+  },
+  {
+   "name": "site_public_releases",
+   "url": "https://opsroom.live/api/public/releases",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 287.8172999480739,
+    "bytes": 13809,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e6c6e8b2c09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 245.1,
+   "p95": 321.5,
+   "p99": 322.2,
+   "max": 322.2,
+   "min": 195.3,
+   "avg": 251.6,
+   "err_samples": []
+  },
+  {
+   "name": "site_pro_page_json",
+   "url": "https://opsroom.live/api/pro-page.json",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 80.34340001177043,
+    "bytes": 19,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "cf-ray": "a714e6d17feac09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 79.8,
+   "p95": 101.5,
+   "p99": 102.9,
+   "max": 102.9,
+   "min": 73.4,
+   "avg": 83.1,
+   "err_samples": []
+  },
+  {
+   "name": "site_js_asset",
+   "url": "https://opsroom.live/assets/index-Ct-wpU9K.js",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 2776.9454000517726,
+    "bytes": 573705,
+    "ct": "application/javascript"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "HIT",
+    "cache-control": "public, max-age=15552000, immutable",
+    "content-encoding": "gzip",
+    "content-type": "application/javascript",
+    "age": "5294",
+    "cf-ray": "a714e6d4bf2ec09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 871.5,
+   "p95": 2631.1,
+   "p99": 2753.9,
+   "max": 2753.9,
+   "min": 573.8,
+   "avg": 1197.0,
+   "err_samples": []
+  },
+  {
+   "name": "site_image",
+   "url": "https://opsroom.live/screenshots/webp/flight-deck-800.webp",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 200.21079992875457,
+    "bytes": 27742,
+    "ct": "image/webp"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "HIT",
+    "cache-control": "max-age=14400",
+    "content-type": "image/webp",
+    "age": "5886",
+    "cf-ray": "a714e70d5db0c09b-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 188.7,
+   "p95": 270.9,
+   "p99": 300.1,
+   "max": 300.1,
+   "min": 138.7,
+   "avg": 192.6,
+   "err_samples": []
+  },
+  {
+   "name": "admin_root",
+   "url": "https://admin.opsroom.live/",
+   "samples": 20,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 394.9249000288546,
+    "bytes": 560,
+    "ct": "text/html"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "text/html"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 69.5,
+   "p95": 324.5,
+   "p99": 324.8,
+   "max": 324.8,
+   "min": 63.9,
+   "avg": 106.7,
+   "err_samples": []
+  },
+  {
+   "name": "admin_ping",
+   "url": "https://admin.opsroom.live/api/ping",
+   "samples": 30,
+   "conc": 4,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 71.44119997974485,
+    "bytes": 41,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 30
+   },
+   "errors": 0,
+   "p50": 78.2,
+   "p95": 121.5,
+   "p99": 124.0,
+   "max": 124.0,
+   "min": 66.7,
+   "avg": 82.5,
+   "err_samples": []
+  },
+  {
+   "name": "admin_licenses",
+   "url": "https://admin.opsroom.live/api/licenses",
+   "samples": 20,
+   "conc": 2,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 127.5730999186635,
+    "bytes": 24895,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 131.9,
+   "p95": 212.6,
+   "p99": 284.1,
+   "max": 284.1,
+   "min": 80.0,
+   "avg": 128.5,
+   "err_samples": []
+  },
+  {
+   "name": "admin_billing_summary",
+   "url": "https://admin.opsroom.live/api/billing/summary",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 488.7174000032246,
+    "bytes": 4906,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 381.4,
+   "p95": 510.1,
+   "p99": 510.1,
+   "max": 510.1,
+   "min": 343.9,
+   "avg": 397.9,
+   "err_samples": []
+  },
+  {
+   "name": "admin_server_status",
+   "url": "https://admin.opsroom.live/api/server/status",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 78.85409996379167,
+    "bytes": 2644,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 85.8,
+   "p95": 113.5,
+   "p99": 113.5,
+   "max": 113.5,
+   "min": 75.7,
+   "avg": 91.9,
+   "err_samples": []
+  },
+  {
+   "name": "admin_health_system",
+   "url": "https://admin.opsroom.live/api/health/system",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 225.16870009712875,
+    "bytes": 326,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 191.2,
+   "p95": 277.4,
+   "p99": 277.4,
+   "max": 277.4,
+   "min": 159.3,
+   "avg": 209.2,
+   "err_samples": []
+  },
+  {
+   "name": "admin_health_diag",
+   "url": "https://admin.opsroom.live/api/health/diagnostics",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 177.91239998769015,
+    "bytes": 3093,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 173.2,
+   "p95": 201.3,
+   "p99": 201.3,
+   "max": 201.3,
+   "min": 146.2,
+   "avg": 178.2,
+   "err_samples": []
+  },
+  {
+   "name": "admin_analytics_overview",
+   "url": "https://admin.opsroom.live/api/analytics/overview",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 404,
+    "ms": 88.41250010300428,
+    "bytes": 22,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "404": 10
+   },
+   "errors": 0,
+   "p50": 111.4,
+   "p95": 143.2,
+   "p99": 143.2,
+   "max": 143.2,
+   "min": 82.8,
+   "avg": 118.6,
+   "err_samples": []
+  },
+  {
+   "name": "admin_discord_status",
+   "url": "https://admin.opsroom.live/api/discord/status",
+   "samples": 10,
+   "conc": 1,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 82.58889999706298,
+    "bytes": 250,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "nginx/1.31.11",
+    "content-encoding": "gzip",
+    "content-type": "application/json"
+   },
+   "statuses": {
+    "200": 10
+   },
+   "errors": 0,
+   "p50": 112.2,
+   "p95": 135.2,
+   "p99": 135.2,
+   "max": 135.2,
+   "min": 63.7,
+   "avg": 107.3,
+   "err_samples": []
+  },
+  {
+   "name": "community_leaderboard",
+   "url": "https://opsroom.live/api/community/leaderboard",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 449.4421000126749,
+    "bytes": 7244,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e7768fc7d350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 15
+   },
+   "errors": 0,
+   "p50": 184.4,
+   "p95": 447.0,
+   "p99": 525.8,
+   "max": 525.8,
+   "min": 85.0,
+   "avg": 221.0,
+   "err_samples": []
+  },
+  {
+   "name": "public_roadmap",
+   "url": "https://opsroom.live/api/public/roadmap",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 211.76169998943806,
+    "bytes": 15713,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e77edca4d350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 15
+   },
+   "errors": 0,
+   "p50": 245.6,
+   "p95": 265.0,
+   "p99": 266.4,
+   "max": 266.4,
+   "min": 176.3,
+   "avg": 238.5,
+   "err_samples": []
+  },
+  {
+   "name": "v1_feedback",
+   "url": "https://opsroom.live/api/v1/feedback",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 401,
+    "ms": 489.3574001034722,
+    "bytes": 30,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "cf-ray": "a714e789fe65d350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "401": 15
+   },
+   "errors": 0,
+   "p50": 93.1,
+   "p95": 157.1,
+   "p99": 167.4,
+   "max": 167.4,
+   "min": 77.3,
+   "avg": 111.7,
+   "err_samples": []
+  },
+  {
+   "name": "fo_health",
+   "url": "https://opsroom.live/api/fo/health",
+   "samples": 20,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 306.1002000467852,
+    "bytes": 257,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e78e4e19d350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 401.0,
+   "p95": 747.1,
+   "p99": 764.8,
+   "max": 764.8,
+   "min": 167.3,
+   "avg": 410.3,
+   "err_samples": []
+  },
+  {
+   "name": "fo_status",
+   "url": "https://opsroom.live/api/fo/status",
+   "samples": 20,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 184.31740009691566,
+    "bytes": 186,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e7a2ae7ed350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 20
+   },
+   "errors": 0,
+   "p50": 291.0,
+   "p95": 394.2,
+   "p99": 405.7,
+   "max": 405.7,
+   "min": 66.6,
+   "avg": 283.9,
+   "err_samples": []
+  },
+  {
+   "name": "packs_manifest",
+   "url": "https://opsroom.live/api/packs/manifest",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 200,
+    "ms": 88.61360000446439,
+    "bytes": 32,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store, no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e7af6a56d350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "200": 15
+   },
+   "errors": 0,
+   "p50": 371.6,
+   "p95": 397.3,
+   "p99": 397.5,
+   "max": 397.5,
+   "min": 88.5,
+   "avg": 291.3,
+   "err_samples": []
+  },
+  {
+   "name": "sync_status",
+   "url": "https://opsroom.live/api/sync/status",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 404,
+    "ms": 104.60079996846616,
+    "bytes": 33,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e7b96a0ed350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "404": 15
+   },
+   "errors": 0,
+   "p50": 124.2,
+   "p95": 268.8,
+   "p99": 276.5,
+   "max": 276.5,
+   "min": 85.9,
+   "avg": 148.6,
+   "err_samples": []
+  },
+  {
+   "name": "voice_voices",
+   "url": "https://opsroom.live/api/voice/voices",
+   "samples": 15,
+   "conc": 3,
+   "first": {
+    "ok": true,
+    "status": 404,
+    "ms": 74.40819998737425,
+    "bytes": 33,
+    "ct": "application/json"
+   },
+   "first_headers": {
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "cache-control": "no-store",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "cf-ray": "a714e7bf1a1cd350-FRA",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "statuses": {
+    "404": 15
+   },
+   "errors": 0,
+   "p50": 192.5,
+   "p95": 272.1,
+   "p99": 286.7,
+   "max": 286.7,
+   "min": 80.8,
+   "avg": 188.0,
+   "err_samples": []
+  }
+ ]
+}

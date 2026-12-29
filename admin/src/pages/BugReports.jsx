@@ -21,7 +21,7 @@ function Meta({ label, children }) {
   return (
     <div style={{ minWidth: 0 }}>
       <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '—'}</div>
+      <div style={{ fontSize: 13, color: 'var(--text)', overflowWrap: 'anywhere' }}>{children || '-'}</div>
     </div>
   );
 }
@@ -31,7 +31,7 @@ function TextBlock({ label, children }) {
     <div style={{ marginBottom: 'var(--sp-4)' }}>
       <div style={{ fontSize: 11.5, color: 'var(--text-faint)', marginBottom: 4 }}>{label}</div>
       <div style={{ fontSize: 13, color: 'var(--text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: 1.55 }}>
-        {children || '—'}
+        {children || '-'}
       </div>
     </div>
   );
@@ -225,7 +225,7 @@ export default function BugReports() {
                 <Meta label="Status">{statusBadge(detail.status)}</Meta>
                 <Meta label="Received">{detail.received_at}</Meta>
                 <Meta label="Timestamp">{detail.timestamp_utc}</Meta>
-                <Meta label="Version">{`${detail.version || '—'}${detail.build ? ` (${detail.build})` : ''}`}</Meta>
+                <Meta label="Version">{`${detail.version || '-'}${detail.build ? ` (${detail.build})` : ''}`}</Meta>
                 <Meta label="Codename">{detail.codename}</Meta>
                 <Meta label="Module">{detail.module}</Meta>
                 <Meta label="Simulator">{detail.simulator}</Meta>
@@ -318,18 +318,18 @@ export default function BugReports() {
                       <td>
                         <div className="mono-dim" style={{ color: 'var(--text)' }}>{item.report_id}</div>
                         <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>
-                          {item.version ? `v${item.version}` : '—'}{item.build ? ` · ${item.build}` : ''}
+                          {item.version ? `v${item.version}` : '-'}{item.build ? ` · ${item.build}` : ''}
                         </div>
                       </td>
                       <td>
-                        <div>{item.module || '—'}</div>
+                        <div>{item.module || '-'}</div>
                         <div style={{ fontSize: 11.5, color: 'var(--text-faint)' }}>
-                          {[item.aircraft, item.airport].filter(Boolean).join(' · ') || '—'}
+                          {[item.aircraft, item.airport].filter(Boolean).join(' · ') || '-'}
                         </div>
                       </td>
                       <td style={{ maxWidth: '340px' }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-dim)' }}>
-                          {item.user_description || '—'}
+                          {item.user_description || '-'}
                         </div>
                       </td>
                       <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
@@ -356,7 +356,7 @@ export default function BugReports() {
                 padding: '12px 16px', borderTop: '1px solid var(--border)',
               }}>
                 <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>
-                  {filters.offset + 1}–{Math.min(filters.offset + pageLimit, total)} of {total}
+                  {filters.offset + 1}-{Math.min(filters.offset + pageLimit, total)} of {total}
                 </span>
                 <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
                   <button

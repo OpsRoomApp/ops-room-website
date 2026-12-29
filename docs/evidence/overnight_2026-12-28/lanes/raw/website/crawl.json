@@ -1,0 +1,1320 @@
+[
+ {
+  "route": "/",
+  "name": "home",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+  "h1s": [
+   "Run the whole flight, from dispatch to debrief."
+  ],
+  "imgs": [],
+  "small": [
+   "OpenStreetMap@85x14",
+   "CARTO@42x14",
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 2371,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nRun the whole flight, from dispatch to debrief.\n\nA free desktop suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12. Dispatch, briefing, Black Box replay, flight watch and your logbook in one app",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "home-desktop.png"
+ },
+ {
+  "route": "/features/",
+  "name": "features",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+  "h1s": [
+   "16 modules. One app on your PC."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1155,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\n16 modules. One app on your PC.\nOperations\nVATSIM FIDS\nDispatch\nBriefing\nGround Control\nAnnouncer\nWatch\nFlight Watch\nRunway Awareness\nLive Map\nRecording\nBlack Box\nLogbook\nAnalysis\nFlight Analysis\nOBS Tools\nComm",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,287 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "features-desktop.png"
+ },
+ {
+  "route": "/flight/",
+  "name": "flight",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "One flight, from cold and dark to shutdown | OPS ROOM",
+  "h1s": [
+   "One flight, from cold and dark to shutdown."
+  ],
+  "imgs": [
+   "https://opsroom.live/screenshots/webp/live-map-2-800.webp",
+   "https://opsroom.live/screenshots/webp/black-box-800.webp",
+   "https://opsroom.live/screenshots/webp/cabin-sim-800.webp",
+   "https://opsroom.live/screenshots/webp/performance-800.webp",
+   "https://opsroom.live/screenshots/webp/logbook-3-800.webp",
+   "https://opsroom.live/screenshots/webp/logbook-3-800.webp",
+   "https://opsroom.live/screenshots/webp/black-box-800.webp",
+   "https://opsroom.live/screenshots/webp/career-800.webp"
+  ],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 4276,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nOne flight, from cold and dark to shutdown.\n01\nCold and dark\n02\nAt the gate\n03\nBoarding\n04\nTaxi and takeoff\n05\nClimb and cruise\n06\nDescent and approach\n07\nLanding\n08\nShutdown\n09\nDebrief\n01\nOPS ROOM wakes up wit",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,287 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "flight-desktop.png"
+ },
+ {
+  "route": "/airline-packs/",
+  "name": "packs",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Airline announcement packs: hear real clips | OPS ROOM",
+  "h1s": [
+   "Every airline, its own crew."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1277,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nEvery airline, its own crew.\n\nEvery pack looks like the real airline, with its own EFB background and announcements. 6 are free: DLH, BAW, UAE, BWA, QXE, VOZ. 140 more with Pro.\n\n146\nairline packs in the librar",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,287 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "packs-desktop.png"
+ },
+ {
+  "route": "/screenshots/",
+  "name": "screenshots",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Screenshots: Real Panels from the App",
+  "h1s": [
+   "Inside OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 763,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nInside OPS ROOM.\n\nReal captures from the current build. Click any image to open it at full size.\n\nStatus board\nEFB home\nBriefing\nDispatch\nLive map\nBlack Box\nCareer and finances\nLogbook\nAnnouncer\nCabin simulatio",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,287 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "screenshots-desktop.png"
+ },
+ {
+  "route": "/demo/",
+  "name": "demo",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Live demo: OPS ROOM",
+  "h1s": [
+   "See OPS ROOM before you install."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 734,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nSee OPS ROOM before you install.\n\nFive real screens from the app, with sample data.\n\n1\nHome\n2\nBriefing\n3\nVoices\n4\nCareer\n5\nLogbook\n\nThe home board. Every module opens from here.\n\nBack\nNext stop\nDownload for Win",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,287 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [
+   "https://opsroom.live/demo/panels/home.html :: net::ERR_ABORTED"
+  ],
+  "shot": "demo-desktop.png"
+ },
+ {
+  "route": "/getting-started/",
+  "name": "getting-started",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+  "h1s": [
+   "Set up OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1642,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nSet up OPS ROOM.\n\nSix steps from download to a live Status Board on Windows 10 or 11.\n\nSetup progress\nStep 1 of 6\n1\nCheck the PC\n2\nDownload and verify\n3\nRun the installer\n4\nFirst-run setup\n5\nConnect apps\n6\nStar",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "getting-started-desktop.png"
+ },
+ {
+  "route": "/documentation/",
+  "name": "documentation",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+  "h1s": [
+   "Reference guides."
+  ],
+  "imgs": [],
+  "small": [
+   "Support@57x19",
+   "Discord@55x19",
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 4407,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nReference guides.\n\nNew here? Start with the Setup Guide. For how the modules work together, read the flight story.\n\nOn this page\nAircraft setup\nIntegrations\nCharts and procedures\nTroubleshooting\nAircraft setup\n",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "documentation-desktop.png"
+ },
+ {
+  "route": "/download/",
+  "name": "download",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+  "h1s": [
+   "OPS ROOM for Windows."
+  ],
+  "imgs": [],
+  "small": [
+   "Setup Guide@87x19",
+   "Setup Guide@84x17",
+   "Flight story@77x17",
+   "Documentation@105x17",
+   "Support@49x16"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1216,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nOPS ROOM for Windows.\n\nFree for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nOPS ROOM v0.25.1\n\nWindows 10 or 11 \u00b7 Free\n\nDownload installer\nPortable ZIP\nFormat\nInstaller (.exe)\nSHA-256\n5ca9043351f2",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "download-desktop.png"
+ },
+ {
+  "route": "/changelog/",
+  "name": "changelog",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+  "h1s": [
+   "What's new."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 12801,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nWhat's new.\nv0.25.1\nAug 15, 2026\nHotfix\nFixed a Windows startup crash affecting some systems when OPS ROOM enumerated printers through the native spooler API.\nPrinter discovery now runs only when requested and ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "changelog-desktop.png"
+ },
+ {
+  "route": "/support/",
+  "name": "support",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+  "h1s": [
+   "Get help with OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [
+   "support@opsroom.live@157x17",
+   "Open the documentation@170x17",
+   "Join the Discord@112x17",
+   "Modules@57x17",
+   "Flight story@74x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 723,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nGet help with OPS ROOM.\nEmail support\nsupport@opsroom.live\nDocumentation\nOpen the documentation\nCommunity\nJoin the Discord\nSend us a message\n\nReplies usually arrive within 24 hours.\n\nName\nEmail\nSubject\nMessage\n",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "support-desktop.png"
+ },
+ {
+  "route": "/contact",
+  "name": "contact",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+  "h1s": [
+   "Get help with OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [
+   "support@opsroom.live@157x17",
+   "Open the documentation@170x17",
+   "Join the Discord@112x17",
+   "Modules@57x17",
+   "Flight story@74x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 723,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nGet help with OPS ROOM.\nEmail support\nsupport@opsroom.live\nDocumentation\nOpen the documentation\nCommunity\nJoin the Discord\nSend us a message\n\nReplies usually arrive within 24 hours.\n\nName\nEmail\nSubject\nMessage\n",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,280 pilots, 115 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "contact-desktop.png"
+ },
+ {
+  "route": "/discord/",
+  "name": "discord",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Discord: Community Help and Feedback",
+  "h1s": [
+   "OPS ROOM on Discord."
+  ],
+  "imgs": [],
+  "small": [
+   "Support@54x17",
+   "support@opsroom.live@154x17",
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 782,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nOPS ROOM on Discord.\nWhat happens there\nSetup help. Install, telemetry, SimBrief, GSX or VATSIM.\nBug reports. Say what broke and what you expected.\nFlight talk. Routes, aircraft and OPS ROOM tips.\nJoin the Disc",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,280 pilots, 115 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "discord-desktop.png"
+ },
+ {
+  "route": "/faq/",
+  "name": "faq",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+  "h1s": [
+   "Frequently asked questions."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1228,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nFrequently asked questions.\nWhich simulators does OPS ROOM support?\nWhich features are MSFS only?\nDo I need FSUIPC to run OPS ROOM?\nWhich aircraft are supported?\nDoes OPS ROOM work on Xbox or cloud streaming?\nW",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,280 pilots, 115 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "faq-desktop.png"
+ },
+ {
+  "route": "/privacy/",
+  "name": "privacy",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Privacy Policy: OPS ROOM",
+  "h1s": [
+   "Privacy Policy"
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 9897,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nPrivacy Policy\n\nLast updated: December 2026\n\n1. Who we are\n\nThis policy explains how OPS ROOM (\"we\", \"us\", \"our\") collects, uses, stores and protects information when you use the OPS ROOM desktop application (\"",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,280 pilots, 115 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "privacy-desktop.png"
+ },
+ {
+  "route": "/appeal/",
+  "name": "appeal",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Appeal a Moderation Action",
+  "h1s": [
+   "Appeal a moderation action"
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 771,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nAppeal a moderation action\n\nIf a warning, timeout, mute or ban was applied in error, submit an appeal here. Staff review every submission.\n\nDiscord username or user ID\nAction being appealed (if known)\nUnknown /",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,280 pilots, 115 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "appeal-desktop.png"
+ },
+ {
+  "route": "/leaderboard/",
+  "name": "leaderboard",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+  "h1s": [
+   "Community flight leaderboard."
+  ],
+  "imgs": [],
+  "small": [
+   "Flights@44x20",
+   "Hours\n\u25bc@49x20",
+   "Avg landing@74x20",
+   "Best landing@78x20",
+   "ventra_fs@63x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 2649,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nCommunity flight leaderboard.\n\nOpt-in only. Landing rate is the softest touchdown, and a rate closer to zero is better.\n\nAll time\n30 days\n7 days\nRank\tPilot\tFlights\n\tHours\n\u25bc\n\tAvg landing\n\tBest landing\n\n1\tventra_",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "leaderboard-desktop.png"
+ },
+ {
+  "route": "/efb-apps/",
+  "name": "efb-apps",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM",
+  "h1s": [
+   "Best MSFS 2024 EFB apps in 2026."
+  ],
+  "imgs": [],
+  "small": [
+   "OPS ROOM@78x17",
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1063,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nBest MSFS 2024 EFB apps in 2026.\n\nApps that run in the MSFS 2024 EFB, compared. OPS ROOM is on the list too.\n\nApp\tBest for\tPrice\tMSFS 2024 EFB\tPlatform\nOPS ROOM\tAll-in-one cockpit ops console\tFree (beta)\tNative",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "efb-apps-desktop.png"
+ },
+ {
+  "route": "/press/",
+  "name": "press",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+  "h1s": [
+   "Press release."
+  ],
+  "imgs": [],
+  "small": [
+   "https://opsroom.live/demo,@202x19",
+   "https://opsroom.live.@154x19",
+   "https://opsroom.live.@154x19",
+   "https://opsroom.live@150x19",
+   "Modules@57x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 5985,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nPress release.\nEnglish\nDeutsch\n\nFOR IMMEDIATE RELEASE\n\nOPS ROOM Brings a Complete Airline Operations Center to Microsoft Flight Simulator, Free\n\nOPS ROOM is now available as a free, all-in-one cockpit operation",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "press-desktop.png"
+ },
+ {
+  "route": "/pro",
+  "name": "pro",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 564,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "pro-desktop.png"
+ },
+ {
+  "route": "/pro/thanks",
+  "name": "pro-thanks",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 564,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,285 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "pro-thanks-desktop.png"
+ },
+ {
+  "route": "/nonexistent-qa-page",
+  "name": "notfound",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 564,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "notfound-desktop.png"
+ },
+ {
+  "route": "/f/qa-test-id",
+  "name": "landing-card",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Landing Report \u2014 OPS ROOM",
+  "h1s": [
+   "Landing report"
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 654,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nLanding report\n\nThis card is not available. Landing reports stay private unless the pilot chose to share them from the OPS ROOM app.\n\nGo to the home page\nOPS ROOM\n\nA free flight operations suite for Microsoft F",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "landing-card-desktop.png"
+ },
+ {
+  "route": "/transcripts/qa-test-id",
+  "name": "transcript",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "Transcript",
+  "h1s": [
+   "Transcript unavailable"
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 584,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nTranscript unavailable\n\nTranscript could not be loaded (HTTP 422).\n\nContact support\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 422 ()"
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "transcript-desktop.png"
+ },
+ {
+  "route": "/profile/qa-no-such-pilot",
+  "name": "profile",
+  "viewport": "desktop",
+  "status": 200,
+  "title": "qa-no-such-pilot \u2014 Flight Profile \u00b7 OPS ROOM",
+  "h1s": [
+   "qa-no-such-pilot"
+  ],
+  "imgs": [],
+  "small": [
+   "Modules@57x17",
+   "Flight story@74x17",
+   "Airline packs@85x17",
+   "Setup Guide@81x17",
+   "Live Demo@70x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 709,
+  "textSample": "Skip to content\nOPS ROOM\nModules\nFlight story\nAirline packs\nSetup\nLive demo\nMore\nDownload\nqa-no-such-pilot\nFlights\n0\nHours\n0\nAvg landing\n-\nBest landing\n-\nAirframes\n-\nNo public flights yet. Fly with OPS ROOM and choose Public visibility in the app to build this log.\nGet OPS ROOM\nBack to leaderboard\nO",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "profile-desktop.png"
+ },
+ {
+  "route": "/",
+  "name": "home",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+  "h1s": [
+   "Run the whole flight, from dispatch to debrief."
+  ],
+  "imgs": [],
+  "small": [
+   "OpenStreetMap@85x14",
+   "CARTO@42x14"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 2306,
+  "textSample": "Skip to content\nOPS ROOM\nRun the whole flight, from dispatch to debrief.\n\nA free desktop suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12. Dispatch, briefing, Black Box replay, flight watch and your logbook in one app.\n\nDownload for Windows\nOpen the live demo\nVersion 0.25.1 \u00b7 Free ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "home-mobile.png"
+ },
+ {
+  "route": "/features/",
+  "name": "features",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+  "h1s": [
+   "16 modules. One app on your PC."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [
+   "DIV.mx-group@531",
+   "DIV.mx-group-items@531",
+   "BUTTON.mx-tab@429",
+   "SPAN.mx-tab-title@415",
+   "BUTTON.mx-tab@531"
+  ],
+  "dashes": 0,
+  "textLen": 1039,
+  "textSample": "Skip to content\nOPS ROOM\n16 modules. One app on your PC.\nVATSIM FIDS\nDispatch\nBriefing\nGround Control\nAnnouncer\nFlight Watch\nRunway Awareness\nLive Map\nBlack Box\nLogbook\nFlight Analysis\nOBS Tools\nCPDLC Datalink\nNetwork / Comms\nKneeboard\nProcedures\nVATSIM FIDS\n\nLive airport departures and arrivals fro",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "features-mobile.png"
+ },
+ {
+  "route": "/flight/",
+  "name": "flight",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "One flight, from cold and dark to shutdown | OPS ROOM",
+  "h1s": [
+   "One flight, from cold and dark to shutdown."
+  ],
+  "imgs": [
+   "https://opsroom.live/screenshots/webp/voice-setup-800.webp",
+   "https://opsroom.live/screenshots/webp/live-map-2-800.webp",
+   "https://opsroom.live/screenshots/webp/black-box-800.webp",
+   "https://opsroom.live/screenshots/webp/cabin-sim-800.webp",
+   "https://opsroom.live/screenshots/webp/performance-800.webp",
+   "https://opsroom.live/screenshots/webp/logbook-3-800.webp",
+   "https://opsroom.live/screenshots/webp/logbook-3-800.webp",
+   "https://opsroom.live/screenshots/webp/black-box-800.webp",
+   "https://opsroom.live/screenshots/webp/career-800.webp"
+  ],
+  "small": [],
+  "overflowX": 0,
+  "wide": [
+   "OL.@1230",
+   "LI.@547",
+   "A.fs-rail-link@547",
+   "SPAN.fs-rail-num@424",
+   "SPAN.@532"
+  ],
+  "dashes": 0,
+  "textLen": 4211,
+  "textSample": "Skip to content\nOPS ROOM\nOne flight, from cold and dark to shutdown.\n01\nCold and dark\n02\nAt the gate\n03\nBoarding\n04\nTaxi and takeoff\n05\nClimb and cruise\n06\nDescent and approach\n07\nLanding\n08\nShutdown\n09\nDebrief\n01\nOPS ROOM wakes up with the simulator.\n\nBefore Microsoft Flight Simulator loads, Flight",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "flight-mobile.png"
+ },
+ {
+  "route": "/airline-packs/",
+  "name": "packs",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Airline announcement packs: hear real clips | OPS ROOM",
+  "h1s": [
+   "Every airline, its own crew."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1212,
+  "textSample": "Skip to content\nOPS ROOM\nEvery airline, its own crew.\n\nEvery pack looks like the real airline, with its own EFB background and announcements. 6 are free: DLH, BAW, UAE, BWA, QXE, VOZ. 140 more with Pro.\n\n146\nairline packs in the library\n\nBritish Airways\nBAW\nBoarding welcome\n0:45\nLufthansa\nDLH\nDescen",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "packs-mobile.png"
+ },
+ {
+  "route": "/screenshots/",
+  "name": "screenshots",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Screenshots: Real Panels from the App",
+  "h1s": [
+   "Inside OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 698,
+  "textSample": "Skip to content\nOPS ROOM\nInside OPS ROOM.\n\nReal captures from the current build. Click any image to open it at full size.\n\nStatus board\nEFB home\nBriefing\nDispatch\nLive map\nBlack Box\nCareer and finances\nLogbook\nAnnouncer\nCabin simulation\nTheme and airline packs\nPerformance\nAudio settings\nOPS ROOM\n\nA ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "screenshots-mobile.png"
+ },
+ {
+  "route": "/demo/",
+  "name": "demo",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Live demo: OPS ROOM",
+  "h1s": [
+   "See OPS ROOM before you install."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [
+   "BUTTON.demo-step.@444",
+   "BUTTON.demo-step.@564",
+   "SPAN.demo-step-num@482"
+  ],
+  "dashes": 0,
+  "textLen": 669,
+  "textSample": "Skip to content\nOPS ROOM\nSee OPS ROOM before you install.\n\nFive real screens from the app, with sample data.\n\n1\nHome\n2\nBriefing\n3\nVoices\n4\nCareer\n5\nLogbook\n\nThe home board. Every module opens from here.\n\nBack\nNext stop\nDownload for Windows\nSee all 16 modules\nOPS ROOM\n\nA free flight operations suite ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,290 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [
+   "https://opsroom.live/demo/panels/home.html :: net::ERR_ABORTED"
+  ],
+  "shot": "demo-mobile.png"
+ },
+ {
+  "route": "/getting-started/",
+  "name": "getting-started",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+  "h1s": [
+   "Set up OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [
+   "LI.@519",
+   "BUTTON.gs-rail-item@519",
+   "SPAN.gs-marker@394",
+   "SPAN.gs-rail-title@505",
+   "LI.@675"
+  ],
+  "dashes": 0,
+  "textLen": 1577,
+  "textSample": "Skip to content\nOPS ROOM\nSet up OPS ROOM.\n\nSix steps from download to a live Status Board on Windows 10 or 11.\n\nSetup progress\nStep 1 of 6\n1\nCheck the PC\n2\nDownload and verify\n3\nRun the installer\n4\nFirst-run setup\n5\nConnect apps\n6\nStart the simulator\nCheck the PC first.\n\nOPS ROOM runs on Windows and",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,294 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "getting-started-mobile.png"
+ },
+ {
+  "route": "/documentation/",
+  "name": "documentation",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+  "h1s": [
+   "Reference guides."
+  ],
+  "imgs": [],
+  "small": [
+   "Setup Guide@98x20",
+   "flight story@84x20",
+   "Support@57x19",
+   "Discord@55x19"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 4342,
+  "textSample": "Skip to content\nOPS ROOM\nReference guides.\n\nNew here? Start with the Setup Guide. For how the modules work together, read the flight story.\n\nOn this page\nAircraft setup\nIntegrations\nCharts and procedures\nTroubleshooting\nAircraft setup\n\nNative MSFS adapters for the four aircraft used in production. S",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,294 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "documentation-mobile.png"
+ },
+ {
+  "route": "/download/",
+  "name": "download",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+  "h1s": [
+   "OPS ROOM for Windows."
+  ],
+  "imgs": [],
+  "small": [
+   "Setup Guide@87x19",
+   "Support@49x16",
+   "Discord@47x16"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1151,
+  "textSample": "Skip to content\nOPS ROOM\nOPS ROOM for Windows.\n\nFree for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nOPS ROOM v0.25.1\n\nWindows 10 or 11 \u00b7 Free\n\nDownload installer\nPortable ZIP\nFormat\nInstaller (.exe)\nSHA-256\n5ca9043351f25862\u2026\nRelease notes\nHotfix\nFixed a Windows startup crash affectin",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,294 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "download-mobile.png"
+ },
+ {
+  "route": "/changelog/",
+  "name": "changelog",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+  "h1s": [
+   "What's new."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 12736,
+  "textSample": "Skip to content\nOPS ROOM\nWhat's new.\nv0.25.1\nAug 15, 2026\nHotfix\nFixed a Windows startup crash affecting some systems when OPS ROOM enumerated printers through the native spooler API.\nPrinter discovery now runs only when requested and uses a safer Windows fallback path.\nAdded watchdog logging for un",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,294 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "changelog-mobile.png"
+ },
+ {
+  "route": "/support/",
+  "name": "support",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+  "h1s": [
+   "Get help with OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 658,
+  "textSample": "Skip to content\nOPS ROOM\nGet help with OPS ROOM.\nEmail support\nsupport@opsroom.live\nDocumentation\nOpen the documentation\nCommunity\nJoin the Discord\nSend us a message\n\nReplies usually arrive within 24 hours.\n\nName\nEmail\nSubject\nMessage\nSend message\nOPS ROOM\n\nA free flight operations suite for Microso",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,294 pilots, 112 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "support-mobile.png"
+ },
+ {
+  "route": "/contact",
+  "name": "contact",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+  "h1s": [
+   "Get help with OPS ROOM."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 658,
+  "textSample": "Skip to content\nOPS ROOM\nGet help with OPS ROOM.\nEmail support\nsupport@opsroom.live\nDocumentation\nOpen the documentation\nCommunity\nJoin the Discord\nSend us a message\n\nReplies usually arrive within 24 hours.\n\nName\nEmail\nSubject\nMessage\nSend message\nOPS ROOM\n\nA free flight operations suite for Microso",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,295 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "contact-mobile.png"
+ },
+ {
+  "route": "/discord/",
+  "name": "discord",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Discord: Community Help and Feedback",
+  "h1s": [
+   "OPS ROOM on Discord."
+  ],
+  "imgs": [],
+  "small": [
+   "Support@54x17",
+   "support@opsroom.live@154x17"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 717,
+  "textSample": "Skip to content\nOPS ROOM\nOPS ROOM on Discord.\nWhat happens there\nSetup help. Install, telemetry, SimBrief, GSX or VATSIM.\nBug reports. Say what broke and what you expected.\nFlight talk. Routes, aircraft and OPS ROOM tips.\nJoin the Discord\n\nFor private topics, use Support or write to support@opsroom.",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,295 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "discord-mobile.png"
+ },
+ {
+  "route": "/faq/",
+  "name": "faq",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+  "h1s": [
+   "Frequently asked questions."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 1163,
+  "textSample": "Skip to content\nOPS ROOM\nFrequently asked questions.\nWhich simulators does OPS ROOM support?\nWhich features are MSFS only?\nDo I need FSUIPC to run OPS ROOM?\nWhich aircraft are supported?\nDoes OPS ROOM work on Xbox or cloud streaming?\nWhy does Windows Defender flag the installer?\nHow do I connect Sim",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,295 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "faq-mobile.png"
+ },
+ {
+  "route": "/privacy/",
+  "name": "privacy",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Privacy Policy: OPS ROOM",
+  "h1s": [
+   "Privacy Policy"
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 9832,
+  "textSample": "Skip to content\nOPS ROOM\nPrivacy Policy\n\nLast updated: December 2026\n\n1. Who we are\n\nThis policy explains how OPS ROOM (\"we\", \"us\", \"our\") collects, uses, stores and protects information when you use the OPS ROOM desktop application (\"the app\") or the public website at opsroom.live (\"the website\"). ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,295 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "privacy-mobile.png"
+ },
+ {
+  "route": "/appeal/",
+  "name": "appeal",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Appeal a Moderation Action",
+  "h1s": [
+   "Appeal a moderation action"
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 706,
+  "textSample": "Skip to content\nOPS ROOM\nAppeal a moderation action\n\nIf a warning, timeout, mute or ban was applied in error, submit an appeal here. Staff review every submission.\n\nDiscord username or user ID\nAction being appealed (if known)\nUnknown / Other\nBan\nTimeout\nMute\nWarning\nYour statement\nSubmit appeal\nOPS ",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,295 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "appeal-mobile.png"
+ },
+ {
+  "route": "/leaderboard/",
+  "name": "leaderboard",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+  "h1s": [
+   "Community flight leaderboard."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 2569,
+  "textSample": "Skip to content\nOPS ROOM\nCommunity flight leaderboard.\n\nOpt-in only. Landing rate is the softest touchdown, and a rate closer to zero is better.\n\nAll time\n30 days\n7 days\nFlights\nHours\n\u25bc\nAvg landing\nBest landing\n1\nventra_fs\n4\n1246.5\n-1010 fpm\n-1010 fpm\n2\nguidschi\n1\n1189.9\n-\n-\n3\nrafalepj\n9\n1078.2\n-549",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "leaderboard-mobile.png"
+ },
+ {
+  "route": "/efb-apps/",
+  "name": "efb-apps",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM",
+  "h1s": [
+   "Best MSFS 2024 EFB apps in 2026."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 956,
+  "textSample": "Skip to content\nOPS ROOM\nBest MSFS 2024 EFB apps in 2026.\n\nApps that run in the MSFS 2024 EFB, compared. OPS ROOM is on the list too.\n\nOPS ROOM\nAll-in-one cockpit ops console\nFree (beta)\nNative app\nPC, tablet, any browser\nNavigraph\nCharts and navigation data\nSubscription\nCharts in EFB\nPC and tablet\n",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "efb-apps-mobile.png"
+ },
+ {
+  "route": "/press/",
+  "name": "press",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+  "h1s": [
+   "Press release."
+  ],
+  "imgs": [],
+  "small": [
+   "https://opsroom.live/demo,@202x19",
+   "https://opsroom.live.@154x19",
+   "https://opsroom.live.@154x19"
+  ],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 5920,
+  "textSample": "Skip to content\nOPS ROOM\nPress release.\nEnglish\nDeutsch\n\nFOR IMMEDIATE RELEASE\n\nOPS ROOM Brings a Complete Airline Operations Center to Microsoft Flight Simulator, Free\n\nOPS ROOM is now available as a free, all-in-one cockpit operations suite for Microsoft Flight Simulator 2020 and 2024, covering ev",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "press-mobile.png"
+ },
+ {
+  "route": "/pro",
+  "name": "pro",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 499,
+  "textSample": "Skip to content\nOPS ROOM\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs\nSetup Guide\nLive Demo\nDownloads\nResources\nDocumentation\nScreensh",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "pro-mobile.png"
+ },
+ {
+  "route": "/pro/thanks",
+  "name": "pro-thanks",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 499,
+  "textSample": "Skip to content\nOPS ROOM\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs\nSetup Guide\nLive Demo\nDownloads\nResources\nDocumentation\nScreensh",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 114 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "pro-thanks-mobile.png"
+ },
+ {
+  "route": "/nonexistent-qa-page",
+  "name": "notfound",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Page not found: OPS ROOM",
+  "h1s": [
+   "This page does not exist."
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 499,
+  "textSample": "Skip to content\nOPS ROOM\nThis page does not exist.\nGo to the home page\nDownloads\nSupport\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs\nSetup Guide\nLive Demo\nDownloads\nResources\nDocumentation\nScreensh",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "notfound-mobile.png"
+ },
+ {
+  "route": "/f/qa-test-id",
+  "name": "landing-card",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Landing Report \u2014 OPS ROOM",
+  "h1s": [
+   "Landing report"
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 589,
+  "textSample": "Skip to content\nOPS ROOM\nLanding report\n\nThis card is not available. Landing reports stay private unless the pilot chose to share them from the OPS ROOM app.\n\nGo to the home page\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nF",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "landing-card-mobile.png"
+ },
+ {
+  "route": "/transcripts/qa-test-id",
+  "name": "transcript",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "Transcript",
+  "h1s": [
+   "Transcript unavailable"
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 519,
+  "textSample": "Skip to content\nOPS ROOM\nTranscript unavailable\n\nTranscript could not be loaded (HTTP 422).\n\nContact support\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nProduct\nModules\nFlight story\nAirline packs\nSetup Guide\nLive Demo\nDownloads\nResources\nDo",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 113 ATC",
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 422 ()"
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "transcript-mobile.png"
+ },
+ {
+  "route": "/profile/qa-no-such-pilot",
+  "name": "profile",
+  "viewport": "mobile",
+  "status": 200,
+  "title": "qa-no-such-pilot \u2014 Flight Profile \u00b7 OPS ROOM",
+  "h1s": [
+   "qa-no-such-pilot"
+  ],
+  "imgs": [],
+  "small": [],
+  "overflowX": 0,
+  "wide": [],
+  "dashes": 0,
+  "textLen": 644,
+  "textSample": "Skip to content\nOPS ROOM\nqa-no-such-pilot\nFlights\n0\nHours\n0\nAvg landing\n-\nBest landing\n-\nAirframes\n-\nNo public flights yet. Fly with OPS ROOM and choose Public visibility in the app to build this log.\nGet OPS ROOM\nBack to leaderboard\nOPS ROOM\n\nA free flight operations suite for Microsoft Flight Simu",
+  "footer": "Build v0.25.1 \u00b7 2026 \u00b7 opsroom.live\nmade with <3 by exzonom\nVATSIM live: 1,297 pilots, 113 ATC",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "shot": "profile-mobile.png"
+ }
+]

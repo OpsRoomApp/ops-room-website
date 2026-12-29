@@ -8,11 +8,14 @@ import {
   EmptyState,
   ErrorState,
   Loading,
+  Toolbar,
 } from '../components/ui.jsx';
 
 const LICENSE_API = '/api/licenses';
 
 const STATUS_TONE = { active: 'ok', expired: 'warn', revoked: 'err' };
+const MONTHS_MIN = 1;
+const MONTHS_MAX = 120;
 
 function maskKey(key) {
   const text = String(key || '').toUpperCase();
@@ -21,20 +24,33 @@ function maskKey(key) {
   return `${prefix}****-****-****-${text.slice(-4)}`;
 }
 
+async function errorDetail(resp, fallback) {
+  try {
+    const body = await resp.json();
+    if (body && typeof body.detail === 'string') return body.detail;
+  } catch {
+    // Not JSON; use the fallback text.
+  }
+  return fallback;
+}
+
 export default function Licensing() {
   const [licenses, setLicenses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [generating, setGenerating] = useState(false);
   const [genForm, setGenForm] = useState({ count: 1, tier: '', email: '', notes: '' });
+  const [generated, setGenerated] = useState([]);
+  const [copied, setCopied] = useState('');
   const [tab, setTab] = useState('all');
+  const [search, setSearch] = useState('');
   const [revealed, setRevealed] = useState({});
 
   const load = () => {
     fetch(LICENSE_API, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r)))
       .then((data) => { setLicenses(data.licenses || []); })
-      .catch(() => setError('Failed to load license data'))
+      .catch(() => setError('Failed to load licence data'))
       .finally(() => setLoading(false));
   };
 
@@ -50,10 +66,11 @@ export default function Licensing() {
         credentials: 'include',
         body: JSON.stringify(genForm),
       });
-      const body = await resp.json();
       if (!resp.ok) {
-        setError(body.detail || 'Generation failed');
+        setError(await errorDetail(resp, 'Generation failed'));
       } else {
+        const body = await resp.json();
+        setGenerated(Array.isArray(body.licenses) ? body.licenses : []);
         setGenForm({ count: 1, tier: '', email: '', notes: '' });
         load();
       }
@@ -64,32 +81,100 @@ export default function Licensing() {
     }
   };
 
-  const handleRevoke = (key) => {
-    if (!confirm(`Revoke license ${maskKey(key)}? This cannot be undone.`)) return;
-    fetch(`${LICENSE_API}/${key}/revoke`, { method: 'POST', credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r)))
-      .then(() => load())
-      .catch(() => setError('Failed to revoke'));
-  };
-
-  const handleExtend = (key) => {
-    const months = prompt('Extend by how many months?', '12');
-    if (!months) return;
-    fetch(`${LICENSE_API}/${key}/extend`, {
+  // The API only returns masked keys. Show / Copy asks for one full key on demand.
+  const revealKey = async (ref) => {
+    const resp = await fetch(`${LICENSE_API}/reveal`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ months: parseInt(months) }),
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r)))
-      .then(() => load())
-      .catch(() => setError('Failed to extend'));
+      body: JSON.stringify({ ref }),
+    });
+    if (!resp.ok) throw new Error('reveal failed');
+    const body = await resp.json();
+    return body.key || '';
+  };
+
+  const handleToggleReveal = async (ref) => {
+    if (revealed[ref]) {
+      setRevealed((prev) => ({ ...prev, [ref]: '' }));
+      return;
+    }
+    setError('');
+    try {
+      const key = await revealKey(ref);
+      setRevealed((prev) => ({ ...prev, [ref]: key }));
+    } catch {
+      setError('Could not reveal the licence key.');
+    }
+  };
+
+  const handleRevoke = async (ref) => {
+    if (!confirm(`Revoke licence ${maskKey(revealed[ref] || ref)}? This cannot be undone.`)) return;
+    setError('');
+    try {
+      const resp = await fetch(`${LICENSE_API}/revoke`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ ref }),
+      });
+      if (!resp.ok) {
+        setError(await errorDetail(resp, 'Failed to revoke the licence'));
+        return;
+      }
+      load();
+    } catch {
+      setError('Network error');
+    }
+  };
+
+  const handleExtend = async (ref) => {
+    const months = prompt(`Extend licence ${maskKey(revealed[ref] || ref)} by how many months? (${MONTHS_MIN} to ${MONTHS_MAX})`, '12');
+    if (months === null) return;
+    const count = Number(months);
+    if (!Number.isInteger(count) || count < MONTHS_MIN || count > MONTHS_MAX) {
+      setError(`Months must be a whole number between ${MONTHS_MIN} and ${MONTHS_MAX}.`);
+      return;
+    }
+    setError('');
+    try {
+      const resp = await fetch(`${LICENSE_API}/extend`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ ref, months: count }),
+      });
+      if (!resp.ok) {
+        setError(await errorDetail(resp, 'Failed to extend the licence'));
+        return;
+      }
+      load();
+    } catch {
+      setError('Network error');
+    }
+  };
+
+  const handleCopy = async (key) => {
+    try {
+      await navigator.clipboard.writeText(key);
+      setCopied(key);
+      setTimeout(() => setCopied((v) => (v === key ? '' : v)), 2000);
+    } catch {
+      setCopied('');
+    }
   };
 
   const active = licenses.filter((l) => l.status === 'active');
   const revoked = licenses.filter((l) => l.status === 'revoked');
   const expired = licenses.filter((l) => l.status === 'expired');
-  const visible = tab === 'all' ? licenses : licenses.filter((l) => l.status === tab);
+  const query = search.trim().toLowerCase();
+  const visible = licenses.filter((l) => {
+    if (tab !== 'all' && l.status !== tab) return false;
+    if (!query) return true;
+    return [l.ref, l.key_masked, l.tier, l.email, l.notes, l.tag]
+      .filter(Boolean)
+      .some((v) => String(v).toLowerCase().includes(query));
+  });
 
   const tabs = [
     { id: 'all', label: 'All', count: licenses.length },
@@ -102,7 +187,7 @@ export default function Licensing() {
     <>
       <PageHeader
         title="Licensing"
-        subtitle="Licence keys issued from the store database. App licences (OR-…) are managed in the licence service."
+        subtitle="App licence keys and store keys. Keys stay masked until you press Show."
       />
 
       {error && (
@@ -125,7 +210,7 @@ export default function Licensing() {
 
           <Section
             title="Generate licence keys"
-            subtitle="Create one or more keys and, optionally, attach a customer email and a note."
+            subtitle="Create one or more store keys and, optionally, attach a customer email and a note."
             actions={(
               <button className="btn btn-primary btn-sm" onClick={handleGenerate} disabled={generating}>
                 {generating ? 'Generating...' : `Generate ${genForm.count}`}
@@ -175,16 +260,43 @@ export default function Licensing() {
                 />
               </div>
             </div>
+
+            {generated.length > 0 && (
+              <div className="notice" role="status" style={{ marginTop: 'var(--sp-4)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                  <strong>{generated.length === 1 ? 'Key generated. Copy it now; it stays masked in the list.' : `${generated.length} keys generated. Copy them now; they stay masked in the list.`}</strong>
+                  <button type="button" className="btn btn-sm" onClick={() => setGenerated([])}>Close</button>
+                </div>
+                {generated.map((g) => (
+                  <div key={g.key} style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '4px' }}>
+                    <span className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{g.key}</span>
+                    <button type="button" className="btn btn-sm" onClick={() => handleCopy(g.key)}>
+                      {copied === g.key ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </Section>
 
-          <Tabs tabs={tabs} value={tab} onChange={setTab} />
+          <Toolbar>
+            <Tabs tabs={tabs} value={tab} onChange={setTab} />
+            <input
+              type="search"
+              aria-label="Search licences"
+              placeholder="Search key, notes, email or tier..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ minWidth: '240px', flex: '1 1 240px', maxWidth: '360px' }}
+            />
+          </Toolbar>
 
           <Section flush>
             {visible.length === 0 ? (
               <EmptyState title="No licences here">
                 {licenses.length === 0
                   ? 'No licences have been generated yet. Use the form above to create keys.'
-                  : 'No licences have this status.'}
+                  : 'No licences match this filter.'}
               </EmptyState>
             ) : (
               <div className="table-wrap">
@@ -203,15 +315,15 @@ export default function Licensing() {
                   </thead>
                   <tbody>
                     {visible.map((l) => (
-                      <tr key={l.key}>
+                      <tr key={l.ref}>
                         <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>
-                          {revealed[l.key] ? l.key : (l.key_masked || maskKey(l.key))}
+                          {revealed[l.ref] || l.key_masked || maskKey(l.ref)}
                           <button
                             className="btn btn-sm"
                             style={{ marginLeft: '6px' }}
-                            onClick={() => setRevealed((prev) => ({ ...prev, [l.key]: !prev[l.key] }))}
+                            onClick={() => handleToggleReveal(l.ref)}
                           >
-                            {revealed[l.key] ? 'Hide' : 'Show'}
+                            {revealed[l.ref] ? 'Hide' : 'Show'}
                           </button>
                         </td>
                         <td>
@@ -235,9 +347,11 @@ export default function Licensing() {
                         </td>
                         <td>
                           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                            <button className="btn btn-sm" onClick={() => handleExtend(l.key)}>Extend</button>
+                            {l.status !== 'revoked' && (
+                              <button className="btn btn-sm" onClick={() => handleExtend(l.ref)}>Extend</button>
+                            )}
                             {l.status === 'active' && (
-                              <button className="btn btn-sm btn-danger" onClick={() => handleRevoke(l.key)}>Revoke</button>
+                              <button className="btn btn-sm btn-danger" onClick={() => handleRevoke(l.ref)}>Revoke</button>
                             )}
                           </div>
                         </td>

@@ -394,39 +394,78 @@ class AdminPanelTests(unittest.TestCase):
     def test_admin_routes_require_login(self):
         r = self.client.get("/api/licenses")
         self.assertEqual(r.status_code, 401)
-        for path in (f"/api/licenses/{self.key}/revoke",):
-            r = self.client.post(path)
-            self.assertEqual(r.status_code, 401)
+        for path in ("/api/licenses/revoke", "/api/licenses/extend", "/api/licenses/reveal", "/api/licenses/generate"):
+            r = self.client.post(path, json={"ref": "x", "months": 1})
+            self.assertEqual(r.status_code, 401, path)
 
     def test_admin_list_masks_keys_and_admin_revoke_extends_live_licence(self):
         self.assertEqual(_activate(self.client, self.key, self.pub).status_code, 200)
         self.client.app.dependency_overrides[admin_licenses.verify_session] = lambda: {"sub": "owner"}
         r = self.client.get("/api/licenses")
         self.assertEqual(r.status_code, 200)
-        row = next(x for x in r.json()["licenses"] if x["key"] == self.key)
-        self.assertEqual(row["key_masked"], "OR-****-****-****-" + self.key[-4:])
-        self.assertNotIn(self.key, row["key_masked"])
+        # The full key never appears in the list JSON; only masked + ref.
+        self.assertNotIn(self.key, r.text)
+        row = next(x for x in r.json()["licenses"] if x["key_masked"] == "OR-****-****-****-" + self.key[-4:])
+        self.assertNotIn("key", row)
         self.assertFalse(row["flagged"])
+        ref = row["ref"]
+        self.assertTrue(ref)
 
-        # Extend 2 months: adds 60 days.
+        # Reveal returns the full key on explicit request.
+        r = self.client.post("/api/licenses/reveal", json={"ref": ref})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["key"], self.key)
+        self.assertEqual(self.client.post("/api/licenses/reveal", json={"ref": "nope"}).status_code, 404)
+
+        # Extend 2 months by ref: adds 60 days. Unknown ref is 404.
         before = _db_one("SELECT expires_at FROM licences WHERE licence_key=?", (self.key,))["expires_at"]
-        r = self.client.post(f"/api/licenses/{self.key}/extend", json={"months": 2})
+        r = self.client.post("/api/licenses/extend", json={"ref": ref, "months": 2})
         self.assertEqual(r.status_code, 200, r.text)
         after = _db_one("SELECT expires_at FROM licences WHERE licence_key=?", (self.key,))["expires_at"]
         self.assertEqual(after - before, 60 * 86400)
+        self.assertEqual(self.client.post("/api/licenses/extend", json={"ref": "nope", "months": 2}).status_code, 404)
+        self.assertEqual(self.client.post("/api/licenses/revoke", json={"ref": "nope"}).status_code, 404)
 
-        # Revoke: key and active seats go revoked immediately; extend never un-revokes.
-        r = self.client.post(f"/api/licenses/{self.key}/revoke")
+        # Revoke by ref: key and active seats go revoked immediately; extend never un-revokes.
+        r = self.client.post("/api/licenses/revoke", json={"ref": ref})
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(_db_one("SELECT status FROM licences WHERE licence_key=?", (self.key,))["status"], "revoked")
         self.assertIsNotNone(_db_one("SELECT revoked_at FROM activations WHERE licence_key=?", (self.key,))["revoked_at"])
-        r = self.client.post(f"/api/licenses/{self.key}/extend", json={"months": 1})
+        r = self.client.post("/api/licenses/extend", json={"ref": ref, "months": 1})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(_db_one("SELECT status FROM licences WHERE licence_key=?", (self.key,))["status"], "revoked")
         # Next check refused.
         r = _verify(self.client, self.key, self.priv, self.pub, "AAAAAAAAAAAAAAAAAAAAAA")
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json()["error"], "revoked")
+
+    def test_generated_store_key_appears_in_list_masked_only(self):
+        import tempfile
+        from pathlib import Path as _Path
+        old_path = admin_licenses.LICENSES_PATH
+        with tempfile.TemporaryDirectory() as tmp:
+            admin_licenses.LICENSES_PATH = _Path(tmp) / "licenses.json"
+            try:
+                self.client.app.dependency_overrides[admin_licenses.verify_session] = lambda: {"sub": "owner"}
+                r = self.client.post("/api/licenses/generate", json={"count": 1, "tier": "standard", "notes": "qa"})
+                self.assertEqual(r.status_code, 200)
+                full_key = r.json()["licenses"][0]["key"]
+                self.assertTrue(full_key.startswith("OPS-"))
+                listing = self.client.get("/api/licenses")
+                self.assertEqual(listing.status_code, 200)
+                self.assertNotIn(full_key, listing.text)
+                generated = [x for x in listing.json()["licenses"] if x.get("source") != "app_licence_service" and x.get("key_masked", "").endswith(full_key[-4:])]
+                self.assertEqual(len(generated), 1, listing.text)
+                self.assertNotIn("key", generated[0])
+                ref = generated[0]["ref"]
+                r = self.client.post("/api/licenses/reveal", json={"ref": ref})
+                self.assertEqual(r.json()["key"], full_key)
+                r = self.client.post("/api/licenses/revoke", json={"ref": ref})
+                self.assertEqual(r.status_code, 200)
+                self.assertEqual(r.json()["license"]["status"], "revoked")
+                self.assertNotIn(full_key, r.text)
+            finally:
+                admin_licenses.LICENSES_PATH = old_path
 
 
 if __name__ == "__main__":

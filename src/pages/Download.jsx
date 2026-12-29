@@ -49,7 +49,9 @@ export default function Download() {
   const version = manifest?.latest_version || manifest?.version || '';
   const downloadUrl = manifest?.download_url || manifest?.url || '';
   const installerUrl = manifest?.installer_url || '';
-  const sha256 = manifest?.sha256 || '';
+  // The card shows "Format: Installer (.exe)" and the installer is the primary
+  // button, so the checksum must be the installer hash, not the ZIP hash.
+  const sha256 = (installerUrl ? manifest?.installer_sha256 : '') || manifest?.sha256 || '';
   const notes = manifest?.notes || '';
   const noteMarkdown = stripReleaseTitle(rawNotes);
   const noteText = stripReleaseTitle(notes);
@@ -117,7 +119,7 @@ export default function Download() {
 
                   <dl className="dl-meta">
                     {installerUrl && <div><dt>Format</dt><dd>Installer (.exe)</dd></div>}
-                    {sha256 && <div><dt>SHA-256</dt><dd className="mono">{sha256.slice(0, 16)}…</dd></div>}
+                    {sha256 && <div><dt>SHA-256</dt><dd className="mono" title={sha256}>{sha256.slice(0, 16)}…</dd></div>}
                   </dl>
                 </div>
               ) : !error ? (
@@ -155,7 +157,7 @@ export default function Download() {
               )}
             </div>
 
-            <aside className="dl-aside">
+            <div className="dl-aside">
               <div className="callout">
                 <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> covers
                 install, first flight and the fixes.
@@ -176,7 +178,7 @@ export default function Download() {
                   See <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
                 </p>
               </div>
-            </aside>
+            </div>
           </div>
         </div>
       </section>

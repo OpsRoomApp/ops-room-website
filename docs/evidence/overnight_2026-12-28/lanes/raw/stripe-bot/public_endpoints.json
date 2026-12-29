@@ -1,0 +1,218 @@
+[
+ {
+  "test": "status",
+  "status": 200,
+  "ms": 376,
+  "body": "{\"ok\":true,\"enabled\":true,\"mode\":\"live\",\"price\":\"24.99 EUR\"}"
+ },
+ {
+  "test": "checkout_empty_body",
+  "status": 200,
+  "ms": 749,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_ag7XgXfWMzXD08v7qWSxuuEaM3eBaIV2h2bVGzaE2dRSV3FYdryAExovPG#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_bad_json",
+  "status": 200,
+  "ms": 835,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_aggOHNS5uGw7X0r7FFg8o5oMsDrKvu2ZxnSHQJbsssMaJZ4vEb804CWJhs#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_array_body",
+  "status": 200,
+  "ms": 947,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_agdl4so9mRGPwMY4TnKgVaKZt0NivgLZP1fCIkQqmY3Ii1N25Oh8mvlC5S#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_bad_email",
+  "status": 400,
+  "ms": 350,
+  "body": "{\"ok\":false,\"error\":\"bad_email\"}"
+ },
+ {
+  "test": "checkout_email_too_long",
+  "status": 400,
+  "ms": 277,
+  "body": "{\"ok\":false,\"error\":\"bad_email\"}"
+ },
+ {
+  "test": "checkout_bad_claim_token",
+  "status": 400,
+  "ms": 241,
+  "body": "{\"ok\":false,\"error\":\"bad_claim_token\"}"
+ },
+ {
+  "test": "checkout_bad_claim_chars",
+  "status": 400,
+  "ms": 215,
+  "body": "{\"ok\":false,\"error\":\"bad_claim_token\"}"
+ },
+ {
+  "test": "checkout_price_tamper_fields",
+  "status": 200,
+  "ms": 833,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_aggMxm9oxkNZd10FpTZWxOWpmqDLLJkvA5DWujf0GZULnhhBoKfPnJWQC0#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_large_50k",
+  "status": 200,
+  "ms": 871,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_agvQxLipdZwdRnFJROrlO1QGOQQPuIsTSMjIw4t8XhtlODBLYn0LcTTUrd#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_large_100k",
+  "status": 413,
+  "ms": 570,
+  "body": "<html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1></center>\r\n<hr><center>nginx/1.31.11</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "test": "checkout_form_content_type",
+  "status": 200,
+  "ms": 847,
+  "body": "{\"ok\":true,\"url\":\"https://checkout.stripe.com/g/pay/cs_live_ag8iVRE7jb87XSY6MM6xF0LOHDeb8bO0sugstXWzqyqhCMd915fRqGTG7k#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQTdDSU1SSGpQNn1JMVdkaUo8TzF2SmJHR2BtX25cfE9CaUJJa29WaW1yNE1UT1MzaUlobWRfVld0NDxxd"
+ },
+ {
+  "test": "checkout_http_proto_hdr",
+  "status": 429,
+  "ms": 386,
+  "body": "{\"ok\":false,\"error\":\"rate_limited\"}"
+ },
+ {
+  "test": "order_missing",
+  "status": 400,
+  "ms": 250,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "order_bad_chars",
+  "status": 400,
+  "ms": 1329,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "order_unknown",
+  "status": 404,
+  "ms": 279,
+  "body": "{\"ok\":false,\"error\":\"not_found\"}"
+ },
+ {
+  "test": "claim_missing",
+  "status": 400,
+  "ms": 359,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "claim_bad",
+  "status": 400,
+  "ms": 265,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "claim_unknown",
+  "status": 200,
+  "ms": 239,
+  "body": "{\"ok\":true,\"status\":\"pending\"}"
+ },
+ {
+  "test": "claim_ack_bad",
+  "status": 400,
+  "ms": 331,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "claim_ack_unknown",
+  "status": 404,
+  "ms": 204,
+  "body": "{\"ok\":false,\"error\":\"not_found\"}"
+ },
+ {
+  "test": "claim_ack_empty",
+  "status": 400,
+  "ms": 271,
+  "body": "{\"ok\":false,\"error\":\"bad_request\"}"
+ },
+ {
+  "test": "webhook_nosig",
+  "status": 400,
+  "ms": 276,
+  "body": "{\"ok\":false,\"error\":\"bad_signature\"}"
+ },
+ {
+  "test": "webhook_badsig",
+  "status": 400,
+  "ms": 220,
+  "body": "{\"ok\":false,\"error\":\"bad_signature\"}"
+ },
+ {
+  "test": "webhook_bad_json_sig",
+  "status": 400,
+  "ms": 254,
+  "body": "{\"ok\":false,\"error\":\"bad_signature\"}"
+ },
+ {
+  "test": "orders_noauth",
+  "status": 401,
+  "ms": 305,
+  "body": "{\"detail\":\"Not authenticated\"}"
+ },
+ {
+  "test": "orders_badauth",
+  "status": 401,
+  "ms": 285,
+  "body": "{\"detail\":\"Invalid session\"}"
+ },
+ {
+  "test": "resend_noauth",
+  "status": 401,
+  "ms": 251,
+  "body": "{\"detail\":\"Not authenticated\"}"
+ },
+ {
+  "test": "discord_redeem_noauth",
+  "status": 401,
+  "ms": 342,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "discord_redeem_badauth",
+  "status": 401,
+  "ms": 323,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "discord_status_noauth",
+  "status": 401,
+  "ms": 315,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "discord_members_noauth",
+  "status": 401,
+  "ms": 320,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "gift_dryrun_noauth",
+  "status": 401,
+  "ms": 277,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "gift_apply_noauth",
+  "status": 401,
+  "ms": 249,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "gift_apply_badauth",
+  "status": 401,
+  "ms": 192,
+  "body": "{\"ok\":false,\"error\":\"unauthorized\"}"
+ },
+ {
+  "test": "checkout_options_preflight",
+  "status": 400,
+  "ms": 338,
+  "body": "Disallowed CORS origin"
+ }
+]

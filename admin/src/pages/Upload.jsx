@@ -190,7 +190,6 @@ export default function Upload() {
           </div>
 
           <div className="form-group" style={{ marginTop: 'var(--sp-4)', marginBottom: 0 }}>
-            <label>Release notes (Markdown)</label>
             <ReleaseNotesEditor value={notes} onChange={setNotes} />
             <p className="dim" style={{ fontSize: '12px', marginTop: 'var(--sp-2)' }}>
               The same notes feed the website changelog and the Discord bot, which posts new releases to

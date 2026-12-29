@@ -18,7 +18,7 @@ function detailOf(e) {
   if (e.error) return e.error;
   if (e.filename) return e.filename;
   if (e.result) return `${e.result}${e.state ? ` / ${e.state}` : ''}`;
-  return '—';
+  return '-';
 }
 
 export default function AuditLog() {
@@ -119,10 +119,10 @@ export default function AuditLog() {
               <tbody>
                 {shown.map((e, i) => (
                   <tr key={i}>
-                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.t?.slice(0, 19) || '—'}</td>
+                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.t?.slice(0, 19) || '-'}</td>
                     <td>{badgeFor(e.action)}</td>
-                    <td>{e.user || '—'}</td>
-                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.version ? `v${e.version}` : '—'}</td>
+                    <td>{e.user || '-'}</td>
+                    <td className="mono-dim" style={{ whiteSpace: 'nowrap' }}>{e.version ? `v${e.version}` : '-'}</td>
                     <td style={{ maxWidth: '380px' }}>
                       <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--text-dim)' }}>
                         {detailOf(e)}

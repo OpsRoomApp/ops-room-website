@@ -165,6 +165,20 @@ class CheckoutTests(StripeTestCase):
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.json()["error"], "https_required")
 
+    def test_invalid_json_body_rejected_without_creating_a_session(self):
+        # QA overnight: malformed bodies must not create live Stripe sessions.
+        for kwargs in (
+            {"content": b"{bad", "headers": {"Content-Type": "application/json"}},
+            {"content": b"", "headers": {"Content-Type": "application/json"}},
+            {"json": [1, 2, 3]},
+            {"content": "email=a%40b.com", "headers": {"Content-Type": "application/x-www-form-urlencoded"}},
+        ):
+            r = self.client.post("/api/stripe/checkout", **kwargs)
+            self.assertEqual(r.status_code, 400, r.text)
+            self.assertEqual(r.json()["error"], "bad_request")
+        self.assertEqual(len(self.stripe_calls), 0)
+        self.assertEqual(len(self._rows("SELECT * FROM stripe_orders")), 0)
+
 
 class WebhookTests(StripeTestCase):
     def test_bad_signature_rejected(self):
@@ -221,6 +235,50 @@ class WebhookTests(StripeTestCase):
         self.assertEqual(r2.status_code, 200)
         self.assertEqual(len(self._rows("SELECT * FROM licences")), 1)
         self.assertEqual(len(self._rows("SELECT * FROM stripe_orders")), 1)
+
+    def test_replay_of_completed_after_refund_never_mints_a_new_key(self):
+        # QA overnight live bug: a Stripe redelivery of checkout.session.completed after
+        # a refund minted a fresh active licence and set the order back to fulfilled.
+        self._checkout(email="buyer@example.com")
+        payload = {
+            "id": "evt_test_refund",
+            "type": "checkout.session.completed",
+            "data": {"object": {
+                "id": "cs_test_058", "object": "checkout.session", "payment_status": "paid",
+                "amount_total": 2499, "currency": "eur",
+                "customer_details": {"email": "buyer@example.com"},
+                "payment_intent": "pi_test_refund_1",
+            }},
+        }
+        raw = json.dumps(payload).encode("utf-8")
+        r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+        self.assertEqual(r.status_code, 200, r.text)
+        first_key = self._rows("SELECT licence_key FROM licences")[0]["licence_key"]
+        refund = json.dumps({
+            "id": "evt_test_refund_charge", "type": "charge.refunded",
+            "data": {"object": {"id": "ch_test_refund_1", "payment_intent": "pi_test_refund_1", "refunded": True, "amount_refunded": 2499}},
+        }).encode("utf-8")
+        r = self.client.post("/api/stripe/webhook", content=refund, headers={"Stripe-Signature": _sign(refund)})
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(self._rows("SELECT status FROM licences WHERE licence_key=?", (first_key,))[0]["status"], "revoked")
+        # Replay the original paid event twice (Stripe retry after refund).
+        for _ in range(2):
+            raw = json.dumps(payload).encode("utf-8")
+            r = self.client.post("/api/stripe/webhook", content=raw, headers={"Stripe-Signature": _sign(raw)})
+            self.assertEqual(r.status_code, 200, r.text)
+        licences = self._rows("SELECT * FROM licences")
+        self.assertEqual(len(licences), 1)
+        self.assertEqual(licences[0]["licence_key"], first_key)
+        self.assertEqual(licences[0]["status"], "revoked")
+        order = self._rows("SELECT * FROM stripe_orders WHERE session_id='cs_test_058'")[0]
+        self.assertEqual(order["status"], "refunded")
+        self.assertEqual(order["licence_key"], first_key)
+        self.assertIsNotNone(order["revoked_at"])
+        # The public thank-you lookup hides the key of a refunded order.
+        r = self.client.get("/api/stripe/order", params={"session_id": "cs_test_058"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(r.json()["paid"])
+        self.assertIsNone(r.json()["licence_key"])
 
     def test_unpaid_session_not_fulfilled(self):
         self._checkout()
@@ -355,6 +413,7 @@ class AdminTests(StripeTestCase):
     def test_admin_requires_session(self):
         self.assertEqual(self.client.get("/api/stripe/orders").status_code, 401)
         self.assertEqual(self.client.post("/api/stripe/orders/cs_test_058/resend-email").status_code, 401)
+        self.assertEqual(self.client.get("/api/stripe/orders/cs_test_058/licence-key").status_code, 401)
 
     def test_admin_lists_orders_and_resends(self):
         self._checkout(email="buyer@example.com")
@@ -367,8 +426,18 @@ class AdminTests(StripeTestCase):
             orders = r.json()["orders"]
             self.assertEqual(len(orders), 1)
             self.assertEqual(orders[0]["status"], "fulfilled")
-            self.assertTrue(orders[0]["licence_key"].startswith("OR-"))
+            # The list never carries the full key; only masked + has_licence_key.
+            self.assertNotIn("licence_key", orders[0])
+            self.assertTrue(orders[0]["has_licence_key"])
+            self.assertTrue(orders[0]["licence_key_masked"].startswith("OR-"))
             self.assertEqual(orders[0]["email"], "buyer@example.com")
+            secret_key = self._rows("SELECT licence_key FROM stripe_orders WHERE session_id='cs_test_058'")[0]["licence_key"]
+            self.assertNotIn(secret_key, r.text)
+            # Explicit reveal returns the full key for this one order.
+            rk = self.client.get("/api/stripe/orders/cs_test_058/licence-key")
+            self.assertEqual(rk.status_code, 200)
+            self.assertEqual(rk.json()["licence_key"], secret_key)
+            self.assertEqual(self.client.get("/api/stripe/orders/nope/licence-key").status_code, 404)
 
             # Resend with no provider configured: honest logged result.
             r2 = self.client.post("/api/stripe/orders/cs_test_058/resend-email")

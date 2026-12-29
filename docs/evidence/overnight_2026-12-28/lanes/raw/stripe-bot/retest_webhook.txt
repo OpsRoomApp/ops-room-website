@@ -1,0 +1,20 @@
+retest_replay_completed_after_refund: 200 '{"received":true}'
+retest_replay_completed_after_refund_2: 200 '{"received":true}'
+retest_dispute_unknown_pi: 200 '{"received":true}'
+retest_dispute_closed_won_unknown: 200 '{"received":true}'
+QA orders: [('cs_live_qa_overnight_0001', 'refunded', 'OR-DC4Z-NY5H-XPHH-XPJB-Z8EQ-4A24-YFHN', 1798505678)]
+QA licences: [('OR-DC4Z-NY5H-XPHH-XPJB-Z8EQ-4A24-YFHN', 'revoked'), ('OR-7SEX-SY03-P3Y1-ERNV-WDW1-7TMN-MMQK', 'revoked')]
+=== public retest ===
+order_refunded: 200 '{"ok":true,"status":"refunded","paid":false,"licence_key":null,"licence_id":null,"delivery":"pending","email":""}'
+claim_refunded: 200 '{"ok":true,"status":"pending"}'
+checkout_bad_json: 400 '{"ok":false,"error":"bad_request"}'
+checkout_empty_body: 400 '{"ok":false,"error":"bad_request"}'
+checkout_array: 400 '{"ok":false,"error":"bad_request"}'
+checkout_form: 400 '{"ok":false,"error":"bad_request"}'
+checkout_bad_email: 400 '{"ok":false,"error":"bad_email"}'
+checkout_valid_empty_obj: 200 '{"ok":true,"url":"https://checkout.stripe.com/g/pay/cs_live_ag4Dfy6sRnvc4SVKoAZupLf2A3jvyWkoKGDDVs3xnsAlir5dCaEnGziUIB#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5aaWxzYFowNFB3NjBPQW1sSVM0VXNvPGZuNl9zQ'
+Traceback (most recent call last):
+  File "C:\Users\badgu\AppData\Local\Temp\opsqa\retest_public.py", line 27, in <module>
+    jwt = open("/tmp/opsqa/admin_jwt.txt").read().strip()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsqa/admin_jwt.txt'

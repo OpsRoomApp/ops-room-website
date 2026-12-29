@@ -1,0 +1,19 @@
+{
+  "latest_version": "0.25.1",
+  "version": "0.25.1",
+  "codename": "v0.25.1 Hotfix",
+  "channel": "stable",
+  "minimum_supported_version": "0.22.0",
+  "mandatory": true,
+  "download_url": "https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+  "url": "https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+  "fallback_download_url": "https://github.com/OpsRoomApp/ops-room-releases/releases/download/0.25.1/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+  "sha256": "5ca9043351f2586252a84042cd1d4600fd69379d67941defbb21cd925fe54559",
+  "message": "OPS ROOM v0.25.1 is available.",
+  "notes": "OPS ROOM v0.25.1 Release Notes\nHotfix\n- Fixed a Windows startup crash affecting some systems when OPS ROOM enumerated printers through the native spooler API.\n- Printer discovery now runs only when requested and uses a safer Windows fallback path.\n- Added watchdog logging for unexpected native process exits, including the Windows process exit code.",
+  "release_notes_url": "https://opsroom.live/changelog",
+  "installer_url": "https://opsroom.live/downloads/OPS_ROOM_Setup_0.25.1.exe",
+  "installer_sha256": "313ea10e5fdb7bfc4442e20ed4d5c69afca5555d53217a276fc504d78e592d3b",
+  "fallback_installer_url": "https://github.com/OpsRoomApp/ops-room-releases/releases/download/0.25.1/OPS_ROOM_Setup_0.25.1.exe",
+  "fallback_installer_sha256": "313ea10e5fdb7bfc4442e20ed4d5c69afca5555d53217a276fc504d78e592d3b"
+}

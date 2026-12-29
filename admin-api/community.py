@@ -659,6 +659,9 @@ async def community_leaderboard(period: str = "alltime"):
         since = "AND submitted_at >= datetime('now', '-7 days')"
     elif period in ("month", "30d"):
         since = "AND submitted_at >= datetime('now', '-30 days')"
+    else:
+        # Unknown values are not echoed back; they mean the all-time board.
+        period = "alltime"
 
     with _db() as conn:
         rows = conn.execute(

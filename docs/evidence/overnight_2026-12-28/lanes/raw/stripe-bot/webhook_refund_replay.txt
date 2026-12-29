@@ -1,0 +1,9 @@
+refund_full: 200 '{"received":true}'
+refund_dup: 200 '{"received":true}'
+refund_unrelated_pi: 200 '{"received":true}'
+replay_completed_after_refund: 200 '{"received":true}'
+replay_completed_after_refund_2: 200 '{"received":true}'
+---
+ORDER: {'session_id': 'cs_live_qa_overnight_0001', 'status': 'fulfilled', 'licence_key': 'OR-7SEX-SY03-P3Y1-ERNV-WDW1-7TMN-MMQK', 'licence_id': 'lic_5e7661869a3e58d5', 'payment_intent': 'pi_qa_overnight_0001', 'revoked_at': 1798505678, 'revoked_reason': 'refunded'}
+LIC: {'licence_key': 'OR-DC4Z-NY5H-XPHH-XPJB-Z8EQ-4A24-YFHN', 'licence_id': 'lic_0d34875b7d61bffb', 'status': 'revoked', 'note': 'Stripe cs_live_qa_overnight_0001'}
+LIC: {'licence_key': 'OR-7SEX-SY03-P3Y1-ERNV-WDW1-7TMN-MMQK', 'licence_id': 'lic_5e7661869a3e58d5', 'status': 'active', 'note': 'Stripe cs_live_qa_overnight_0001'}

@@ -1,0 +1,221 @@
+[
+ {
+  "url": "https://opsroom.live/",
+  "nav": {
+   "ttfb": 358,
+   "dcl": 1104.3999999761581,
+   "load": 1969.7999999523163,
+   "transfer": 5648,
+   "encoded": 5348
+  },
+  "count": 39,
+  "transfer_sum": 1421208,
+  "failed": [],
+  "console_errors": [],
+  "top_resources": [
+   {
+    "n": "maplibre-gl-BT1CC_fZ.js",
+    "type": "script",
+    "dur_ms": 250,
+    "transfer": 270399,
+    "raw": 270099
+   },
+   {
+    "n": "index-3nze1z_f.js",
+    "type": "script",
+    "dur_ms": 481,
+    "transfer": 172798,
+    "raw": 172498
+   },
+   {
+    "n": "favicon.ico?v=2",
+    "type": "other",
+    "dur_ms": 171,
+    "transfer": 32676,
+    "raw": 32376
+   },
+   {
+    "n": "flight-deck-800.webp",
+    "type": "link",
+    "dur_ms": 501,
+    "transfer": 28042,
+    "raw": 27742
+   },
+   {
+    "n": "index-aB684pJE.css",
+    "type": "link",
+    "dur_ms": 502,
+    "transfer": 24901,
+    "raw": 24601
+   },
+   {
+    "n": "live-map-2-400.webp",
+    "type": "img",
+    "dur_ms": 114,
+    "transfer": 13112,
+    "raw": 12812
+   },
+   {
+    "n": "briefing-2-400.webp",
+    "type": "img",
+    "dur_ms": 130,
+    "transfer": 8912,
+    "raw": 8612
+   },
+   {
+    "n": "black-box-400.webp",
+    "type": "img",
+    "dur_ms": 132,
+    "transfer": 8566,
+    "raw": 8266
+   },
+   {
+    "n": "flight-deck-400.webp",
+    "type": "img",
+    "dur_ms": 132,
+    "transfer": 8534,
+    "raw": 8234
+   },
+   {
+    "n": "career-400.webp",
+    "type": "img",
+    "dur_ms": 113,
+    "transfer": 7292,
+    "raw": 6992
+   }
+  ],
+  "statuses": [
+   200,
+   302
+  ]
+ },
+ {
+  "url": "https://admin.opsroom.live/login",
+  "nav": {
+   "ttfb": 455.2999999523163,
+   "dcl": 963.2999999523163,
+   "load": 963.5,
+   "transfer": 632,
+   "encoded": 332
+  },
+  "count": 5,
+  "transfer_sum": 32364,
+  "failed": [],
+  "console_errors": [],
+  "top_resources": [
+   {
+    "n": "index-DCKDrc9M.js",
+    "type": "script",
+    "dur_ms": 426,
+    "transfer": 159387,
+    "raw": 159087
+   },
+   {
+    "n": "favicon.ico?v=2",
+    "type": "other",
+    "dur_ms": 205,
+    "transfer": 32664,
+    "raw": 32364
+   },
+   {
+    "n": "index-Bn87f_uB.css",
+    "type": "link",
+    "dur_ms": 383,
+    "transfer": 5821,
+    "raw": 5521
+   },
+   {
+    "n": "session",
+    "type": "fetch",
+    "dur_ms": 105,
+    "transfer": 343,
+    "raw": 43
+   }
+  ],
+  "statuses": [
+   200
+  ]
+ },
+ {
+  "url": "https://admin.opsroom.live/",
+  "nav": {
+   "ttfb": 520,
+   "dcl": 843.3999999761581,
+   "load": 843.6000000238419,
+   "transfer": 632,
+   "encoded": 332
+  },
+  "count": 9,
+  "transfer_sum": 36154,
+  "failed": [],
+  "console_errors": [],
+  "top_resources": [
+   {
+    "n": "index-DCKDrc9M.js",
+    "type": "script",
+    "dur_ms": 260,
+    "transfer": 159387,
+    "raw": 159087
+   },
+   {
+    "n": "favicon.ico?v=2",
+    "type": "other",
+    "dur_ms": 138,
+    "transfer": 32664,
+    "raw": 32364
+   },
+   {
+    "n": "releases",
+    "type": "fetch",
+    "dur_ms": 94,
+    "transfer": 7390,
+    "raw": 7090
+   },
+   {
+    "n": "index-Bn87f_uB.css",
+    "type": "link",
+    "dur_ms": 248,
+    "transfer": 5821,
+    "raw": 5521
+   },
+   {
+    "n": "opsroom-mark-64.png?v=2",
+    "type": "img",
+    "dur_ms": 62,
+    "transfer": 4090,
+    "raw": 3790
+   },
+   {
+    "n": "status",
+    "type": "fetch",
+    "dur_ms": 1153,
+    "transfer": 465,
+    "raw": 165
+   },
+   {
+    "n": "counts",
+    "type": "fetch",
+    "dur_ms": 105,
+    "transfer": 376,
+    "raw": 76
+   },
+   {
+    "n": "session",
+    "type": "fetch",
+    "dur_ms": 70,
+    "transfer": 374,
+    "raw": 74
+   },
+   {
+    "n": "session",
+    "type": "fetch",
+    "dur_ms": 62,
+    "transfer": 374,
+    "raw": 74
+   }
+  ],
+  "statuses": [
+   200
+  ]
+ }
+]

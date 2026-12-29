@@ -168,7 +168,10 @@ async def ingest_message(request: Request):
         return JSONResponse({"ok": False, "error": "Invalid payload."}, status_code=200)
 
     def clean(key: str) -> str:
-        value = str(data.get(key) or "").strip()
+        raw_value = data.get(key)
+        if not isinstance(raw_value, str):
+            return ""
+        value = raw_value.strip()
         return value[: MAX_FIELD_CHARS[key]]
 
     name = clean("name")

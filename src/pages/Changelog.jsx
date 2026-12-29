@@ -15,7 +15,10 @@ function shortDate(iso) {
   return m ? `${m} ${parseInt(parts[2], 10)}, ${parts[0]}` : d;
 }
 
-const NOTES_MD = { h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5' };
+// The page h1 is "What's new." and the release version is plain text in
+// .cl-meta, so note headings must start at h2 (axe heading-order).
+// .cl-body styles h2 and h3 at the same 1rem size.
+const NOTES_MD = { h1: 'h2', h2: 'h2', h3: 'h3', h4: 'h4' };
 
 /* Each entry already shows its version and date in .cl-meta. Drop the note's
    own opening title (for example "# OPS ROOM v0.25.1 Release Notes") so the

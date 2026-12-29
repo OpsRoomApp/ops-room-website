@@ -1,0 +1,36 @@
+noauth /api/discord/status: 401
+auth   /api/discord/status: 200 ['status', 'users', 'beta_testers', 'log_entries', 'bugs_reported', 'open_tickets', 'closed_tickets', 'active_notams']
+noauth /api/discord/analytics: 401
+auth   /api/discord/analytics: 200 ['total_events', 'command_usage', 'active_users', 'command_timeline']
+noauth /api/discord/tickets: 401
+auth   /api/discord/tickets: 200 ['tickets', 'bugs']
+noauth /api/discord/announcements: 401
+auth   /api/discord/announcements: 200 list[2]
+noauth /api/discord/pending-actions: 401
+auth   /api/discord/pending-actions: 200 ['counts', 'actions']
+noauth /api/discord/users: 401
+auth   /api/discord/users: 200 list[50]
+noauth /api/discord/beta-testers: 401
+auth   /api/discord/beta-testers: 200 list[50]
+noauth /api/discord/audit-logs: 401
+auth   /api/discord/audit-logs: 200 ['total', 'limit', 'offset', 'events']
+noauth /api/discord/audit-logs/types: 401
+auth   /api/discord/audit-logs/types: 200 list[10]
+noauth /api/discord/analytics/tickets: 401
+auth   /api/discord/analytics/tickets: 200 ['total', 'volume_by_day', 'volume_by_priority', 'avg_time_to_claim_minutes', 'avg_time_to_close_minutes', 'closed_with_reason']
+noauth /api/discord/moderation-cases: 401
+auth   /api/discord/moderation-cases: 200 ['cases', 'total']
+noauth /api/discord/automod-config: 401
+auth   /api/discord/automod-config: 200 ['rules']
+noauth /api/discord/appeals: 401
+auth   /api/discord/appeals: 200 ['appeals', 'total']
+noauth /api/discord/staff-allowlist: 401
+auth   /api/discord/staff-allowlist: 200 ['entries']
+--- bad params ---
+auth /api/discord/users/abc: 422 '{"detail":[{"type":"int_parsing","loc":["path","discord_id"],"msg":"Input should be a valid integer, unable to parse str'
+auth /api/discord/users/0: 404 '{"detail":"User not found"}'
+auth /api/discord/users/999999999999999999: 404 '{"detail":"User not found"}'
+auth /api/discord/audit-logs?limit=abc: 422 '{"detail":[{"type":"int_parsing","loc":["query","limit"],"msg":"Input should be a valid integer, unable to parse string '
+auth /api/discord/audit-logs?limit=-5: 422 '{"detail":[{"type":"greater_than_equal","loc":["query","limit"],"msg":"Input should be greater than or equal to 1","inpu'
+auth /api/discord/audit-logs?limit=999999: 422 '{"detail":[{"type":"less_than_equal","loc":["query","limit"],"msg":"Input should be less than or equal to 500","input":"'
+--- admin-api write endpoints without permission / bad id (must not post to Discord) ---

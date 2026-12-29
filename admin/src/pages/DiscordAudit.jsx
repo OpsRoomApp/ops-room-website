@@ -125,7 +125,7 @@ export default function DiscordAudit() {
       ) : logs && (
         <Section
           title="Events"
-          subtitle={`${logs.total} total · showing ${logs.total === 0 ? 0 : logs.offset + 1}–${Math.min(logs.offset + logs.events.length, logs.total)}`}
+          subtitle={`${logs.total} total · showing ${logs.total === 0 ? 0 : logs.offset + 1}-${Math.min(logs.offset + logs.events.length, logs.total)}`}
           flush
         >
           {logs.events.length ? (

@@ -39,7 +39,7 @@ export default function PilotProfile() {
   return (
     <>
       <SEO
-        title={`${username || 'Pilot'} — Flight Profile · OPS ROOM`}
+        title={`${username || 'Pilot'} · Flight Profile | OPS ROOM`}
         description={`${username || 'Pilot'}'s public flight log: hours flown, landings and landing rate, tracked by the OPS ROOM community.`}
         path={`profile/${encodeURIComponent(username || '')}`}
       />

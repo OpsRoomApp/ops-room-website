@@ -15,6 +15,7 @@ export default function Pricing() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
+  const [checkout, setCheckout] = useState(null);
 
   const load = () => {
     fetch(PRICING_API, { credentials: 'include' })
@@ -24,7 +25,13 @@ export default function Pricing() {
       .finally(() => setLoading(false));
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    fetch('/api/stripe/status', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => setCheckout(data))
+      .catch(() => setCheckout(null));
+  }, []);
 
   const handleSave = (tier) => {
     fetch(`${PRICING_API}/${tier.id || 'new'}`, {
@@ -69,11 +76,12 @@ export default function Pricing() {
 
       <Section
         title="Checkout"
-        actions={<Badge tone="warn">Payments off</Badge>}
+        actions={checkout?.enabled ? <Badge tone="ok">Stripe {checkout.mode}</Badge> : <Badge tone="warn">Payments off</Badge>}
       >
         <p className="dim" style={{ fontSize: '13px', margin: 0 }}>
-          Payment integration is disabled. Enable PAYMENT_ENABLED=true to activate Stripe checkout,
-          licence key generation and the customer portal.
+          {checkout?.enabled
+            ? `Stripe checkout is live in ${checkout.mode} mode. Price: ${checkout.price || 'not set'}.`
+            : 'Stripe checkout is off. Set STRIPE_SECRET_KEY and STRIPE_PRICE_CENTS on the Server page to turn it on.'}
         </p>
       </Section>
 
@@ -93,7 +101,7 @@ export default function Pricing() {
                     <tr>
                       <th>Name</th>
                       <th>Type</th>
-                      <th className="num">Price (USD)</th>
+                      <th className="num">Price</th>
                       <th>Features</th>
                       <th>Actions</th>
                     </tr>
@@ -167,12 +175,12 @@ function PricingForm({ tier, onSave, onCancel }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--sp-4)' }}>
         <div className="form-group" style={{ marginBottom: 0 }}>
-          <label htmlFor="tier-price">Price (USD)</label>
+          <label htmlFor="tier-price">Price</label>
           <input
             id="tier-price"
             value={form.price}
             onChange={(e) => setForm({ ...form, price: e.target.value })}
-            placeholder="e.g. 29.99"
+            placeholder="e.g. 24.99 EUR"
           />
         </div>
         <div className="form-group" style={{ marginBottom: 0 }}>

@@ -18,7 +18,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Iterator
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from auth import verify_session
@@ -26,6 +26,29 @@ import allowlist
 
 _log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/discord", tags=["discord"])
+
+
+async def _json_dict(request: Request) -> dict[str, Any]:
+    """Parse a JSON object body. Malformed JSON or a non-object returns 400, not 500."""
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid JSON body")
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="JSON object expected")
+    return body
+
+
+def _int_field(value: Any, name: str, default: int = 0) -> int:
+    """Coerce an integer field. Bad values return 400, not 500."""
+    if value is None or value == "":
+        return default
+    if isinstance(value, bool):
+        raise HTTPException(status_code=400, detail=f"{name} must be an integer")
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail=f"{name} must be an integer")
 
 
 def _resolve_db_path() -> str | None:
@@ -319,8 +342,8 @@ async def assign_ticket(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
-    assigned_to = int(body.get("assigned_to", 0))
+    body = await _json_dict(request)
+    assigned_to = _int_field(body.get("assigned_to", 0), "assigned_to")
 
     with _db_session() as conn:
         conn.execute(
@@ -514,10 +537,10 @@ async def create_announcement(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
+    body = await _json_dict(request)
     title = str(body.get("title", "")).strip()
     content = str(body.get("content", "")).strip()
-    channel_id = int(body.get("channel_id", 0))
+    channel_id = _int_field(body.get("channel_id", 0), "channel_id")
     scheduled_at = body.get("scheduled_at") or None
     embed_color = body.get("embed_color") or None
     image_url = body.get("image_url") or None
@@ -755,7 +778,7 @@ async def update_beta_tester(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
+    body = await _json_dict(request)
     action = str(body.get("action", "")).strip().lower()
     admin_user = str(_session.get("sub", "unknown"))
 
@@ -1032,10 +1055,12 @@ async def update_automod_config(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
+    body = await _json_dict(request)
+    if not any(k in body for k in ("enabled", "action", "threshold", "config_json")):
+        raise HTTPException(status_code=400, detail="No rule fields supplied")
     enabled = int(bool(body.get("enabled", True)))
     action = str(body.get("action", "warn")).strip()
-    threshold = body.get("threshold")
+    threshold = _int_field(body.get("threshold"), "threshold", default=0) if body.get("threshold") is not None else None
     config_json = body.get("config_json")
     if action not in ("warn", "timeout", "delete", "log"):
         raise HTTPException(status_code=400, detail="action must be warn, timeout, delete, or log")
@@ -1091,7 +1116,7 @@ async def review_appeal(
     action is enqueued for the bot dispatcher, which performs the unban or
     removes the timeout. Denial just updates the appeal row.
     """
-    body = await request.json()
+    body = await _json_dict(request)
     decision = str(body.get("decision", "")).strip().lower()
     resolution = str(body.get("resolution", "")).strip()
     if decision not in ("approved", "denied"):
@@ -1150,7 +1175,7 @@ async def add_staff_allowlist(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
+    body = await _json_dict(request)
     provider = str(body.get("provider", "")).strip().lower()
     identifier = str(body.get("identifier", "")).strip()
     display = str(body.get("display", "")).strip() or None
@@ -1170,7 +1195,7 @@ async def remove_staff_allowlist(
     request: Request,
     _session: dict = Depends(verify_session),
 ):
-    body = await request.json()
+    body = await _json_dict(request)
     provider = str(body.get("provider", "")).strip().lower()
     identifier = str(body.get("identifier", "")).strip()
     if provider not in ("github", "discord") or not identifier:

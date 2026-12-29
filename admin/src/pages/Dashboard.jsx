@@ -210,7 +210,7 @@ export default function Dashboard() {
           </div>
           {testing_manifest && (
             <p className="dim" style={{ fontSize: 12, padding: '10px 18px', margin: 0 }}>
-              update-testing.json exists — served at /api/update-testing.json
+              update-testing.json exists; served at /api/update-testing.json
             </p>
           )}
         </Section>

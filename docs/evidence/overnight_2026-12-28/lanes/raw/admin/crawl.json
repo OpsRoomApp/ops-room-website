@@ -1,0 +1,873 @@
+{
+ "dashboard": {
+  "desk": {
+   "path": "/",
+   "overflow": 0,
+   "h1": [
+    "Dashboard"
+   ],
+   "h2": [
+    "Release",
+    "Storage",
+    "Recent activity",
+    "Downloads",
+    "NOTAM sync",
+    "Manifest"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 1395,
+   "head": "Dashboard\n\nProduction is v0.25.1 (stable). Drafts, checks and storage below.\n\nRelease\n\nWhat users get from the updater right now.\n\nPRODUCTION\nv0.25.1\nLive\nv0.25.1 Hotfix\nDRAFT\nNone\nUpload a release\nCHANNEL\nstable\nMandatory\nLATEST SYMLINK\nActive\nOPS_ROOM_v0_25_1_Public_Windows_x64.zip\nSERVICE CHECKS\nCHECK\tSTATUS\tDETAIL\nUpdater API\tOnline\tv0.25.1\nDownload service\tOnline\tlatest zip available\nLatest Z",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "goto_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://admin.opsroom.live/\", waiting until \"networkidle\"\n"
+  }
+ },
+ "upload": {
+  "desk": {
+   "path": "/upload",
+   "overflow": 0,
+   "h1": [
+    "Upload"
+   ],
+   "h2": [
+    "Release ZIP",
+    "Installer (optional)"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 1068,
+   "head": "Upload\n\nUpload a release ZIP to stage it. Nothing reaches users until you publish it from the Dashboard.\n\nRelease ZIP\n\nFilename: OPS_ROOM_vX_XX_XX_Public_Windows_x64.zip\n\nDrop a release ZIP here or click to select.\nFilename: OPS_ROOM_vX_XX_XX_Public_Windows_x64.zip\n\nChannel\nstable\nbeta\nMandatory update\nNo (optional)\nYes (mandatory)\nCodename (optional)\nRelease notes (Markdown)\nRelease notes (Markdo",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/upload",
+   "overflow": 0,
+   "h1": [
+    "Upload"
+   ],
+   "h2": [
+    "Release ZIP",
+    "Installer (optional)"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 1068,
+   "head": "Upload\n\nUpload a release ZIP to stage it. Nothing reaches users until you publish it from the Dashboard.\n\nRelease ZIP\n\nFilename: OPS_ROOM_vX_XX_XX_Public_Windows_x64.zip\n\nDrop a release ZIP here or click to select.\nFilename: OPS_ROOM_vX_XX_XX_Public_Windows_x64.zip\n\nChannel\nstable\nbeta\nMandatory update\nNo (optional)\nYes (mandatory)\nCodename (optional)\nRelease notes (Markdown)\nRelease notes (Markdo",
+   "console": [],
+   "failed": [
+    {
+     "url": "https://admin.opsroom.live/api/v1/notams/sync/status",
+     "err": "net::ERR_ABORTED"
+    }
+   ]
+  }
+ },
+ "releases": {
+  "desk": {
+   "path": "/releases",
+   "overflow": 0,
+   "h1": [
+    "Releases"
+   ],
+   "h2": [],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 476,
+   "head": "Releases\n\nReview the release catalog, change states, roll back production or archive old versions.\n\nAll\n2\nDraft\n0\nTesting\n0\nPublished\n1\nArchived\n1\nZIP files\n2\nVERSION\tCHANNEL\tSTATE\tFILENAME\tSIZE\tSHA256\tPUBLISHED\tACTIONS\nv0.25.1\tstable\tPublished\tOPS_ROOM_v0_25_1_Public_Windows_x64.zip\t199.1 MB\t5ca9043351f2...\t8/15/2026\t\nDemote to test\nArchive\nRollback\n\nv0.25.0\tstable\tArchived\tOPS_ROOM_v0_25_0_Publi",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/releases",
+   "overflow": 0,
+   "h1": [
+    "Releases"
+   ],
+   "h2": [],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=867",
+    "THEAD. w=867",
+    "TR. w=867",
+    "TH. w=230",
+    "TH.num w=72",
+    "TH. w=125",
+    "TH. w=83",
+    "TH. w=124"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 476,
+   "head": "Releases\n\nReview the release catalog, change states, roll back production or archive old versions.\n\nAll\n2\nDraft\n0\nTesting\n0\nPublished\n1\nArchived\n1\nZIP files\n2\nVERSION\tCHANNEL\tSTATE\tFILENAME\tSIZE\tSHA256\tPUBLISHED\tACTIONS\nv0.25.1\tstable\tPublished\tOPS_ROOM_v0_25_1_Public_Windows_x64.zip\t199.1 MB\t5ca9043351f2...\t8/15/2026\t\nDemote to test\nArchive\nRollback\n\nv0.25.0\tstable\tArchived\tOPS_ROOM_v0_25_0_Publi",
+   "console": [],
+   "failed": []
+  }
+ },
+ "health": {
+  "desk": {
+   "path": "/health",
+   "overflow": 0,
+   "h1": [
+    "Health"
+   ],
+   "h2": [
+    "Overview",
+    "Checks",
+    "Notification test"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 877,
+   "head": "Health\n\nPublic site, updater manifests and release storage.\n\nRefresh\nHealth\nDiagnostics\nOverview\n\n8/8 checks passed\n\nOVERALL\nHealthy\nAll checks pass\nPASSED\n8/8\nchecks\nFAILED\n0\nnone\nChecks\nCHECK\tSTATUS\tDETAIL\nreleases_directory\tPass\tpath=/opt/opsroom-releases\nlocal_manifest\tPass\tversion=0.25.1 / path=/opt/opsroom-releases/update.json\nwebsite_reachable\tPass\tstatus=200 / response_ms=97\nupdate_manifes",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/health",
+   "overflow": 0,
+   "h1": [
+    "Health"
+   ],
+   "h2": [
+    "Overview",
+    "Checks",
+    "Notification test"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 877,
+   "head": "Health\n\nPublic site, updater manifests and release storage.\n\nRefresh\nHealth\nDiagnostics\nOverview\n\n8/8 checks passed\n\nOVERALL\nHealthy\nAll checks pass\nPASSED\n8/8\nchecks\nFAILED\n0\nnone\nChecks\nCHECK\tSTATUS\tDETAIL\nreleases_directory\tPass\tpath=/opt/opsroom-releases\nlocal_manifest\tPass\tversion=0.25.1 / path=/opt/opsroom-releases/update.json\nwebsite_reachable\tPass\tstatus=200 / response_ms=43\nupdate_manifes",
+   "console": [],
+   "failed": []
+  }
+ },
+ "server": {
+  "desk": {
+   "path": "/server",
+   "overflow": 0,
+   "h1": [
+    "Server"
+   ],
+   "h2": [
+    "Environment keys",
+    "FreeLLMAPI usage",
+    "FreeLLMAPI providers",
+    "Restarts"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 3535,
+   "head": "Server\n\nOPS ROOM environment keys, container restarts and FreeLLMAPI usage.\n\nRefresh\nEnvironment keys\n\nMasked values only. Edits write the server .env with a timestamped backup.\n\nIn sync\nKEY\tVALUE\tSTATE\tACTIONS\n\nStripe secret key\nSTRIPE_SECRET_KEY\n\t\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022EdGz\t\nset\n\tEdit\n\nStripe test secret key\nSTRIPE_TEST_SECRET_KEY\n\tnot set\t\nnot set\n\tEdit\n\nStripe webhook secret\nSTRIPE_WEBHOOK_SECRET\n\t\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022xK",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/server",
+   "overflow": 0,
+   "h1": [
+    "Server"
+   ],
+   "h2": [
+    "Environment keys",
+    "FreeLLMAPI usage",
+    "FreeLLMAPI providers",
+    "Restarts"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 3535,
+   "head": "Server\n\nOPS ROOM environment keys, container restarts and FreeLLMAPI usage.\n\nRefresh\nEnvironment keys\n\nMasked values only. Edits write the server .env with a timestamped backup.\n\nIn sync\nKEY\tVALUE\tSTATE\tACTIONS\n\nStripe secret key\nSTRIPE_SECRET_KEY\n\t\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022EdGz\t\nset\n\tEdit\n\nStripe test secret key\nSTRIPE_TEST_SECRET_KEY\n\tnot set\t\nnot set\n\tEdit\n\nStripe webhook secret\nSTRIPE_WEBHOOK_SECRET\n\t\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022xK",
+   "console": [],
+   "failed": []
+  }
+ },
+ "support": {
+  "desk": {
+   "path": "/support",
+   "overflow": 0,
+   "h1": [
+    "Support tools"
+   ],
+   "h2": [
+    "System status",
+    "Diagnostics for users",
+    "Reference"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 729,
+   "head": "Support tools\n\nSystem status and copy-ready diagnostics to share with users.\n\nRefresh\nSystem status\n\nChecked 2026-12-28T23:58:05Z\n\nAll online\nSERVICE\tSTATUS\tRESPONSE\nWebsite\tOnline\t58 ms\nUpdater API\tOnline\t41 ms\nDownloads\tOnline\t0 ms\nAdmin API\tOnline\t0 ms\nDiagnostics for users\n\nCopy the text, then paste it in a reply.\n\nUpdater diagnostic\nFor users who have trouble with in-app updates or checks aga",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/support",
+   "overflow": 0,
+   "h1": [
+    "Support tools"
+   ],
+   "h2": [
+    "System status",
+    "Diagnostics for users",
+    "Reference"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 729,
+   "head": "Support tools\n\nSystem status and copy-ready diagnostics to share with users.\n\nRefresh\nSystem status\n\nChecked 2026-12-28T23:59:34Z\n\nAll online\nSERVICE\tSTATUS\tRESPONSE\nWebsite\tOnline\t41 ms\nUpdater API\tOnline\t47 ms\nDownloads\tOnline\t0 ms\nAdmin API\tOnline\t0 ms\nDiagnostics for users\n\nCopy the text, then paste it in a reply.\n\nUpdater diagnostic\nFor users who have trouble with in-app updates or checks aga",
+   "console": [],
+   "failed": []
+  }
+ },
+ "audit": {
+  "desk": {
+   "path": "/audit",
+   "overflow": 0,
+   "h1": [
+    "Audit log"
+   ],
+   "h2": [
+    "Entries"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 210,
+   "head": "Audit log\n\nUploads, publishes, rollbacks and other release admin actions.\n\nRefresh\nShow 25\nShow 50\nShow 100\nShow 200\nEntries\nNo audit entries yet\n\nActions like uploads, publishes and rollbacks will appear here.",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/audit",
+   "overflow": 0,
+   "h1": [
+    "Audit log"
+   ],
+   "h2": [
+    "Entries"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 210,
+   "head": "Audit log\n\nUploads, publishes, rollbacks and other release admin actions.\n\nRefresh\nShow 25\nShow 50\nShow 100\nShow 200\nEntries\nNo audit entries yet\n\nActions like uploads, publishes and rollbacks will appear here.",
+   "console": [],
+   "failed": []
+  }
+ },
+ "pricing": {
+  "desk": {
+   "path": "/pricing",
+   "overflow": 0,
+   "h1": [
+    "Pricing"
+   ],
+   "h2": [
+    "Checkout",
+    "Tiers"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 377,
+   "head": "Pricing\n\nTiers shown on the public pricing page.\n\nAdd tier\nCheckout\nPayments off\n\nPayment integration is disabled. Enable PAYMENT_ENABLED=true to activate Stripe checkout, licence key generation and the customer portal.\n\nTiers\nNAME\tTYPE\tPRICE (USD)\tFEATURES\tACTIONS\nOPS ROOM Pro\tone-time\t24.99 EUR\tPro first officer voice, Streamer kit, Cloud pilot logbook +7 more\t\nEdit\nDelete",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/pricing",
+   "overflow": 0,
+   "h1": [
+    "Pricing"
+   ],
+   "h2": [
+    "Checkout",
+    "Tiers"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=382",
+    "THEAD. w=382",
+    "TR. w=382",
+    "TH. w=77",
+    "TBODY. w=382",
+    "TR. w=382",
+    "TD. w=77"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 377,
+   "head": "Pricing\n\nTiers shown on the public pricing page.\n\nAdd tier\nCheckout\nPayments off\n\nPayment integration is disabled. Enable PAYMENT_ENABLED=true to activate Stripe checkout, licence key generation and the customer portal.\n\nTiers\nNAME\tTYPE\tPRICE (USD)\tFEATURES\tACTIONS\nOPS ROOM Pro\tone-time\t24.99 EUR\tPro first officer voice, Streamer kit, Cloud pilot logbook +7 more\t\nEdit\nDelete",
+   "console": [],
+   "failed": []
+  }
+ },
+ "licensing": {
+  "desk": {
+   "path": "/licensing",
+   "overflow": 0,
+   "h1": [
+    "Licensing"
+   ],
+   "h2": [
+    "Overview",
+    "Generate licence keys"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 6515,
+   "head": "Licensing\n\nLicence keys issued from the store database. App licences (OR-\u2026) are managed in the licence service.\n\nOverview\nACTIVE\n7\nEXPIRED\n1\nREVOKED\n52\nGenerate licence keys\n\nCreate one or more keys and, optionally, attach a customer email and a note.\n\nGenerate 1\nCount\nTier\n(Any)\nPro\nEnterprise\nEmail (optional)\nNotes\nAll\n60\nActive\n7\nExpired\n1\nRevoked\n52\nKEY\tTIER\tSTATUS\tEMAIL\tISSUED\tEXPIRES\tNOTES\tA",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/licensing",
+   "overflow": 0,
+   "h1": [
+    "Licensing"
+   ],
+   "h2": [
+    "Overview",
+    "Generate licence keys"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=826",
+    "THEAD. w=826",
+    "TR. w=826",
+    "TH. w=55",
+    "TH. w=84",
+    "TH. w=84",
+    "TH. w=160",
+    "TH. w=81"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 6515,
+   "head": "Licensing\n\nLicence keys issued from the store database. App licences (OR-\u2026) are managed in the licence service.\n\nOverview\nACTIVE\n7\nEXPIRED\n1\nREVOKED\n52\nGenerate licence keys\n\nCreate one or more keys and, optionally, attach a customer email and a note.\n\nGenerate 1\nCount\nTier\n(Any)\nPro\nEnterprise\nEmail (optional)\nNotes\nAll\n60\nActive\n7\nExpired\n1\nRevoked\n52\nKEY\tTIER\tSTATUS\tEMAIL\tISSUED\tEXPIRES\tNOTES\tA",
+   "console": [],
+   "failed": []
+  }
+ },
+ "orders": {
+  "desk": {
+   "path": "/orders",
+   "overflow": 0,
+   "h1": [
+    "Orders"
+   ],
+   "h2": [
+    "Checkout status"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 385,
+   "head": "Orders\n\nStripe Pro purchases and licence delivery.\n\nRefresh\nCheckout status\nSTRIPE\nlive\nCheckout is open\nPRICE\n24.99 EUR\nOne-time payment\nORDERS\n1\n1 paid \u00b7 0 pending\nAll\n1\nPaid\n1\nPending\n0\nFailed\n0\nDATE\tEMAIL\tAMOUNT\tSTATUS\tLICENCE KEY\tDELIVERY\tACTIONS\n2026-12-26 23:50:56\tnishant.badgujar.de@gmail.com\t\u20ac24.99\tfulfilled\t\nOR-RKW0-79JH-35K1-PN4A\nCopy\n\tsent\nresend: accepted\n\t\nResend email",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/orders",
+   "overflow": 0,
+   "h1": [
+    "Orders"
+   ],
+   "h2": [
+    "Checkout status"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=874",
+    "THEAD. w=874",
+    "TR. w=874",
+    "TH.num w=72",
+    "TH. w=76",
+    "TH. w=175",
+    "TH. w=106",
+    "TH. w=114"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 385,
+   "head": "Orders\n\nStripe Pro purchases and licence delivery.\n\nRefresh\nCheckout status\nSTRIPE\nlive\nCheckout is open\nPRICE\n24.99 EUR\nOne-time payment\nORDERS\n1\n1 paid \u00b7 0 pending\nAll\n1\nPaid\n1\nPending\n0\nFailed\n0\nDATE\tEMAIL\tAMOUNT\tSTATUS\tLICENCE KEY\tDELIVERY\tACTIONS\n2026-12-26 23:50:56\tnishant.badgujar.de@gmail.com\t\u20ac24.99\tfulfilled\t\nOR-RKW0-79JH-35K1-PN4A\nCopy\n\tsent\nresend: accepted\n\t\nResend email",
+   "console": [],
+   "failed": []
+  }
+ },
+ "billing": {
+  "desk": {
+   "path": "/billing",
+   "overflow": 0,
+   "h1": [
+    "Billing"
+   ],
+   "h2": [
+    "Sales",
+    "Usage this month",
+    "Expenses",
+    "Yearly fixed costs",
+    "Monthly costs"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 2496,
+   "head": "Billing\n\nSales and expenses for the current month.\n\n2026-12 \u00b7 day 28 of 31\nRefresh\nSales\n\nLive and test are counted separately. Projected figures use the same run rate.\n\nLive sales\nconnected\nKey \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022EdGz\n\nNo payments this month.\n\nTest sales\nTest data\nnot set\nSTRIPE_TEST_SECRET_KEY not set\n\nStripe key is not set on the server.\n\nUsage this month\n\nCounted by our own servers on OCI. A hand-entered",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/billing",
+   "overflow": 0,
+   "h1": [
+    "Billing"
+   ],
+   "h2": [
+    "Sales",
+    "Usage this month",
+    "Expenses",
+    "Yearly fixed costs",
+    "Monthly costs"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table billing-table w=779",
+    "THEAD. w=779",
+    "TR. w=779",
+    "TH. w=187",
+    "TH.num w=101",
+    "TH.num w=160",
+    "TH. w=83",
+    "TBODY. w=779"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 2496,
+   "head": "Billing\n\nSales and expenses for the current month.\n\n2026-12 \u00b7 day 28 of 31\nRefresh\nSales\n\nLive and test are counted separately. Projected figures use the same run rate.\n\nLive sales\nconnected\nKey \u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022EdGz\n\nNo payments this month.\n\nTest sales\nTest data\nnot set\nSTRIPE_TEST_SECRET_KEY not set\n\nStripe key is not set on the server.\n\nUsage this month\n\nCounted by our own servers on OCI. A hand-entered",
+   "console": [],
+   "failed": []
+  }
+ },
+ "discord": {
+  "desk": {
+   "path": "/discord",
+   "overflow": 0,
+   "h1": [
+    "Discord"
+   ],
+   "h2": [
+    "Bot overview"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 360,
+   "head": "Discord\n\nBot status, support tickets, announcements, moderation and staff access.\n\nDashboard\nTickets\n1\nAnnouncements\nAnalytics\nModeration\nAutoMod\nAppeals\nAllowlist\nBot overview\nBOT STATUS\nOnline\n2026-12-28T23:58:17\nREGISTERED USERS\n129\nOPEN TICKETS\n1\n13 closed\nFLIGHTS LOGGED\n470\nBETA TESTERS\n2\nBUGS REPORTED\n2\nACTIVE NOTAMS\n0\nANNOUNCEMENTS\n2\n2 SimBrief linked",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/discord",
+   "overflow": 0,
+   "h1": [
+    "Discord"
+   ],
+   "h2": [
+    "Bot overview"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 360,
+   "head": "Discord\n\nBot status, support tickets, announcements, moderation and staff access.\n\nDashboard\nTickets\n1\nAnnouncements\nAnalytics\nModeration\nAutoMod\nAppeals\nAllowlist\nBot overview\nBOT STATUS\nOnline\n2026-12-28T23:59:46\nREGISTERED USERS\n129\nOPEN TICKETS\n1\n13 closed\nFLIGHTS LOGGED\n470\nBETA TESTERS\n2\nBUGS REPORTED\n2\nACTIVE NOTAMS\n0\nANNOUNCEMENTS\n2\n2 SimBrief linked",
+   "console": [],
+   "failed": []
+  }
+ },
+ "discord-users": {
+  "desk": {
+   "path": "/discord-users",
+   "overflow": 0,
+   "h1": [
+    "Users"
+   ],
+   "h2": [
+    "Search results",
+    "Profile"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 292,
+   "head": "Users\n\nLook up a Discord user and review their profile, tickets and moderation history.\n\nSearch\nSearch results\n\n0 found\n\nNo users to show\n\nEnter a username or display name and press Search.\n\nProfile\n\nNo user selected\n\nNo user selected\n\nPick a user from the search results to view the profile.",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/discord-users",
+   "overflow": 0,
+   "h1": [
+    "Users"
+   ],
+   "h2": [
+    "Search results",
+    "Profile"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 292,
+   "head": "Users\n\nLook up a Discord user and review their profile, tickets and moderation history.\n\nSearch\nSearch results\n\n0 found\n\nNo users to show\n\nEnter a username or display name and press Search.\n\nProfile\n\nNo user selected\n\nNo user selected\n\nPick a user from the search results to view the profile.",
+   "console": [],
+   "failed": []
+  }
+ },
+ "beta-testers": {
+  "desk": {
+   "path": "/beta-testers",
+   "overflow": 0,
+   "h1": [
+    "Beta testers"
+   ],
+   "h2": [
+    "Search",
+    "Results"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [
+    "INPUT: 13x13"
+   ],
+   "noLabel": 1,
+   "len": 221,
+   "head": "Beta testers\n\nSearch Discord members and grant or remove the verified tester and public beta roles.\n\nSearch\nDiscord username\nBeta only\nSearch\nResults\nSearch to see members\n\nEnter a Discord username above and run a search.",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/beta-testers",
+   "overflow": 0,
+   "h1": [
+    "Beta testers"
+   ],
+   "h2": [
+    "Search",
+    "Results"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [
+    "INPUT: 13x13"
+   ],
+   "noLabel": 1,
+   "len": 221,
+   "head": "Beta testers\n\nSearch Discord members and grant or remove the verified tester and public beta roles.\n\nSearch\nDiscord username\nBeta only\nSearch\nResults\nSearch to see members\n\nEnter a Discord username above and run a search.",
+   "console": [],
+   "failed": []
+  }
+ },
+ "discord-audit": {
+  "desk": {
+   "path": "/discord-audit",
+   "overflow": 0,
+   "h1": [
+    "Discord audit log"
+   ],
+   "h2": [
+    "Events"
+   ],
+   "dashes": 1,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 5269,
+   "head": "Discord audit log\n\nBot events with filters and CSV export.\n\nEvent type\nAll types\njoin (129)\ncommand (57)\nverify (34)\nticket_closed (15)\nticket (13)\nticket_claimed (12)\npurge (11)\nbetatester (6)\nannounce (3)\nbug (1)\nUser ID\nFrom date\nTo date\nFilter\nExport CSV\nEvents\n\n281 total \u00b7 showing 1\u201350\n\nTYPE\tWHEN\tUSER\tDETAIL\nticket_closed\t2026-12-28T02:08:16\tThe French APU\nID 1011606113545879700\n\tTicket #16 c",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/discord-audit",
+   "overflow": 0,
+   "h1": [
+    "Discord audit log"
+   ],
+   "h2": [
+    "Events"
+   ],
+   "dashes": 1,
+   "wide": [
+    "TABLE.data-table w=505",
+    "THEAD. w=505",
+    "TR. w=505",
+    "TH. w=142",
+    "TH. w=116",
+    "TBODY. w=505",
+    "TR. w=505",
+    "TD. w=142"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 5269,
+   "head": "Discord audit log\n\nBot events with filters and CSV export.\n\nEvent type\nAll types\njoin (129)\ncommand (57)\nverify (34)\nticket_closed (15)\nticket (13)\nticket_claimed (12)\npurge (11)\nbetatester (6)\nannounce (3)\nbug (1)\nUser ID\nFrom date\nTo date\nFilter\nExport CSV\nEvents\n\n281 total \u00b7 showing 1\u201350\n\nTYPE\tWHEN\tUSER\tDETAIL\nticket_closed\t2026-12-28T02:08:16\tThe French APU\nID 1011606113545879700\n\tTicket #16 c",
+   "console": [],
+   "failed": []
+  }
+ },
+ "bug-reports": {
+  "desk": {
+   "path": "/bug-reports",
+   "overflow": 0,
+   "h1": [
+    "Bug reports"
+   ],
+   "h2": [
+    "Reports"
+   ],
+   "dashes": 17,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 2668,
+   "head": "Bug reports\n\nReports sent from the OPS ROOM app with optional diagnostics.\n\nRefresh\nAll\n17\nNew\n9\nOpen\n4\nClosed\n4\n25 per page\n50 per page\n100 per page\nApply\nClear\nReports\n\n17 reports\n\nRECEIVED (UTC)\tSTATUS\tREPORT\tMODULE\tDESCRIPTION\t\n2026-12-24 05:10\tNew\t\nOPS-20261224-051017-44A17C46\nv0.34.0 \u00b7 dotnet\n\t\nUnknown\n\u2014\n\t\n\u2014\n\tViewZIP\n2026-12-24 03:19\tNew\t\nOPS-20261224-031933-D3B59AE7\nv0.33.0 \u00b7 dotnet\n\t\nUnkno",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/bug-reports",
+   "overflow": 0,
+   "h1": [
+    "Bug reports"
+   ],
+   "h2": [
+    "Reports"
+   ],
+   "dashes": 17,
+   "wide": [
+    "TABLE.data-table w=830",
+    "THEAD. w=830",
+    "TR. w=830",
+    "TH. w=340",
+    "TH. w=114",
+    "TBODY. w=830",
+    "TR. w=830",
+    "TD. w=340"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 2668,
+   "head": "Bug reports\n\nReports sent from the OPS ROOM app with optional diagnostics.\n\nRefresh\nAll\n17\nNew\n9\nOpen\n4\nClosed\n4\n25 per page\n50 per page\n100 per page\nApply\nClear\nReports\n\n17 reports\n\nRECEIVED (UTC)\tSTATUS\tREPORT\tMODULE\tDESCRIPTION\t\n2026-12-24 05:10\tNew\t\nOPS-20261224-051017-44A17C46\nv0.34.0 \u00b7 dotnet\n\t\nUnknown\n\u2014\n\t\n\u2014\n\tViewZIP\n2026-12-24 03:19\tNew\t\nOPS-20261224-031933-D3B59AE7\nv0.33.0 \u00b7 dotnet\n\t\nUnkno",
+   "console": [],
+   "failed": []
+  }
+ },
+ "support-requests": {
+  "desk": {
+   "path": "/support-requests",
+   "overflow": 0,
+   "h1": [
+    "Support requests"
+   ],
+   "h2": [
+    "Messages"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 784,
+   "head": "Support requests\n\nMessages from the opsroom.live support form.\n\nRefresh\nAll\n3\nNew\n3\nOpen\n0\nClosed\n0\n25 per page\n50 per page\n100 per page\nApply\nClear\nMessages\n\n3 messages\n\nRECEIVED (UTC)\tSTATUS\tFROM\tSUBJECT\tMESSAGE\t\n2026-11-05 23:39\tNew\t\nBaldy\nbaldy@gmail.com\n\t\nMOMMY\nSUP-49CADB0C7DFC\n\t\nUre bald so ur bald \ud83c\udfbf\ud83d\ude90\ud83e\uddce\u200d\u2640\ufe0f\ud83d\ude90\n\tView\n2026-10-25 13:44\tNew\t\npeter\npe_martin@gmx.de\n\t\nSend to taskbar on start\nSUP-",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/support-requests",
+   "overflow": 0,
+   "h1": [
+    "Support requests"
+   ],
+   "h2": [
+    "Messages"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=925",
+    "THEAD. w=925",
+    "TR. w=925",
+    "TH. w=184",
+    "TH. w=320",
+    "TH. w=68",
+    "TBODY. w=925",
+    "TR. w=925"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 784,
+   "head": "Support requests\n\nMessages from the opsroom.live support form.\n\nRefresh\nAll\n3\nNew\n3\nOpen\n0\nClosed\n0\n25 per page\n50 per page\n100 per page\nApply\nClear\nMessages\n\n3 messages\n\nRECEIVED (UTC)\tSTATUS\tFROM\tSUBJECT\tMESSAGE\t\n2026-11-05 23:39\tNew\t\nBaldy\nbaldy@gmail.com\n\t\nMOMMY\nSUP-49CADB0C7DFC\n\t\nUre bald so ur bald \ud83c\udfbf\ud83d\ude90\ud83e\uddce\u200d\u2640\ufe0f\ud83d\ude90\n\tView\n2026-10-25 13:44\tNew\t\npeter\npe_martin@gmx.de\n\t\nSend to taskbar on start\nSUP-",
+   "console": [],
+   "failed": []
+  }
+ },
+ "analytics": {
+  "desk": {
+   "path": "/analytics",
+   "overflow": 0,
+   "h1": [
+    "Analytics"
+   ],
+   "h2": [
+    "Summary",
+    "Breakdown"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 482,
+   "head": "Analytics\n\nWebsite traffic from the Umami tracker.\n\nRefresh\nLast 24 hours\nLast 7 days\nLast 30 days\nLast 90 days\nSummary\n\nLast 7 days\n\nACTIVE NOW\n0\nPAGEVIEWS\n340\nVISITORS\n85\nVISITS\n107\nENGAGEMENT\nBOUNCE RATE\n61%\nAVG VISIT\n1m 56s\nTOTAL TIME\n3h 26m\nPERIOD\nLast 7 days\nBreakdown\nPages\n10\nReferrers\n6\nCountries\n10\nBrowsers\n10\nDevices\n4\nPAGE\tCOUNT\n\n/\n\t48\n\n/efb-apps/\n\t21\n\n/download\n\t15\n\n/demo\n\t10\n\n/feature",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/analytics",
+   "overflow": 0,
+   "h1": [
+    "Analytics"
+   ],
+   "h2": [
+    "Summary",
+    "Breakdown"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 482,
+   "head": "Analytics\n\nWebsite traffic from the Umami tracker.\n\nRefresh\nLast 24 hours\nLast 7 days\nLast 30 days\nLast 90 days\nSummary\n\nLast 7 days\n\nACTIVE NOW\n0\nPAGEVIEWS\n340\nVISITORS\n85\nVISITS\n107\nENGAGEMENT\nBOUNCE RATE\n61%\nAVG VISIT\n1m 56s\nTOTAL TIME\n3h 26m\nPERIOD\nLast 7 days\nBreakdown\nPages\n10\nReferrers\n6\nCountries\n10\nBrowsers\n10\nDevices\n4\nPAGE\tCOUNT\n\n/\n\t48\n\n/efb-apps/\n\t21\n\n/download\n\t15\n\n/demo\n\t10\n\n/feature",
+   "console": [],
+   "failed": []
+  }
+ },
+ "roadmap": {
+  "desk": {
+   "path": "/roadmap",
+   "overflow": 0,
+   "h1": [
+    "Roadmap"
+   ],
+   "h2": [
+    "Current sprint",
+    "Add item"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 276,
+   "head": "Roadmap\n\nPublic roadmap editor \u00b7 revision 34\n\nPublish to Discord\nCurrent sprint\nSprint label\nSave sprint\nAdd item\nTitle\nStatus\nPlanned\nIn progress\nCompleted\nAdd item\nPlanned\n1\nIn progress\n1\nCompleted\n40\nKey-moment auto-capture timeline\nPlanned\nIn progress\nCompleted\n\u25b2\n\u25bc\nDelete",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/roadmap",
+   "overflow": 0,
+   "h1": [
+    "Roadmap"
+   ],
+   "h2": [
+    "Current sprint",
+    "Add item"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 276,
+   "head": "Roadmap\n\nPublic roadmap editor \u00b7 revision 34\n\nPublish to Discord\nCurrent sprint\nSprint label\nSave sprint\nAdd item\nTitle\nStatus\nPlanned\nIn progress\nCompleted\nAdd item\nPlanned\n1\nIn progress\n1\nCompleted\n40\nKey-moment auto-capture timeline\nPlanned\nIn progress\nCompleted\n\u25b2\n\u25bc\nDelete",
+   "console": [],
+   "failed": []
+  }
+ },
+ "feedback": {
+  "desk": {
+   "path": "/feedback",
+   "overflow": 0,
+   "h1": [
+    "Feedback"
+   ],
+   "h2": [
+    "Items"
+   ],
+   "dashes": 0,
+   "wide": [],
+   "small": [],
+   "noLabel": 0,
+   "len": 323,
+   "head": "Feedback\n\nFeedback, feature requests and bug notes from the website and app.\n\nRefresh\nAll\n1\nNew\n1\nOpen\n0\nAccepted\n0\nPlanned\n0\nClosed\n0\nAll kinds\nFeedback\nFeature request\nBug\nItems\n\n1 item\n\nRECEIVED (UTC)\tKIND\tSTATUS\tTITLE\t\n2026-08-17 14:12\tFeedback\tNew\t\nDeployment verification: roadmap channel works\nFDB-9FB41FE812D8\n\tView",
+   "console": [],
+   "failed": []
+  },
+  "mob": {
+   "path": "/feedback",
+   "overflow": 0,
+   "h1": [
+    "Feedback"
+   ],
+   "h2": [
+    "Items"
+   ],
+   "dashes": 0,
+   "wide": [
+    "TABLE.data-table w=442",
+    "THEAD. w=442",
+    "TR. w=442",
+    "TH. w=68",
+    "TBODY. w=442",
+    "TR. w=442",
+    "TD. w=68",
+    "BUTTON.btn btn-sm w=48"
+   ],
+   "small": [],
+   "noLabel": 0,
+   "len": 323,
+   "head": "Feedback\n\nFeedback, feature requests and bug notes from the website and app.\n\nRefresh\nAll\n1\nNew\n1\nOpen\n0\nAccepted\n0\nPlanned\n0\nClosed\n0\nAll kinds\nFeedback\nFeature request\nBug\nItems\n\n1 item\n\nRECEIVED (UTC)\tKIND\tSTATUS\tTITLE\t\n2026-08-17 14:12\tFeedback\tNew\t\nDeployment verification: roadmap channel works\nFDB-9FB41FE812D8\n\tView",
+   "console": [],
+   "failed": []
+  }
+ }
+}
