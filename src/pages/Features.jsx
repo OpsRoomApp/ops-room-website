@@ -17,7 +17,7 @@ const MODULES = [
   {
     code: 'FIDS', group: 'Operations', title: 'VATSIM FIDS',
     brief: 'Live airport departures and arrivals from VATSIM.',
-    shot: { file: 'fids-board.png', w: 2880, h: 1800 },
+    shot: { file: 'fids-098.png', w: 1600, h: 1000 },
     reads: ['VATSIM network feed'],
     shows: [
       'Departures, arrivals and prefiles for any ICAO',
@@ -28,7 +28,7 @@ const MODULES = [
   {
     code: 'DSP', group: 'Operations', title: 'Dispatch',
     brief: 'Route selection, fuel planning and a signed OFP.',
-    shot: { file: 'dispatch.png', w: 2880, h: 1800 },
+    shot: { file: 'dispatch-098.png', w: 1600, h: 1000 },
     reads: ['SimBrief pilot ID and latest OFP', 'Aircraft type and route'],
     shows: [
       'Routes scored against aircraft type and ATC',
@@ -39,7 +39,7 @@ const MODULES = [
   {
     code: 'BRF', group: 'Operations', title: 'Briefing',
     brief: 'Charts, weather, route, METAR and TAF in one signed view.',
-    shot: { file: 'briefing.png', w: 2880, h: 1800 },
+    shot: { file: 'briefing-098.png', w: 1600, h: 1000 },
     reads: ['SimBrief OFP', 'ChartFox and Navigraph charts'],
     shows: [
       'Charts, weather, route, METAR and TAF in one view',
@@ -61,7 +61,7 @@ const MODULES = [
   {
     code: 'AOC', group: 'Operations', title: 'Announcer',
     brief: 'Cabin voice announcements from sim events.',
-    shot: { file: 'announcer-096.png', w: 1600, h: 1000 },
+    shot: { file: 'announcer-098.png', w: 1600, h: 1000 },
     reads: ['Sim events: boarding, safety, taxi, takeoff, descent, arrival', 'Camera distance'],
     shows: [
       'Bundled announcements with local voices',
@@ -72,7 +72,7 @@ const MODULES = [
   {
     code: 'WTC', group: 'Watch', title: 'Flight Watch',
     brief: 'Live aircraft telemetry, phase changes and fuel.',
-    shot: { file: 'flight-watch.png', w: 2880, h: 1800 },
+    shot: { file: 'flight-watch-098.png', w: 1600, h: 1000 },
     reads: ['Live telemetry over WebSocket', 'Planned and actual fuel'],
     shows: [
       'Phases: STD, TAXOUT, RWY, CRZ, DSC, ARR',
@@ -93,7 +93,7 @@ const MODULES = [
   {
     code: 'MAP', group: 'Watch', title: 'Live Map',
     brief: 'Ownship, VATSIM traffic, navaids and airspaces.',
-    shot: { file: 'live-map-096.png', w: 1600, h: 1000 },
+    shot: { file: 'live-map-098.png', w: 1600, h: 1000 },
     reads: ['Ownship position', 'VATSIM traffic, navaids, airways, airspaces and airport surfaces'],
     shows: [
       'Layer toggles for traffic, navaids, airways and airspaces',
@@ -104,7 +104,7 @@ const MODULES = [
   {
     code: 'BBX', group: 'Recording', title: 'Black Box',
     brief: 'Flight recorder with scrubbable replay.',
-    shot: { file: 'black-box.png', w: 2880, h: 1800 },
+    shot: { file: 'black-box-098.png', w: 1600, h: 1000 },
     reads: ['60+ simulator parameters every cycle'],
     shows: [
       'Continuous recording with scrubbable replay',
@@ -115,7 +115,7 @@ const MODULES = [
   {
     code: 'LOC', group: 'Recording', title: 'Logbook',
     brief: 'Automatic logbook with stats and export.',
-    shot: { file: 'logbook.png', w: 2880, h: 1800 },
+    shot: { file: 'logbook-098.png', w: 1600, h: 1000 },
     reads: ['Each recorded flight: route, aircraft, time, fuel, landings and PIREP data'],
     shows: [
       'Stats per aircraft type, month and destination',
@@ -137,7 +137,7 @@ const MODULES = [
   {
     code: 'OBS', group: 'Analysis', title: 'OBS Tools',
     brief: 'Streaming overlays and airline branding.',
-    shot: { file: 'obs-overlay.png', w: 2880, h: 1800 },
+    shot: { file: 'streamer-098.png', w: 1600, h: 1000 },
     reads: ['Airline branding from your SimBrief ID'],
     shows: [
       'Logo, airline branding and status badges',

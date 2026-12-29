@@ -13,16 +13,15 @@ import './flight-story.css';
  */
 
 const SHOT = {
-  'flight-watch.png': { w: 1600, h: 1000, alt: 'OPS ROOM Flight Watch waiting for Microsoft Flight Simulator' },
-  'dispatch.png': { w: 2880, h: 1800, alt: 'OPS ROOM Dispatch with a SimBrief route list' },
-  'briefing.png': { w: 2880, h: 1800, alt: 'OPS ROOM Briefing with route, weather and the SimBrief OFP' },
-  'voice-setup.png': { w: 2880, h: 1800, alt: 'OPS ROOM Announcer settings for cabin announcements and volume' },
-  'live-map.png': { w: 2880, h: 1800, alt: 'OPS ROOM Live Map with ownship, route and ground layout' },
-  'black-box.png': { w: 2880, h: 1800, alt: 'OPS ROOM Black Box recorder controls and recorded flight graphs' },
-  'logbook.png': { w: 2880, h: 1800, alt: 'OPS ROOM Logbook with flights, landing rate and totals' },
-  'career.png': { w: 2880, h: 1800, alt: 'OPS ROOM Career and finances with rank, pay and contract' },
-  'cabin-sim.png': { w: 2880, h: 1800, alt: 'OPS ROOM Cabin motion with cabin stage tabs and the seat plan' },
-  'performance.png': { w: 2880, h: 1800, alt: 'OPS ROOM Performance takeoff and landing calculator with live weather' },
+  'flight-watch-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Flight Watch with live aircraft telemetry' },
+  'dispatch-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Dispatch with a SimBrief route list' },
+  'briefing-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Briefing with route, weather and the SimBrief OFP' },
+  'announcer-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Announcer settings for cabin announcements and voice' },
+  'live-map-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Live Map with ownship, route and ground layout' },
+  'black-box-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Black Box recorder controls and recorded flight graphs' },
+  'logbook-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Logbook with flights, landing rate and totals' },
+  'career-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Career with rank, pay and contract' },
+  'performance-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Performance takeoff and landing calculator with live weather' },
 };
 
 const PHASES = [
@@ -36,7 +35,7 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'flight-watch.png', caption: 'Flight Watch before the simulator connects.' },
+      { file: 'flight-watch-098.png', caption: 'Flight Watch before the simulator connects.' },
     ],
   },
   {
@@ -49,8 +48,8 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'dispatch.png', caption: 'Dispatch: SimBrief route search and suggested flights.' },
-      { file: 'briefing.png', caption: 'Briefing: route, weather, NOTAMs and the SimBrief OFP in one signed view.' },
+      { file: 'dispatch-098.png', caption: 'Dispatch: SimBrief route search and suggested flights.' },
+      { file: 'briefing-098.png', caption: 'Briefing: route, weather, NOTAMs and the SimBrief OFP in one signed view.' },
     ],
   },
   {
@@ -63,7 +62,7 @@ const PHASES = [
     ],
     hear: 'You hear boarding and safety announcements from the Announcer.',
     images: [
-      { file: 'voice-setup.png', caption: 'Announcer: cabin announcements, automation and volume controls.' },
+      { file: 'announcer-098.png', caption: 'Announcer: cabin announcements, automation and volume controls.' },
     ],
   },
   {
@@ -76,7 +75,7 @@ const PHASES = [
     ],
     hear: 'You hear RAAS cues from Runway Awareness.',
     images: [
-      { file: 'live-map.png', caption: 'Live Map: VATSIM traffic, your route and ground guidance on one map.' },
+      { file: 'live-map-098.png', caption: 'Live Map: VATSIM traffic, your route and ground guidance on one map.' },
     ],
   },
   {
@@ -89,7 +88,7 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'black-box.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
+      { file: 'black-box-098.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
     ],
   },
   {
@@ -102,8 +101,8 @@ const PHASES = [
     ],
     hear: 'You hear the descent announcement and RAAS approach cues.',
     images: [
-      { file: 'cabin-sim.png', caption: 'Cabin motion: cabin stage, seat plan and door state.' },
-      { file: 'performance.png', caption: 'Performance: takeoff and landing calculator with live weather.' },
+      { file: 'announcer-098.png', caption: 'Announcer: cabin crew and cabin service sections.' },
+      { file: 'performance-098.png', caption: 'Performance: takeoff and landing calculator with live weather.' },
     ],
   },
   {
@@ -116,7 +115,7 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'logbook.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
+      { file: 'logbook-098.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
     ],
   },
   {
@@ -128,8 +127,8 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'logbook.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
-      { file: 'black-box.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
+      { file: 'logbook-098.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
+      { file: 'black-box-098.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
     ],
   },
   {
@@ -142,7 +141,7 @@ const PHASES = [
     ],
     hear: null,
     images: [
-      { file: 'career.png', caption: 'Career and finances: rank, pay, reputation, contract and type ratings.' },
+      { file: 'career-098.png', caption: 'Career and finances: rank, pay, reputation, contract and type ratings.' },
     ],
   },
 ];

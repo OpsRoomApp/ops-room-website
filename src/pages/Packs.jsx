@@ -94,12 +94,12 @@ export default function Packs() {
           </Reveal>
           <figure className="feature-shot pk-shot">
             <img
-              src={shotWebp('packs.png', 800)}
-              srcSet={shotWebpSet('packs.png')}
+              src={shotWebp('packs-098.png', 800)}
+              srcSet={shotWebpSet('packs-098.png')}
               sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) 541px, 590px"
               alt="OPS ROOM Theme and airline packs screen"
-              width="2880"
-              height="1800"
+              width="1600"
+              height="1000"
               loading="lazy"
               decoding="async"
             />

@@ -1,6 +1,6 @@
 /* OPS ROOM Pro page and thank-you page.
-   Tokens come from src/index.css. Public preview: calm hero, price card,
-   four chapter rows with real screens, free band and activation steps. */
+   Tokens come from src/index.css. Public preview: hero with price card,
+   every Pro item with its real screen, free band and activation steps. */
 
 .pro-page { padding-top: clamp(2.25rem, 4.5vw, 3.75rem); }
 
@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
-  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .pro-hero-pill { margin-bottom: 1.1rem; }
 .pro-hero-copy h1 {
@@ -75,6 +75,7 @@
   margin-top: 0.65rem;
   line-height: 1.5;
 }
+.pro-price-small { color: var(--text-faint); font-size: 0.8125rem; margin-top: 0.2rem; line-height: 1.5; }
 .pro-price-rule { height: 1px; background: var(--border); margin: 1.3rem 0 0; }
 
 .pro-state { margin-top: 1.25rem; }
@@ -109,78 +110,90 @@
 
 /* ---------- Sections ---------- */
 .pro-block {
-  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
   border-top: 1px solid var(--border);
 }
 .pro-block:last-child { padding-bottom: 0; }
 .pro-block .section-head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 
-/* ---------- Walkthrough chapters ---------- */
-.pro-chapter-grid {
+/* ---------- Pro items ---------- */
+.pro-items {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(2rem, 4.5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
-.pro-chapter-meta {
+.pro-item {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-.pro-chapter-num {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--acc);
-  letter-spacing: 0.06em;
-}
-.pro-chapter-label {
-  color: var(--text-faint);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.pro-chapter-copy h2 {
-  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-  line-height: 1.08;
-  margin-bottom: 1rem;
-  max-width: 18ch;
-}
-.pro-chapter-copy p {
-  color: var(--text-dim);
-  font-size: 1rem;
-  line-height: 1.65;
-  max-width: 46ch;
-  text-wrap: pretty;
-}
-.pro-chapter-copy p + p { margin-top: 0.75rem; }
-.pro-chapter-link { display: inline-block; margin-top: 1rem; }
-.pro-shot {
-  margin: 0;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
+  background: var(--bg-elev);
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
+  min-width: 0;
 }
-.pro-shot img { width: 100%; height: auto; display: block; }
-.pro-shot figcaption {
-  padding: 0.65rem 0.95rem;
-  border-top: 1px solid var(--border);
+.pro-shot { margin: 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.pro-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
+.pro-item-body { padding: 1.15rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.pro-item-body h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+.pro-item-body p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; }
+.pro-item-points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.15rem;
+}
+.pro-item-points li {
+  position: relative;
+  padding-left: 0.85rem;
   color: var(--text-faint);
   font-size: 0.8125rem;
+  line-height: 1.45;
 }
+.pro-item-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.pro-items-note { margin-top: 1.35rem; color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; max-width: 70ch; }
 
 /* ---------- Free band ---------- */
 .pro-free-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: end;
+  align-items: start;
 }
-.pro-free h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); max-width: 16ch; }
-.pro-free-body p { color: var(--text-dim); font-size: 1rem; margin-bottom: 0.6rem; }
+.pro-free h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); max-width: 16ch; }
+.pro-free-line { color: var(--text-dim); font-size: 1rem; margin: 0.75rem 0 0.6rem; }
+.pro-free-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.75rem;
+}
+.pro-free-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.pro-free-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
 
 /* ---------- Activation ---------- */
 .pro-activate-grid {
@@ -212,8 +225,25 @@
 @media (max-width: 900px) {
   .pro-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .pro-price-card { position: static; }
-  .pro-chapter-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .pro-chapter-copy h2 { max-width: none; }
-  .pro-free-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pro-free-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .pro-activate-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+@media (min-width: 701px) {
+  .pro-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+  }
+  .pro-item:last-child:nth-child(odd) .pro-shot {
+    flex: 0 0 58%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .pro-item:last-child:nth-child(odd) .pro-item-body {
+    padding: 1.5rem 1.75rem;
+  }
+}
+@media (max-width: 700px) {
+  .pro-items { grid-template-columns: minmax(0, 1fr); }
+  .pro-free-list { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,334 +1,324 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES, SITE } from '../config/seo.js';
-import { shotWebp } from '../config/shots.js';
-import HeroGallery from '../components/HeroGallery.jsx';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import Reveal from '../components/Reveal.jsx';
-import { useCommunityLeaderboard } from '../hooks/useCommunity.js';
 import {
-  PRICE_LINE,
-  PRO_LEADS,
+  PRICE_EUR,
+  PRICE_SMALL,
   PRO_COMING_SOON,
-  FREE_PACKS_LINE,
-  PACKS_LOOK_LINE,
+  PRO_COMING_SOON_NOTE,
+  PRO_ITEMS,
+  FREE_ITEMS,
+  PRO_PACK_COUNT,
   SIMS,
   XPLANE_LINE,
 } from '../data/proOffer.js';
 import './home.css';
 
-// Modules by group. The full explorer with screenshots lives on /features.
-const MODULE_GROUPS = [
-  { group: 'Operations', names: ['VATSIM FIDS', 'Dispatch', 'Briefing', 'Ground Control', 'Announcer'] },
-  { group: 'Watch', names: ['Flight Watch', 'Runway Awareness', 'Live Map'] },
-  { group: 'Recording', names: ['Black Box', 'Logbook'] },
-  { group: 'Analysis', names: ['Flight Analysis', 'OBS Tools'] },
-  { group: 'Comms', names: ['CPDLC Datalink', 'Network / Comms'] },
-  { group: 'Briefing', names: ['Kneeboard', 'Procedures'] },
+/* Real 0.98.0 app screens, captured from the installed build. */
+const HERO_SHOT = {
+  file: 'status-board-098.png',
+  alt: 'OPS ROOM Status Board with a Lufthansa flight DLH7AM from Frankfurt to Munich',
+  label: 'Status Board',
+};
+
+/* The wow: what the app feels like in use. */
+const WOW = [
+  {
+    id: 'crew',
+    tag: 'Pro',
+    file: 'crew-098.png',
+    alt: 'OPS ROOM Crew page with the four first officer characters',
+    title: 'A first officer with a face and a voice.',
+    body: 'Iris, Rex, Sana and Miles are four flight officers with their own look, voice and personality. They answer your commands, run the callouts and remember the hours you fly together.',
+    link: { to: '/pro', label: 'Meet the crew in Pro' },
+  },
+  {
+    id: 'cabin',
+    tag: 'Pro',
+    file: 'announcer-098.png',
+    alt: 'OPS ROOM Announcer with the cabin overview, cabin crew and cabin service sections',
+    title: 'The cabin runs while you fly.',
+    body: 'Cabin service timeline, PA quality and score, special passengers and airline SOPs, driven by the same sim events as the announcer.',
+    link: { to: '/pro', label: 'See cabin service' },
+  },
+  {
+    id: 'career',
+    tag: 'Pro',
+    file: 'career-ranks-098.png',
+    alt: 'OPS ROOM Career rank ladder with pay and requirements',
+    title: 'From Second Officer to Captain.',
+    body: 'Hours, sectors, landing quality, pay and reputation move you up the rank ladder. Pro opens the command ranks and up to 8 career profiles.',
+    link: { to: '/pro', label: 'See the career ranks' },
+  },
+  {
+    id: 'raas',
+    tag: 'Free',
+    file: 'raas-098.png',
+    alt: 'OPS ROOM Runway Awareness annunciator during an approach',
+    title: 'Eyes out. Ears on the runway.',
+    body: 'Runway Awareness calls hold short, on runway and approaching. The Live Map shows VATSIM traffic, your route and the airport surface on one screen.',
+    link: { to: '/features', label: 'See Live Map and RAAS' },
+  },
+  {
+    id: 'addons',
+    tag: 'Free',
+    file: 'flight-watch-098.png',
+    alt: 'OPS ROOM Flight Watch showing live aircraft telemetry',
+    title: 'Built for the study-level airliners.',
+    body: 'Aircraft adapters for Fenix A320, PMDG 737 and 777, iniBuilds, FlyByWire, Aerosoft and FSLabs. Flight Watch reads live telemetry, and your first officer can set the FCU, lights, gear and doors.',
+    link: { to: '/features', label: 'See the aircraft support' },
+  },
 ];
-const MODULE_TOTAL = MODULE_GROUPS.reduce((n, g) => n + g.names.length, 0);
 
-// Real panels not shown in the hero gallery.
-const PROOF_SHOTS = [
-  { file: 'black-box.png', label: 'Black Box', desc: 'Records every flight and replays it with landing analysis.' },
-  { file: 'dispatch.png', label: 'Dispatch', desc: 'SimBrief OFP, route, fuel and loadsheet before departure.' },
-  { file: 'flight-watch.png', label: 'Flight Watch', desc: 'Live telemetry, fuel and phase changes in flight.' },
-  { file: 'logbook.png', label: 'Logbook', desc: 'Every flight logged with stats, PDF and CSV export.' },
+const FAQ = [
+  {
+    q: 'Is OPS ROOM free?',
+    a: 'Yes. The free app includes all 16 modules, the local announcer voices, 6 airline packs and local logbook. No account is needed. VATSIM features stay free forever.',
+  },
+  {
+    q: 'What does Pro add?',
+    a: 'The first officer crew, cabin service and special passengers, command ranks and extra career profiles, fleet hangar and wear, live taxi guidance, diversion report, one-press GSX automation, cloud logbook and streamer kit, 140 more airline packs, cloud voices and long Black Box exports.',
+  },
+  {
+    q: 'What does Pro cost?',
+    a: `€${PRICE_EUR} including VAT, paid once. It is not a subscription and covers up to 6 PCs. Pro is coming soon: checkout and activation are not open yet.`,
+  },
+  {
+    q: 'Which simulators work?',
+    a: 'Microsoft Flight Simulator 2020 and 2024, and X-Plane 12. MSFS uses FSUIPC 7 or 8, with SimConnect as a fallback. X-Plane 12 uses its local API and needs no FSUIPC. The EFB app, the in-sim toolbar panel, GSX Pro and Ground Control are MSFS only.',
+  },
+  {
+    q: 'Do I need VATSIM or an account?',
+    a: 'No. VATSIM is optional and there is no OPS ROOM account for the free app. Core telemetry, Black Box recording, logbook and analysis work offline.',
+  },
 ];
 
-function useProFlag() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch('/api/pro-page.json', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (alive) setOn(Boolean(data && data.enabled === true)); })
-      .catch(() => { if (alive) setOn(false); });
-    return () => { alive = false; };
-  }, []);
-  return on;
-}
-
-// MapLibre is about 270 KB and is not needed for the first screen. Load the map
-// module and its data only when the section comes near the viewport.
-const LazyCommunityMap = lazy(() => import('../components/CommunityMap.jsx'));
-
-function MapPlaceholder() {
+function Shot({ file, alt, width, height, sizes, priority = false }) {
   return (
-    <div className="community-live community-map-panel">
-      <div className="fids-topbar">
-        <div className="fids-eyebrow">
-          <span className="tag-dot" /> OPS ROOM / LIVE NETWORK
-        </div>
-        <div className="fids-clock">
-          <span className="clock-label">LOADING</span>
-        </div>
-      </div>
-      <div className="community-map-stage">
-        <div className="community-map" />
-      </div>
-      <div className="fids-footer">
-        <span><span className="tag-dot" /> OPT-IN COMMUNITY FEED</span>
-        <span className="muted">SOURCE · OPS ROOM</span>
-      </div>
-    </div>
-  );
-}
-
-function DeferredCommunityMap() {
-  const holderRef = useRef(null);
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (show) return undefined;
-    const node = holderRef.current;
-    if (!node) return undefined;
-    if (typeof IntersectionObserver === 'undefined') {
-      setShow(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShow(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '400px 0px' },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [show]);
-
-  return (
-    <div ref={holderRef} className="home-map-holder">
-      {show ? (
-        <Suspense fallback={<MapPlaceholder />}>
-          <LazyCommunityMap />
-        </Suspense>
-      ) : (
-        <MapPlaceholder />
-      )}
-    </div>
-  );
-}
-
-function HomeLeaderboard() {
-  const { leaderboard, loading } = useCommunityLeaderboard('alltime');
-  return (
-    <div className="surface home-board">
-      <div className="home-panel-head">
-        <span className="home-panel-title">Most active pilots</span>
-      </div>
-      {loading ? (
-        <div className="home-board-empty muted">Loading…</div>
-      ) : leaderboard.length === 0 ? (
-        <div className="home-board-empty muted">No public flights yet.</div>
-      ) : (
-        <table className="data-table">
-          <thead>
-            <tr><th>#</th><th>Pilot</th><th>Flights</th><th>Hours</th></tr>
-          </thead>
-          <tbody>
-            {leaderboard.slice(0, 5).map((row, i) => (
-              <tr key={row.username || i}>
-                <td className="mono">{i + 1}</td>
-                <td>{row.username || 'pilot'}</td>
-                <td className="mono">{row.flights}</td>
-                <td className="mono">{row.hours.toFixed(1)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      <div className="home-board-foot">
-        <Link to="/leaderboard" className="text-link">Full leaderboard</Link>
-      </div>
-    </div>
+    <img
+      src={shotWebp(file, 800)}
+      srcSet={shotWebpSet(file)}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
   );
 }
 
 export default function Home() {
   const version = useLatestVersion();
-  const proOn = useProFlag();
 
   return (
     <div className="home">
       <SEO title={PAGE_TITLES.home} description={SITE.description} path="/" />
 
-      {/* Hero: promise left, real 0.96 product panel right */}
+      {/* 1. Hero: what OPS ROOM is, one real screen, Pro above the fold */}
       <section className="home-hero">
-        <div className="container home-hero-grid">
-          <div className="home-hero-copy">
-            <p className="hero-eyebrow">Flight operations suite for Windows</p>
-            <h1>Run the whole flight, from dispatch to debrief.</h1>
-            <p className="lead">
-              A free desktop suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
-              One app for dispatch, briefing, Black Box replay, flight watch and your logbook.
-            </p>
-            <ul className="sim-row" aria-label="Supported simulators">
-              {SIMS.map((sim) => (
-                <li key={sim} className="sim-chip">
-                  <span className="sim-chip-dot" aria-hidden="true" />
-                  {sim}
-                </li>
-              ))}
-            </ul>
-            <div className="btn-row">
+        <div className="container">
+          <div className="home-hero-grid">
+            <div className="home-hero-copy">
+              <p className="hero-eyebrow">Flight operations suite for Windows</p>
+              <h1>Run the whole flight, from dispatch to debrief.</h1>
+              <p className="lead">
+                A free desktop suite for Microsoft Flight Simulator 2024 and 2020, and X-Plane 12.
+                Dispatch, briefing, Flight Watch, Black Box and your logbook in one app. Pro adds
+                the crew, the cabin and your career.
+              </p>
+              <ul className="sim-row" aria-label="Supported simulators">
+                {SIMS.map((sim) => (
+                  <li key={sim} className="sim-chip">
+                    <span className="sim-chip-dot" aria-hidden="true" />
+                    {sim}
+                  </li>
+                ))}
+              </ul>
+              <div className="btn-row">
+                <Link to="/download" className="btn btn-primary">Download free</Link>
+                <Link to="/pro" className="btn btn-secondary">See what Pro adds</Link>
+              </div>
+              <p className="home-hero-meta small faint">
+                Free · Windows 10 and 11 · No account needed · Build v{version}
+              </p>
+            </div>
+
+            <figure className="home-hero-shot">
+              <Shot
+                file={HERO_SHOT.file}
+                alt={HERO_SHOT.alt}
+                width="1600"
+                height="1000"
+                sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 980px) calc(100vw - 80px), 620px"
+                priority
+              />
+              <figcaption>{HERO_SHOT.label}. Real OPS ROOM 0.98 screen.</figcaption>
+            </figure>
+          </div>
+
+          <div className="home-probar" role="region" aria-label="OPS ROOM Pro">
+            <div className="home-probar-main">
+              <span className="home-probar-name">OPS ROOM Pro</span>
+              <span className="home-probar-line">
+                First officer crew, cabin service, career ranks, taxi guidance and {PRO_PACK_COUNT} airline packs.
+              </span>
+            </div>
+            <div className="home-probar-side">
+              <span className="home-probar-price">€{PRICE_EUR} once · up to 6 PCs</span>
+              <span className="home-probar-state">Coming soon</span>
+              <Link to="/pro" className="text-link home-probar-link">See Pro</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. The wow: real screens, one after another */}
+      <section className="section home-wow" aria-labelledby="wow-title">
+        <div className="container">
+          <Reveal className="home-sec-head">
+            <h2 id="wow-title">More than a dashboard. It feels like a crew.</h2>
+          </Reveal>
+          <div className="home-wow-list">
+            {WOW.map((item, i) => (
+              <Reveal as="article" key={item.id} className={`home-wow-row${i % 2 ? ' is-flip' : ''}`}>
+                <figure className="home-wow-shot">
+                  <Shot
+                    file={item.file}
+                    alt={item.alt}
+                    width="1600"
+                    height="1000"
+                    sizes="(max-width: 900px) calc(100vw - 40px), 600px"
+                  />
+                </figure>
+                <div className="home-wow-copy">
+                  <span className={`home-tag${item.tag === 'Pro' ? ' home-tag--pro' : ''}`}>{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                  <Link to={item.link.to} className="text-link">{item.link.label}</Link>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Free vs Pro */}
+      <section className="section home-freepro" id="free-pro" aria-labelledby="freepro-title">
+        <div className="container">
+          <Reveal className="home-free-band">
+            <div className="home-free-head">
+              <h2>Free, forever.</h2>
               <Link to="/download" className="btn btn-primary">Download free</Link>
-              <Link to="/demo" className="btn btn-secondary">Open the live demo</Link>
             </div>
-            <div className="home-hero-meta">
-              <span className="small faint">Version {version} · Free · Windows 10 and 11 · No account needed</span>
-            </div>
-          </div>
-          <div className="home-hero-shot">
-            <HeroGallery />
-          </div>
-        </div>
-      </section>
-
-      {/* Inside the app: heading spans, real panels as an index, links under */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head home-proof-head">
-            <h2>One app for every phase of the flight.</h2>
-          </Reveal>
-          <ol className="home-proof-list">
-            {PROOF_SHOTS.map((s, i) => (
-              <Reveal as="li" key={s.file} delay={i * 60}>
-                <Link to="/screenshots" className="home-proof-row" aria-label={`${s.label}. Open all screenshots`}>
-                  <span className="home-proof-thumb">
-                    <img
-                      src={shotWebp(s.file, 400)}
-                      alt={`OPS ROOM ${s.label} panel`}
-                      width="2880"
-                      height="1800"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-                  <span className="home-proof-text">
-                    <span className="home-proof-label">{s.label}</span>
-                    <span className="home-proof-desc">{s.desc}</span>
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </ol>
-          <div className="home-proof-links">
-            <Link to="/features" className="text-link">Explore all {MODULE_TOTAL} modules</Link>
-            <Link to="/flight" className="text-link">One flight, start to finish</Link>
-            <Link to="/screenshots" className="text-link">All screenshots</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Simulator support: MSFS and X-Plane 12 */}
-      <section className="section home-sims" id="simulators">
-        <div className="container">
-          <Reveal className="section-head">
-            <h2>MSFS 2020, MSFS 2024 and X-Plane 12.</h2>
-          </Reveal>
-          <div className="sim-panel">
-            <div className="sim-panel-col sim-panel-col--msfs">
-              <div className="sim-panel-head">
-                <img
-                  src={shotWebp('flight-deck.png', 400)}
-                  alt=""
-                  width="2880"
-                  height="1800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="sim-panel-body">
-                <span className="pill">Microsoft Flight Simulator</span>
-                <h3>MSFS 2020 and 2024</h3>
-                <p>Full module set with FSUIPC 7 or 8, or SimConnect as a fallback. The EFB app and the in-sim toolbar panel run on MSFS only.</p>
-                <Link to="/features" className="text-link">See every module</Link>
-              </div>
-            </div>
-            <div className="sim-panel-col">
-              <div className="sim-panel-head">
-                <img
-                  src={shotWebp('live-map-096.png', 400)}
-                  alt=""
-                  width="1600"
-                  height="1000"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="sim-panel-body">
-                <span className="pill pill--acc">X-Plane 12</span>
-                <h3>X-Plane 12 support</h3>
-                <p>{XPLANE_LINE}</p>
-                <Link to="/getting-started" className="text-link">X-Plane 12 setup</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Modules overview: six groups, the whole system in one screen */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <h2>Sixteen modules that share one data source.</h2>
-          </Reveal>
-          <ul className="home-groups">
-            {MODULE_GROUPS.map((g, i) => (
-              <Reveal as="li" key={g.group} delay={i * 45}>
-                <span className="home-group-name">{g.group}</span>
-                <span className="home-group-list">{g.names.join(' · ')}</span>
-              </Reveal>
-            ))}
-          </ul>
-          <div className="home-more">
-            <Link to="/features" className="btn btn-secondary">Explore all {MODULE_TOTAL} modules</Link>
-            <Link to="/flight" className="btn btn-ghost">Read one flight</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Free and Pro: short lines, same facts as the Pro page */}
-      <section className="section" id="free-pro">
-        <div className="container">
-          <Reveal className="section-head">
-            <h2>{PRO_COMING_SOON} The free app stays free.</h2>
-            <p>VATSIM features stay free forever. Pro is the optional one-time licence that adds the voices, packs and pilot tools.</p>
-          </Reveal>
-          <div className="home-pro-card">
-            <div className="home-pro-top">
-              <span className="pill pill--acc">Pro preview</span>
-              <p className="home-price-line">{PRICE_LINE}</p>
-            </div>
-            <ul className="home-pro-list">
-              {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
+            <ul className="home-free-list">
+              {FREE_ITEMS.map((line) => <li key={line}>{line}</li>)}
             </ul>
-            <p className="home-pro-line">{FREE_PACKS_LINE}</p>
-            <p className="home-pro-line">{PACKS_LOOK_LINE}</p>
-            <div className="home-offer-actions">
-              {proOn && (
-                <Link to="/pro" className="btn btn-secondary btn-sm">See what Pro includes</Link>
-              )}
-              <Link to="/airline-packs" className="text-link">Hear the airline packs</Link>
+          </Reveal>
+
+          <div className="home-pro-head">
+            <h2 id="freepro-title">Pro adds the crew, the cabin and the career.</h2>
+          </div>
+          <div className="home-pro-grid">
+            {PRO_ITEMS.map((item, i) => (
+              <Reveal as="article" key={item.id} className="home-pro-card" delay={(i % 2) * 60}>
+                <figure className="home-pro-shot">
+                  <Shot
+                    file={item.shot}
+                    alt={item.alt}
+                    width="1600"
+                    height="1000"
+                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 40px), 520px"
+                  />
+                </figure>
+                <div className="home-pro-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.line}</p>
+                  <ul className="home-pro-points">
+                    {item.points.map((pt) => <li key={pt}>{pt}</li>)}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="home-pro-more">
+            <Link to="/pro" className="text-link">Full Pro list and activation steps</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* 4. Price */}
+      <section className="section home-price" id="price" aria-labelledby="price-title">
+        <div className="container home-price-grid">
+          <Reveal className="home-price-copy">
+            <h2 id="price-title">One price. One payment.</h2>
+            <p className="home-price-big">
+              <span className="home-price-cur">€</span>{PRICE_EUR}
+            </p>
+            <p className="home-price-small">{PRICE_SMALL}</p>
+            <p className="home-price-vat">Price includes VAT.</p>
+            <div className="home-price-state">
+              <span className="pill pill--warn"><span className="dot" aria-hidden="true" /> Coming soon</span>
+              <span>{PRO_COMING_SOON} {PRO_COMING_SOON_NOTE}</span>
             </div>
+            <div className="btn-row home-price-actions">
+              <Link to="/pro" className="btn btn-secondary">Full Pro details</Link>
+              <Link to="/download" className="btn btn-ghost">Get the free app</Link>
+            </div>
+          </Reveal>
+          <Reveal className="home-price-list" delay={80}>
+            <h3>Every Pro item</h3>
+            <ul>
+              {PRO_ITEMS.map((item) => <li key={item.id}>{item.title}</li>)}
+              <li>Early access to unfinished features</li>
+              <li>Used on up to 6 PCs</li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Setup */}
+      <section className="section home-setup" id="setup" aria-labelledby="setup-title">
+        <div className="container">
+          <Reveal className="home-sec-head">
+            <h2 id="setup-title">Set up in minutes.</h2>
+          </Reveal>
+          <div className="home-setup-grid">
+            <Reveal className="home-setup-card">
+              <h3>MSFS 2024 and MSFS 2020</h3>
+              <p>Install FSUIPC 7 or 8 before your first flight. SimConnect works as a fallback for basic data. The EFB app, the in-sim toolbar panel, GSX Pro and Ground Control are MSFS only.</p>
+              <Link to="/getting-started" className="text-link">MSFS setup guide</Link>
+            </Reveal>
+            <Reveal className="home-setup-card" delay={80}>
+              <h3>X-Plane 12</h3>
+              <p>{XPLANE_LINE}</p>
+              <Link to="/getting-started" className="text-link">X-Plane 12 setup</Link>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Live network */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <h2>See what other pilots are flying right now.</h2>
+      {/* 6. FAQ */}
+      <section className="section home-faq" id="faq" aria-labelledby="home-faq-title">
+        <div className="container home-faq-grid">
+          <Reveal className="home-faq-head">
+            <h2 id="home-faq-title">Questions, answered.</h2>
+            <Link to="/faq" className="text-link">All questions</Link>
           </Reveal>
-          <div className="home-live">
-            <DeferredCommunityMap />
-            <HomeLeaderboard />
+          <div className="home-faq-list">
+            {FAQ.map((row) => (
+              <details key={row.q} className="home-faq-item">
+                <summary className="home-faq-q">
+                  <span>{row.q}</span>
+                  <span className="home-faq-plus" aria-hidden="true" />
+                </summary>
+                <p className="home-faq-a">{row.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
