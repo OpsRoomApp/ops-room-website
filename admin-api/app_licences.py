@@ -93,6 +93,7 @@ from typing import Any, Optional
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, ed25519
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -130,6 +131,24 @@ TELEMETRY_MAX_BYTES = 4096
 TELEMETRY_TYPES = ("tamper", "integrity", "hook", "debugger", "clock", "crash", "other")
 TELEMETRY_ALERT_TYPES = ("tamper", "integrity", "hook", "debugger")
 _TELEMETRY_CODE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,48}$")
+
+# DRM round 3 (round 0.99.0): server-checked integrity reports and the sealed
+# Pro data vault.  Both carry a device-signed body; the vault also requires a
+# valid short-lived ORP1 grant (X-Opsroom-Grant) and returns AES-256-GCM sealed
+# datasets whose key is derived from that grant token.
+INTEGRITY_PREFIX = "OR-Integrity\n"
+DATA_PREFIX = "OR-Data\n"
+INTEGRITY_MAX_AGE_DEFAULT = 600
+INTEGRITY_PREFIX_VER = "0.99.0"
+PRO_DATA_FLAGS = (
+    ("packs", "pro.theme_packs"),
+    ("career_profiles", "pro.career"),
+    ("logbook", "pro.cloud_logbook"),
+)
+PRO_DATA_DATASETS = dict(PRO_DATA_FLAGS)
+ADMIN_DIR = Path(__file__).resolve().parent
+PRO_DATA_DIR = ADMIN_DIR / "pro_data"
+BUILDS_FILE = ADMIN_DIR / "pro_builds.json"
 
 _log = logging.getLogger("opsroom.licence")
 router = APIRouter(prefix="/api/licence", tags=["licence"])
@@ -327,6 +346,10 @@ def init_db(db_path: Optional[Path] = None) -> None:
         _ensure_column(conn, "activations", "device_fp", "TEXT")
         _ensure_column(conn, "activations", "attest_counter", "INTEGER NOT NULL DEFAULT 0")
         _ensure_column(conn, "activations", "last_attest_at", "INTEGER")
+        # Round 0.99.0: server-checked build integrity state per activation.
+        _ensure_column(conn, "activations", "integrity_ok", "INTEGER NOT NULL DEFAULT 0")
+        _ensure_column(conn, "activations", "integrity_at", "INTEGER")
+        _ensure_column(conn, "activations", "integrity_build", "TEXT")
         conn.execute("INSERT OR IGNORE INTO schema_meta(key, value) VALUES ('schema_version', '1')")
         conn.commit()
     finally:
@@ -1288,6 +1311,185 @@ def verify_grant(token: Any, now: Optional[int] = None) -> tuple[Optional[dict],
     return payload, ""
 
 
+def _integrity_message(
+    key: str,
+    device_public_key: str,
+    timestamp_text: str,
+    nonce: str,
+    opsroom_sha: str,
+    native_sha: str,
+    checks_ok: bool,
+) -> bytes:
+    return (
+        INTEGRITY_PREFIX
+        + key
+        + "\n"
+        + device_public_key
+        + "\n"
+        + timestamp_text
+        + "\n"
+        + nonce
+        + "\n"
+        + opsroom_sha
+        + "\n"
+        + native_sha
+        + "\n"
+        + ("1" if checks_ok else "0")
+    ).encode("ascii")
+
+
+def _data_message(key: str, device_public_key: str, timestamp_text: str, nonce: str, dataset: str) -> bytes:
+    return (
+        DATA_PREFIX + key + "\n" + device_public_key + "\n" + timestamp_text + "\n" + nonce + "\n" + dataset
+    ).encode("ascii")
+
+
+def integrity_max_age_seconds() -> int:
+    return _env_int("LICENCE_INTEGRITY_MAX_AGE_SECONDS", INTEGRITY_MAX_AGE_DEFAULT)
+
+
+def _hex64(value: Any) -> str:
+    if not isinstance(value, str):
+        return ""
+    text = value.strip().lower()
+    return text if re.fullmatch(r"[0-9a-f]{64}", text) else ""
+
+
+def integrity_allowed_builds() -> list[dict]:
+    """Allowed app builds from env OPSROOM_ALLOWED_BUILDS (JSON) or pro_builds.json.
+
+    Fails closed: a missing, unreadable or empty list returns [].
+    """
+    raw = os.environ.get("OPSROOM_ALLOWED_BUILDS", "").strip()
+    data: Any = None
+    if raw:
+        try:
+            data = json.loads(raw)
+        except Exception:  # noqa: BLE001
+            return []
+    else:
+        override = os.environ.get("OPSROOM_ALLOWED_BUILDS_FILE", "").strip()
+        path = Path(override) if override else BUILDS_FILE
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            return []
+    if isinstance(data, dict):
+        data = data.get("builds")
+    if not isinstance(data, list):
+        return []
+    out: list[dict] = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        entry = {
+            "version": str(item.get("version") or ""),
+            "opsroom_dll_sha256": _hex64(item.get("opsroom_dll_sha256")),
+            "windows_dll_sha256": _hex64(item.get("windows_dll_sha256")),
+            "native_core_sha256": _hex64(item.get("native_core_sha256")),
+        }
+        if entry["opsroom_dll_sha256"] and entry["windows_dll_sha256"] and entry["native_core_sha256"]:
+            out.append(entry)
+    return out
+
+
+def _activation_integrity_fresh(row: Any, now: Optional[int] = None) -> bool:
+    """True when the activation row has a fresh, passing integrity report."""
+    if int(_row_value(row, "integrity_ok", 0) or 0) != 1:
+        return False
+    at = int(_row_value(row, "integrity_at", 0) or 0)
+    current = _now() if now is None else int(now)
+    return at > 0 and at >= current - integrity_max_age_seconds()
+
+
+def _pro_data_key(grant_token: str) -> bytes:
+    return hashlib.sha256(b"OPSROOM-ORP1-DATA\n" + grant_token.encode("utf-8")).digest()
+
+
+def seal_pro_data(grant_token: str, dataset: str, payload: Any) -> dict:
+    """Encrypt a Pro dataset with AES-256-GCM keyed from the grant token."""
+    plain = json.dumps(payload, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    nonce = os.urandom(12)
+    ciphertext = AESGCM(_pro_data_key(grant_token)).encrypt(nonce, plain, dataset.encode("ascii"))
+    return {
+        "ok": True,
+        "dataset": dataset,
+        "alg": "A256GCM-ORP1",
+        "nonce": _b64u(nonce),
+        "ciphertext": _b64u(ciphertext),
+        "fetched_at": _iso(_now()),
+    }
+
+
+def _pro_data_packs() -> dict:
+    """Pro theme packs from pro_data/packs.json plus the public content pack view."""
+    themes: list[Any] = []
+    try:
+        data = json.loads((PRO_DATA_DIR / "packs.json").read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("theme_packs"), list):
+            for item in data["theme_packs"]:
+                if isinstance(item, dict) and all(item.get(k) for k in ("id", "name", "summary", "base", "surface", "edge")):
+                    themes.append(
+                        {
+                            "id": str(item["id"]),
+                            "name": str(item["name"]),
+                            "summary": str(item["summary"]),
+                            "base": str(item["base"]),
+                            "surface": str(item["surface"]),
+                            "edge": str(item["edge"]),
+                        }
+                    )
+    except Exception:  # noqa: BLE001
+        themes = []
+    content: list[Any] = []
+    try:
+        import app_packs as _app_packs
+        content = [_app_packs._public_view(entry) for entry in _app_packs._load_manifest_raw()]
+    except Exception:  # noqa: BLE001
+        content = []
+    return {"theme_packs": themes, "content_packs": content}
+
+
+def _pro_data_sync(conn: sqlite3.Connection, licence_id: str, kinds: tuple[str, ...]) -> list[dict]:
+    """Read synced records (career profiles / pilot logbook) for one licence."""
+    try:
+        placeholders = ",".join("?" for _ in kinds)
+        rows = conn.execute(
+            "SELECT kind, record_id, version, updated_at, payload_json FROM sync_records "
+            f"WHERE licence_id=? AND kind IN ({placeholders}) AND deleted=0 "
+            "ORDER BY updated_at DESC LIMIT 500",
+            (licence_id, *kinds),
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+    records: list[dict] = []
+    for row in rows:
+        try:
+            payload = json.loads(row["payload_json"] or "null")
+        except Exception:  # noqa: BLE001
+            payload = None
+        records.append(
+            {
+                "kind": row["kind"],
+                "id": row["record_id"],
+                "version": int(row["version"] or 0),
+                "updated_at": row["updated_at"],
+                "payload": payload,
+            }
+        )
+    return records
+
+
+def _pro_data_payload(conn: sqlite3.Connection, lic: sqlite3.Row, dataset: str) -> Any:
+    if dataset == "packs":
+        return _pro_data_packs()
+    if dataset == "career_profiles":
+        return {"records": _pro_data_sync(conn, str(lic["licence_id"]), ("career", "career_profile"))}
+    if dataset == "logbook":
+        return {"records": _pro_data_sync(conn, str(lic["licence_id"]), ("flight",))}
+    return {}
+
+
 def _remember_nonce(device_hash: str, nonce: str) -> bool:
     """True when the (device, nonce) pair is fresh; remembers it for 600 s."""
     mono = time.monotonic()
@@ -1706,6 +1908,12 @@ async def grant(request: Request):
                             deny = ("bad_signature", 401)
                         elif not _remember_nonce(str(row["device_hash"]), nonce):
                             deny = ("replayed", 409)
+                        elif not _activation_integrity_fresh(row):
+                            # Round 0.99.0: no grant without a fresh, passing, server-checked
+                            # integrity report for this activation.  A patched build cannot
+                            # get the ORP1 token that the Pro data vault key is derived from.
+                            conn.rollback()
+                            deny = ("integrity_required", 403)
                         else:
                             seat = int(row["seat_index"])
                             token = issue_grant(lic, seat, device_key_text)
@@ -1974,6 +2182,218 @@ async def telemetry(request: Request):
             return {"ok": True, "accepted": len(cleaned)}
     finally:
         conn.close()
+
+
+@router.post("/integrity")
+async def integrity(request: Request):
+    """Server-checked app integrity report (signed by the device key).
+
+    Body {key, device_public_key, timestamp, nonce, signature, app_version,
+    report:{opsroom_dll_sha256, windows_dll_sha256, native_core_sha256,
+    tamper_ok, local_integrity_ok, native_ok}}.  The allow-list comes from
+    OPSROOM_ALLOWED_BUILDS (JSON) or pro_builds.json and fails closed.
+    """
+    https = _require_https(request)
+    if https:
+        return https
+    body = await _json_body(request)
+    if body is None:
+        return await _deny(request, "", "bad_request", "integrity", 400)
+    key = normalize_key(body.get("key"))
+    der = _device_pubkey(body.get("device_public_key"))
+    limited = _limit(request, key)
+    if limited:
+        return limited
+    report = body.get("report")
+    if not key or der is None or not isinstance(report, dict):
+        return await _deny(request, key, "bad_request", "integrity", 400)
+    device_key_text = str(body.get("device_public_key") or "").strip()
+    timestamp = body.get("timestamp")
+    nonce = body.get("nonce")
+    signature = body.get("signature")
+    if isinstance(timestamp, bool) or not isinstance(timestamp, (str, int)):
+        return await _deny(request, key, "bad_request", "integrity", 400)
+    timestamp_text = str(timestamp).strip()
+    if not re.fullmatch(r"\d{1,12}", timestamp_text):
+        return await _deny(request, key, "bad_request", "integrity", 400)
+    if not isinstance(nonce, str) or not PROOF_NONCE_RE.match(nonce) or not isinstance(signature, str) or not signature:
+        return await _deny(request, key, "bad_request", "integrity", 400)
+    if abs(_now() - int(timestamp_text)) > PROOF_SKEW_SECONDS:
+        return await _deny(request, key, "stale_timestamp", "integrity", 401)
+    opsroom_sha = _hex64(report.get("opsroom_dll_sha256"))
+    windows_sha = _hex64(report.get("windows_dll_sha256"))
+    native_sha = _hex64(report.get("native_core_sha256"))
+    check_values = [report.get("tamper_ok"), report.get("local_integrity_ok"), report.get("native_ok")]
+    if not opsroom_sha or not windows_sha or not native_sha or not all(isinstance(v, bool) for v in check_values):
+        return await _deny(request, key, "bad_request", "integrity", 400)
+    checks_ok = all(bool(v) for v in check_values)
+    deny: Optional[str] = None
+    out: Optional[dict] = None
+    conn = _connect()
+    try:
+        with _db_lock:
+            lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
+            state = _licence_state_error(lic)
+            if lic is None:
+                deny = ("revoked", 403)
+            else:
+                row = _find_activation(conn, key, der)
+                if row is None:
+                    deny = ("revoked", 403)
+                else:
+                    verified = False
+                    try:
+                        pub = serialization.load_der_public_key(der)
+                        pub.verify(
+                            _b64u_dec(signature),
+                            _integrity_message(key, device_key_text, timestamp_text, nonce, opsroom_sha, native_sha, checks_ok),
+                            ec.ECDSA(hashes.SHA256()),
+                        )
+                        verified = True
+                    except InvalidSignature:
+                        verified = False
+                    except Exception:  # noqa: BLE001
+                        verified = False
+                    if not verified:
+                        deny = "bad_signature"
+                    elif not _remember_nonce(str(row["device_hash"]), nonce):
+                        deny = "replayed"
+                    else:
+                        build_ok = any(
+                            entry["opsroom_dll_sha256"] == opsroom_sha
+                            and entry["windows_dll_sha256"] == windows_sha
+                            and entry["native_core_sha256"] == native_sha
+                            for entry in integrity_allowed_builds()
+                        )
+                        now = _now()
+                        seat = int(row["seat_index"])
+                        ok = build_ok and checks_ok
+                        conn.execute(
+                            "UPDATE activations SET integrity_ok=?, integrity_at=?, integrity_build=? "
+                            "WHERE licence_key=? AND seat_index=?",
+                            (1 if ok else 0, now, opsroom_sha, key, seat),
+                        )
+                        conn.commit()
+                        if ok:
+                            out = {
+                                "ok": True,
+                                "build_ok": True,
+                                "integrity_ok": True,
+                                "next_after_seconds": integrity_max_age_seconds(),
+                            }
+                        elif not build_ok:
+                            deny = "build_mismatch"
+                        else:
+                            deny = "integrity_failed"
+    finally:
+        conn.close()
+    if deny is not None:
+        code = deny[0] if isinstance(deny, tuple) else deny
+        status = (deny[1] if isinstance(deny, tuple) else (401 if code == "bad_signature" else 409 if code == "replayed" else 403))
+        return await _deny(request, key, code, "integrity", status)
+    assert out is not None
+    return JSONResponse(content=out, headers={"Cache-Control": "no-store"})
+
+
+@router.post("/data")
+async def pro_data(request: Request):
+    """Sealed Pro data vault: packs, career_profiles, logbook.
+
+    Needs X-Opsroom-Grant (valid ORP1 grant) plus a device-signed body
+    {key, device_public_key, timestamp, nonce, signature, dataset} over
+    "OR-Data\\n<KEY>\\n<device_public_key>\\n<timestamp>\\n<nonce>\\n<dataset>".
+    Returns the dataset encrypted with AES-256-GCM; the key is derived from the
+    grant token, so a client without a valid grant holds no decryption key.
+    """
+    https = _require_https(request)
+    if https:
+        return https
+    body = await _json_body(request)
+    if body is None:
+        return await _deny(request, "", "bad_request", "data", 400)
+    key = normalize_key(body.get("key"))
+    der = _device_pubkey(body.get("device_public_key"))
+    limited = _limit(request, key)
+    if limited:
+        return limited
+    dataset = str(body.get("dataset") or "").strip().lower()
+    required_flag = PRO_DATA_DATASETS.get(dataset)
+    if not key or der is None or not required_flag:
+        return await _deny(request, key, "bad_request", "data", 400)
+    device_key_text = str(body.get("device_public_key") or "").strip()
+    timestamp = body.get("timestamp")
+    nonce = body.get("nonce")
+    signature = body.get("signature")
+    if isinstance(timestamp, bool) or not isinstance(timestamp, (str, int)):
+        return await _deny(request, key, "bad_request", "data", 400)
+    timestamp_text = str(timestamp).strip()
+    if not re.fullmatch(r"\d{1,12}", timestamp_text):
+        return await _deny(request, key, "bad_request", "data", 400)
+    if not isinstance(nonce, str) or not PROOF_NONCE_RE.match(nonce) or not isinstance(signature, str) or not signature:
+        return await _deny(request, key, "bad_request", "data", 400)
+    if abs(_now() - int(timestamp_text)) > PROOF_SKEW_SECONDS:
+        return await _deny(request, key, "stale_timestamp", "data", 401)
+    grant_token = (request.headers.get("x-opsroom-grant") or "").strip()
+    if not grant_token:
+        return await _deny(request, key, "grant_required", "data", 403)
+    grant_payload, grant_err = verify_grant(grant_token)
+    if grant_payload is None:
+        code = "grant_expired" if grant_err == "grant_expired" else "bad_grant"
+        return await _deny(request, key, code, "data", 403)
+    deny: Optional[tuple[str, int]] = None
+    out: Optional[dict] = None
+    conn = _connect()
+    try:
+        with _db_lock:
+            lic = conn.execute("SELECT * FROM licences WHERE licence_key=?", (key,)).fetchone()
+            state = _licence_state_error(lic)
+            if state is not None or lic is None:
+                deny = ("revoked", 403)
+            else:
+                row = _find_activation(conn, key, der)
+                if row is None:
+                    deny = ("not_activated", 403)
+                else:
+                    verified = False
+                    try:
+                        pub = serialization.load_der_public_key(der)
+                        pub.verify(
+                            _b64u_dec(signature),
+                            _data_message(key, device_key_text, timestamp_text, nonce, dataset),
+                            ec.ECDSA(hashes.SHA256()),
+                        )
+                        verified = True
+                    except InvalidSignature:
+                        verified = False
+                    except Exception:  # noqa: BLE001
+                        verified = False
+                    if not verified:
+                        deny = ("bad_signature", 401)
+                    elif not _remember_nonce(str(row["device_hash"]), nonce):
+                        deny = ("replayed", 409)
+                    else:
+                        seat = int(row["seat_index"])
+                        lic_flags = set(_flags_of_row(lic["flags"]))
+                        grant_flags = grant_payload.get("flags") if isinstance(grant_payload.get("flags"), list) else []
+                        if (
+                            grant_payload.get("lid") != lic["licence_id"]
+                            or grant_payload.get("kref") != _key_ref(key)
+                            or grant_payload.get("dph") != _device_pub_hash(device_key_text)
+                            or int(grant_payload.get("seat") or 0) != seat
+                        ):
+                            deny = ("bad_grant", 403)
+                        elif required_flag not in lic_flags or required_flag not in grant_flags:
+                            deny = ("pro_required", 403)
+                        elif not _activation_integrity_fresh(row):
+                            deny = ("integrity_required", 403)
+                        else:
+                            out = seal_pro_data(grant_token, dataset, _pro_data_payload(conn, lic, dataset))
+    finally:
+        conn.close()
+    if deny is not None:
+        return await _deny(request, key, deny[0], "data", deny[1])
+    assert out is not None
+    return JSONResponse(content=out, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/public-keys")

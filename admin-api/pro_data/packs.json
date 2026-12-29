@@ -1,0 +1,44 @@
+{
+  "theme_packs": [
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "summary": "A teal accent on a deep sea surface.",
+      "base": "#2bb5ad",
+      "surface": "#061012",
+      "edge": "#0b181a"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "summary": "A warm amber accent on a dark ember surface.",
+      "base": "#e0913f",
+      "surface": "#120d08",
+      "edge": "#1a130c"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "summary": "A soft iris accent on a plum surface.",
+      "base": "#9b87ee",
+      "surface": "#0c0a15",
+      "edge": "#131020"
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "summary": "A dusty rose accent on a warm dark surface.",
+      "base": "#e086ab",
+      "surface": "#120c10",
+      "edge": "#191016"
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "summary": "A calm green accent on a forest night surface.",
+      "base": "#54b173",
+      "surface": "#08110c",
+      "edge": "#0c1811"
+    }
+  ]
+}

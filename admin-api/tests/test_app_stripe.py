@@ -409,6 +409,20 @@ class OrderClaimStatusTests(StripeTestCase):
         order = self._rows("SELECT claimed_at FROM stripe_orders WHERE session_id='cs_test_058'")[0]
         self.assertIsNotNone(order["claimed_at"])
 
+    def test_claim_post_body_token(self):
+        # Round 0.99.0 privacy: the new client posts the claim token in the body, not the URL.
+        token = "app-claim-token-099-abcdef"
+        r0 = self.client.post("/api/stripe/claim", json={"token": token})
+        self.assertEqual(r0.status_code, 200)
+        self.assertEqual(r0.json()["status"], "pending")
+        key = self._fulfil(claim=token)
+        r1 = self.client.post("/api/stripe/claim", json={"token": token})
+        body = r1.json()
+        self.assertEqual(body["status"], "ready")
+        self.assertEqual(body["licence_key"], key)
+        self.assertEqual(self.client.post("/api/stripe/claim", json={"token": "x"}).status_code, 400)
+        self.assertEqual(self.client.post("/api/stripe/claim", json={}).status_code, 400)
+
     def test_claim_bad_token(self):
         self.assertEqual(self.client.get("/api/stripe/claim?token=x").status_code, 400)
         self.assertEqual(self.client.post("/api/stripe/claim/ack", json={"token": "x"}).status_code, 400)

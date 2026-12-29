@@ -17,8 +17,10 @@ Buy flow
    in the admin panel and on the thank-you page).
 5. GET /api/stripe/order?session_id=...  -> thank-you page: shows the key once
    the order is fulfilled.
-6. GET /api/stripe/claim?token=... and POST /api/stripe/claim/ack {token}
+6. POST /api/stripe/claim {token} and POST /api/stripe/claim/ack {token}
    -> the desktop app polls with its own claim token until the key is ready.
+   Round 0.99.0 privacy: the claim token travels in the POST body, never in a URL.
+   GET /api/stripe/claim?token=... is kept only for older installed apps.
 
 Orders live in the licence SQLite file (LICENCE_DB_PATH) in a new table
 ``stripe_orders``.  Existing tables are read and the ``licences`` table is
@@ -805,7 +807,7 @@ def _find_claim(conn: sqlite3.Connection, token: str) -> Optional[sqlite3.Row]:
     ).fetchone()
 
 
-@router.get("/claim")
+@router.api_route("/claim", methods=["GET", "POST"])
 async def claim_lookup(request: Request, token: str = ""):
     https = _https_error(request)
     if https:
@@ -813,6 +815,12 @@ async def claim_lookup(request: Request, token: str = ""):
     if not _read_ip.allow("ip:" + _client_key(request)):
         return _json({"ok": False, "error": "rate_limited"}, 429, {"Retry-After": "60"})
     tok = (token or "").strip()
+    if request.method == "POST" and not tok:
+        try:
+            body = await request.json()
+        except Exception:  # noqa: BLE001
+            body = {}
+        tok = str((body or {}).get("token") or "").strip() if isinstance(body, dict) else ""
     if not CLAIM_TOKEN_RE.match(tok):
         return _err(400, "bad_request")
     try:

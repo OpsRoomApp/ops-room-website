@@ -31,8 +31,10 @@ from pathlib import Path
 from typing import Any, Iterator
 
 import httpx
+import html as _html
+
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 from config import (
     COMMUNITY_EVENT_TOKEN,
@@ -372,10 +374,22 @@ async def community_connect_callback(request: Request, code: str = "", state: st
             (discord_id, app_token, username, _now_iso(), _now_iso()),
         )
 
-    # Hand the identity + token back to the desktop app via a loopback redirect.
-    from urllib.parse import urlencode
-    qs = urlencode({"discord_id": discord_id, "username": username, "app_token": app_token})
-    return RedirectResponse(f"http://127.0.0.1:8080/api/community/connected?{qs}")
+    # Round 0.99.0 privacy: hand the identity + token back to the desktop app with an
+    # auto-submit POST form to loopback. Secrets are never placed in a URL query string.
+    fields = (("discord_id", discord_id), ("username", username), ("app_token", app_token))
+    inputs = "".join(
+        f'<input type="hidden" name="{_html.escape(k, quote=True)}" value="{_html.escape(v or "", quote=True)}">'
+        for k, v in fields
+    )
+    page = (
+        "<!doctype html><html><head><meta charset='utf-8'><title>OPS ROOM</title></head>"
+        "<body style='background:#0a0f14;color:#e2e8f0;font-family:Consolas,monospace'>"
+        "<form id='f' method='post' action='http://127.0.0.1:8080/api/community/connected'>"
+        + inputs
+        + "</form><script>document.getElementById('f').submit();</script>"
+        "<noscript>Open the connect link from OPS ROOM again.</noscript></body></html>"
+    )
+    return HTMLResponse(page)
 
 
 # ---------------------------------------------------------------------------

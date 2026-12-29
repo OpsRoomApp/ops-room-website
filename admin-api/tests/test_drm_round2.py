@@ -141,6 +141,47 @@ def _signed_nonce(priv, nonce_bytes: bytes) -> str:
     return _b64u(priv.sign(nonce_bytes, ec.ECDSA(hashes.SHA256())))
 
 
+_INTEGRITY_BUILD = {
+    "version": "0.99.0-test",
+    "opsroom_dll_sha256": "a" * 64,
+    "windows_dll_sha256": "b" * 64,
+    "native_core_sha256": "c" * 64,
+}
+
+
+def _allowed_builds() -> None:
+    os.environ["OPSROOM_ALLOWED_BUILDS"] = json.dumps([_INTEGRITY_BUILD])
+
+
+def _integrity_proof(priv, key: str, pub: str, report=None, ok: bool = True, timestamp=None, nonce=None) -> dict:
+    ts = str(int(time.time()) if timestamp is None else timestamp)
+    n = _b64u(os.urandom(24)) if nonce is None else nonce
+    rep = {
+        "opsroom_dll_sha256": _INTEGRITY_BUILD["opsroom_dll_sha256"],
+        "windows_dll_sha256": _INTEGRITY_BUILD["windows_dll_sha256"],
+        "native_core_sha256": _INTEGRITY_BUILD["native_core_sha256"],
+        "tamper_ok": ok,
+        "local_integrity_ok": ok,
+        "native_ok": ok,
+    }
+    if report:
+        rep.update(report)
+    checks_ok = bool(rep["tamper_ok"] and rep["local_integrity_ok"] and rep["native_ok"])
+    msg = (
+        "OR-Integrity\n" + key + "\n" + pub + "\n" + ts + "\n" + n + "\n"
+        + rep["opsroom_dll_sha256"] + "\n" + rep["native_core_sha256"] + "\n"
+        + ("1" if checks_ok else "0")
+    ).encode("ascii")
+    sig = _b64u(priv.sign(msg, ec.ECDSA(hashes.SHA256())))
+    return {"key": key, "device_public_key": pub, "timestamp": ts, "nonce": n, "signature": sig,
+            "app_version": "0.99.0", "report": rep}
+
+
+def _report_integrity(priv, key: str, pub: str) -> int:
+    _allowed_builds()
+    return client.post("/api/licence/integrity", json=_integrity_proof(priv, key, pub)).status_code
+
+
 def _attest(client_, key: str, priv, pub: str, challenge: dict, counter: int, override_sig: str | None = None):
     sig = override_sig if override_sig is not None else lic.build_attest_signature(priv, key, pub, challenge["jti"], counter)
     return client_.post(
@@ -211,6 +252,8 @@ class GrantTests(unittest.TestCase):
         _add(self.key, "lic-r2-grant")
         self.priv, self.pub = _device()
         self.assertEqual(_activate(self.key, self.pub).status_code, 200)
+        # Round 0.99.0: /grant needs a fresh passing integrity report for the activation.
+        self.assertEqual(_report_integrity(self.priv, self.key, self.pub), 200)
 
     def test_grant_issue_and_verify(self):
         r = client.post("/api/licence/grant", json=_grant_proof(self.priv, self.key, self.pub))
@@ -321,6 +364,7 @@ class GrantTests(unittest.TestCase):
         _add(soon, "lic-r2-soon", expires_in=90)
         p, pub = _device()
         self.assertEqual(_activate(soon, pub).status_code, 200)
+        self.assertEqual(_report_integrity(p, soon, pub), 200)
         r = client.post("/api/licence/grant", json=_grant_proof(p, soon, pub))
         self.assertEqual(r.status_code, 200)
         payload, _ = lic.verify_grant(r.json()["grant"])
