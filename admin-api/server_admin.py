@@ -64,6 +64,10 @@ ALLOWED_CONTAINERS: tuple[str, ...] = (
 )
 
 DEFAULT_ENV_FILE = "/host-opsroom/.env"
+DEFAULT_VOICE_ENV_FILE = "/opt/opsroom-releases/voice.env"
+VOICE_KEY_NAME = "ELEVENLABS_API_KEY"
+# Hot key file re-read interval in app_voice.py; the save also resets its cache.
+VOICE_HOT_RELOAD_SECONDS = 20
 DEFAULT_BACKUP_DIR = "/opt/opsroom-backups"
 DEFAULT_AUDIT_LOG = "/opt/opsroom-backups/server-audit.jsonl"
 DEFAULT_STATUS_FILE = "/opt/opsroom-backups/server-restart.json"
@@ -79,6 +83,10 @@ _lock = threading.Lock()
 
 def _env_path() -> Path:
     return Path(os.environ.get("SERVER_ENV_FILE") or DEFAULT_ENV_FILE)
+
+
+def _voice_env_path() -> Path:
+    return Path(os.environ.get("VOICE_ENV_FILE") or DEFAULT_VOICE_ENV_FILE)
 
 
 def _backup_dir() -> Path:
@@ -269,6 +277,57 @@ def _make_backup(old_text: str) -> str:
     backup_dir = _backup_dir()
     _ensure_private_dir(backup_dir)
     base = ".env.bak." + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    candidate = backup_dir / base
+    counter = 1
+    while candidate.exists():
+        candidate = backup_dir / f"{base}-{counter}"
+        counter += 1
+    _write_private_file(candidate, old_text.encode("utf-8"))
+    return candidate.name
+
+
+# --------------------------------------------------------------------------- voice env key
+
+
+def _read_voice_env_text() -> str | None:
+    try:
+        path = _voice_env_path()
+        if not path.is_file():
+            return None
+        return path.read_text(encoding="utf-8")
+    except Exception as exc:
+        _log.warning("server_admin: could not read voice env file: %s", type(exc).__name__)
+        return None
+
+
+def _voice_file_values() -> dict[str, str]:
+    text = _read_voice_env_text()
+    if text is None:
+        return {}
+    return _parse_env_text(text)
+
+
+def _voice_key_status(file_values: dict[str, str] | None = None) -> dict[str, Any]:
+    """Masked ElevenLabs key status only; the full key never leaves the server."""
+    values = file_values if file_values is not None else _voice_file_values()
+    env_value = (os.environ.get(VOICE_KEY_NAME) or "").strip()
+    value = env_value or (values.get(VOICE_KEY_NAME) or "").strip()
+    masked, last4 = _mask(value)
+    return {
+        "name": VOICE_KEY_NAME,
+        "label": "ElevenLabs API key",
+        "present": bool(value),
+        "masked": masked,
+        "last4": last4,
+        "restart_needed": False,
+    }
+
+
+def _make_voice_backup(old_text: str) -> str:
+    """Timestamped mode-600 copy of the old voice.env in the private backup dir."""
+    backup_dir = _backup_dir()
+    _ensure_private_dir(backup_dir)
+    base = "voice.env.bak." + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     candidate = backup_dir / base
     counter = 1
     while candidate.exists():
@@ -635,6 +694,96 @@ async def update_server_key(
         "key": key_payload,
         "backup": backup_name,
         "restart_needed": _restart_needed(file_values),
+        "updated_at": _now_iso(),
+    }
+
+
+@router.get("/voice-key")
+async def get_voice_key(_session: dict[str, Any] = Depends(verify_session)) -> dict[str, Any]:
+    """ElevenLabs key presence and masked last 4 only. Never returns the full key."""
+    return {
+        "ok": True,
+        "key": _voice_key_status(),
+        "hot_reload_seconds": VOICE_HOT_RELOAD_SECONDS,
+    }
+
+
+@router.put("/voice-key")
+async def update_voice_key(
+    request: Request,
+    _session: dict[str, Any] = Depends(verify_session),
+) -> Any:
+    """Save the ElevenLabs key from the POST body into the host voice.env file.
+
+    The key is accepted in the JSON body only (HTTPS), never in a URL or query.
+    It is written to /opt/opsroom-releases/voice.env (mode 600) and is never
+    returned, logged or audited. The relay cache is reset so the new key applies
+    at once; otherwise the file is hot-reloaded within 20 s.
+    """
+    try:
+        raw = await request.body()
+    except Exception:
+        return _err(400, "invalid_body", "The request body must be JSON.")
+    if len(raw) > 8192:
+        return _err(413, "request_too_large", "The request body is too large.")
+    try:
+        payload = json.loads(raw.decode("utf-8"))
+    except Exception:
+        return _err(400, "invalid_json", "The request body must be valid JSON.")
+    if not isinstance(payload, dict) or not isinstance(payload.get("value"), str):
+        return _err(400, "value_required", "Provide the ElevenLabs API key.")
+    value = payload["value"].strip()
+    if not value:
+        return _err(400, "value_required", "Provide the ElevenLabs API key.")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        return _err(400, "invalid_value", "Newlines and control characters are not allowed in the key.")
+    if len(value) > 4096:
+        return _err(400, "value_too_long", "The key is too long.")
+
+    user = str(_session.get("sub") or "unknown")
+    with _lock:
+        old_text = _read_voice_env_text()
+        backup_name = ""
+        try:
+            if old_text:
+                backup_name = _make_voice_backup(old_text)
+            new_text = _replace_env_line(old_text or "", VOICE_KEY_NAME, value)
+            voice_path = _voice_env_path()
+            voice_path.parent.mkdir(parents=True, exist_ok=True)
+            # Write in place: the file may be a bind mount, where rename-over would fail.
+            with open(voice_path, "w", encoding="utf-8", newline="") as handle:
+                handle.write(new_text)
+                handle.flush()
+                try:
+                    os.fsync(handle.fileno())
+                except OSError:
+                    pass
+            os.chmod(voice_path, 0o600)
+        except Exception as exc:
+            _log.warning("server_admin: voice env write failed: %s", type(exc).__name__)
+            return _err(503, "env_write_failed", "The voice env file could not be written.")
+        file_values = _parse_env_text(new_text)
+        key_payload = _voice_key_status(file_values)
+        # Let the relay see the new key now; the file is still hot-reloaded every 20 s.
+        try:
+            import app_voice
+            app_voice._reset_env_cache()
+        except Exception:
+            pass
+        _audit({
+            "action": "VOICE_ENV_EDIT",
+            "user": user,
+            "key": VOICE_KEY_NAME,
+            "backup": backup_name,
+            "restart_needed": False,
+        })
+        _log.info("elevenlabs key updated")
+    return {
+        "ok": True,
+        "key": key_payload,
+        "backup": backup_name,
+        "restart_needed": False,
+        "hot_reload_seconds": VOICE_HOT_RELOAD_SECONDS,
         "updated_at": _now_iso(),
     }
 

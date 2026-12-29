@@ -142,6 +142,14 @@ export default function Server() {
   const [voiceLoading, setVoiceLoading] = useState(true);
   const [voiceError, setVoiceError] = useState('');
 
+  const [voiceKey, setVoiceKey] = useState(null);
+  const [voiceKeyLoading, setVoiceKeyLoading] = useState(true);
+  const [voiceKeyEditing, setVoiceKeyEditing] = useState(false);
+  const [voiceKeyDraft, setVoiceKeyDraft] = useState('');
+  const [voiceKeyBusy, setVoiceKeyBusy] = useState(false);
+  const [voiceKeyNotice, setVoiceKeyNotice] = useState('');
+  const [voiceKeyError, setVoiceKeyError] = useState('');
+
   const loadStatus = useCallback(() => {
     setLoading(true);
     setError('');
@@ -217,12 +225,63 @@ export default function Server() {
       .finally(() => setVoiceLoading(false));
   }, []);
 
+  const loadVoiceKey = useCallback(() => {
+    setVoiceKeyLoading(true);
+    return fetch('/api/server/voice-key', { credentials: 'include', cache: 'no-store' })
+      .then(async (resp) => {
+        const body = await readJson(resp);
+        if (!resp.ok || body.ok === false) {
+          setVoiceKeyError(errorMessage(body, `HTTP ${resp.status}`));
+          return;
+        }
+        setVoiceKey(body.key || null);
+      })
+      .catch(() => {
+        setVoiceKeyError('ElevenLabs key status is not reachable.');
+      })
+      .finally(() => setVoiceKeyLoading(false));
+  }, []);
+
+  const saveVoiceKey = async () => {
+    const value = voiceKeyDraft.trim();
+    if (!value) {
+      setVoiceKeyError('Paste the ElevenLabs key first.');
+      return;
+    }
+    setVoiceKeyBusy(true);
+    setVoiceKeyNotice('');
+    setVoiceKeyError('');
+    try {
+      const resp = await fetch('/api/server/voice-key', {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ value }),
+      });
+      const body = await readJson(resp);
+      if (!resp.ok || body.ok === false) {
+        setVoiceKeyError(errorMessage(body, `Could not save the ElevenLabs key (HTTP ${resp.status}).`));
+        return;
+      }
+      setVoiceKey(body.key || null);
+      setVoiceKeyEditing(false);
+      setVoiceKeyDraft('');
+      setVoiceKeyNotice('ElevenLabs key saved. The voice relay picks it up at once, without a restart.');
+      loadVoice();
+    } catch {
+      setVoiceKeyError('Network error while saving the ElevenLabs key. The key was not logged.');
+    } finally {
+      setVoiceKeyBusy(false);
+    }
+  };
+
   const refreshAll = useCallback(() => {
     loadStatus();
     loadUsage();
     loadFlm();
     loadVoice();
-  }, [loadStatus, loadUsage, loadFlm, loadVoice]);
+    loadVoiceKey();
+  }, [loadStatus, loadUsage, loadFlm, loadVoice, loadVoiceKey]);
 
   useEffect(() => {
     refreshAll();
@@ -954,13 +1013,92 @@ export default function Server() {
 
           <Section
             title="Voice relay"
-            subtitle="Cloud voice providers, ElevenLabs models, persistent cache and per-licence fair use."
+            subtitle="ElevenLabs key, cloud voice providers, models, persistent cache and per-licence fair use."
             actions={
-              <button type="button" className="btn btn-sm" onClick={loadVoice} disabled={voiceLoading}>
-                {voiceLoading ? 'Loading…' : 'Refresh'}
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => { loadVoice(); loadVoiceKey(); }}
+                disabled={voiceLoading || voiceKeyLoading}
+              >
+                {voiceLoading || voiceKeyLoading ? 'Loading…' : 'Refresh'}
               </button>
             }
           >
+            <div className="server-edit-box mb-1">
+              <div className="server-provider-head">
+                <span className="server-key-label">ElevenLabs API key</span>
+                <Badge tone={voiceKey?.present ? 'ok' : 'neutral'}>{voiceKey?.present ? 'set' : 'not set'}</Badge>
+              </div>
+              {voiceKeyNotice && <div className="server-inline-notice mb-1" role="status">{voiceKeyNotice}</div>}
+              {voiceKeyError && <div className="server-inline-error mb-1" role="alert">{voiceKeyError}</div>}
+              {voiceKeyLoading && !voiceKey ? (
+                <span className="dim">Loading key status…</span>
+              ) : !voiceKeyEditing ? (
+                <div className="server-edit-controls">
+                  <span className="server-value-masked" title="Masked value, last 4 characters shown">
+                    {voiceKey?.present ? (voiceKey.masked || `••••••••${voiceKey.last4 || ''}`) : 'not set'}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => {
+                      setVoiceKeyEditing(true);
+                      setVoiceKeyDraft('');
+                      setVoiceKeyNotice('');
+                      setVoiceKeyError('');
+                    }}
+                  >
+                    {voiceKey?.present ? 'Replace key' : 'Add key'}
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <label htmlFor="voice-elevenlabs-key">New ElevenLabs API key</label>
+                  <div className="server-edit-controls">
+                    <input
+                      id="voice-elevenlabs-key"
+                      className="server-input"
+                      type="password"
+                      value={voiceKeyDraft}
+                      onChange={(e) => setVoiceKeyDraft(e.target.value)}
+                      placeholder="Paste the ElevenLabs key"
+                      autoComplete="new-password"
+                      spellCheck={false}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          saveVoiceKey();
+                        }
+                        if (e.key === 'Escape') {
+                          setVoiceKeyEditing(false);
+                          setVoiceKeyDraft('');
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={saveVoiceKey}
+                      disabled={voiceKeyBusy || !voiceKeyDraft.trim()}
+                    >
+                      {voiceKeyBusy ? 'Saving…' : 'Save key'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => { setVoiceKeyEditing(false); setVoiceKeyDraft(''); }}
+                      disabled={voiceKeyBusy}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </>
+              )}
+              <div className="server-edit-hint">
+                The full key is never shown or sent back. Saving sends it over HTTPS, writes the server voice env file and marks the relay to pick it up at once. No restart is needed.
+              </div>
+            </div>
             {voiceLoading && !voice ? (
               <Loading label="Loading voice usage…" />
             ) : voiceError ? (

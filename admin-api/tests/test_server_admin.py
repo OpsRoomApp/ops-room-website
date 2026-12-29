@@ -11,6 +11,7 @@ FreeLLMAPI are mocked or served by a local HTTP server on 127.0.0.1.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import stat
 import sys
@@ -39,6 +40,7 @@ ENV_KEYS = (
     "FO_LLM_API_KEY", "FO_LLM_BASE_URL",
     "AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "AZURE_SUBSCRIPTION_ID",
 )
+EXTRA_ENV_KEYS = ("VOICE_ENV_FILE", "ELEVENLABS_API_KEY")
 
 
 class ServerAdminTests(unittest.TestCase):
@@ -49,8 +51,8 @@ class ServerAdminTests(unittest.TestCase):
         self.backup_dir = self.root / "backups"
         self.audit_file = self.backup_dir / "server-audit.jsonl"
         self.status_file = self.backup_dir / "server-restart.json"
-        self._saved_env = {key: os.environ.get(key) for key in ENV_KEYS}
-        for key in ENV_KEYS:
+        self._saved_env = {key: os.environ.get(key) for key in ENV_KEYS + EXTRA_ENV_KEYS}
+        for key in ENV_KEYS + EXTRA_ENV_KEYS:
             os.environ.pop(key, None)
         os.environ.update({
             "SERVER_ENV_FILE": str(self.env_file),
@@ -68,6 +70,15 @@ class ServerAdminTests(unittest.TestCase):
             "RESEND_API_KEY=re_old_resend_secret_9876\n"
         )
         self.env_file.write_text(self.old_text, encoding="utf-8")
+        self.voice_env_text = (
+            "# OPS ROOM voice test env\n"
+            "AZURE_SPEECH_REGION=westeurope\n"
+            "#ELEVENLABS_API_KEY\n"
+            "AZURE_SPEECH_ENDPOINT=https://example.test\n"
+        )
+        self.voice_env = self.root / "voice.env"
+        self.voice_env.write_text(self.voice_env_text, encoding="utf-8")
+        os.environ["VOICE_ENV_FILE"] = str(self.voice_env)
         app.dependency_overrides.clear()
         app.dependency_overrides[auth.verify_session] = lambda: {"sub": "github:tester"}
         self.client = TestClient(app)
@@ -192,6 +203,123 @@ class ServerAdminTests(unittest.TestCase):
         r4 = self.client.put("/api/server/keys/STRIPE_SECRET_KEY", content=b"{bad json")
         self.assertEqual(400, r4.status_code)
         self.assertEqual(before, self.env_file.read_bytes())
+
+    # -- ElevenLabs voice key (Voice relay section) ---------------------------
+
+    def test_voice_key_status_is_masked_and_absent_initially(self) -> None:
+        r = self.client.get("/api/server/voice-key")
+        self.assertEqual(200, r.status_code)
+        body = r.json()
+        self.assertTrue(body["ok"])
+        self.assertFalse(body["key"]["present"])
+        self.assertEqual("", body["key"]["last4"])
+        self.assertEqual("", body["key"]["masked"])
+        self.assertFalse(body["key"]["restart_needed"])
+        self.assertEqual(20, body["hot_reload_seconds"])
+        self.assertNotIn("ELEVENLABS_API_KEY=", r.text)
+
+    def test_voice_key_save_writes_file_hot_reloads_and_never_leaks_key(self) -> None:
+        import app_voice
+        app_voice._reset_env_cache()
+        secret = "xi_fake_key_1234567890abcdefgh"
+        records: list[str] = []
+
+        class Capture(logging.Handler):
+            def emit(self, record):
+                records.append(self.format(record))
+
+        handler = Capture()
+        log = sa._log
+        log.addHandler(handler)
+        old_level = log.level
+        log.setLevel(logging.INFO)
+        try:
+            r = self.client.put("/api/server/voice-key", json={"value": secret})
+        finally:
+            log.removeHandler(handler)
+            log.setLevel(old_level)
+        self.assertEqual(200, r.status_code, r.text)
+        body = r.json()
+        self.assertTrue(body["ok"])
+        self.assertTrue(body["key"]["present"])
+        self.assertEqual("efgh", body["key"]["last4"])
+        self.assertTrue(body["key"]["masked"].endswith("efgh"))
+        self.assertFalse(body["key"]["restart_needed"])
+        self.assertEqual(20, body["hot_reload_seconds"])
+        self.assertNotIn(secret, r.text)
+        self.assertNotIn("xi_fake_key", r.text)
+
+        # written into voice.env, preserving the other lines; backup and permissions kept
+        text = self.voice_env.read_text(encoding="utf-8")
+        self.assertIn("ELEVENLABS_API_KEY=" + secret, text)
+        self.assertIn("AZURE_SPEECH_REGION=westeurope", text)
+        self.assertIn("AZURE_SPEECH_ENDPOINT=https://example.test", text)
+        self.assertIn("# OPS ROOM voice test env", text)
+        self.assertTrue(body["backup"].startswith("voice.env.bak."))
+        backup = self.backup_dir / body["backup"]
+        self.assertTrue(backup.is_file())
+        self.assertEqual(self.voice_env_text, backup.read_text(encoding="utf-8"))
+        if os.name != "nt":
+            self.assertEqual(0o600, stat.S_IMODE(os.stat(self.voice_env).st_mode))
+            self.assertEqual(0o600, stat.S_IMODE(os.stat(backup).st_mode))
+
+        # audit log has metadata only; the app log says only the fixed phrase
+        audit_text = self.audit_file.read_text(encoding="utf-8")
+        self.assertNotIn(secret, audit_text)
+        self.assertIn("VOICE_ENV_EDIT", audit_text)
+        joined = "\n".join(records)
+        self.assertIn("elevenlabs key updated", joined)
+        self.assertNotIn(secret, joined)
+        self.assertNotIn("efgh", joined)
+
+        # the relay sees the key at once (env cache reset) and lists ElevenLabs
+        cfg = app_voice._voice_cfg()
+        self.assertEqual(secret, cfg.get("ELEVENLABS_API_KEY"))
+        self.assertIn("elevenlabs", app_voice._providers(cfg))
+
+        # the status endpoint only ever returns the masked value
+        r2 = self.client.get("/api/server/voice-key")
+        self.assertEqual(200, r2.status_code)
+        key2 = r2.json()["key"]
+        self.assertTrue(key2["present"])
+        self.assertEqual("efgh", key2["last4"])
+        self.assertTrue(key2["masked"].endswith("efgh"))
+        self.assertNotIn(secret, r2.text)
+
+        # replacing the key updates one line and removes the old key
+        secret2 = "xi_second_fake_key_1234567890wxyz"
+        r3 = self.client.put("/api/server/voice-key", json={"value": secret2})
+        self.assertEqual(200, r3.status_code, r3.text)
+        self.assertNotIn(secret2, r3.text)
+        self.assertEqual("wxyz", r3.json()["key"]["last4"])
+        text2 = self.voice_env.read_text(encoding="utf-8")
+        self.assertEqual(1, text2.count("ELEVENLABS_API_KEY=" + secret2))
+        self.assertNotIn(secret, text2)
+        self.assertIn("AZURE_SPEECH_REGION=westeurope", text2)
+        self.assertEqual(2, len(list(self.backup_dir.glob("voice.env.bak.*"))))
+
+    def test_voice_key_rejects_bad_values_and_requires_login(self) -> None:
+        before = self.voice_env.read_bytes()
+        cases = (
+            ({"value": ""}, 400, "value_required"),
+            ({"value": "   "}, 400, "value_required"),
+            ({"value": "abc\ndef"}, 400, "invalid_value"),
+            ({"value": 123}, 400, "value_required"),
+            ({}, 400, "value_required"),
+            ({"value": "x" * 4097}, 400, "value_too_long"),
+        )
+        for payload, status, error in cases:
+            r = self.client.put("/api/server/voice-key", json=payload)
+            self.assertEqual(status, r.status_code, payload)
+            self.assertEqual(error, r.json()["error"], payload)
+        bad_json = self.client.put("/api/server/voice-key", content=b"{bad json")
+        self.assertEqual(400, bad_json.status_code)
+        self.assertEqual(before, self.voice_env.read_bytes())
+
+        app.dependency_overrides.clear()
+        self.assertEqual(401, self.client.get("/api/server/voice-key").status_code)
+        self.assertEqual(401, self.client.put("/api/server/voice-key", json={"value": "xi_unauth_12345678"}).status_code)
+        self.assertEqual(before, self.voice_env.read_bytes())
 
     # -- restarts / whitelist -------------------------------------------------
 
