@@ -353,7 +353,7 @@ ELEVEN_VOICES = [
     _v("elevenlabs", "JT6JlLsNCIFkPtexGwcM", "Grant", "British English", "en-GB", "Male"),
     # Round 0.98.0 role voices: Frankfurt ground crew (German male) and Madrid cabin crew (Spanish female).
     _v("elevenlabs", "rIJLAEbZtTuf9dMdQv5G", "Yannick", "German", "de-DE", "Male"),
-    _v("elevenlabs", "SAwynovENwS1fUxnL75T", "Elena", "Spanish (Spain)", "es-ES", "Female"),
+    _v("elevenlabs", "tMIUJmi6IZdUQ0uSyjWu", "Monica", "Spanish (Spain)", "es-ES", "Female"),
 ]
 
 VOICES = AZURE_VOICES + AZURE_UNLISTED_VOICES + ELEVEN_VOICES

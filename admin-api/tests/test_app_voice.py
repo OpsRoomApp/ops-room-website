@@ -628,7 +628,7 @@ class VoiceApiTests(unittest.TestCase):
         ids = [v["id"] for v in body["voices"]]
         # the two new role ElevenLabs voices are listed for the picker
         self.assertIn("elevenlabs:rIJLAEbZtTuf9dMdQv5G", ids)
-        self.assertIn("elevenlabs:SAwynovENwS1fUxnL75T", ids)
+        self.assertIn("elevenlabs:tMIUJmi6IZdUQ0uSyjWu", ids)
         # Conrad is hidden from /voices but accepted by /tts; each role voice gets its own SSML language
         self.assertNotIn("azure:de-DE-ConradNeural", ids)
         cases = (
