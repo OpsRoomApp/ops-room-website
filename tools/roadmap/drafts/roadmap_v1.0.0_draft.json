@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "kind": "opsroom.roadmap.draft",
+  "label": "v1.0.0",
+  "status": "DRAFT - NOT PUBLISHED",
+  "generated_utc": "2026-12-27T20:45:00Z",
+  "note": "Unpublished draft for owner review. Live roadmap is still revision 33 at https://opsroom.live/api/public/roadmap. Nothing in this file has been written to the live database.",
+  "source_live": {
+    "revision": 33,
+    "current_sprint": "v0.26 Development",
+    "items": 26,
+    "counts": {
+      "in_progress": 7,
+      "completed": 15,
+      "planned": 4
+    },
+    "fetched_utc": "2026-12-27T20:40:00Z"
+  },
+  "roadmap": {
+    "current_sprint": "v1.0.0",
+    "items": [
+      {
+        "id": 25,
+        "title": "Diversion detection and diversion report",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 0,
+        "verified": "Services/BriefingLogbook.cs diversion detect/report; opsroom.js diversion UI; tests Round0xx diversion suite"
+      },
+      {
+        "id": 50,
+        "title": "VATSIM vACDM integration",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 0,
+        "verified": "Services/Vacdm.cs; Api/HoppieGsxRoutes.cs /api/vacdm; opsroom.js Dispatch UI"
+      },
+      {
+        "id": 26,
+        "title": "Personal flight tracker and cloud logbook",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 10,
+        "verified": "logbook + cloud logbook (Pro cloud sync)"
+      },
+      {
+        "id": 27,
+        "title": "One-tap landing report share card",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 20,
+        "verified": "landing report share card"
+      },
+      {
+        "id": 28,
+        "title": "Fleet hangar with per-airframe telemetry",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 30,
+        "verified": "Services/FleetService.cs Hangar/WearPath/MaintenanceState; /api/fleet/hangar, /api/fleet/service"
+      },
+      {
+        "id": 29,
+        "title": "Fleet wear and maintenance tied to the economy",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 40,
+        "verified": "Services/FleetService.cs + EconomyService.cs fleet wear; /api/fleet/service"
+      },
+      {
+        "id": 30,
+        "title": "Voice copilot checklists",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 50,
+        "verified": "voice copilot checklists"
+      },
+      {
+        "id": 31,
+        "title": "Replay to shareable video clip",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 60,
+        "verified": "Services/BlackBoxExtras.cs clip export (pro.streamer_kit); Services/Mp4ClipExport.cs; Round048ClipTests"
+      },
+      {
+        "id": 32,
+        "title": "Key-moment auto-capture timeline",
+        "status": "planned",
+        "sprint": "",
+        "sort_order": 70,
+        "verified": "NOT BUILT: only UI reads entry.key_moments; no runtime capture/generator found"
+      },
+      {
+        "id": 33,
+        "title": "Live Map aircraft follow (click an aircraft to keep it centered)",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 80,
+        "verified": "wwwroot/static/opsroom.js aircraft follow state (#123)"
+      },
+      {
+        "id": 34,
+        "title": "Black Box replay robustness (freeze and hang fixes)",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 90,
+        "verified": "Services/BlackBoxReplay.cs replay guard; Round0xx replay tests"
+      },
+      {
+        "id": 35,
+        "title": "GSX passenger-door hold-open for cabin cleaning",
+        "status": "in_progress",
+        "sprint": "",
+        "sort_order": 100,
+        "verified": "NOT BUILT: GsxFlow.cs has timed cleaning step and door arming hold, no door hold-open for cleaning"
+      },
+      {
+        "id": 36,
+        "title": "Leaderboard sorting by flight hours",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 110,
+        "verified": "opsroom-website/src/pages/Leaderboard.jsx default sort hours desc + sortable columns"
+      },
+      {
+        "id": 37,
+        "title": "UI polish pass (grid sizing, fonts, contrast, dark scrollbars)",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 120,
+        "verified": "wwwroot/static/efb-design.css dark scrollbars/contrast; docs/PORT_CHECKLIST.md polish passes"
+      },
+      {
+        "id": 38,
+        "title": "In-sim tablet panel for MSFS 2020 and 2024",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 130
+      },
+      {
+        "id": 39,
+        "title": "Native EFB app inside the MSFS 2024 cockpit tablet",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 140
+      },
+      {
+        "id": 40,
+        "title": "Automatic updater with one-click installer",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 150
+      },
+      {
+        "id": 41,
+        "title": "In-app bug reports with diagnostics ZIP",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 160
+      },
+      {
+        "id": 42,
+        "title": "Black Box recorder with in-sim replay and landing analysis",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 170
+      },
+      {
+        "id": 43,
+        "title": "First-party performance calculator for the supported fleet",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 180
+      },
+      {
+        "id": 44,
+        "title": "Live OFP dispatch with electronic crew sign-off",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 190
+      },
+      {
+        "id": 45,
+        "title": "In-sim NOTAM closure markers for 2020 and 2024",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 200
+      },
+      {
+        "id": 46,
+        "title": "Community map, leaderboard and Discord integration",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 210
+      },
+      {
+        "id": 47,
+        "title": "CPDLC over Hoppie, GSX ground automation, RAAS and announcements",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 220
+      },
+      {
+        "id": 48,
+        "title": "Roadmap channel and feedback forum",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 230
+      },
+      {
+        "id": 49,
+        "title": "ATIS at top of descent in the briefing DM",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 240
+      },
+      {
+        "id": null,
+        "title": "Pro tier and licence system",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 250,
+        "verified": "Security/TierCatalog.cs, LicenceService.cs, LicenceClient.cs, Ed25519.cs; Round045TierTests, Round045LicenceTests"
+      },
+      {
+        "id": null,
+        "title": "Cabin service, PA and cabin score",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 260,
+        "verified": "Cabin/CabinServices.cs, CabinScore.cs, CabinSim.cs; Round073CabinScoreTests, Round075CabinServiceTests, Round076CabinTests"
+      },
+      {
+        "id": null,
+        "title": "Pilot career, ranks and career pay",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 270,
+        "verified": "Services/CareerService.cs, EconomyService.cs; Round045/058/071/076 career tests"
+      },
+      {
+        "id": null,
+        "title": "One flight chain: doors, boarding, turnaround and de-icing",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 280,
+        "verified": "Services/FlightChain.cs; Round077ChainTests + 0.78 special-pax chain checks"
+      },
+      {
+        "id": null,
+        "title": "Airline backgrounds and real cabin layouts",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 290,
+        "verified": "data/cabin_layouts.json (42 profiles), Deck.CabinLayoutFor/BuildLayout, InterfaceExtras airline backgrounds; Round077CabinLayoutTests"
+      },
+      {
+        "id": null,
+        "title": "Real airline schedules without an API key",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 300,
+        "verified": "Services/ScheduleStore.cs, RealScheduleLine.cs, data/schedules/ (139 airlines) + OCI /packs/schedules; Round077ScheduleTests"
+      },
+      {
+        "id": null,
+        "title": "X-Plane 12 support (native ground, doors, datarefs)",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 310,
+        "verified": "Services/GroundNative.cs, AircraftSystems.cs, AmdbSurface.cs, Cabin/CabinDoors.cs; Round075XPlaneGroundTests, Round076XPlaneDatarefTests"
+      },
+      {
+        "id": null,
+        "title": "First officer voice and purser callouts",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 320,
+        "verified": "Services/FirstOfficer.cs, PurserIntercom.cs; Round058/070/071/072 first officer and purser tests"
+      },
+      {
+        "id": null,
+        "title": "Multi-crew cabin and streamer kit",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 330,
+        "verified": "Services/MultiCrew.cs, StreamerKit.cs, Api/MultiCrewRoutes.cs; Round048StreamerTests, Round078MultiCrewTests (limit: shared over app HTTP + existing cloud sync, no dedicated relay)"
+      },
+      {
+        "id": null,
+        "title": "Read-only streamer cabin overlay",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 340,
+        "verified": "Services/StreamerCabin.cs, wwwroot/static/cabin_overlay.html; Round078MultiCrewTests + harness overlay proof"
+      },
+      {
+        "id": null,
+        "title": "Roster bidding, duty and rest limits, and fatigue",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 350,
+        "verified": "Services/RosterOps.cs (EASA ORO.FTL limits table), Api/RosterRoutes.cs; Round078RosterTests (limit: bids enforce daily FDP, home rest, turnarounds and weekly duty)"
+      },
+      {
+        "id": null,
+        "title": "Irregular operations: delays, swaps, gates and missed connections",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 360,
+        "verified": "Services/IrregularOps.cs, Api/IrregularOpsRoutes.cs, swap feeds cabin via Deck.CapacityFor; Round078IrregularTests"
+      },
+      {
+        "id": null,
+        "title": "Special passengers and airline SOPs",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 370,
+        "verified": "Services/SpecialPassengers.cs, data/airline_sops.json (baseline + 22 airlines); Round078SpecialPaxTests + chain PRM proof"
+      },
+      {
+        "id": null,
+        "title": "In-cabin layout editor and per-airline overrides",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 380,
+        "verified": "Services/CabinLayoutStore.cs, Api/LayoutEditorRoutes.cs, static/cabin-layout.js; Round078LayoutEditorTests + harness proof"
+      },
+      {
+        "id": null,
+        "title": "Wide-body two-aisle cabin walking",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 390,
+        "verified": "Cabin/CabinMotion.cs, CabinSim.cs (A333 aisle bands [3,8]); Round078AisleTests + A333 frame captures"
+      },
+      {
+        "id": null,
+        "title": "One career and logbook across MSFS and X-Plane",
+        "status": "completed",
+        "sprint": "",
+        "sort_order": 400,
+        "verified": "Services/CrossSimSync.cs, Api/CrossSimRoutes.cs; Round078CrossSimTests (uses existing cloud logbook sync + export/import; no new server)"
+      }
+    ]
+  },
+  "pro_roadmap": {
+    "items": [
+      {
+        "id": "cabin-sim-deep",
+        "title": "Deeper cabin simulation",
+        "state": "completed",
+        "sort_order": 10,
+        "summary": "Passenger comfort and PA quality across every flight phase, tied into the career cabin report.",
+        "verified": "Built: Cabin/CabinServices.cs, CabinScore.cs, CareerService cabin report; Round073/075/076 tests"
+      },
+      {
+        "id": "cloud-airline-packs",
+        "title": "Airline cloud voice packs",
+        "state": "in_progress",
+        "sort_order": 20,
+        "summary": "More airline cabin crew packs and first officer voices through the cloud voice service.",
+        "verified": "Partial: cloud voice service and 4 generic Skyline accent cabin-crew packs + first officer voice exist; airline-branded packs not built yet"
+      },
+      {
+        "id": "streamer-scene-packs",
+        "title": "Streamer scene packs",
+        "state": "planned",
+        "sort_order": 30,
+        "summary": "Extra OBS overlay layouts and scene presets for the streamer kit.",
+        "verified": "NOT BUILT: streamer kit has 3 fixed OBS overlays; no extra layouts or scene presets"
+      },
+      {
+        "id": "blackbox-share-links",
+        "title": "Black Box share links",
+        "state": "planned",
+        "sort_order": 40,
+        "summary": "Opt-in share links for Black Box clips and long recordings.",
+        "verified": "NOT BUILT: only streamer live flight page share link exists; no Black Box clip share link"
+      }
+    ]
+  },
+  "draft_counts": {
+    "completed": 40,
+    "planned": 1,
+    "in_progress": 1
+  }
+}
