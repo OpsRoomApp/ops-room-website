@@ -27,7 +27,7 @@ const CREW = [
     name: 'Miles',
     nationality: 'British',
     flag: 'gb',
-    meta: 'Young, relaxed and friendly, with a dry sense of humour.',
+    meta: 'Unflappable younger first officer with a dry sense of humour.',
     clips: [
       { key: 'miles-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`, seconds: 11.0 },
       { key: 'miles-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/miles-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.6 },
@@ -80,49 +80,7 @@ function PauseIcon() {
 }
 
 function Flag({ code, label }) {
-  const title = `${label} flag`;
-  if (code === 'es') {
-    return (
-      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
-        <rect width="22" height="15" rx="2" fill="#c60b1e" />
-        <rect y="4" width="22" height="7" fill="#ffc400" />
-      </svg>
-    );
-  }
-  if (code === 'gb') {
-    return (
-      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
-        <rect width="22" height="15" rx="2" fill="#012169" />
-        <path d="M0 0 22 15M22 0 0 15" stroke="#fff" strokeWidth="3" />
-        <path d="M0 0 22 15M22 0 0 15" stroke="#c8102e" strokeWidth="1.4" />
-        <path d="M11 0v15M0 7.5h22" stroke="#fff" strokeWidth="5" />
-        <path d="M11 0v15M0 7.5h22" stroke="#c8102e" strokeWidth="3" />
-      </svg>
-    );
-  }
-  if (code === 'in') {
-    return (
-      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
-        <rect width="22" height="5" rx="2" fill="#ff9933" />
-        <rect y="5" width="22" height="5" fill="#f7f7f7" />
-        <rect y="10" width="22" height="5" fill="#138808" />
-        <circle cx="11" cy="7.5" r="1.8" fill="none" stroke="#000080" strokeWidth="0.8" />
-      </svg>
-    );
-  }
-  return (
-    <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
-      <rect width="22" height="15" rx="2" fill="#fff" />
-      {[1.5, 4.5, 7.5, 10.5, 13.5].map((y) => (
-        <rect key={y} y={y} width="22" height="1.5" fill="#b22234" />
-      ))}
-      <rect width="10" height="8" fill="#3c3b6e" />
-      <circle cx="3" cy="2.5" r="0.7" fill="#fff" />
-      <circle cx="6" cy="2.5" r="0.7" fill="#fff" />
-      <circle cx="4.5" cy="5" r="0.7" fill="#fff" />
-      <circle cx="7.5" cy="5" r="0.7" fill="#fff" />
-    </svg>
-  );
+  return <img className="fo-flag" src={`/flags/${code}.svg`} width="28" height="19" alt={`${label} flag`} loading="lazy" />;
 }
 
 export default function HearTheCrew() {

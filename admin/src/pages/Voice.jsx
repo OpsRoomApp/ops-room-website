@@ -21,6 +21,7 @@ export default function Voice() {
   const [notice, setNotice] = useState('');
   const [previewing, setPreviewing] = useState('');
   const [previewError, setPreviewError] = useState('');
+  const [rowError, setRowError] = useState('');
   const audioRef = useRef(null);
 
   const load = () => {
@@ -46,8 +47,24 @@ export default function Voice() {
   };
   const setStt = (patch) => setConfig((c) => ({ ...c, stt: { ...c.stt, ...patch } }));
 
+  const validate = () => {
+    for (const row of config.rows) {
+      const provider = row.tts_provider;
+      if (!(row.voices || {})[provider]) {
+        return { id: row.id, message: `${row.label}: no ${provider === 'elevenlabs' ? 'ElevenLabs' : provider === 'azure' ? 'Azure' : 'Local'} voice id for the selected provider.` };
+      }
+      const speed = Number(row.speed);
+      if (!(speed >= 0.5 && speed <= 2.0)) return { id: row.id, message: `${row.label}: speed must be between 0.5 and 2.0.` };
+      if (row.id === 'fo_sana' && speed > 1.2) return { id: row.id, message: 'Sana (first officer): speed must not be above 1.2.' };
+    }
+    return null;
+  };
+
   const publish = async () => {
-    setBusy('publish'); setNotice(''); setError('');
+    setNotice(''); setError(''); setRowError('');
+    const bad = validate();
+    if (bad) { setRowError(bad.id); setError(bad.message); return; }
+    setBusy('publish');
     try {
       const r = await fetch(`${API}/publish`, {
         method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' },
@@ -56,9 +73,11 @@ export default function Voice() {
       const data = await r.json();
       if (!r.ok || !data.ok) throw new Error(data.detail || 'Publish failed');
       setConfig(data.config);
+      setRowError('');
       setNotice(`Published version ${data.config.version}.`);
       load();
     } catch (e) {
+      setRowError('');
       setError(e.message || 'Publish failed');
     } finally { setBusy(''); }
   };
@@ -121,7 +140,7 @@ export default function Voice() {
         )}
       />
 
-      {error && <div className="voice-alert voice-alert--err">{error}</div>}
+      {error && <div className="voice-alert voice-alert--err" role="alert">{error}</div>}
       {notice && <div className="voice-alert voice-alert--ok">{notice}</div>}
       {previewError && <div className="voice-alert voice-alert--err">{previewError}</div>}
 
@@ -148,7 +167,7 @@ export default function Voice() {
             </thead>
             <tbody>
               {config.rows.map((row, i) => (
-                <tr key={row.id} className={!row.enabled ? 'is-off' : ''}>
+                <tr key={row.id} className={`${!row.enabled ? 'is-off' : ''}${rowError === row.id ? ' has-error' : ''}`}>
                   <td className="voice-name">{row.label}</td>
                   <td>
                     <select value={row.tts_provider} onChange={(e) => setRow(i, { tts_provider: e.target.value })}>

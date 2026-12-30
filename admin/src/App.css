@@ -1248,6 +1248,7 @@ code {
 .voice-table th { text-align: left; font-weight: 600; color: var(--text-dim, #93a3b5); padding: 8px 8px; border-bottom: 1px solid var(--border, #24303d); white-space: nowrap; }
 .voice-table td { padding: 7px 8px; border-bottom: 1px solid var(--border, #1d2732); vertical-align: middle; }
 .voice-table tr.is-off { opacity: 0.55; }
+.voice-table tr.has-error { outline: 2px solid #d96b6b; outline-offset: -2px; background: rgba(217, 107, 107, 0.08); opacity: 1; }
 .voice-name { font-weight: 600; white-space: nowrap; }
 .voice-input, .voice-table select, .voice-stt-grid input, .voice-stt-grid select { width: 100%; min-width: 90px; background: #0d141c; color: #e6edf5; border: 1px solid #263442; border-radius: 6px; padding: 5px 7px; font-size: 0.82rem; box-sizing: border-box; }
 .voice-speed { width: 70px; min-width: 64px; }

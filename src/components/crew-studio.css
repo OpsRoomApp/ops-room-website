@@ -44,13 +44,15 @@
   object-fit: contain;
   object-position: 50% 50%;
 }
-.crew-studio .fo-flag {
+.crew-studio .crew-portrait img.fo-flag {
   position: absolute;
   right: 8px;
   bottom: 8px;
   width: 28px;
   height: 19px;
+  object-fit: contain;
   border-radius: 2px;
+  background: #0b1118;
   box-shadow: 0 0 0 1px rgba(6, 10, 17, 0.8);
 }
 .crew-studio .crew-id { min-width: 0; display: flex; flex-direction: column; gap: 2px; }

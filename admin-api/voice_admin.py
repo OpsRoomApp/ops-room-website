@@ -44,14 +44,14 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "published_at": None,
     "published_by": None,
     "rows": [
-        {"id": "fo_iris", "label": "Iris (first officer)", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-gb"}, "speed": 1.0, "enabled": True},
-        {"id": "fo_rex", "label": "Rex (first officer)", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-us"}, "speed": 1.0, "enabled": True},
-        {"id": "fo_sana", "label": "Sana (first officer)", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-in"}, "speed": 1.0, "enabled": True},
-        {"id": "fo_miles", "label": "Miles (first officer)", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-gb-x-rp"}, "speed": 1.0, "enabled": True},
-        {"id": "cabin", "label": "Cabin crew", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-gb"}, "speed": 1.0, "enabled": True},
-        {"id": "captain", "label": "Captain", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-gb-x-rp"}, "speed": 1.0, "enabled": True},
-        {"id": "ground", "label": "Ground crew", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-us"}, "speed": 1.0, "enabled": True},
-        {"id": "raas", "label": "Runways / RAAS", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "", "azure": "", "local": "en-gb"}, "speed": 1.0, "enabled": True},
+        {"id": "fo_iris", "label": "Iris (first officer)", "tts_provider": "elevenlabs", "voices": {"elevenlabs": "bz9ZKXGSEr9POXBEKWV6", "azure": "es-ES-XimenaMultilingualNeural", "local": "local:phonon:Marlowe"}, "speed": 1.0, "enabled": True},
+        {"id": "fo_rex", "label": "Rex (first officer)", "tts_provider": "azure", "voices": {"elevenlabs": "", "azure": "en-US-LewisMultilingualNeural", "local": "local:phonon:Preston"}, "speed": 1.0, "enabled": True},
+        {"id": "fo_sana", "label": "Sana (first officer)", "tts_provider": "azure", "voices": {"elevenlabs": "", "azure": "en-IN-AnanyaNeural", "local": "local:phonon:Hadley"}, "speed": 1.2, "enabled": True},
+        {"id": "fo_miles", "label": "Miles (first officer)", "tts_provider": "azure", "voices": {"elevenlabs": "", "azure": "en-GB-EthanNeural", "local": "local:zonos:Savannah"}, "speed": 1.2, "enabled": True},
+        {"id": "cabin", "label": "Cabin crew", "tts_provider": "local", "voices": {"elevenlabs": "", "azure": "en-GB-SoniaNeural", "local": "zonos:Ximena"}, "speed": 1.0, "enabled": True},
+        {"id": "captain", "label": "Captain", "tts_provider": "local", "voices": {"elevenlabs": "", "azure": "", "local": "phonon:Easton"}, "speed": 1.0, "enabled": True},
+        {"id": "ground", "label": "Ground crew", "tts_provider": "local", "voices": {"elevenlabs": "", "azure": "en-GB-RyanNeural", "local": "zonos:Wolfgang"}, "speed": 1.0, "enabled": True},
+        {"id": "raas", "label": "Runways / RAAS", "tts_provider": "azure", "voices": {"elevenlabs": "", "azure": "en-GB-RyanNeural", "local": "en-gb"}, "speed": 1.0, "enabled": True},
     ],
     "stt": {
         "provider": "assemblyai",
@@ -139,7 +139,13 @@ def _clean_config(body: Any) -> tuple[Optional[dict[str, Any]], str]:
             speed = float(item.get("speed", 1.0))
         except Exception:
             return None, "Speed must be a number."
-        speed = max(0.5, min(2.0, round(speed, 2)))
+        if not (0.5 <= speed <= 2.0):
+            return None, "%s: speed must be between 0.5 and 2.0." % (_clean_text(item.get("label"), 80) or rid)
+        if rid == "fo_sana" and speed > 1.2:
+            return None, "Sana (first officer): speed must not be above 1.2."
+        speed = round(speed, 2)
+        if not voices.get(provider):
+            return None, "%s: no %s voice id for the selected provider." % (_clean_text(item.get("label"), 80) or rid, provider)
         rows_out.append({
             "id": rid,
             "label": _clean_text(item.get("label"), 80) or rid,
@@ -196,7 +202,7 @@ async def admin_voice_publish(request: Request, session: dict[str, Any] = Depend
         return JSONResponse({"ok": False, "detail": "Body must be JSON."}, status_code=400)
     cleaned, err = _clean_config(body)
     if err:
-        return JSONResponse({"ok": False, "detail": err}, status_code=400)
+        return JSONResponse({"ok": False, "detail": err, "error": "invalid_row"}, status_code=400)
     user = str(session.get("sub") or session.get("user") or "unknown")
     with _lock:
         store = _load()
