@@ -132,8 +132,8 @@ class PacksTests(unittest.TestCase):
         self.assertTrue(body["ok"])
         self.assertEqual(body["count"], 2)
         by_id = {p["id"]: p for p in body["packs"]}
-        self.assertEqual(by_id[FREE_ID]["url"], "/packs/default-announcements-1.0.0.zip")
-        self.assertFalse(by_id[FREE_ID]["requires_licence"])
+        self.assertIsNone(by_id[FREE_ID]["url"])
+        self.assertTrue(by_id[FREE_ID]["requires_licence"])
         self.assertIsNone(by_id[PRO_ID]["url"])
         self.assertTrue(by_id[PRO_ID]["requires_licence"])
 
@@ -143,13 +143,21 @@ class PacksTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["packs"], [])
 
-    def test_free_download_needs_no_licence(self):
+    def test_free_download_requires_an_active_licence(self):
         r = self.client.post("/api/packs/download", json={"id": FREE_ID})
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.json()["error"], "invalid_key")
+        headers = self._licence(plan="free", flags=())
+        r = self.client.post("/api/packs/download", json={"id": FREE_ID}, headers=headers)
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertTrue(body["ok"])
         self.assertEqual(body["tier"], "free")
-        self.assertEqual(body["url"], "/packs/default-announcements-1.0.0.zip")
+        self.assertTrue(body["url"].startswith("/api/packs/file/"))
+        token = body["url"].rsplit("/", 1)[-1]
+        f = self.client.get("/api/packs/file/" + token)
+        self.assertEqual(f.status_code, 200)
+        self.assertEqual(f.headers.get("x-accel-redirect"), "/_packs/default-announcements-1.0.0.zip")
 
     def test_pro_download_without_licence_is_403(self):
         r = self.client.post("/api/packs/download", json={"id": PRO_ID})
@@ -296,9 +304,10 @@ class PacksTests(unittest.TestCase):
         self.assertEqual(entry["id"], FREE_ID)
         self.assertEqual(entry["airline"], "")
         self.assertEqual(entry["kind"], "announcements")
-        self.assertEqual(entry["url"], "/packs/default-announcements-1.0.0.zip")
+        self.assertIsNone(entry["url"])
+        self.assertTrue(entry["requires_licence"])
 
-    def test_airline_pack_free_download_still_open(self):
+    def test_airline_pack_free_download_now_needs_licence(self):
         entry = {
             "id": "baw-announcements", "name": "BAW announcements", "summary": "", "version": "1.0.0",
             "file": "default-announcements-1.0.0.zip", "size": 1, "sha256": "",
@@ -306,11 +315,15 @@ class PacksTests(unittest.TestCase):
         }
         self._add_manifest_entry(entry)
         r = self.client.post("/api/packs/download", json={"id": "baw-announcements"})
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.json()["error"], "invalid_key")
+        headers = self._licence(plan="free", flags=())
+        r = self.client.post("/api/packs/download", json={"id": "baw-announcements"}, headers=headers)
         self.assertEqual(r.status_code, 200)
         body = r.json()
         self.assertTrue(body["ok"])
         self.assertEqual(body["tier"], "free")
-        self.assertEqual(body["url"], "/packs/default-announcements-1.0.0.zip")
+        self.assertTrue(body["url"].startswith("/api/packs/file/"))
 
     def test_airline_pro_pack_still_needs_licence(self):
         entry = {

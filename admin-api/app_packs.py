@@ -2,10 +2,11 @@
 
 Packs live on the OCI host under ``PACKS_DIR`` (default
 ``/opt/opsroom-releases/packs``) next to a ``manifest.json`` written by
-``opsroom-website/tools/pack_builder.py``.  Nginx serves that folder at
-``/packs/`` for free packs.  Pro packs are never linked from the public
-manifest: the app asks this module for a short-lived signed URL and nginx
-serves the file through the internal ``/_packs/`` location (X-Accel-Redirect).
+``opsroom-website/tools/pack_builder.py``.  No pack file is public: the
+``/packs/`` URL is a 404 in nginx.  The app asks this module for a
+short-lived signed URL (every pack needs an active licence; Pro packs also
+need the Pro plan) and nginx serves the file through the internal
+``/_packs/`` location (X-Accel-Redirect).
 
 Manifest format (``PACKS_DIR/manifest.json``)::
 
@@ -26,13 +27,14 @@ that matches the SimBrief airline.
 
 Endpoints (router prefix ``/api/packs``):
 
-    GET  /api/packs/manifest        public list (free packs have a URL, Pro packs do not)
-    POST /api/packs/download        {id} -> free: /packs/<file>; Pro: signed URL
+    GET  /api/packs/manifest        public list (no download URLs; licence required)
+    POST /api/packs/download        {id} -> short-lived signed URL (licence required)
     GET  /api/packs/file/<token>    validate the signed URL -> X-Accel-Redirect
 
-Pro entitlement is checked by the shared ``licence_guard`` (active licence,
-Pro plan/flag, active device seat, device proof when present).  Free packs
-never need a licence.  The signed URL is valid for ``PACK_URL_TTL_SECONDS``
+Entitlement is checked by the shared ``licence_guard`` for every pack: an
+active licence and active device seat are always needed (device proof when
+present); Pro packs also need the Pro plan/flag.  No pack file is served
+from a public URL.  The signed URL is valid for ``PACK_URL_TTL_SECONDS``
 (default 300 s).  The HMAC secret is ``PACK_URL_SECRET`` when set, else it
 is derived from ``JWT_SECRET`` with a fixed label.
 
@@ -176,7 +178,8 @@ def _find_pack(pack_id: str, directory: Optional[Path] = None) -> Optional[dict[
 
 
 def _public_view(entry: dict[str, Any]) -> dict[str, Any]:
-    free = entry["tier"] == "free"
+    # Security round 2: no pack has a public URL.  Every pack requires an
+    # active licence; the app asks /api/packs/download for a signed URL.
     return {
         "id": entry["id"],
         "name": entry["name"],
@@ -187,8 +190,8 @@ def _public_view(entry: dict[str, Any]) -> dict[str, Any]:
         "tier": entry["tier"],
         "airline": entry.get("airline", ""),
         "kind": entry.get("kind", DEFAULT_KIND),
-        "requires_licence": not free,
-        "url": ("/packs/" + entry["file"]) if free else None,
+        "requires_licence": True,
+        "url": None,
         "updated_at": entry["updated_at"],
     }
 
@@ -301,22 +304,9 @@ async def packs_download(request: Request):
     entry = _find_pack(pack_id)
     if entry is None:
         return _err(404, "unknown_pack")
-    if entry["tier"] == "free":
-        return JSONResponse(
-            content={
-                "ok": True,
-                "id": entry["id"],
-                "tier": "free",
-                "version": entry["version"],
-                "size": entry["size"],
-                "sha256": entry["sha256"],
-                "url": "/packs/" + entry["file"],
-            },
-            headers={"Cache-Control": "no-store"},
-        )
-    # Pro pack: server-side entitlement (active licence, Pro flag, active seat,
-    # device proof when presented).
-    _licence, failure = licence_guard.verify(request, require_pro=True)
+    # Every pack needs an active licence and an active device seat.  Pro packs
+    # also need the Pro plan/flag.  Device proof is checked when presented.
+    _licence, failure = licence_guard.verify(request, require_pro=(entry["tier"] == "pro"))
     if failure is not None:
         status, code, headers = failure
         reply_headers = {"Cache-Control": "no-store"}
@@ -328,7 +318,7 @@ async def packs_download(request: Request):
         content={
             "ok": True,
             "id": entry["id"],
-            "tier": "pro",
+            "tier": entry["tier"],
             "version": entry["version"],
             "size": entry["size"],
             "sha256": entry["sha256"],
