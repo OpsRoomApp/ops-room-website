@@ -719,6 +719,25 @@ async def webhook(request: Request):
     if payment_status not in ("paid", "no_payment_required"):
         # Async payment still pending: acknowledge, Stripe sends async_payment_succeeded later.
         return _json({"received": True, "pending": True})
+    # Security round 2026-12-30: only a full-price Pro payment in the same
+    # Stripe mode as the configured server key may mint a licence. A signed
+    # event for a cheaper price, another currency or a test-mode session must
+    # not create a live key.
+    mode = str(obj.get("mode") or "payment").lower()
+    if mode != "payment":
+        return _err(400, "bad_mode")
+    try:
+        amount = int(obj.get("amount_total"))
+    except (TypeError, ValueError):
+        return _err(400, "bad_amount")
+    if amount != _price_cents():
+        return _err(400, "bad_amount")
+    currency = str(obj.get("currency") or "").lower()
+    if currency != _currency():
+        return _err(400, "bad_currency")
+    expected_livemode = _stripe_secret().startswith(("sk_live_", "rk_live_"))
+    if bool(obj.get("livemode")) != expected_livemode:
+        return _err(400, "bad_livemode")
     details = obj.get("customer_details") if isinstance(obj.get("customer_details"), dict) else {}
     email = str(details.get("email") or obj.get("customer_email") or "").strip()[:200]
     # Round 0.62.0: Stripe may give the customer name on customer_details or on the session.
@@ -727,12 +746,6 @@ async def webhook(request: Request):
     claim_token = str(meta.get("claim_token") or "").strip()
     if claim_token and not CLAIM_TOKEN_RE.match(claim_token):
         claim_token = ""
-    try:
-        amount = int(obj.get("amount_total") or _price_cents())
-    except (TypeError, ValueError):
-        amount = _price_cents()
-    currency = str(obj.get("currency") or _currency()).lower()
-
     payment_intent = str(obj.get("payment_intent") or "").strip()[:255]
 
     try:

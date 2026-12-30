@@ -308,6 +308,27 @@ class WebhookTests(StripeTestCase):
         self.assertEqual(len(self._rows("SELECT * FROM licences")), 0)
         self.assertEqual(self._rows("SELECT status FROM stripe_orders")[0]["status"], "pending")
 
+    def test_webhook_rejects_wrong_amount_currency_and_mode(self):
+        self._checkout()
+        cases = (
+            ("amount_total", 100, "bad_amount"),
+            ("currency", "usd", "bad_currency"),
+            ("livemode", True, "bad_livemode"),
+            ("mode", "subscription", "bad_mode"),
+        )
+        for field, value, error in cases:
+            payload = json.loads(_event("cs_test_058"))
+            payload["data"]["object"][field] = value
+            raw = json.dumps(payload).encode("utf-8")
+            r = self.client.post(
+                "/api/stripe/webhook",
+                content=raw,
+                headers={"Stripe-Signature": _sign(raw)},
+            )
+            self.assertEqual(r.status_code, 400, (field, r.text))
+            self.assertEqual(r.json()["error"], error, field)
+        self.assertEqual(len(self._rows("SELECT * FROM licences")), 0)
+
     def test_mail_sent_when_provider_configured(self):
         sent: list[dict] = []
 
