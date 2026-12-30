@@ -1,0 +1,137 @@
+--- releases
+total 715588
+drwxr-xr-x.   4 opc  opc       4096 Dec 29 00:15 .
+drwxr-xr-x.  21 root root      4096 Dec 27 22:31 ..
+-rw-r--r--.   1 opc  opc      33815 Dec 29 02:26 .downloads.jsonl
+-rw-r--r--.   1 opc  opc     520361 Dec 27 15:42 index.json.bak_before_bg_audit
+-rw-r--r--.   1 opc  opc     522714 Dec 27 17:10 index.json.bak_before_bg_fill
+-rw-r--r--.   1 opc  opc     523465 Dec 27 17:52 index.json.bak_before_bg_fill2
+-rw-r--r--.   1 opc  opc     514048 Dec 27 15:43 index.json.bak_before_bg_round
+-rw-r--r--.   1 opc  opc     522181 Dec 27 16:54 index.json.bak_before_fix27_bg
+-rw-r--r--.   1 opc  opc     519713 Dec 27 16:02 index.json.bak_before_fs_bgs
+-rw-r--r--.   1 opc  opc     525072 Dec 27 16:46 index.json.bak_before_preview_removal
+lrwxrwxrwx.   1 opc  opc         39 Aug 15 13:23 latest -> OPS_ROOM_v0_25_1_Public_Windows_x64.zip
+-rw-r--r--.   1 root root       344 Dec 29 00:15 licenses.json
+-rw-r--r--.   1 root root      1001 Dec 29 00:10 licenses.json.qa_bak
+drwxr-xr-x.   2 opc  opc       4096 Aug 15 13:23 .manifest-backups
+-rwxr-xr-x.   1 opc  opc  155714101 Aug 15 04:49 OPS_ROOM_Setup_0.25.0.exe
+-rw-r--r--.   1 opc  opc  155757760 Aug 15 13:09 OPS_ROOM_Setup_0.25.1.exe
+-rw-r--r--.   1 opc  opc  208757993 Aug 15 04:48 OPS_ROOM_v0_25_0_Public_Windows_x64.zip
+-rw-r--r--.   1 opc  opc  208765758 Aug 15 13:08 OPS_ROOM_v0_25_1_Public_Windows_x64.zip
+drwxr-xr-x. 149 opc  opc       4096 Dec 27 18:49 packs
+-rw-r--r--.   1 opc  opc        502 Dec 26 23:45 pricing.json
+-rw-r--r--.   1 opc  opc         19 Dec 30 04:02 pro-page.json
+-rw-r--r--.   1 opc  opc      14723 Aug 15 13:23 releases.json
+-rw-r--r--.   1 opc  opc       1442 Aug 15 13:23 update.json
+-rw-------.   1 opc  opc        336 Dec 30 00:27 voice.env
+--- packs
+total 1160
+drwxr-xr-x. 149 opc opc   4096 Dec 27 18:49 .
+drwxr-xr-x.   4 opc opc   4096 Dec 29 00:15 ..
+drwxr-xr-x.   2 opc opc     52 Dec 27 15:43 AAH
+drwxr-xr-x.   2 opc opc   8192 Dec 27 14:07 AAL
+drwxr-xr-x.   2 opc opc   4096 Dec 27 18:49 AAR
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 AAY
+drwxr-xr-x.   2 opc opc   4096 Dec 27 14:08 ACA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 ACI
+drwxr-xr-x.   2 opc opc   4096 Dec 27 17:52 AEA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 14:09 AEE
+drwxr-xr-x.   2 opc opc   4096 Dec 27 17:10 AFL
+drwxr-xr-x.   2 opc opc   4096 Dec 27 14:10 AFR
+drwxr-xr-x.   2 opc opc   4096 Dec 27 18:49 AHY
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 AIC
+drwxr-xr-x.   2 opc opc   4096 Dec 27 16:47 AIQ
+drwxr-xr-x.   2 opc opc   4096 Dec 27 16:47 AMX
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:45 ANA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 17:52 ANT
+drwxr-xr-x.   2 opc opc   4096 Dec 27 16:47 ARG
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 ASA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:48 AUA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:48 AVA
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 AWC
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 AWE
+drwxr-xr-x.   2 opc opc   4096 Dec 27 18:49 AWG
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:53 AYN
+drwxr-xr-x.   2 opc opc   4096 Dec 27 15:43 AZU
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:54 BAW
+drwxr-xr-x.   2 opc opc   4096 Dec 27 13:54 BEL
+--- website env names
+ADMIN_API_TOKEN=
+APPROVED_DISCORD_USERS=
+APPROVED_GITHUB_USERS=
+AZURE_SPEECH_KEY=
+AZURE_SPEECH_REGION=
+COMMUNITY_EVENT_TOKEN=
+DISCORD_APP_CONNECT_REDIRECT_URI=
+DISCORD_APP_CONNECT_REDIRECT_URI=
+DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=
+DISCORD_REDIRECT_URI=
+FO_LLM_API_KEY=
+FO_LLM_BASE_URL=
+FO_LLM_MAX_TOKENS=
+FO_LLM_MODEL=
+FO_LLM_TIMEOUT_SECONDS=
+FO_RELAY_PUBLIC_KEYS=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GITHUB_REDIRECT_URI=
+JWT_SECRET=
+LICENCE_GRANT_MODE=
+MAIL_FROM=
+NMS_API_TOKEN=
+NMS_BASE_URL=
+NMS_CLIENT_KEY=
+NMS_CLIENT_SECRET=
+NMS_ENVIRONMENT=
+NMS_INGEST_ENABLED=
+OPENAIP_API_KEY=
+OPENSKY_CLIENT_ID=
+OPENSKY_CLIENT_SECRET=
+OPS_CONTROL_DB=
+RESEND_API_KEY=
+STRIPE_PRICE_CENTS=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+TRANSCRIPT_RETENTION_DAYS=
+UMAMI_APP_SECRET=
+UMAMI_DB_PASSWORD=
+UMAMI_PASSWORD=
+UMAMI_USERNAME=
+UMAMI_WEBSITE_ID=
+VITE_CARTO_BASEMAP_KEY=
+VITE_PAYMENT_ENABLED=
+VITE_STRIPE_PUBLIC_KEY=
+VITE_UMAMI_WEBSITE_ID=
+--- backups
+total 328
+drwxr-xr-x. 13 opc  opc    4096 Dec 30 04:02 .
+drwxr-xr-x. 21 root root   4096 Dec 27 22:31 ..
+drwxr-xr-x.  5 opc  opc     128 Dec 29 00:13 admin
+drwxr-xr-x.  4 opc  opc    4096 Dec 29 23:11 admin-api
+drwxr-xr-x.  2 opc  opc       6 Jul 25 17:29 certbot
+drwxr-xr-x.  4 opc  opc      41 Dec 28 05:08 deploy
+-rw-r--r--.  1 opc  opc    8710 Aug 14 14:58 DEPLOYMENT_BUG_REPORTS.md
+-rw-r--r--.  1 opc  opc    9801 Aug 14 15:54 DEPLOYMENT_UMAMI.md
+-rw-r--r--.  1 opc  opc   14878 Aug 14 08:22 DEPLOYMENT_V0_25_55.md
+-rw-r--r--.  1 opc  opc   14965 Dec 29 14:15 docker-compose.yml
+-rw-r--r--.  1 opc  opc    9431 Dec 26 04:15 docker-compose.yml.pre-052.bak
+-rw-r--r--.  1 opc  opc    1131 Aug 26 14:15 Dockerfile
+-rw-r--r--.  1 opc  opc      36 Jul 25 12:40 .dockerignore
+drwxr-xr-x.  4 opc  opc     182 Dec 28 05:08 docs
+-rw-------.  1 opc  opc    4935 Dec 29 07:13 .env
+-rw-r--r--.  1 opc  opc    3646 Aug  5 11:32 .env.bak.20260805113208
+-rw-r--r--.  1 opc  opc   10905 Dec 26 23:45 .env.example
+drwxr-xr-x.  8 opc  opc    4096 Dec 30 04:02 .git
+-rw-r--r--.  1 opc  opc     455 Dec 25 14:51 .gitignore
+-rw-r--r--.  1 opc  opc    3829 Dec 30 03:34 index.html
+-rw-r--r--.  1 opc  opc   34848 Dec 30 03:34 nginx.conf
+-rw-r--r--.  1 opc  opc   19890 Dec 25 16:09 nginx.conf.pre_049.bak
+-rw-r--r--.  1 opc  opc     231 Jul 25 12:34 .oxlintrc.json
+-rw-r--r--.  1 opc  opc     658 Aug 26 14:15 package.json
+-rw-r--r--.  1 opc  opc  115493 Aug 26 14:15 package-lock.json
+drwxr-xr-x.  6 opc  opc    4096 Dec 30 04:02 public
+-rw-r--r--.  1 opc  opc    9142 Jul 25 16:52 README.md
+drwxr-xr-x.  3 opc  opc      43 Dec 30 04:02 scripts
+drwxr-xr-x.  9 opc  opc    4096 Dec 30 04:02 src
+--- sshd

@@ -1,0 +1,94 @@
+ M index.html
+ M nginx.conf
+ M public/sitemap.xml
+ M scripts/prerender.mjs
+ M src/App.jsx
+ M src/components/Footer.jsx
+ M src/components/Header.jsx
+ M src/components/HearTheCrew.jsx
+ M src/components/Layout.jsx
+ M src/components/SEO.jsx
+ M src/components/TryFirstOfficer.jsx
+ M src/data/proOffer.js
+--- compose services
+2:  opsroom-website:
+3:    build:
+12:    container_name: opsroom-website
+32:  admin-api:
+33:    build:
+36:    container_name: opsroom-admin-api
+248:  umami:
+249:    image: ghcr.io/umami-software/umami:postgresql-v2.19.0
+250:    container_name: opsroom-umami
+264:  umami-db:
+265:    image: postgres:16-alpine
+266:    container_name: opsroom-umami-db
+284:  opsroom-net:
+288:  admin-logs:
+289:  umami-db-data:
+--- bot host
+total 104
+drwxr-xr-x. 10 opc  opc   4096 Dec 28 04:17 .
+drwxr-xr-x. 21 root root  4096 Dec 27 22:31 ..
+drwxr-xr-x.  5 opc  opc     99 Dec 28 04:11 assets
+drwxr-xr-x.  2 opc  opc   4096 Dec 30 02:34 data
+-rw-r--r--.  1 opc  opc   3483 Dec 28 04:17 docker-compose.yml
+-rw-r--r--.  1 opc  opc   1246 Jul 31 19:25 Dockerfile
+-rw-r--r--.  1 opc  opc    477 Jul 31 18:37 .dockerignore
+drwxr-xr-x.  3 opc  opc     22 Dec 27 15:57 docs
+-rw-r--r--.  1 opc  opc   5871 Dec 28 04:17 .env
+-rw-r--r--.  1 opc  opc   5340 Dec 27 15:57 .env.bak_round2_20261227
+-rw-r--r--.  1 opc  opc   5654 Dec 27 16:51 .env.bak_round3_20261227
+services:
+  opsroom-website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Umami tracker id is baked into the JS bundle at build time (Vite),
+      # so it must be a build arg, not a runtime env var. Set it in .env
+      # once the Umami website exists; empty = no tracker in the build.
+      args:
+        - VITE_UMAMI_WEBSITE_ID=${VITE_UMAMI_WEBSITE_ID:-}
+        - VITE_CARTO_BASEMAP_KEY=${VITE_CARTO_BASEMAP_KEY:-}
+    container_name: opsroom-website
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - VITE_PAYMENT_ENABLED=false
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /opt/opsroom/certbot:/opt/opsroom/certbot
+      - /opt/opsroom-releases:/opt/opsroom-releases:ro
+    networks:
+      - opsroom-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  admin-api:
+    build:
+      context: ./admin-api
+      dockerfile: Dockerfile
+    container_name: opsroom-admin-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - GITHUB_CLIENT_ID=${GITHUB_CLIENT_ID:-}
+      - GITHUB_CLIENT_SECRET=${GITHUB_CLIENT_SECRET:-}
+      - GITHUB_REDIRECT_URI=${GITHUB_REDIRECT_URI:-https://admin.opsroom.live/api/auth/callback}
+      - APPROVED_GITHUB_USERS=${APPROVED_GITHUB_USERS:-}
+      # Discord OAuth (C3) -- parallel login path, allowlisted by Discord user ID
+--- bot compose
+10:  bot:
+11:    build: .
+12:    container_name: ops-control-bot
+66:  #   container_name: ops-control-db
+82:  #   container_name: ops-control-redis
+--- bot git
+495f623 Enforce Discord role hierarchy on moderation actions

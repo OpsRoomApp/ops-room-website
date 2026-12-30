@@ -1,0 +1,74 @@
+== 2026-12-30T05:40:40Z ping: GET /api/licence/ping
+status=200 retry_after= ctype=application/json
+body={"ok":true,"service":"opsroom-licence","schema":1,"kid":"905IU_e1EO4Divxn","old_keys":0}
+
+== 2026-12-30T05:40:40Z public-keys: GET /api/licence/public-keys
+status=200 retry_after= ctype=application/json
+body={"ok":true,"active":{"kid":"905IU_e1EO4Divxn","public_key":"GMbby4zNMVBXhSlIngatT2ZHjMxjwCTKlYWXS6F7AVM"},"old":[]}
+
+== 2026-12-30T05:40:40Z activate no key: POST /api/licence/activate
+status=400 retry_after= ctype=application/json
+body={"ok":false,"error":"bad_request"}
+
+== 2026-12-30T05:40:41Z activate made-up key: POST /api/licence/activate
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:41Z activate bad json: POST /api/licence/activate
+status=400 retry_after= ctype=application/json
+body={"ok":false,"error":"bad_request"}
+
+== 2026-12-30T05:40:41Z activate wrong method: GET /api/licence/activate
+status=405 retry_after= ctype=application/json
+body={"detail":"Method Not Allowed"}
+
+== 2026-12-30T05:40:41Z activate oversized 70k: POST /api/licence/activate
+status=413 retry_after= ctype=text/html
+body=<html>
+<head><title>413 Request Entity Too Large</title></head>
+<body>
+<center><h1>413 Request Entity Too Large</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>
+
+
+== 2026-12-30T05:40:42Z verify made-up key: POST /api/licence/verify
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:42Z deactivate made-up key: POST /api/licence/deactivate
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:42Z flags no headers: GET /api/licence/flags
+status=400 retry_after= ctype=application/json
+body={"ok":false,"error":"bad_request"}
+
+== 2026-12-30T05:40:43Z flags made-up key: GET /api/licence/flags
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:43Z grant made-up key: POST /api/licence/grant
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:43Z integrity made-up key: POST /api/licence/integrity
+status=400 retry_after= ctype=application/json
+body={"ok":false,"error":"bad_request"}
+
+== 2026-12-30T05:40:43Z data made-up key: POST /api/licence/data
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"grant_required"}
+
+== 2026-12-30T05:40:44Z attest challenge made-up key: POST /api/licence/attest/challenge
+status=200 retry_after= ctype=application/json
+body={"ok":true,"jti":"NwI2gMaDn5ynNhpF3cKpoQ","challenge":"t2rrRIS3mBc7lD9067hvp39EwyATGGMl8rf_hPD9-oE","expires_at":"2026-12-30T05:42:48Z","kid":"905IU_e1EO4Divxn","server_sig":"ORC1.eyJjaGFsbGVuZ2UiOiJ0MnJyUklTM21CYzdsRDkwNjdodnAzOUV3eUFUR0dNbDhyZl9oUEQ5LW9FIiwiZXhwIjoxNzk4NjA5MzY4LCJqdGkiOiJOd0kyZ01hRG41eW5OaHBGM2NLcG9RIiwia2lkIjoiOTA1SVVfZTFFTzREaXZ4biIsInR5cCI6ImNoYWxsZW5nZSJ9.S8seYVKj4bpMw3vqzA6asamEdj_8naNVS4I28arYpgV-7AUwjxsMZFVMD7nKB554ULL5b53N7i4ibQUR_m2qBQ"}
+
+== 2026-12-30T05:40:44Z telemetry made-up key: POST /api/licence/telemetry
+status=403 retry_after= ctype=application/json
+body={"ok":false,"error":"revoked"}
+
+== 2026-12-30T05:40:44Z traversal public-keys: GET /api/licence/public-keys/../../downloads/licenses.json
+status=404 retry_after= ctype=application/json
+body={"detail":"Not Found"}

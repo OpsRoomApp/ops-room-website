@@ -1,0 +1,160 @@
+== 2026-12-30T05:26:33Z GET https://opsroom.live/.git/config
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:38 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+body_bytes=35113
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="norton-safeweb-site-verification" content="R8WHUS0QRZ8VYFIGPSTBAHJ1168C8Q7-8QZ-AK7VYPKX4MRPFTHRJGSICHCP6DY8WI
+
+== 2026-12-30T05:26:34Z GET https://opsroom.live/.env
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:39 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+body_bytes=35113
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="norton-safeweb-site-verification" content="R8WHUS0QRZ8VYFIGPSTBAHJ1168C8Q7-8QZ-AK7VYPKX4MRPFTHRJGSICHCP6DY8WI
+
+== 2026-12-30T05:26:35Z GET https://opsroom.live/admin/
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:40 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Tue, 29 Dec 2026 23:11:54 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+body_bytes=1659
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="viewport" content="width=device-width, initial-scale=1.0" />     <meta name="color-scheme" content="dark" />     
+
+== 2026-12-30T05:26:35Z GET https://opsroom.live/api/health
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:40 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=p2IfBUg94Y0w%2FeHZRUmriOxyaC3NeROuICvmsLKMahLN9ttYuu7m6cO4u5vv7b3KC94nV56QjXygE%2F31zRcpV3a3lKCW3aeKSlsnAHT5ruNP9pOR0c1VVqJUK4SUNL0%3D"}]}
+cf-cache-status: DYNAMIC
+body_bytes=33
+{"ok":false,"detail":"not_found"}
+
+== 2026-12-30T05:26:36Z GET https://opsroom.live/api/admin
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:41 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2BdKH2hpabju2FFgLS2LX84zUWZxC1eZXk0gheCFFnmZ%2FQqWvPqG9LjrAouNOqopNz%2FgsVnmjHsXUMoWDpb5tjO%2F%2BV4IzqGWevynl1J9x%2FEZMEaEeXbDe19P44YQ8Nb0%3D"}]}
+cf-cache-status: DYNAMIC
+body_bytes=33
+{"ok":false,"detail":"not_found"}
+
+== 2026-12-30T05:26:37Z GET https://opsroom.live/admin-api/
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:42 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+body_bytes=35113
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="norton-safeweb-site-verification" content="R8WHUS0QRZ8VYFIGPSTBAHJ1168C8Q7-8QZ-AK7VYPKX4MRPFTHRJGSICHCP6DY8WI
+
+== 2026-12-30T05:26:38Z GET https://opsroom.live/backup.zip
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:43 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+body_bytes=35113
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="norton-safeweb-site-verification" content="R8WHUS0QRZ8VYFIGPSTBAHJ1168C8Q7-8QZ-AK7VYPKX4MRPFTHRJGSICHCP6DY8WI
+
+== 2026-12-30T05:26:38Z GET https://opsroom.live/docker-compose.yml
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:43 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+body_bytes=35113
+<!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="norton-safeweb-site-verification" content="R8WHUS0QRZ8VYFIGPSTBAHJ1168C8Q7-8QZ-AK7VYPKX4MRPFTHRJGSICHCP6DY8WI
+
+== 2026-12-30T05:26:39Z GET https://opsroom.live/api/docs
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:44 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=n4YBtQ1eTYIbbc%2F0ts6CDVJzeN12875SnH%2F5ZD7BtSQT4zjfU60JYv3I2FfV4VqYQqDYeBjomJNPK%2Fkvt7TQ2r7pnfPBcS6rXPaS6GqeuDYyiB0WbwziDqJlNRk1nIo%3D"}]}
+cf-cache-status: DYNAMIC
+body_bytes=33
+{"ok":false,"detail":"not_found"}
+
+== 2026-12-30T05:26:40Z GET https://opsroom.live/api/openapi.json
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:45 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4MKz6NR%2B1cCrQcCs6u7oycgue7bComSCmrM7GqlV2Tj4OE0tJUE%2FWVhAq%2BKYIYiro7GB%2BI4bNBb1Mw1o2mB217MMv5dknXd3PLFsHvpraJg59E183e1o4qttqYdupic%3D"}]}
+cf-cache-status: DYNAMIC
+body_bytes=33
+{"ok":false,"detail":"not_found"}
+

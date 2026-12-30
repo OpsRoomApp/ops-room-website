@@ -1,0 +1,13 @@
+== 2026-12-30T05:41:57Z licence failure rate limit (invalid key, no key material)
+req=01 status=400 retry= {"ok":false,"error":"bad_request"}
+req=02 status=400 retry= {"ok":false,"error":"bad_request"}
+req=03 status=400 retry= {"ok":false,"error":"bad_request"}
+req=04 status=400 retry= {"ok":false,"error":"bad_request"}
+req=05 status=400 retry= {"ok":false,"error":"bad_request"}
+req=06 status=400 retry= {"ok":false,"error":"bad_request"}
+req=07 status=400 retry= {"ok":false,"error":"bad_request"}
+req=08 status=400 retry= {"ok":false,"error":"bad_request"}
+req=09 status=400 retry= {"ok":false,"error":"bad_request"}
+req=10 status=429 retry=60 {"ok":false,"error":"rate_limited"}
+req=11 status=429 retry=60 {"ok":false,"error":"rate_limited"}
+req=12 status=429 retry=60 {"ok":false,"error":"rate_limited"}

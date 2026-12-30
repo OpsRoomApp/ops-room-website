@@ -1,0 +1,22 @@
+== BEFORE 2026-12-30T05:55:55Z
+ops-control-bot a56d7590cafb Up 5 minutes
+opsroom-admin-api cc585a60902c Up 5 minutes (healthy)
+opsroom-website eb294b5f4f89 Up 5 minutes (healthy)
+#23 resolving provenance for metadata file
+#23 DONE 0.0s
+ Image opsroom-website-opsroom-website Built 
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+ Container opsroom-website Recreated 
+ Container opsroom-website Starting 
+ Container opsroom-website Started 
+== AFTER 2026-12-30T05:56:27Z
+cleareddirect-backend 2395d434a0e4 Up 3 months (healthy)
+cleareddirect-whisper fe39fc79c625 Up 4 months
+ops-control-bot a56d7590cafb Up 5 minutes
+opsroom-admin-api cc585a60902c Up 6 minutes (healthy)
+opsroom-freellmapi a06490765e3c Up 2 days (healthy)
+opsroom-stt-relay fa7aff4d48d9 Up 40 hours (healthy)
+opsroom-umami 4878c477cb6a Up 4 months
+opsroom-umami-db 71c190913d8f Up 4 months (healthy)
+opsroom-website 8a9b79af6aba Up 6 seconds (healthy)

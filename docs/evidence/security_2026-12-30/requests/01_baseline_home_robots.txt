@@ -1,0 +1,51 @@
+== 2026-12-30T05:26:05Z GET https://opsroom.live/
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:10 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Wed, 30 Dec 2026 04:02:39 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4F8gFrvLuFmWS3OjcGlocPgBGi5G7QTXf7OT5NsWU8Jyxrp9cnAVhuVj8cmQMMoEtAhVIJKiwS7fbyr29yVKiqf33Vg%2BB9cmRve7gRDWRJMOveQBbq4VTdnmFUsY2yk%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea0ca4ab25551-FRA
+alt-svc: h3=":443"; ma=86400
+
+
+== 2026-12-30T05:26:05Z GET /robots.txt
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:10 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 2741
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Np4eRFv%2BMmiU%2BlapBtLdTwN0KrQIxylZkEAOcCE9UuPcfiIcvrU5P%2BsTPlCf32xTgLyu%2BTAhYD9C3a32FeOGJiXUbZJ2k0Rzh1u2NL2k5JptZsJ%2B6sqjizgzbPuGPbg%3D"}]}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Cache-Control: max-age=14400
+Cf-Cache-Status: EXPIRED
+CF-RAY: a71ea0ce2f39dc58-FRA
+alt-svc: h3=":443"; ma=86400
+
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+
+# (a)  If a Content-Signal = yes, you may collect content for the corresponding
+#      use.
+# (b)  If a Content-Signal = no, you may not collect content for the
+#      corresponding use.
+# (c)  If the website operator does not include a Content-Signal for a
+#      corresponding use, the website operator neither grants nor restricts
+#      permission via Content-Signal with respect to the corresponding use.
+
+# The content signals and their meanings are:

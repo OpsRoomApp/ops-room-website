@@ -1,0 +1,51 @@
+== 2026-12-30T05:35:23Z GET https://admin.opsroom.live/api/ping
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Content-Type: application/json
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+body: {"ok":true,"service":"opsroom-admin-api"}
+
+== 2026-12-30T05:35:24Z GET https://admin.opsroom.live/api/auth/session
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Content-Type: application/json
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+body: {"authenticated":false}
+
+== 2026-12-30T05:35:25Z GET https://admin.opsroom.live/api/auth/login
+HTTP/1.1 307 Temporary Redirect
+Server: nginx/1.31.11
+location: https://github.com/login/oauth/authorize?client_id=Ov23lid3ELc4h8knPoWK&redirect_uri=https://admin.opsroom.live/api/auth/callback&scope=read:user&state=uAXEyFweMFEegBHn4BHYumVo6YiUUs4pBYmPEucUeE4
+set-cookie: opsroom_oauth_state=uAXEyFweMFEegBHn4BHYumVo6YiUUs4pBYmPEucUeE4; HttpOnly; Max-Age=600; Path=/api/auth; SameSite=lax; Secure
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+body: 
+
+== 2026-12-30T05:35:25Z GET https://admin.opsroom.live/
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Content-Type: text/html
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+body: <!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta name="viewport" content="width=device-width, initial-scale=1.0" />     <meta name="color-scheme" co
+
+== 2026-12-30T05:35:26Z GET https://admin.opsroom.live/api/licences
+HTTP/1.1 404 Not Found
+Server: nginx/1.31.11
+Content-Type: application/json
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+body: {"detail":"Not Found"}
+

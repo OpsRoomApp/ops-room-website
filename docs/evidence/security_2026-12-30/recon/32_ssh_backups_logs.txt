@@ -1,0 +1,16 @@
+--- sshd effective
+sshd_T_denied
+--- backup perms
+-rw-r--r--. 1 opc  opc  5340 Dec 27 15:57 /opt/ops-control-bot/.env.bak_round2_20261227
+-rw-r--r--. 1 opc  opc  5654 Dec 27 16:51 /opt/ops-control-bot/.env.bak_round3_20261227
+-rw-r--r--. 1 opc  opc  5329 Dec 27 15:34 /opt/ops-control-bot/.env.bak_tidy_20261227
+-rw-r--r--. 1 root root  344 Dec 29 00:15 /opt/opsroom-releases/licenses.json
+-rw-r--r--. 1 root root 1001 Dec 29 00:10 /opt/opsroom-releases/licenses.json.qa_bak
+-rw-r--r--. 1 opc  opc  3646 Aug  5 11:32 /opt/opsroom-website/.env.bak.20260805113208
+--- log key scans
+0
+0
+--- nginx log sample format
+2026-12-30T05:51:51+00:00 opsroom.live GET /api/update.json 200 639 0.000
+2026-12-30T05:51:52+00:00 opsroom.live GET /api/update.json 200 639 0.000
+2026-12-30T05:51:52+00:00 opsroom.live POST /api/send 200 371 0.011

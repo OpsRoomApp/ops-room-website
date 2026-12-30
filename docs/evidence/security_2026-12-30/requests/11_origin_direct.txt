@@ -1,0 +1,31 @@
+== 2026-12-30T05:36:30Z direct origin HTTPS with Host opsroom.live
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Wed, 30 Dec 2026 05:36:34 GMT
+Content-Type: application/json
+Content-Length: 19
+Last-Modified: Wed, 30 Dec 2026 04:02:23 GMT
+Connection: keep-alive
+ETag: "6b34824f-13"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Accept-Ranges: bytes
+body: {"enabled": false}
+
+== 2026-12-30T05:36:30Z direct origin admin host
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Wed, 30 Dec 2026 05:36:35 GMT
+Content-Type: application/json
+Content-Length: 23
+Connection: keep-alive
+Vary: Accept-Encoding
+vary: Origin
+body: {"authenticated":false}
+
+443 open
+8787 open
+8001 open
+111 open
+8000 open

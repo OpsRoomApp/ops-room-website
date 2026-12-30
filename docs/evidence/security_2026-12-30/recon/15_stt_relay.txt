@@ -1,0 +1,15 @@
+--- stt-relay logs
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8787 (Press CTRL+C to quit)
+--- relay health probe
+local8787=200
+--- admin-api port 8000 local
+local8000=200
+--- 8787 routes guess
+/health 404 22
+/healthz 200 189
+/docs 404 22
+/openapi.json 200 2736
+/api/ping 404 22

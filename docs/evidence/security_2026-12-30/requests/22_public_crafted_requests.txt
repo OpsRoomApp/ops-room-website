@@ -1,0 +1,38 @@
+== 2026-12-30T05:42:11Z public crafted requests
+voice/try GET                      status=405 bytes=31 {"detail":"Method Not Allowed"}
+voice/try bad json                 status=400 bytes=34 {"ok":false,"error":"bad_request"}
+voice/try empty                    status=400 bytes=34 {"ok":false,"error":"bad_persona"}
+voice/try oversized 70k            {"ok":false,"error":"bad_persona"}
+packs bad token                    status=403 bytes=32 {"ok":false,"error":"bad_token"}
+packs forged token                 status=403 bytes=32 {"ok":false,"error":"bad_token"}
+packs download bad id              status=400 bytes=34 {"ok":false,"error":"bad_request"}
+packs download nonexistent         status=404 bytes=35 {"ok":false,"error":"unknown_pack"}
+fo relay no auth                   status=401 bytes=108 {"ok":false,"error":"token_required","detail":"A signed OPS ROOM Pro licence is required for two-way chat."}
+pro-page POST                      status=405 bytes=1272 <html>
+ <head><title>405 Not Allowed</title></head>
+ <body>
+ <center><h1>405 Not Allowed</h1></center>
+ <hr><c
+update OPTIONS                     status=405 bytes=1272 <html>
+ <head><title>405 Not Allowed</title></head>
+ <body>
+ <center><h1>405 Not Allowed</h1></center>
+ <hr><c
+feedback bad json                  status=200 bytes=44 {"ok":false,"error":"Invalid JSON payload."}
+support bad json                   status=200 bytes=44 {"ok":false,"error":"Invalid JSON payload."}
+traversal downloads                status=400 bytes=155 <html>
+ <head><title>400 Bad Request</title></head>
+ <body>
+ <center><h1>400 Bad Request</h1></center>
+ <hr><c
+traversal license json enc         status=200 bytes=344 [   {     "key": "OPS-****-****-****",     "tier": "standard",     "status": "revoked",     "email
+packs traversal                    status=400 bytes=155 <html>
+ <head><title>400 Bad Request</title></head>
+ <body>
+ <center><h1>400 Bad Request</h1></center>
+ <hr><c
+cache host odd                     status=403 bytes=151 <html>
+ <head><title>403 Forbidden</title></head>
+ <body>
+ <center><h1>403 Forbidden</h1></center>
+ <hr><cente

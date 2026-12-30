@@ -1,0 +1,36 @@
+== 2026-12-30T05:28:02Z GET https://opsroom.live/downloads/licenses.json
+status=200 bytes=344 type=application/octet-stream
+not-json-or-unreadable
+
+== 2026-12-30T05:28:03Z GET https://opsroom.live/downloads/licenses.json.qa_bak
+status=200 bytes=1001 type=application/octet-stream
+not-json-or-unreadable
+
+== 2026-12-30T05:28:04Z GET https://opsroom.live/downloads/.downloads.jsonl
+status=200 bytes=33815 type=application/octet-stream
+{"t": "2026-10-01T12:11:39.827128+00:00", "h": "1ac778aef72b47abadb11cd55ceda7f5b64cebb59f243a2b4615f0755c383d61", "v": 
+
+== 2026-12-30T05:28:04Z GET https://opsroom.live/downloads/voice.env
+status=403 bytes=1268 type=text/html
+html_bytes=1268
+
+== 2026-12-30T05:28:05Z GET https://opsroom.live/downloads/pricing.json
+status=200 bytes=502 type=application/octet-stream
+[   {     "id": "1",     "name": "OPS ROOM Pro",     "price": "24.99 EUR",     "type": "one-time",     "features": [    
+
+== 2026-12-30T05:28:06Z GET https://opsroom.live/downloads/pro-page.json
+status=200 bytes=19 type=application/octet-stream
+{"enabled": false} 
+
+== 2026-12-30T05:28:06Z GET https://opsroom.live/downloads/
+status=404 bytes=1268 type=text/html
+html_bytes=1268
+
+== 2026-12-30T05:28:07Z GET https://opsroom.live/packs/
+status=403 bytes=1268 type=text/html
+html_bytes=1268
+
+== 2026-12-30T05:28:08Z GET https://opsroom.live/downloads/update.json
+status=200 bytes=1442 type=application/octet-stream
+{   "latest_version": "0.25.1",   "version": "0.25.1",   "codename": "v0.25.1 Hotfix",   "channel": "stable",   "minimum
+

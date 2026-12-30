@@ -1,0 +1,10 @@
+-rw-------. 1 opc opc 5340 Dec 27 15:57 /opt/ops-control-bot/.env.bak_round2_20261227
+-rw-------. 1 opc opc 5654 Dec 27 16:51 /opt/ops-control-bot/.env.bak_round3_20261227
+-rw-------. 1 opc opc 5329 Dec 27 15:34 /opt/ops-control-bot/.env.bak_tidy_20261227
+-rw-------. 1 opc opc 3646 Aug  5 11:32 /opt/opsroom-website/.env.bak.20260805113208
+--- sshd config perms
+-rw-------. 1 root root 3674 May 22  2026 /etc/ssh/sshd_config
+
+ls: cannot open directory '/etc/ssh/sshd_config.d': Permission denied
+--- nginx access log query/ip check
+0

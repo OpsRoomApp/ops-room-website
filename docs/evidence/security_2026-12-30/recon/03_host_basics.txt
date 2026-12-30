@@ -1,0 +1,43 @@
+free-tier-arm
+uid=1000(opc) gid=1000(opc) groups=1000(opc),4(adm),190(systemd-journal),989(docker) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+--- listeners
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      4096       127.0.0.1:10010      0.0.0.0:*   
+LISTEN 0      5          127.0.0.1:44321      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10248      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10249      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10256      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10257      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10258      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:10259      0.0.0.0:*   
+LISTEN 0      128        127.0.0.1:43193      0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:3000       0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:3001       0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:8001       0.0.0.0:*   
+LISTEN 0      4096      10.0.0.171:6443       0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:443        0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:80         0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:111        0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:8787       0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:8000       0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:6443       0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:6444       0.0.0.0:*   
+LISTEN 0      4096      10.0.0.171:10250      0.0.0.0:*   
+LISTEN 0      5              [::1]:44321         [::]:*   
+LISTEN 0      4096            [::]:443           [::]:*   
+LISTEN 0      128             [::]:22            [::]:*   
+LISTEN 0      4096            [::]:80            [::]:*   
+LISTEN 0      4096            [::]:111           [::]:*   
+LISTEN 0      4096           [::1]:6443          [::]:*   
+--- docker
+opsroom-website opsroom-website-opsroom-website 0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+ops-control-bot ops-control-bot-bot 
+opsroom-admin-api opsroom-website-admin-api 127.0.0.1:8000->8000/tcp
+opsroom-stt-relay opsroom-stt-relay:local 0.0.0.0:8787->8787/tcp
+opsroom-freellmapi ghcr.io/tashfeenahmed/freellmapi:v0.16.88 127.0.0.1:3001->3001/tcp
+cleareddirect-backend cleareddirect-backend-cleareddirect-backend 0.0.0.0:8001->8000/tcp
+cleareddirect-whisper b82c6bd708d3 8080/tcp
+opsroom-umami ghcr.io/umami-software/umami:postgresql-v2.19.0 127.0.0.1:3000->3000/tcp
+opsroom-umami-db postgres:16-alpine 5432/tcp
+--- firewall

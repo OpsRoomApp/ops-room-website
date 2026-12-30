@@ -1,0 +1,14 @@
+== 2026-12-30T05:38:57Z STT relay openapi local
+{'title': 'opsroom-stt-relay', 'version': '1.0.0'}
+GET / [None]
+GET /healthz [None]
+GET /admin/tokens [None, None]
+POST /admin/tokens [None, None]
+POST /admin/tokens/{ident}/revoke [None]
+GET /admin/usage [None]
+GET /v1/usage [None]
+POST /v1/transcribe [None]
+--- external 8787 openapi
+
+--- packs zips
+zip_count=0

@@ -1,0 +1,137 @@
+== 2026-12-30T05:26:28Z GET https://opsroom.live/api/pro-page.json
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:33 GMT
+Content-Type: application/json
+Content-Length: 19
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Wed, 30 Dec 2026 04:02:23 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+ETag: "6b34824f-13"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Accept-Ranges: bytes
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=b7Ut%2BV7FTG0pwMZt%2ByC2FEkQ9YRWiIjvRmjTTViCiRtVUUXXbMKFR8a82JpvB5amotKmhNzoFA26hgv1LaPwT1npcSHR1Np9irOkY2WcZIro4ZDuW%2BTCj4a1A89FQDY%3D"}]}
+CF-RAY: a71ea15d488730ca-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"enabled": false}
+
+== 2026-12-30T05:26:29Z GET https://opsroom.live/api/update.json
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:34 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Sat, 15 Aug 2026 13:23:25 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+ETag: W/"6a80684d-5a2"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, OPTIONS
+Cache-Control: no-cache
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=qYIBhab2i3b6iwnbuLhy1YHuXJknv6yzteTEErf%2BGVCNjqSxINXvUsEb%2FoJgeYnYj23xa62SHoKfiC4mUkxPfI8y7Iwc9COZ7tFvr%2FL57R6OPMV0kL5Oa91TwkbdH7Q%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea15ffd7a43d8-FRA
+alt-svc: h3=":443"; ma=86400
+
+{
+  "latest_version": "0.25.1",
+  "version": "0.25.1",
+  "codename": "v0.25.1 Hotfix",
+  "channel": "stable",
+  "minimum_supported_version": "0.22.0",
+
+== 2026-12-30T05:26:29Z GET https://opsroom.live/api/stripe/status
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:26:34 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+vary: Origin
+cache-control: no-store
+Cache-Control: no-store
+x-content-type-options: nosniff
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6zZM7Zl7c%2FKcplPRsCNm70J3QxHcRCpsqYGM5p2kQiVCCjCcSgFT9B3eSZbQ4lk449vBtRdbRE7Nyr7hoBhTQl%2BM%2B%2FMX5wGTTMxrUCI7d8JNKGXxVL4idWFoDyeQ8A0%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea1639ab54acc-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}
+== 2026-12-30T05:26:30Z GET https://opsroom.live/api/pro-licence
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:35 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=V1OIENQgY9jl5WYVaLFu80chBeBd51fSl2FARlCU%2FVkm4k8sxEX26c4WvPijBZqYFByP8fJbAOsCGu77qh6Hqmybdi3yvid2sMIFycmqmr%2F9WI3TSghJ2NDQoNy7oW8%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea1674ce5dc72-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"ok":false,"detail":"not_found"}
+== 2026-12-30T05:26:31Z GET https://opsroom.live/api/flight-watch
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:36 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=H%2FTQNox1OZ%2FA9gsDBXzKdJRdcY0cjnXPO0Uh5pYslExOckVNm5Jr2uB8s%2BW9e2q6%2F6v8KtzI1%2B8dBNOcHPYUBAKXjxHfg0gAXzVB11niSvhxu8TL2v13LFUW9DKn4aM%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea16b6c28b36f-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"ok":false,"detail":"not_found"}
+== 2026-12-30T05:26:31Z GET https://opsroom.live/api/pro-builds
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:36 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=EUmQ9lrFNkn1MOsyNjZaYbgt4dQV4EinKt8kuNV2nZ7vVJ8IVThbPct6k9%2BH2i56Rc9F%2FY6hryQI0HqrUhXvplgUR8Iuqz5OzEdTKL7ERi9sSYHKd9efUmSTB0hVw10%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea16f7da2c244-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"ok":false,"detail":"not_found"}
+== 2026-12-30T05:26:32Z GET https://opsroom.live/api/voice
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 05:26:37 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Vary: Accept-Encoding
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Cache-Control: no-store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=P1F94%2Bshhpzt9UdYhS0sYs%2BsrTlt5uBpqevjfyFgbVpiDHW5d7Cd7My1fl66i2qTD8GXOHI9eJq1iIxolGhSQGILZzcDlNVKAPVFtJJWSXmgJCS%2FK7JmFLiXdWF%2FQIc%3D"}]}
+cf-cache-status: DYNAMIC
+CF-RAY: a71ea172bf9650e7-FRA
+alt-svc: h3=":443"; ma=86400
+
+{"ok":false,"detail":"not_found"}

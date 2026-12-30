@@ -1,0 +1,37 @@
+== BEFORE 2026-12-30T05:50:18Z
+opsroom-admin-api cc585a60902c Up 13 seconds (healthy)
+opsroom-website eb294b5f4f89 Up 13 seconds (healthy)
+ops-control-bot 70650621929c Up 4 hours
+== BUILD
+
+#16 resolving provenance for metadata file
+#16 DONE 0.1s
+ Image ops-control-bot-bot Built 
+== UP 2026-12-30T05:50:35Z
+ Container ops-control-bot Recreate 
+ Container ops-control-bot Recreated 
+ Container ops-control-bot Starting 
+ Container ops-control-bot Started 
+== AFTER 2026-12-30T05:50:45Z
+cleareddirect-backend 2395d434a0e4 Up 3 months (healthy)
+cleareddirect-whisper fe39fc79c625 Up 4 months
+ops-control-bot a56d7590cafb Up 8 seconds
+opsroom-admin-api cc585a60902c Up 40 seconds (healthy)
+opsroom-freellmapi a06490765e3c Up 2 days (healthy)
+opsroom-stt-relay fa7aff4d48d9 Up 40 hours (healthy)
+opsroom-umami 4878c477cb6a Up 4 months
+opsroom-umami-db 71c190913d8f Up 4 months (healthy)
+opsroom-website eb294b5f4f89 Up 40 seconds (healthy)
+== BOT LOGS
+05:50:39 | INFO     |   Loaded: bot.cogs.community_milestones
+05:50:39 | INFO     | Cog loading complete -- 39 loaded, 0 failed
+05:50:39 | INFO     | Persistent views registered.
+05:50:39 | INFO     | Slash commands synced to guild 1522060678113001473
+05:50:39 | INFO     | --- Setup complete ---
+05:50:42 | INFO     | Connected to Discord as OPS CONTROL#5247 (ID: 1532784515418951721)
+05:50:42 | INFO     | Guild ID: 1522060678113001473 | Owner ID: 307113452760203266
+05:50:42 | INFO     | Pro channel #pro ready (Pro role only)
+05:50:42 | INFO     | Member join backfill: 100 member(s) stored
+05:50:42 | INFO     | VATSIM events poll: 231 event(s) fetched
+05:50:42 | INFO     | Pending actions dispatcher started.
+05:50:42 | INFO     | Pending action dispatcher started (interval: 15s)

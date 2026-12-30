@@ -1,0 +1,22 @@
+== 2026-12-30T05:50:58Z LIVE RETEST AFTER FIX
+GET /downloads/licenses.json                 status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET /downloads/licenses.json.qa_bak          status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET /downloads/.downloads.jsonl              status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET /downloads/pricing.json                  status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET /downloads/packs/AAH/x                   status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+HEAD /downloads/latest                       status=200 bytes=0 HTTP/1.1 200 OK Date: Wed, 30 Dec 2026 05:51:06 GMT Content-Type: application/
+HEAD /downloads/OPS_ROOM_Setup_0.25.1.exe    status=200 bytes=0 HTTP/1.1 200 OK Date: Wed, 30 Dec 2026 05:51:07 GMT Content-Type: application/
+HEAD /downloads/OPS_ROOM_v0_25_1 zip         status=200 bytes=0 HTTP/1.1 200 OK Date: Wed, 30 Dec 2026 05:51:07 GMT Content-Type: application/
+GET main /admin/                             status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET main /admin                              status=404 bytes=1268 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
+GET admin.opsroom.live /                     status=200 bytes=545 <!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <meta
+GET admin /api/ping                          status=200 bytes=41 {"ok":true,"service":"opsroom-admin-api"}
+GET main /                                   status=200 bytes=35113 <!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <
+GET /api/pro-page.json                       status=200 bytes=19 {"enabled": false} 
+GET /api/update.json version                 status=200 bytes=1442 {   "latest_version": "0.25.1",   "version": "0.25.1",   "codename": "v0.25.1 Ho
+GET /api/stripe/status                       status=200 bytes=80 {"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}
+GET /pro                                     status=200 bytes=35113 <!doctype html> <html lang="en">   <head>     <meta charset="UTF-8" />     <
+GET /api/packs/manifest                      status=200 bytes=32 {"ok":true,"packs":[],"count":0}
+POST forged stripe webhook                   status=400 bytes=36 {"ok":false,"error":"bad_signature"}
+GET /api/voice/try                           status=405 bytes=31 {"detail":"Method Not Allowed"}
+GET /api/landing-cards/x main                status=404 bytes=33 {"ok":false,"detail":"not_found"}

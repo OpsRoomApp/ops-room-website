@@ -1,0 +1,12 @@
+== 2026-12-30T05:26:07Z TLS
+subject=CN=opsroom.live
+issuer=C=US, O=Google Trust Services, CN=WE1
+notBefore=Nov 30 03:43:28 2026 GMT
+notAfter=Feb 28 04:41:51 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:opsroom.live, DNS:*.opsroom.live
+== 2026-12-30T05:26:10Z TLS protocols
+tls1_0: 
+tls1_1: 78530000:error:0A0000BF:SSL routines:tls_setup_handshake:no protocols available:../openssl-3.5.9/ssl/statem/statem_lib.c:155:
+tls1_2: New, TLSv1.2, Cipher is ECDHE-ECDSA-CHACHA20-POLY1305
+tls1_3: New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384

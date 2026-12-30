@@ -1,0 +1,16 @@
+== 2026-12-30T05:40:46Z main landing-cards GET
+status=404 body={"ok":false,"detail":"not_found"}
+== 2026-12-30T05:40:47Z admin landing-cards GET
+status=404 body={"detail":"Card not found"}
+== 2026-12-30T05:40:47Z admin unauth endpoints
+/api/server/status               GET=401 {"detail":"Not authenticated"}
+/api/licenses                    GET=401 {"detail":"Not authenticated"}
+/api/audit                       GET=401 {"detail":"Not authenticated"}
+/api/releases                    GET=401 {"detail":"Not authenticated"}
+/api/stripe/orders               GET=401 {"detail":"Not authenticated"}
+/api/discord/staff-allowlist     GET=401 {"detail":"Not authenticated"}
+== 2026-12-30T05:40:51Z forged session cookies
+cookie=abc.def.ghi                              status=200 {"authenticated":false}
+cookie=eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.     status=200 {"authenticated":false}
+== 2026-12-30T05:40:52Z stripe forged webhook
+status=400 {"ok":false,"error":"bad_signature"}

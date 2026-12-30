@@ -1,0 +1,13 @@
+--- licence env names+mode
+VITE_PAYMENT_ENABLED=<value>
+LICENCE_GRANT_MODE=<value>
+--- pack dir sample
+AAH
+AAL
+AAR
+AfterLanding[737].ogg
+AfterLanding[A319SR].ogg
+AfterLanding[A321E].ogg
+AfterLanding[A321K].ogg
+AfterLanding[A321RN].ogg
+--- sshd dropins

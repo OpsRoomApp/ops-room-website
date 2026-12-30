@@ -1,0 +1,45 @@
+== BEFORE 2026-12-30T05:49:52Z
+cleareddirect-backend 2395d434a0e4 Up 3 months (healthy)
+cleareddirect-whisper fe39fc79c625 Up 4 months
+ops-control-bot 70650621929c Up 4 hours
+opsroom-admin-api 246c33dcb393 Up 7 hours (healthy)
+opsroom-freellmapi a06490765e3c Up 2 days (healthy)
+opsroom-stt-relay fa7aff4d48d9 Up 40 hours (healthy)
+opsroom-umami 4878c477cb6a Up 4 months
+opsroom-umami-db 71c190913d8f Up 4 months (healthy)
+opsroom-website 0481c3d93f2d Up 2 hours (healthy)
+== BUILD 2026-12-30T05:49:52Z
+#34 DONE 2.4s
+
+#35 [opsroom-website] resolving provenance for metadata file
+#35 DONE 0.0s
+ Image opsroom-website-opsroom-website Built 
+ Image opsroom-website-admin-api Built 
+== NGINX TEST
+ Container opsroom-website-opsroom-website-run-cb460900364e Creating 
+ Container opsroom-website-opsroom-website-run-cb460900364e Created 
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+== API IMPORT
+ Container opsroom-website-admin-api-run-06f279bdce70 Creating 
+ Container opsroom-website-admin-api-run-06f279bdce70 Created 
+imports_ok
+== UP 2026-12-30T05:50:02Z
+ Container opsroom-admin-api Recreate 
+ Container opsroom-website Recreate 
+ Container opsroom-website Recreated 
+ Container opsroom-admin-api Recreated 
+ Container opsroom-admin-api Starting 
+ Container opsroom-website Starting 
+ Container opsroom-website Started 
+ Container opsroom-admin-api Started 
+== AFTER 2026-12-30T05:50:09Z
+cleareddirect-backend 2395d434a0e4 Up 3 months (healthy)
+cleareddirect-whisper fe39fc79c625 Up 4 months
+ops-control-bot 70650621929c Up 4 hours
+opsroom-admin-api cc585a60902c Up 4 seconds (health: starting)
+opsroom-freellmapi a06490765e3c Up 2 days (healthy)
+opsroom-stt-relay fa7aff4d48d9 Up 40 hours (healthy)
+opsroom-umami 4878c477cb6a Up 4 months
+opsroom-umami-db 71c190913d8f Up 4 months (healthy)
+opsroom-website eb294b5f4f89 Up 4 seconds (health: starting)

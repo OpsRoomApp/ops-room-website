@@ -1,0 +1,29 @@
+== 2026-12-30T05:35:49Z DNS
+Name:    opsroom.live
+Addresses:  2a06:98c1:3121::3
+	  2a06:98c1:3120::3
+	  188.114.96.3
+	  188.114.97.3
+
+Server:  dns.google
+Address:  8.8.8.8
+
+Name:    admin.opsroom.live
+Address:  130.162.232.27
+
+--- host wc
+   378 admin-api/app_packs.py
+   389 admin-api/app_try_voice.py
+  1248 admin-api/fo_relay.py
+  2441 admin-api/app_voice.py
+   885 admin-api/app_sync.py
+   794 admin-api/app_live.py
+   320 admin-api/app_provotes.py
+   247 admin-api/app_gifts.py
+   329 admin-api/transcripts.py
+   336 admin-api/support.py
+   382 admin-api/feedback.py
+    84 admin-api/landing_cards.py
+   479 admin-api/bug_reports.py
+   134 admin-api/config.py
+  8446 total
