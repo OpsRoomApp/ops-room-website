@@ -194,7 +194,7 @@
 .cabin-deck-switch button + button { border-left: 1px solid var(--border); }
 .cabin-deck-switch button.is-on { color: var(--acc); background: rgba(88, 183, 255, 0.1); }
 .cabin-deck-switch button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
-.cabin-deck-svg { display: block; width: 100%; height: auto; max-height: 440px; }
+.cabin-deck-svg { display: block; width: 100%; height: auto; }
 .cabin-deck-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 4px 2px; border-top: 1px solid var(--border); margin-top: 8px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.66rem; }
 .cabin-deck-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cabin-deck-legend .key { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
