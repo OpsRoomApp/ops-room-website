@@ -1,0 +1,9 @@
+2395d434a0e4|cleareddirect-backend|Up 3 months (healthy)
+246c33dcb393|opsroom-admin-api|Up 5 hours (healthy)
+35fa56b87ef9|opsroom-website|Up 5 hours (healthy)
+4878c477cb6a|opsroom-umami|Up 4 months
+70650621929c|ops-control-bot|Up 2 hours
+71c190913d8f|opsroom-umami-db|Up 4 months (healthy)
+a06490765e3c|opsroom-freellmapi|Up 2 days (healthy)
+fa7aff4d48d9|opsroom-stt-relay|Up 38 hours (healthy)
+fe39fc79c625|cleareddirect-whisper|Up 4 months

@@ -1,0 +1,8 @@
+checked_utc=2026-12-30T04:08:10Z
+pro_page_json={"enabled": false}
+stripe_status={"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}
+update_version=0.25.1 0.25.1
+sitemap_pro_count=0
+sitemap_urls=14
+home_has_fonts_googleapis=0
+home_pro_href_count=0
