@@ -8,6 +8,7 @@ and for public viewing of those transcripts. Includes 14-day auto-expiry.
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import logging
 import os
@@ -72,7 +73,7 @@ async def store_transcript(request: Request):
     """
     auth = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
     expected = os.getenv("ADMIN_API_TOKEN", "")
-    if not expected or not auth or auth != expected:
+    if not expected or not auth or not hmac.compare_digest(auth, expected):
         raise HTTPException(status_code=401, detail="Unauthorized")
 
     try:
