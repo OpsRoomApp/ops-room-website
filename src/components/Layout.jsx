@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import { ProPageProvider } from './ProGate.jsx';
 
 /*
  * Deep links (round 0.69.0 cleanup).
@@ -80,13 +81,13 @@ function useHashJump() {
 export default function Layout() {
   useHashJump();
   return (
-    <>
+    <ProPageProvider>
       <a href="#main" className="skip-link">Skip to content</a>
       <Header />
       <main id="main">
         <Outlet />
       </main>
       <Footer />
-    </>
+    </ProPageProvider>
   );
 }

@@ -1,0 +1,210 @@
+{
+  "captured_at_utc": "2026-12-30T02:58:52Z",
+  "api": {
+    "/api/pro-page.json": {
+      "status": 200,
+      "json": {
+        "enabled": true
+      }
+    },
+    "/api/stripe/status": {
+      "status": 200,
+      "json": {
+        "ok": true,
+        "enabled": false,
+        "sales_open": false,
+        "mode": "live",
+        "price": "24.99 EUR"
+      }
+    },
+    "/api/update.json": {
+      "status": 200,
+      "json": {
+        "latest_version": "0.25.1",
+        "version": "0.25.1",
+        "codename": "v0.25.1 Hotfix",
+        "channel": "stable",
+        "minimum_supported_version": "0.22.0",
+        "mandatory": true,
+        "download_url": "https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+        "url": "https://opsroom.live/downloads/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+        "fallback_download_url": "https://github.com/OpsRoomApp/ops-room-releases/releases/download/0.25.1/OPS_ROOM_v0_25_1_Public_Windows_x64.zip",
+        "sha256": "5ca9043351f2586252a84042cd1d4600fd69379d67941defbb21cd925fe54559",
+        "message": "OPS ROOM v0.25.1 is available.",
+        "notes": "OPS ROOM v0.25.1 Release Notes\nHotfix\n- Fixed a Windows startup crash affecting some systems when OPS ROOM enumerated printers through the native spooler API.\n- Printer discovery now runs only when requested and uses a safer Windows fallback path.\n- Added watchdog logging for unexpected native process exits, including the Windows process exit code.",
+        "release_notes_url": "https://opsroom.live/changelog",
+        "installer_url": "https://opsroom.live/downloads/OPS_ROOM_Setup_0.25.1.exe",
+        "installer_sha256": "313ea10e5fdb7bfc4442e20ed4d5c69afca5555d53217a276fc504d78e592d3b",
+        "fallback_installer_url": "https://github.com/OpsRoomApp/ops-room-releases/releases/download/0.25.1/OPS_ROOM_Setup_0.25.1.exe",
+        "fallback_installer_sha256": "313ea10e5fdb7bfc4442e20ed4d5c69afca5555d53217a276fc504d78e592d3b"
+      }
+    }
+  },
+  "pages": {
+    "home-desktop": {
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1": [
+        "Run the whole flight, from dispatch to debrief."
+      ],
+      "lang": "en",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "doc": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 11437
+      },
+      "overflowX": 0,
+      "imageCount": 19,
+      "imagesPending": 0,
+      "imagesBroken": [],
+      "bodyTextLength": 8312,
+      "metaDescription": "Free cockpit ops suite for Microsoft Flight Simulator 2020 and 2024 and X-Plane 12: dispatch, Flight Watch, Black Box replay, RAAS, performance and VATSIM FIDS in the cockpit tablet and on the EFB.",
+      "canonical": "https://opsroom.live/",
+      "url": "https://opsroom.live/",
+      "http_status": 200,
+      "screenshot": "home-desktop.png",
+      "screenshot_bytes": 3009015,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [
+        {
+          "url": "https://opsroom.live/screenshots/webp/status-board-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/raas-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/flight-watch-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/crew-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/announcer-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/career-ranks-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/fleet-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/live-map-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/diversion-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/ground-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/logbook-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/packs-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/audio-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://opsroom.live/screenshots/webp/black-box-098-400.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "api_statuses": {
+        "https://opsroom.live/": 200,
+        "https://opsroom.live/api/update.json": 200,
+        "https://opsroom.live/api/send": 200
+      }
+    },
+    "home-mobile": {
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1": [
+        "Run the whole flight, from dispatch to debrief."
+      ],
+      "lang": "en",
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "doc": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 16498
+      },
+      "overflowX": 0,
+      "imageCount": 19,
+      "imagesPending": 0,
+      "imagesBroken": [],
+      "bodyTextLength": 8253,
+      "metaDescription": "Free cockpit ops suite for Microsoft Flight Simulator 2020 and 2024 and X-Plane 12: dispatch, Flight Watch, Black Box replay, RAAS, performance and VATSIM FIDS in the cockpit tablet and on the EFB.",
+      "canonical": "https://opsroom.live/",
+      "url": "https://opsroom.live/",
+      "http_status": 200,
+      "screenshot": "home-mobile.png",
+      "screenshot_bytes": 1888988,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "api_statuses": {
+        "https://opsroom.live/": 200,
+        "https://opsroom.live/api/update.json": 200,
+        "https://opsroom.live/api/send": 200
+      }
+    },
+    "pro-desktop": {
+      "title": "OPS ROOM Pro: Coming soon",
+      "h1": [
+        "OPS ROOM Pro."
+      ],
+      "lang": "en",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "doc": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 5472
+      },
+      "overflowX": 0,
+      "imageCount": 13,
+      "imagesPending": 0,
+      "imagesBroken": [],
+      "bodyTextLength": 5083,
+      "metaDescription": "OPS ROOM Pro is coming soon. \u20ac24.99 including VAT, one-time, up to 6 PCs. First officer crew, cabin service, career ranks, fleet hangar, taxi guidance, diversion report, GSX automation, 140 airline packs, cloud logbook and streamer kit. VATSIM features stay free forever.",
+      "canonical": "",
+      "url": "https://opsroom.live/pro",
+      "http_status": 200,
+      "screenshot": "pro-desktop.png",
+      "screenshot_bytes": 1838727,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "api_statuses": {
+        "https://opsroom.live/api/stripe/status": 200,
+        "https://opsroom.live/api/update.json": 200,
+        "https://opsroom.live/api/send": 200
+      }
+    }
+  }
+}

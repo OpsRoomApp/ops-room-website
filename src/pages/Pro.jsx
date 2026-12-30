@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO.jsx';
+import NotFound from './NotFound.jsx';
+import FreeProTable from '../components/FreeProTable.jsx';
+import { useProPage } from '../hooks/useProPage.js';
 import {
   PRICE_EUR,
   PRICE_TERMS,
-  PRICE_SMALL,
+  PRICE_TAX_LINE,
+  PRICE_TAX_NOTE,
   VATSIM_LINE,
   PRO_LEADS,
   PRO_ITEMS,
@@ -17,12 +21,14 @@ import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './pro.css';
 
 /*
- * Public Pro preview page.
- * Pro is coming soon. The page renders a Buy button ONLY when
- * /api/stripe/status says checkout is enabled. While sales are closed it
- * shows a plain "coming soon" state and never calls checkout.
- * Price: EUR 24.99 including VAT, one-time, not a subscription, up to 6 PCs.
- * Every Pro item has its real 0.98.0 app screen.
+ * OPS ROOM Pro page.
+ * Visibility sits behind ONE runtime switch, /api/pro-page.json:
+ *   missing or {"enabled": false} -> NotFound
+ *   {"enabled": true}             -> this page renders
+ * The Buy button has its own separate sales state from /api/stripe/status.
+ * While sales are closed the page shows the coming-soon state and never calls
+ * checkout. Price: EUR 24.99 including VAT, one-time, up to 6 PCs.
+ * The checkout charges 24.99 EUR total with no extra tax line.
  */
 
 const ACTIVATION_STEPS = [
@@ -32,7 +38,7 @@ const ACTIVATION_STEPS = [
   'To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate the key on the new one.',
 ];
 
-function BuyButton({ status, buyState, buyError, onBuy, compact = false }) {
+function BuyButton({ status, buyState, buyError, onBuy }) {
   if (!status.loaded) {
     return <p className="pro-state-note" role="status">Checking sales status…</p>;
   }
@@ -40,8 +46,8 @@ function BuyButton({ status, buyState, buyError, onBuy, compact = false }) {
     return (
       <div className="pro-state" role="status">
         <span className="pro-state-badge"><span className="dot" aria-hidden="true" /> Coming soon</span>
-        <p className="pro-state-line">Pro is coming soon.</p>
-        <p className="pro-state-note">Checkout is not open yet. Nothing is charged.</p>
+        <p className="pro-state-line">{PRO_COMING_SOON}</p>
+        <p className="pro-state-note">{PRO_COMING_SOON_NOTE}</p>
       </div>
     );
   }
@@ -58,7 +64,7 @@ function BuyButton({ status, buyState, buyError, onBuy, compact = false }) {
         {buyState === 'opening' ? 'Opening secure checkout…' : `Buy Pro: €${PRICE_EUR}`}
       </button>
       {buyError && <p className="buy-note buy-note--error" role="status">{buyError}</p>}
-      {!compact && <p className="buy-note">Secure checkout by Stripe. No account needed.</p>}
+      <p className="buy-note">Secure checkout by Stripe. Total charged: €{PRICE_EUR} including VAT. No account needed.</p>
     </div>
   );
 }
@@ -98,33 +104,33 @@ function ProPage() {
         window.location.href = body.url;
         return;
       }
-      setBuyError('Checkout is not open yet.');
+      setBuyError('Checkout is not open yet. Nothing was charged.');
     } catch {
-      setBuyError('Checkout is not open yet.');
+      setBuyError('Checkout is not open yet. Nothing was charged.');
     }
     setBuyState('idle');
   };
 
-  const buyProps = { status, buyState, buyError, onBuy: handleBuy };
-
   return (
     <>
-      <Helmet>
-        <title>OPS ROOM Pro: Coming soon</title>
-        <meta name="description" content="OPS ROOM Pro is coming soon. €24.99 including VAT, one-time, up to 6 PCs. First officer crew, cabin service, career ranks, fleet hangar, taxi guidance, diversion report, GSX automation, 140 airline packs, cloud logbook and streamer kit. VATSIM features stay free forever." />
-      </Helmet>
+      <SEO
+        title="OPS ROOM Pro: first officer, cabin and career | OPS ROOM"
+        description="OPS ROOM Pro adds four first officers, a working cabin, seven career ranks, 140 more airline packs, GSX automation, cloud logbook and streamer kit. €24.99 including VAT, once, up to 6 PCs."
+        path="/pro"
+        keywords="OPS ROOM Pro, flight sim first officer, cabin service, pilot career, airline packs, GSX automation, cloud logbook, streamer kit"
+      />
 
       <section className="page pro-page">
         <div className="container">
 
-          {/* Hero: what Pro adds, the single Pro list, price and sales state */}
+          {/* Hero: the promise, the list and the price */}
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <span className="pill pill--acc pro-hero-pill"><span className="dot" aria-hidden="true" /> Pro preview · coming soon</span>
-              <h1>OPS ROOM Pro.</h1>
+              <p className="home-kicker">OPS ROOM Pro</p>
+              <h1>A first officer, a working cabin and a career.</h1>
               <p className="lead">
-                The optional one-time licence for OPS ROOM. It adds the crew, the cabin, the career,
-                the airline packs and the pilot tools on top of the free app.
+                One licence adds the crew, the cabin, the career, the airline packs and the pilot
+                tools to the free OPS ROOM app.
               </p>
               <ul className="pro-leads">
                 {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
@@ -135,23 +141,37 @@ function ProPage() {
               <span className="pro-price-label">One-time licence</span>
               <p className="pro-price"><span className="pro-price-cur">€</span>{PRICE_EUR}</p>
               <p className="pro-price-terms">{PRICE_TERMS}</p>
-              <p className="pro-price-small">{PRICE_SMALL}</p>
+              <p className="pro-price-tax">{PRICE_TAX_LINE}</p>
+              <p className="pro-price-small">{PRICE_TAX_NOTE}</p>
               <div className="pro-price-rule" aria-hidden="true" />
-              <BuyButton {...buyProps} />
+              <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
               <p className="pro-price-after">
-                When Pro opens, the key appears on the thank-you page and arrives by email.
+                When checkout opens, the key appears on the thank-you page and arrives by email.
               </p>
             </aside>
           </div>
 
-          {/* Every Pro item with its real screen */}
+          {/* Free vs Pro */}
+          <section className="pro-block pro-compare" aria-labelledby="pro-compare-title">
+            <div className="section-head">
+              <h2 id="pro-compare-title">What changes when you pay.</h2>
+              <p>Free is not a trial. Here is exactly what Pro adds on top.</p>
+            </div>
+            <FreeProTable ariaLabel="Free and Pro features on the Pro page" />
+          </section>
+
+          {/* Every Pro item with its real 0.99 screen */}
           <section className="pro-block" aria-labelledby="pro-items-title">
             <div className="section-head">
-              <h2 id="pro-items-title">Everything in Pro.</h2>
+              <h2 id="pro-items-title">Every Pro feature, with its real screen.</h2>
+              <p>
+                These captures come from the installed OPS ROOM 0.99 build. On a free install the
+                Pro sections show the real preview or PRO label.
+              </p>
             </div>
             <div className="pro-items">
               {PRO_ITEMS.map((item) => (
-                <article key={item.id} className="pro-item" id={item.id}>
+                <article className="pro-item" key={item.id} id={item.id}>
                   <figure className="pro-shot">
                     <img
                       src={shotWebp(item.shot, 800)}
@@ -163,6 +183,7 @@ function ProPage() {
                       loading="lazy"
                       decoding="async"
                     />
+                    <figcaption>{item.caption}</figcaption>
                   </figure>
                   <div className="pro-item-body">
                     <h3>{item.title}</h3>
@@ -179,7 +200,7 @@ function ProPage() {
             </p>
           </section>
 
-          {/* Free stays free: what the free app still has */}
+          {/* Free stays free */}
           <section className="pro-block pro-free" aria-labelledby="free-title">
             <div className="pro-free-grid">
               <div>
@@ -193,7 +214,7 @@ function ProPage() {
             </div>
           </section>
 
-          {/* Activation: four steps */}
+          {/* Activation */}
           <section className="pro-block pro-activate" aria-labelledby="steps-title">
             <div className="pro-activate-grid">
               <div>
@@ -201,9 +222,7 @@ function ProPage() {
                   <h2 id="steps-title">How activation will work</h2>
                 </div>
                 <ol className="steps pro-steps">
-                  {ACTIVATION_STEPS.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
+                  {ACTIVATION_STEPS.map((line) => <li key={line}>{line}</li>)}
                 </ol>
                 <p className="pro-support">
                   Questions or a lost key: <a href="mailto:support@opsroom.live">support@opsroom.live</a>
@@ -211,7 +230,7 @@ function ProPage() {
               </div>
               <aside className="pro-cta-card" aria-label="Pro availability">
                 <p className="pro-cta-line">{PRO_COMING_SOON}</p>
-                <p className="pro-cta-note">{PRO_COMING_SOON_NOTE} There is nothing to buy today.</p>
+                <p className="pro-cta-note">{PRO_COMING_SOON_NOTE}</p>
                 <Link to="/download" className="btn btn-secondary btn-sm">Get the free app</Link>
               </aside>
             </div>
@@ -222,8 +241,21 @@ function ProPage() {
   );
 }
 
-// Public Pro preview: the page renders for everyone. Sales state comes from
-// /api/stripe/status, which stays disabled until checkout is opened.
+function Checking() {
+  return (
+    <section className="page">
+      <SEO title="Checking page: OPS ROOM" description="Checking access." path="/pro" noindex />
+      <div className="container">
+        <p className="muted" role="status">Checking this page…</p>
+      </div>
+    </section>
+  );
+}
+
+/* One switch: /api/pro-page.json. Off or missing -> NotFound. */
 export default function Pro() {
+  const { enabled, loading } = useProPage();
+  if (loading) return <Checking />;
+  if (!enabled) return <NotFound />;
   return <ProPage />;
 }

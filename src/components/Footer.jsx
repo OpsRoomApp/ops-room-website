@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useVatsimStats } from '../hooks/useVatsimData.js';
 import useLatestVersion from '../hooks/useLatestVersion.js';
+import { useProPage } from '../hooks/useProPage.js';
 
 function VatsimLive() {
   const stats = useVatsimStats();
@@ -16,6 +17,7 @@ function VatsimLive() {
 export default function Footer() {
   const year = new Date().getFullYear();
   const version = useLatestVersion();
+  const { enabled: proEnabled } = useProPage();
   return (
     <footer className="site-footer">
       <div className="container">
@@ -39,7 +41,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/features">Modules</Link></li>
               <li><Link to="/getting-started">Setup Guide</Link></li>
-              <li><Link to="/pro">Pro (coming soon)</Link></li>
+              {proEnabled && <li><Link to="/pro">Pro</Link></li>}
               <li><Link to="/flight">Flight story</Link></li>
               <li><Link to="/airline-packs">Airline packs</Link></li>
               <li><Link to="/demo">Live Demo</Link></li>

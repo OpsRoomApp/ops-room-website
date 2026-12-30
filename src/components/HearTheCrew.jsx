@@ -5,13 +5,14 @@ import './crew-studio.css';
  * Hear the crew: real clips from the voice listening test, copied into
  * public/audio/crew as small mono MP3s. One shared <audio preload="none">
  * element serves every row. Nothing loads until a visitor presses play.
+ * These are voice-test clips, not the final in-app roster mapping.
  */
 const CLIPS = [
-  { id: 'iris', name: 'Iris', meta: 'Spanish · ElevenLabs Gigi', src: '/audio/crew/iris.mp3', seconds: 2.2 },
-  { id: 'rex', name: 'Rex', meta: 'American · ElevenLabs Frank', src: '/audio/crew/rex.mp3', seconds: 2.8 },
-  { id: 'sana', name: 'Sana', meta: 'Indian · ElevenLabs Alisha', src: '/audio/crew/sana.mp3', seconds: 2.6 },
-  { id: 'miles', name: 'Miles', meta: 'British · ElevenLabs Grant', src: '/audio/crew/miles.mp3', seconds: 2.1 },
-  { id: 'cabin', name: 'Cabin Crew', meta: 'Madrid · ElevenLabs Monica', src: '/audio/crew/cabin-madrid.mp3', seconds: 3.7, group: 'cabin' },
+  { id: 'iris', name: 'Iris', meta: 'Spanish voice test', src: '/audio/crew/iris.mp3', seconds: 2.2 },
+  { id: 'rex', name: 'Rex', meta: 'American voice test', src: '/audio/crew/rex.mp3', seconds: 2.8 },
+  { id: 'sana', name: 'Sana', meta: 'Indian voice test', src: '/audio/crew/sana.mp3', seconds: 2.6 },
+  { id: 'miles', name: 'Miles', meta: 'British voice test', src: '/audio/crew/miles.mp3', seconds: 2.1 },
+  { id: 'cabin', name: 'Cabin PA', meta: 'Voice test clip', src: '/audio/crew/cabin-madrid.mp3', seconds: 3.7, group: 'cabin' },
 ];
 
 const FIRST_OFFICERS = CLIPS.filter((clip) => clip.group !== 'cabin');
@@ -101,7 +102,6 @@ export default function HearTheCrew() {
     if (!audio) return;
     setError('');
 
-    // Same clip while playing: pause and keep the position.
     if (playingId === clip.id) {
       audio.pause();
       setPlayingId(null);
@@ -109,7 +109,6 @@ export default function HearTheCrew() {
       return;
     }
 
-    // Same clip while paused: resume from where it stopped.
     if (activeId === clip.id && audio.getAttribute('src')) {
       setPlayingId(clip.id);
       setAnnounce(`Playing ${clip.name}.`);
@@ -123,7 +122,6 @@ export default function HearTheCrew() {
       return;
     }
 
-    // Another clip or nothing loaded yet: stop and start this one from zero.
     audio.pause();
     audio.src = clip.src;
     setActiveId(clip.id);
@@ -157,13 +155,15 @@ export default function HearTheCrew() {
           className={`crew-row${isActive ? ' is-active' : ''}${isPlaying ? ' is-playing' : ''}`}
           onClick={() => toggle(clip)}
           aria-pressed={isActive}
-          aria-label={`${isPlaying ? 'Pause' : 'Play'} ${clip.name}, ${clip.meta}`}
         >
           <span className="crew-icon" aria-hidden="true">
             {isPlaying ? <PauseIcon /> : <PlayIcon />}
           </span>
           <span className="crew-info">
-            <span className="crew-name">{clip.name}</span>
+            <span className="crew-name">
+              <span className="sr-only">{isPlaying ? 'Pause ' : 'Play '}</span>
+              {clip.name}
+            </span>
             <span className="crew-meta">{clip.meta}</span>
           </span>
           <span className="crew-progress" aria-hidden="true">
@@ -176,31 +176,27 @@ export default function HearTheCrew() {
   };
 
   return (
-    <section className="section home-crew crew-studio crew-studio--hear" id="hear-the-crew" aria-labelledby="hear-the-crew-title">
-      <div className="container">
-        <div className="section-head">
-          <h2 id="hear-the-crew-title">Hear the crew.</h2>
-          <p>Real clips from the OPS ROOM voice test.</p>
-        </div>
-        <div className="crew-panel crew-hear">
-          <ul className="crew-rows">
-            {FIRST_OFFICERS.map(renderRow)}
-            <li className="crew-divider">
-              <span>Cabin PA</span>
-            </li>
-            {CABIN_CLIPS.map(renderRow)}
-          </ul>
-          {error && (
-            <p className="crew-error" role="status">
-              {error}
-            </p>
-          )}
-          <audio ref={audioRef} preload="none" aria-hidden="true" />
-          <span className="sr-only" aria-live="polite">
-            {announce}
-          </span>
-        </div>
+    <div className="crew-studio crew-studio--hear home-proof-col">
+      <h3 id="hear-crew-title">Hear five voice-test clips</h3>
+      <p className="home-proof-sub">Real clips from the listening test. Press play on any row.</p>
+      <div className="crew-panel crew-hear">
+        <ul className="crew-rows" aria-labelledby="hear-crew-title">
+          {FIRST_OFFICERS.map(renderRow)}
+          <li className="crew-divider">
+            <span>Cabin PA</span>
+          </li>
+          {CABIN_CLIPS.map(renderRow)}
+        </ul>
+        {error && (
+          <p className="crew-error" role="status">
+            {error}
+          </p>
+        )}
+        <audio ref={audioRef} preload="none" aria-hidden="true" />
+        <span className="sr-only" aria-live="polite">
+          {announce}
+        </span>
       </div>
-    </section>
+    </div>
   );
 }

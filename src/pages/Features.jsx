@@ -4,6 +4,7 @@ import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import { SIMS, XPLANE_LINE } from '../data/proOffer.js';
+import { useProPage } from '../hooks/useProPage.js';
 import './features.css';
 
 /*
@@ -206,6 +207,7 @@ function Points({ items }) {
 }
 
 export default function Features() {
+  const { enabled: proEnabled } = useProPage();
   const [group, setGroup] = useState('All');
   const [active, setActive] = useState(MODULES[0].code);
   const visible = useMemo(
@@ -354,12 +356,12 @@ export default function Features() {
         <div className="container container--wide">
           <div className="mx-close-grid">
             <div>
-              <h2>All sixteen modules are free.</h2>
-              <p className="mx-close-note">{XPLANE_LINE} GSX Pro, Ground Control, the EFB app and the in-sim toolbar panel are MSFS only.</p>
+              <h2>Every VATSIM module is free.</h2>
+              <p className="mx-close-note">{XPLANE_LINE} GSX Pro, the EFB app and the in-sim toolbar panel are MSFS only. X-Plane 12 has its own ground turnaround.</p>
             </div>
             <div className="mx-close-links">
               <Link to="/download" className="btn btn-primary">Download free</Link>
-              <Link to="/pro" className="btn btn-secondary">Pro preview</Link>
+              <Link to={proEnabled ? '/pro' : '/#pro'} className="btn btn-secondary">{proEnabled ? 'Pro' : 'What Pro adds'}</Link>
               <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
             </div>
           </div>

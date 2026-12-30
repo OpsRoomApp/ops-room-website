@@ -1,0 +1,804 @@
+{
+  "started_utc": "2026-12-30T03:20:08.860705+00:00",
+  "launcher": "C:\\Users\\badgu\\AppData\\Local\\Programs\\OPS ROOM\\OpsRoom.Launcher.exe",
+  "port": 19062,
+  "captures": [
+    {
+      "tag": "100",
+      "name": "status-board",
+      "raw": "raw-100/status-board-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#status",
+      "active_page": "page-status",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:23 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Status Board with sample SimBrief DLH7AM EDDF-EDDM Lufthansa A320 D-AIHM plan and EDDF telemetry on the ground.",
+      "final_100": "final/status-board-099.png",
+      "final_100_bytes": 175583,
+      "webp_100": [
+        "webp/status-board-099-1600.webp",
+        "webp/status-board-099-800.webp",
+        "webp/status-board-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "crew",
+      "raw": "raw-100/crew-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/first-officer#crew",
+      "active_page": "page-crew",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:27 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 2,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Crew page /first-officer on a free profile: Iris playable sample, four-officer roster strip and the What Pro Unlocks list.",
+      "final_100": "final/crew-099.png",
+      "final_100_bytes": 209525,
+      "webp_100": [
+        "webp/crew-099-1600.webp",
+        "webp/crew-099-800.webp",
+        "webp/crew-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "announcer",
+      "raw": "raw-100/announcer-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#announcer",
+      "active_page": "page-announcer",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:30 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 3,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Announcer page with Cabin overview, Cabin crew and passengers (Pro) and Cabin service timeline (Pro).",
+      "final_100": "final/announcer-099.png",
+      "final_100_bytes": 197003,
+      "webp_100": [
+        "webp/announcer-099-1600.webp",
+        "webp/announcer-099-800.webp",
+        "webp/announcer-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "career",
+      "raw": "raw-100/career-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#finances",
+      "active_page": "page-finances",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:33 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 5,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Career page: career profiles (1/1 FREE), current rank Cadet, pay, reputation, contract, duty line, type ratings.",
+      "final_100": "final/career-099.png",
+      "final_100_bytes": 211303,
+      "webp_100": [
+        "webp/career-099-1600.webp",
+        "webp/career-099-800.webp",
+        "webp/career-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "live-map",
+      "raw": "raw-100/live-map-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#map",
+      "active_page": "page-map",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:37 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Live Map with VATSIM layers and the Ground Route (Pro) panel.",
+      "final_100": "final/live-map-099.png",
+      "final_100_bytes": 354079,
+      "webp_100": [
+        "webp/live-map-099-1600.webp",
+        "webp/live-map-099-800.webp",
+        "webp/live-map-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "ground",
+      "raw": "raw-100/ground-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#ground",
+      "active_page": "page-ground",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:39 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Ground Control with turnaround status, service sequence and GSX panel.",
+      "final_100": "final/ground-099.png",
+      "final_100_bytes": 186903,
+      "webp_100": [
+        "webp/ground-099-1600.webp",
+        "webp/ground-099-800.webp",
+        "webp/ground-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "logbook",
+      "raw": "raw-100/logbook-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#logbook",
+      "active_page": "page-logbook",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:40 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Logbook: landing rate, career totals, current flight, flight records and flight debrief.",
+      "final_100": "final/logbook-099.png",
+      "final_100_bytes": 174574,
+      "webp_100": [
+        "webp/logbook-099-1600.webp",
+        "webp/logbook-099-800.webp",
+        "webp/logbook-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "logbook-debrief",
+      "raw": "raw-100/logbook-debrief-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#logbook",
+      "active_page": "page-logbook",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:42 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Logbook scrolled to the Flight Debrief and Fleet Hangar (Pro) section.",
+      "final_100": "final/logbook-debrief-099.png",
+      "final_100_bytes": 170649,
+      "webp_100": [
+        "webp/logbook-debrief-099-1600.webp",
+        "webp/logbook-debrief-099-800.webp",
+        "webp/logbook-debrief-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "black-box",
+      "raw": "raw-100/black-box-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#blackbox",
+      "active_page": "page-blackbox",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:43 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Black Box recorder and replay panel.",
+      "final_100": "final/black-box-099.png",
+      "final_100_bytes": 165814,
+      "webp_100": [
+        "webp/black-box-099-1600.webp",
+        "webp/black-box-099-800.webp",
+        "webp/black-box-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "obs-tools",
+      "raw": "raw-100/obs-tools-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#obs",
+      "active_page": "page-obs",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:45 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "OBS Tools overlay setup, visible data and browser source URL.",
+      "final_100": "final/obs-tools-099.png",
+      "final_100_bytes": 180408,
+      "webp_100": [
+        "webp/obs-tools-099-1600.webp",
+        "webp/obs-tools-099-800.webp",
+        "webp/obs-tools-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "audio",
+      "raw": "raw-100/audio-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/#system",
+      "active_page": "page-system",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:47 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Settings > Audio and voice: outputs, radio character, cabin PA character, callout volume, local voice pack.",
+      "final_100": "final/audio-099.png",
+      "final_100_bytes": 191667,
+      "webp_100": [
+        "webp/audio-099-1600.webp",
+        "webp/audio-099-800.webp",
+        "webp/audio-099-400.webp"
+      ]
+    },
+    {
+      "tag": "100",
+      "name": "packs",
+      "raw": "raw-100/packs-100.png",
+      "viewport": {
+        "w": 1600,
+        "h": 1000
+      },
+      "pixel_size": [
+        1600,
+        1000
+      ],
+      "url": "/packs",
+      "active_page": "",
+      "title": "Theme, airline and content packs | OPS ROOM",
+      "h1": "Theme & airline packs",
+      "text_sample": "OPS ROOM THEME & AIRLINE PACKS FREE TIER OPS ROOM Theme & airline packs PRO THEME PACKS AND AIRLINE BACKGROUND LIBRARY Your licence Theme packs and the airline library are a Pro fe",
+      "locked_markers": 0,
+      "pro_markers": 8,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1600,
+      "note": "Theme & airline packs page at /packs: theme packs and airline backgrounds with Pro labels, licence key box and BUY PRO button (app free-tier page; no purchase attempted).",
+      "final_100": "final/packs-099.png",
+      "final_100_bytes": 176475,
+      "webp_100": [
+        "webp/packs-099-1600.webp",
+        "webp/packs-099-800.webp",
+        "webp/packs-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "status-board",
+      "raw": "raw-150/status-board-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#status",
+      "active_page": "page-status",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:20:58 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Status Board with sample SimBrief DLH7AM EDDF-EDDM Lufthansa A320 D-AIHM plan and EDDF telemetry on the ground.",
+      "final_150": "final-150/status-board-099.png",
+      "final_150_bytes": 397043,
+      "webp_150": [
+        "webp-150/status-board-099-1600.webp",
+        "webp-150/status-board-099-800.webp",
+        "webp-150/status-board-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "crew",
+      "raw": "raw-150/crew-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/first-officer#crew",
+      "active_page": "page-crew",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:02 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 2,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Crew page /first-officer on a free profile: Iris playable sample, four-officer roster strip and the What Pro Unlocks list.",
+      "final_150": "final-150/crew-099.png",
+      "final_150_bytes": 502601,
+      "webp_150": [
+        "webp-150/crew-099-1600.webp",
+        "webp-150/crew-099-800.webp",
+        "webp-150/crew-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "announcer",
+      "raw": "raw-150/announcer-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#announcer",
+      "active_page": "page-announcer",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:06 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 3,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Announcer page with Cabin overview, Cabin crew and passengers (Pro) and Cabin service timeline (Pro).",
+      "final_150": "final-150/announcer-099.png",
+      "final_150_bytes": 395094,
+      "webp_150": [
+        "webp-150/announcer-099-1600.webp",
+        "webp-150/announcer-099-800.webp",
+        "webp-150/announcer-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "career",
+      "raw": "raw-150/career-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#finances",
+      "active_page": "page-finances",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:09 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 5,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Career page: career profiles (1/1 FREE), current rank Cadet, pay, reputation, contract, duty line, type ratings.",
+      "final_150": "final-150/career-099.png",
+      "final_150_bytes": 390841,
+      "webp_150": [
+        "webp-150/career-099-1600.webp",
+        "webp-150/career-099-800.webp",
+        "webp-150/career-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "live-map",
+      "raw": "raw-150/live-map-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#map",
+      "active_page": "page-map",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:14 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Live Map with VATSIM layers and the Ground Route (Pro) panel.",
+      "final_150": "final-150/live-map-099.png",
+      "final_150_bytes": 860296,
+      "webp_150": [
+        "webp-150/live-map-099-1600.webp",
+        "webp-150/live-map-099-800.webp",
+        "webp-150/live-map-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "ground",
+      "raw": "raw-150/ground-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#ground",
+      "active_page": "page-ground",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:17 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Ground Control with turnaround status, service sequence and GSX panel.",
+      "final_150": "final-150/ground-099.png",
+      "final_150_bytes": 379588,
+      "webp_150": [
+        "webp-150/ground-099-1600.webp",
+        "webp-150/ground-099-800.webp",
+        "webp-150/ground-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "logbook",
+      "raw": "raw-150/logbook-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#logbook",
+      "active_page": "page-logbook",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:19 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Logbook: landing rate, career totals, current flight, flight records and flight debrief.",
+      "final_150": "final-150/logbook-099.png",
+      "final_150_bytes": 371862,
+      "webp_150": [
+        "webp-150/logbook-099-1600.webp",
+        "webp-150/logbook-099-800.webp",
+        "webp-150/logbook-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "logbook-debrief",
+      "raw": "raw-150/logbook-debrief-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#logbook",
+      "active_page": "page-logbook",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:20 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 1,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Logbook scrolled to the Flight Debrief and Fleet Hangar (Pro) section.",
+      "final_150": "final-150/logbook-debrief-099.png",
+      "final_150_bytes": 333801,
+      "webp_150": [
+        "webp-150/logbook-debrief-099-1600.webp",
+        "webp-150/logbook-debrief-099-800.webp",
+        "webp-150/logbook-debrief-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "black-box",
+      "raw": "raw-150/black-box-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#blackbox",
+      "active_page": "page-blackbox",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:21 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Black Box recorder and replay panel.",
+      "final_150": "final-150/black-box-099.png",
+      "final_150_bytes": 388703,
+      "webp_150": [
+        "webp-150/black-box-099-1600.webp",
+        "webp-150/black-box-099-800.webp",
+        "webp-150/black-box-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "obs-tools",
+      "raw": "raw-150/obs-tools-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#obs",
+      "active_page": "page-obs",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:22 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "OBS Tools overlay setup, visible data and browser source URL.",
+      "final_150": "final-150/obs-tools-099.png",
+      "final_150_bytes": 375109,
+      "webp_150": [
+        "webp-150/obs-tools-099-1600.webp",
+        "webp-150/obs-tools-099-800.webp",
+        "webp-150/obs-tools-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "audio",
+      "raw": "raw-150/audio-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/#system",
+      "active_page": "page-system",
+      "title": "OPS ROOM | Operations Control Centre",
+      "h1": "Modules",
+      "text_sample": "MODULES 30 DEC 2026 03:21:24 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Watch Performance Runway Awareness Network / Comms Map Datalink ",
+      "locked_markers": 0,
+      "pro_markers": 0,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Settings > Audio and voice: outputs, radio character, cabin PA character, callout volume, local voice pack.",
+      "final_150": "final-150/audio-099.png",
+      "final_150_bytes": 351651,
+      "webp_150": [
+        "webp-150/audio-099-1600.webp",
+        "webp-150/audio-099-800.webp",
+        "webp-150/audio-099-400.webp"
+      ]
+    },
+    {
+      "tag": "150",
+      "name": "packs",
+      "raw": "raw-150/packs-150.png",
+      "viewport": {
+        "w": 1267,
+        "h": 791
+      },
+      "pixel_size": [
+        1901,
+        1187
+      ],
+      "url": "/packs",
+      "active_page": "",
+      "title": "Theme, airline and content packs | OPS ROOM",
+      "h1": "Theme & airline packs",
+      "text_sample": "OPS ROOM THEME & AIRLINE PACKS FREE TIER OPS ROOM Theme & airline packs PRO THEME PACKS AND AIRLINE BACKGROUND LIBRARY Your licence Theme packs and the airline library are a Pro fe",
+      "locked_markers": 0,
+      "pro_markers": 8,
+      "em_dashes": 0,
+      "error_toast": false,
+      "doc_w": 1267,
+      "note": "Theme & airline packs page at /packs: theme packs and airline backgrounds with Pro labels, licence key box and BUY PRO button (app free-tier page; no purchase attempted).",
+      "final_150": "final-150/packs-099.png",
+      "final_150_bytes": 378876,
+      "webp_150": [
+        "webp-150/packs-099-1600.webp",
+        "webp-150/packs-099-800.webp",
+        "webp-150/packs-099-400.webp"
+      ]
+    }
+  ],
+  "errors": [],
+  "view_backend": {
+    "100": "launcher",
+    "150": "launcher"
+  },
+  "backend_proc": {
+    "kind": "launcher",
+    "pid": 22324
+  },
+  "launcher_status": {
+    "mode": "tray",
+    "setup_done": true,
+    "first_run": false,
+    "floating_windows": false
+  },
+  "health": {
+    "ok": true,
+    "version": "0.99.0",
+    "product": "OPS ROOM",
+    "refresh_seconds": 15,
+    "simconnect": {
+      "frozen": false,
+      "session_connected": false,
+      "session_age_seconds": null,
+      "python_package_importable": true,
+      "dll_found": true,
+      "dll_path": "C:\\MSFS 2024 SDK\\SimConnect SDK\\lib\\SimConnect.dll",
+      "checked_paths": [
+        "C:/Users/badgu/AppData/Local/Programs/OPS ROOM/SimConnect.dll",
+        "C:/Users/badgu/AppData/Local/Programs/OPS ROOM/Microsoft.FlightSimulator.SimConnect.dll",
+        "C:/WINDOWS/System32/SimConnect.dll",
+        "C:/MSFS 2024 SDK/SimConnect SDK/lib/SimConnect.dll",
+        "C:/MSFS SDK/SimConnect SDK/lib/SimConnect.dll",
+        "C:/MSFS 2020 SDK/SimConnect SDK/lib/SimConnect.dll",
+        "C:/Users/badgu/AppData/Local/MSFS SDK/SimConnect SDK/lib/SimConnect.dll",
+        "C:/Users/badgu/AppData/Local/MSFS 2024 SDK/SimConnect SDK/lib/SimConnect.dll"
+      ],
+      "executable": "C:\\Users\\badgu\\AppData\\Local\\Programs\\OPS ROOM\\OpsRoom.exe"
+    },
+    "runtime": "dotnet",
+    "port_notice": "",
+    "settings_notice": ""
+  },
+  "tier": {
+    "plan": "free",
+    "licensed": false
+  },
+  "console_errors": {
+    "100": [],
+    "150": []
+  },
+  "port_closed_after_exit": true,
+  "finished_utc": "2026-12-30T03:21:53.603442+00:00"
+}

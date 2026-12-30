@@ -1,0 +1,2484 @@
+{
+  "started": "2026-12-30T03:53:32Z",
+  "pages": {
+    "desktop /": {
+      "url": "http://127.0.0.1:4183/",
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "A first officer who knows your airline."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 7,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page at 150% display scaling, with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 640
+        },
+        {
+          "src": "crew-099-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 600
+        },
+        {
+          "src": "ground-099-800.webp",
+          "alt": "OPS ROOM 0.99 Ground Control with the turnaround status, service sequence and GSX panel",
+          "w": 600
+        },
+        {
+          "src": "career-099-800.webp",
+          "alt": "OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings",
+          "w": 600
+        },
+        {
+          "src": "packs-099-800.webp",
+          "alt": "OPS ROOM 0.99 Theme and airline packs page with the theme pack list and licence box",
+          "w": 600
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 14,
+      "textLen": 8560,
+      "status": 200
+    },
+    "desktop /features": {
+      "url": "http://127.0.0.1:4183/features",
+      "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+      "h1s": [
+        "16 modules. One app on your PC."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "fids-098-800.webp",
+          "alt": "OPS ROOM VATSIM FIDS panel",
+          "w": 640
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 25,
+      "textLen": 2500,
+      "status": 200
+    },
+    "desktop /flight": {
+      "url": "http://127.0.0.1:4183/flight",
+      "title": "One flight, from cold and dark to shutdown | OPS ROOM",
+      "h1s": [
+        "One flight, from cold and dark to shutdown."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 14,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "flight-watch-098-800.webp",
+          "alt": "OPS ROOM Flight Watch with live aircraft telemetry",
+          "w": 448
+        },
+        {
+          "src": "dispatch-098-800.webp",
+          "alt": "OPS ROOM Dispatch with a SimBrief route list",
+          "w": 448
+        },
+        {
+          "src": "briefing-098-800.webp",
+          "alt": "OPS ROOM Briefing with route, weather and the SimBrief OFP",
+          "w": 448
+        },
+        {
+          "src": "announcer-098-800.webp",
+          "alt": "OPS ROOM Announcer settings for cabin announcements and voice",
+          "w": 448
+        },
+        {
+          "src": "live-map-098-800.webp",
+          "alt": "OPS ROOM Live Map with ownship, route and ground layout",
+          "w": 448
+        },
+        {
+          "src": "black-box-098-800.webp",
+          "alt": "OPS ROOM Black Box recorder controls and recorded flight graphs",
+          "w": 448
+        },
+        {
+          "src": "announcer-098-800.webp",
+          "alt": "OPS ROOM Announcer settings for cabin announcements and voice",
+          "w": 448
+        },
+        {
+          "src": "performance-098-800.webp",
+          "alt": "OPS ROOM Performance takeoff and landing calculator with live weather",
+          "w": 448
+        },
+        {
+          "src": "logbook-098-800.webp",
+          "alt": "OPS ROOM Logbook with flights, landing rate and totals",
+          "w": 448
+        },
+        {
+          "src": "logbook-098-800.webp",
+          "alt": "OPS ROOM Logbook with flights, landing rate and totals",
+          "w": 448
+        },
+        {
+          "src": "black-box-098-800.webp",
+          "alt": "OPS ROOM Black Box recorder controls and recorded flight graphs",
+          "w": 448
+        },
+        {
+          "src": "career-098-800.webp",
+          "alt": "OPS ROOM Career with rank, pay and contract",
+          "w": 448
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 46,
+      "buttons": 2,
+      "textLen": 4287,
+      "status": 200
+    },
+    "desktop /airline-packs": {
+      "url": "http://127.0.0.1:4183/airline-packs",
+      "title": "Airline announcement packs: hear real clips | OPS ROOM",
+      "h1s": [
+        "Every airline, its own crew."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "packs-098-800.webp",
+          "alt": "OPS ROOM Theme and airline packs screen",
+          "w": 590
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 6,
+      "textLen": 1290,
+      "status": 200
+    },
+    "desktop /screenshots": {
+      "url": "http://127.0.0.1:4183/screenshots",
+      "title": "OPS ROOM Screenshots: Real Panels from the App",
+      "h1s": [
+        "Inside OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 21,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "status-board-098-1600.webp",
+          "alt": "OPS ROOM Status Board",
+          "w": 1120
+        },
+        {
+          "src": "crew-098-800.webp",
+          "alt": "OPS ROOM Crew",
+          "w": 546
+        },
+        {
+          "src": "career-ranks-098-800.webp",
+          "alt": "OPS ROOM Career ranks",
+          "w": 546
+        },
+        {
+          "src": "career-098-800.webp",
+          "alt": "OPS ROOM Career",
+          "w": 546
+        },
+        {
+          "src": "briefing-098-800.webp",
+          "alt": "OPS ROOM Briefing",
+          "w": 546
+        },
+        {
+          "src": "dispatch-098-800.webp",
+          "alt": "OPS ROOM Dispatch",
+          "w": 546
+        },
+        {
+          "src": "flight-watch-098-800.webp",
+          "alt": "OPS ROOM Flight Watch",
+          "w": 546
+        },
+        {
+          "src": "live-map-098-800.webp",
+          "alt": "OPS ROOM Live Map",
+          "w": 546
+        },
+        {
+          "src": "raas-098-800.webp",
+          "alt": "OPS ROOM Runway Awareness",
+          "w": 546
+        },
+        {
+          "src": "ground-098-800.webp",
+          "alt": "OPS ROOM Ground Control",
+          "w": 546
+        },
+        {
+          "src": "announcer-098-800.webp",
+          "alt": "OPS ROOM Announcer and cabin",
+          "w": 546
+        },
+        {
+          "src": "logbook-098-800.webp",
+          "alt": "OPS ROOM Logbook",
+          "w": 546
+        },
+        {
+          "src": "fleet-098-800.webp",
+          "alt": "OPS ROOM Fleet hangar",
+          "w": 546
+        },
+        {
+          "src": "black-box-098-800.webp",
+          "alt": "OPS ROOM Black Box",
+          "w": 546
+        },
+        {
+          "src": "packs-098-800.webp",
+          "alt": "OPS ROOM Airline packs",
+          "w": 546
+        },
+        {
+          "src": "settings-098-800.webp",
+          "alt": "OPS ROOM Settings",
+          "w": 546
+        },
+        {
+          "src": "audio-098-800.webp",
+          "alt": "OPS ROOM Audio and voice",
+          "w": 546
+        },
+        {
+          "src": "fids-098-800.webp",
+          "alt": "OPS ROOM VATSIM FIDS",
+          "w": 546
+        },
+        {
+          "src": "streamer-098-800.webp",
+          "alt": "OPS ROOM Streamer kit",
+          "w": 546
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 21,
+      "textLen": 837,
+      "status": 200
+    },
+    "desktop /demo": {
+      "url": "http://127.0.0.1:4183/demo",
+      "title": "Live demo: OPS ROOM",
+      "h1s": [
+        "See OPS ROOM before you install."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 9,
+      "textLen": 748,
+      "status": 200
+    },
+    "desktop /getting-started": {
+      "url": "http://127.0.0.1:4183/getting-started",
+      "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "Set up OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 8,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "status-board-098-800.webp",
+          "alt": "",
+          "w": 540
+        },
+        {
+          "src": "live-map-098-800.webp",
+          "alt": "",
+          "w": 540
+        },
+        {
+          "src": "setup-first-run-098-800.webp",
+          "alt": "OPS ROOM first-run setup: How should OPS ROOM start?",
+          "w": 760
+        },
+        {
+          "src": "setup-startup-windows-800.webp",
+          "alt": "OPS ROOM Settings, Startup and windows section with the start mode and simulator toggle",
+          "w": 760
+        },
+        {
+          "src": "setup-host-console-800.webp",
+          "alt": "OPS ROOM Host status console with system connections and tablet and LAN access",
+          "w": 760
+        },
+        {
+          "src": "status-board-098-800.webp",
+          "alt": "OPS ROOM Status Board with an active flight, aircraft position and advisories",
+          "w": 760
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 46,
+      "buttons": 2,
+      "textLen": 6870,
+      "status": 200
+    },
+    "desktop /documentation": {
+      "url": "http://127.0.0.1:4183/documentation",
+      "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+      "h1s": [
+        "Reference guides."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 2,
+      "textLen": 4421,
+      "status": 200
+    },
+    "desktop /download": {
+      "url": "http://127.0.0.1:4183/download",
+      "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+      "h1s": [
+        "OPS ROOM for Windows."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 41,
+      "buttons": 2,
+      "textLen": 839,
+      "status": 200
+    },
+    "desktop /changelog": {
+      "url": "http://127.0.0.1:4183/changelog",
+      "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+      "h1s": [
+        "What's new."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 2,
+      "textLen": 572,
+      "status": 200
+    },
+    "desktop /support": {
+      "url": "http://127.0.0.1:4183/support",
+      "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+      "h1s": [
+        "Get help with OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 3,
+      "textLen": 737,
+      "status": 200
+    },
+    "desktop /contact": {
+      "url": "http://127.0.0.1:4183/contact",
+      "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+      "h1s": [
+        "Get help with OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 3,
+      "textLen": 737,
+      "status": 200
+    },
+    "desktop /discord": {
+      "url": "http://127.0.0.1:4183/discord",
+      "title": "OPS ROOM Discord: Community Help and Feedback",
+      "h1s": [
+        "OPS ROOM on Discord."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 796,
+      "status": 200
+    },
+    "desktop /faq": {
+      "url": "http://127.0.0.1:4183/faq",
+      "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+      "h1s": [
+        "Frequently asked questions."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 2,
+      "textLen": 1272,
+      "status": 200
+    },
+    "desktop /privacy": {
+      "url": "http://127.0.0.1:4183/privacy",
+      "title": "Privacy Policy: OPS ROOM",
+      "h1s": [
+        "Privacy Policy"
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 2,
+      "textLen": 9912,
+      "status": 200
+    },
+    "desktop /appeal": {
+      "url": "http://127.0.0.1:4183/appeal",
+      "title": "Appeal a Moderation Action",
+      "h1s": [
+        "Appeal a moderation action"
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 3,
+      "textLen": 786,
+      "status": 200
+    },
+    "desktop /leaderboard": {
+      "url": "http://127.0.0.1:4183/leaderboard",
+      "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+      "h1s": [
+        "Community flight leaderboard."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 35,
+      "buttons": 5,
+      "textLen": 793,
+      "status": 200
+    },
+    "desktop /efb-apps": {
+      "url": "http://127.0.0.1:4183/efb-apps",
+      "title": "Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM",
+      "h1s": [
+        "Best MSFS 2024 EFB apps in 2026."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 2,
+      "textLen": 1077,
+      "status": 200
+    },
+    "desktop /press": {
+      "url": "http://127.0.0.1:4183/press",
+      "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+      "h1s": [
+        "Press release."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 38,
+      "buttons": 4,
+      "textLen": 5999,
+      "status": 200
+    },
+    "desktop /pro": {
+      "url": "http://127.0.0.1:4183/pro",
+      "title": "Page not found: OPS ROOM",
+      "h1s": [
+        "This page does not exist."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1440,
+      "innerW": 1440,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 578,
+      "status": 200
+    },
+    "laptop /": {
+      "url": "http://127.0.0.1:4183/",
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "A first officer who knows your airline."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1280,
+      "innerW": 1280,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 7,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page at 150% display scaling, with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 640
+        },
+        {
+          "src": "crew-099-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 600
+        },
+        {
+          "src": "ground-099-800.webp",
+          "alt": "OPS ROOM 0.99 Ground Control with the turnaround status, service sequence and GSX panel",
+          "w": 600
+        },
+        {
+          "src": "career-099-800.webp",
+          "alt": "OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings",
+          "w": 600
+        },
+        {
+          "src": "packs-099-800.webp",
+          "alt": "OPS ROOM 0.99 Theme and airline packs page with the theme pack list and licence box",
+          "w": 600
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 14,
+      "textLen": 8560,
+      "status": 200
+    },
+    "laptop /features": {
+      "url": "http://127.0.0.1:4183/features",
+      "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+      "h1s": [
+        "16 modules. One app on your PC."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1280,
+      "innerW": 1280,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "fids-098-800.webp",
+          "alt": "OPS ROOM VATSIM FIDS panel",
+          "w": 640
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 25,
+      "textLen": 2500,
+      "status": 200
+    },
+    "laptop /pro": {
+      "url": "http://127.0.0.1:4183/pro",
+      "title": "Page not found: OPS ROOM",
+      "h1s": [
+        "This page does not exist."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 1280,
+      "innerW": 1280,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 578,
+      "status": 200
+    },
+    "tablet /": {
+      "url": "http://127.0.0.1:4183/",
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "A first officer who knows your airline."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 768,
+      "innerW": 768,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 7,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page at 150% display scaling, with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 688
+        },
+        {
+          "src": "crew-099-800.webp",
+          "alt": "OPS ROOM 0.99 Crew page with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 728
+        },
+        {
+          "src": "ground-099-800.webp",
+          "alt": "OPS ROOM 0.99 Ground Control with the turnaround status, service sequence and GSX panel",
+          "w": 728
+        },
+        {
+          "src": "career-099-800.webp",
+          "alt": "OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings",
+          "w": 728
+        },
+        {
+          "src": "packs-099-800.webp",
+          "alt": "OPS ROOM 0.99 Theme and airline packs page with the theme pack list and licence box",
+          "w": 728
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 14,
+      "textLen": 8509,
+      "status": 200
+    },
+    "tablet /features": {
+      "url": "http://127.0.0.1:4183/features",
+      "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+      "h1s": [
+        "16 modules. One app on your PC."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 768,
+      "innerW": 768,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "fids-098-800.webp",
+          "alt": "OPS ROOM VATSIM FIDS panel",
+          "w": 698
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 25,
+      "textLen": 2449,
+      "status": 200
+    },
+    "tablet /pro": {
+      "url": "http://127.0.0.1:4183/pro",
+      "title": "Page not found: OPS ROOM",
+      "h1s": [
+        "This page does not exist."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 768,
+      "innerW": 768,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 527,
+      "status": 200
+    },
+    "mobile /": {
+      "url": "http://127.0.0.1:4183/",
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "A first officer who knows your airline."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 7,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM 0.99 Crew page at 150% display scaling, with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 349
+        },
+        {
+          "src": "crew-099-400.webp",
+          "alt": "OPS ROOM 0.99 Crew page with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 349
+        },
+        {
+          "src": "ground-099-400.webp",
+          "alt": "OPS ROOM 0.99 Ground Control with the turnaround status, service sequence and GSX panel",
+          "w": 349
+        },
+        {
+          "src": "career-099-400.webp",
+          "alt": "OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings",
+          "w": 349
+        },
+        {
+          "src": "packs-099-400.webp",
+          "alt": "OPS ROOM 0.99 Theme and airline packs page with the theme pack list and licence box",
+          "w": 349
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 14,
+      "textLen": 8550,
+      "status": 200
+    },
+    "mobile /features": {
+      "url": "http://127.0.0.1:4183/features",
+      "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+      "h1s": [
+        "16 modules. One app on your PC."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "fids-098-400.webp",
+          "alt": "OPS ROOM VATSIM FIDS panel",
+          "w": 340
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 25,
+      "textLen": 2449,
+      "status": 200
+    },
+    "mobile /flight": {
+      "url": "http://127.0.0.1:4183/flight",
+      "title": "One flight, from cold and dark to shutdown | OPS ROOM",
+      "h1s": [
+        "One flight, from cold and dark to shutdown."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 14,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "flight-watch-098-400.webp",
+          "alt": "OPS ROOM Flight Watch with live aircraft telemetry",
+          "w": 348
+        },
+        {
+          "src": "dispatch-098-400.webp",
+          "alt": "OPS ROOM Dispatch with a SimBrief route list",
+          "w": 348
+        },
+        {
+          "src": "briefing-098-400.webp",
+          "alt": "OPS ROOM Briefing with route, weather and the SimBrief OFP",
+          "w": 348
+        },
+        {
+          "src": "announcer-098-400.webp",
+          "alt": "OPS ROOM Announcer settings for cabin announcements and voice",
+          "w": 348
+        },
+        {
+          "src": "live-map-098-400.webp",
+          "alt": "OPS ROOM Live Map with ownship, route and ground layout",
+          "w": 348
+        },
+        {
+          "src": "black-box-098-400.webp",
+          "alt": "OPS ROOM Black Box recorder controls and recorded flight graphs",
+          "w": 348
+        },
+        {
+          "src": "announcer-098-400.webp",
+          "alt": "OPS ROOM Announcer settings for cabin announcements and voice",
+          "w": 348
+        },
+        {
+          "src": "performance-098-400.webp",
+          "alt": "OPS ROOM Performance takeoff and landing calculator with live weather",
+          "w": 348
+        },
+        {
+          "src": "logbook-098-400.webp",
+          "alt": "OPS ROOM Logbook with flights, landing rate and totals",
+          "w": 348
+        },
+        {
+          "src": "logbook-098-400.webp",
+          "alt": "OPS ROOM Logbook with flights, landing rate and totals",
+          "w": 348
+        },
+        {
+          "src": "black-box-098-400.webp",
+          "alt": "OPS ROOM Black Box recorder controls and recorded flight graphs",
+          "w": 348
+        },
+        {
+          "src": "career-098-400.webp",
+          "alt": "OPS ROOM Career with rank, pay and contract",
+          "w": 348
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 46,
+      "buttons": 2,
+      "textLen": 4236,
+      "status": 200
+    },
+    "mobile /airline-packs": {
+      "url": "http://127.0.0.1:4183/airline-packs",
+      "title": "Airline announcement packs: hear real clips | OPS ROOM",
+      "h1s": [
+        "Every airline, its own crew."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "packs-098-400.webp",
+          "alt": "OPS ROOM Theme and airline packs screen",
+          "w": 348
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 6,
+      "textLen": 1239,
+      "status": 200
+    },
+    "mobile /screenshots": {
+      "url": "http://127.0.0.1:4183/screenshots",
+      "title": "OPS ROOM Screenshots: Real Panels from the App",
+      "h1s": [
+        "Inside OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 21,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "status-board-098-400.webp",
+          "alt": "OPS ROOM Status Board",
+          "w": 348
+        },
+        {
+          "src": "crew-098-400.webp",
+          "alt": "OPS ROOM Crew",
+          "w": 348
+        },
+        {
+          "src": "career-ranks-098-400.webp",
+          "alt": "OPS ROOM Career ranks",
+          "w": 348
+        },
+        {
+          "src": "career-098-400.webp",
+          "alt": "OPS ROOM Career",
+          "w": 348
+        },
+        {
+          "src": "briefing-098-400.webp",
+          "alt": "OPS ROOM Briefing",
+          "w": 348
+        },
+        {
+          "src": "dispatch-098-400.webp",
+          "alt": "OPS ROOM Dispatch",
+          "w": 348
+        },
+        {
+          "src": "flight-watch-098-400.webp",
+          "alt": "OPS ROOM Flight Watch",
+          "w": 348
+        },
+        {
+          "src": "live-map-098-400.webp",
+          "alt": "OPS ROOM Live Map",
+          "w": 348
+        },
+        {
+          "src": "raas-098-400.webp",
+          "alt": "OPS ROOM Runway Awareness",
+          "w": 348
+        },
+        {
+          "src": "ground-098-400.webp",
+          "alt": "OPS ROOM Ground Control",
+          "w": 348
+        },
+        {
+          "src": "announcer-098-400.webp",
+          "alt": "OPS ROOM Announcer and cabin",
+          "w": 348
+        },
+        {
+          "src": "logbook-098-400.webp",
+          "alt": "OPS ROOM Logbook",
+          "w": 348
+        },
+        {
+          "src": "fleet-098-400.webp",
+          "alt": "OPS ROOM Fleet hangar",
+          "w": 348
+        },
+        {
+          "src": "black-box-098-400.webp",
+          "alt": "OPS ROOM Black Box",
+          "w": 348
+        },
+        {
+          "src": "packs-098-400.webp",
+          "alt": "OPS ROOM Airline packs",
+          "w": 348
+        },
+        {
+          "src": "settings-098-400.webp",
+          "alt": "OPS ROOM Settings",
+          "w": 348
+        },
+        {
+          "src": "audio-098-400.webp",
+          "alt": "OPS ROOM Audio and voice",
+          "w": 348
+        },
+        {
+          "src": "fids-098-400.webp",
+          "alt": "OPS ROOM VATSIM FIDS",
+          "w": 348
+        },
+        {
+          "src": "streamer-098-400.webp",
+          "alt": "OPS ROOM Streamer kit",
+          "w": 348
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 21,
+      "textLen": 786,
+      "status": 200
+    },
+    "mobile /demo": {
+      "url": "http://127.0.0.1:4183/demo",
+      "title": "Live demo: OPS ROOM",
+      "h1s": [
+        "See OPS ROOM before you install."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 9,
+      "textLen": 697,
+      "status": 200
+    },
+    "mobile /getting-started": {
+      "url": "http://127.0.0.1:4183/getting-started",
+      "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "Set up OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 8,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "status-board-098-400.webp",
+          "alt": "",
+          "w": 348
+        },
+        {
+          "src": "live-map-098-400.webp",
+          "alt": "",
+          "w": 348
+        },
+        {
+          "src": "setup-first-run-098-400.webp",
+          "alt": "OPS ROOM first-run setup: How should OPS ROOM start?",
+          "w": 348
+        },
+        {
+          "src": "setup-startup-windows-400.webp",
+          "alt": "OPS ROOM Settings, Startup and windows section with the start mode and simulator toggle",
+          "w": 348
+        },
+        {
+          "src": "setup-host-console-400.webp",
+          "alt": "OPS ROOM Host status console with system connections and tablet and LAN access",
+          "w": 348
+        },
+        {
+          "src": "status-board-098-400.webp",
+          "alt": "OPS ROOM Status Board with an active flight, aircraft position and advisories",
+          "w": 348
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 46,
+      "buttons": 2,
+      "textLen": 6820,
+      "status": 200
+    },
+    "mobile /documentation": {
+      "url": "http://127.0.0.1:4183/documentation",
+      "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+      "h1s": [
+        "Reference guides."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 2,
+      "textLen": 4370,
+      "status": 200
+    },
+    "mobile /download": {
+      "url": "http://127.0.0.1:4183/download",
+      "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+      "h1s": [
+        "OPS ROOM for Windows."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 41,
+      "buttons": 2,
+      "textLen": 788,
+      "status": 200
+    },
+    "mobile /changelog": {
+      "url": "http://127.0.0.1:4183/changelog",
+      "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+      "h1s": [
+        "What's new."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 2,
+      "textLen": 521,
+      "status": 200
+    },
+    "mobile /support": {
+      "url": "http://127.0.0.1:4183/support",
+      "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+      "h1s": [
+        "Get help with OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 3,
+      "textLen": 686,
+      "status": 200
+    },
+    "mobile /contact": {
+      "url": "http://127.0.0.1:4183/contact",
+      "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+      "h1s": [
+        "Get help with OPS ROOM."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 3,
+      "textLen": 686,
+      "status": 200
+    },
+    "mobile /discord": {
+      "url": "http://127.0.0.1:4183/discord",
+      "title": "OPS ROOM Discord: Community Help and Feedback",
+      "h1s": [
+        "OPS ROOM on Discord."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 745,
+      "status": 200
+    },
+    "mobile /faq": {
+      "url": "http://127.0.0.1:4183/faq",
+      "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+      "h1s": [
+        "Frequently asked questions."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 2,
+      "textLen": 1220,
+      "status": 200
+    },
+    "mobile /privacy": {
+      "url": "http://127.0.0.1:4183/privacy",
+      "title": "Privacy Policy: OPS ROOM",
+      "h1s": [
+        "Privacy Policy"
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 2,
+      "textLen": 9860,
+      "status": 200
+    },
+    "mobile /appeal": {
+      "url": "http://127.0.0.1:4183/appeal",
+      "title": "Appeal a Moderation Action",
+      "h1s": [
+        "Appeal a moderation action"
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 34,
+      "buttons": 3,
+      "textLen": 734,
+      "status": 200
+    },
+    "mobile /leaderboard": {
+      "url": "http://127.0.0.1:4183/leaderboard",
+      "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+      "h1s": [
+        "Community flight leaderboard."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 35,
+      "buttons": 5,
+      "textLen": 742,
+      "status": 200
+    },
+    "mobile /efb-apps": {
+      "url": "http://127.0.0.1:4183/efb-apps",
+      "title": "Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM",
+      "h1s": [
+        "Best MSFS 2024 EFB apps in 2026."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 36,
+      "buttons": 2,
+      "textLen": 984,
+      "status": 200
+    },
+    "mobile /press": {
+      "url": "http://127.0.0.1:4183/press",
+      "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+      "h1s": [
+        "Press release."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 38,
+      "buttons": 4,
+      "textLen": 5948,
+      "status": 200
+    },
+    "mobile /pro": {
+      "url": "http://127.0.0.1:4183/pro",
+      "title": "Page not found: OPS ROOM",
+      "h1s": [
+        "This page does not exist."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 390,
+      "innerW": 390,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 527,
+      "status": 200
+    },
+    "small /": {
+      "url": "http://127.0.0.1:4183/",
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "h1s": [
+        "A first officer who knows your airline."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 360,
+      "innerW": 360,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 7,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM 0.99 Crew page at 150% display scaling, with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 320
+        },
+        {
+          "src": "crew-099-400.webp",
+          "alt": "OPS ROOM 0.99 Crew page with Iris, Miles, Rex and Sana and the list of Pro features",
+          "w": 320
+        },
+        {
+          "src": "ground-099-400.webp",
+          "alt": "OPS ROOM 0.99 Ground Control with the turnaround status, service sequence and GSX panel",
+          "w": 320
+        },
+        {
+          "src": "career-099-400.webp",
+          "alt": "OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings",
+          "w": 320
+        },
+        {
+          "src": "packs-099-400.webp",
+          "alt": "OPS ROOM 0.99 Theme and airline packs page with the theme pack list and licence box",
+          "w": 320
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 42,
+      "buttons": 14,
+      "textLen": 8550,
+      "status": 200
+    },
+    "small /features": {
+      "url": "http://127.0.0.1:4183/features",
+      "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+      "h1s": [
+        "16 modules. One app on your PC."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 360,
+      "innerW": 360,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 3,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "fids-098-400.webp",
+          "alt": "OPS ROOM VATSIM FIDS panel",
+          "w": 310
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 25,
+      "textLen": 2449,
+      "status": 200
+    },
+    "small /pro": {
+      "url": "http://127.0.0.1:4183/pro",
+      "title": "Page not found: OPS ROOM",
+      "h1s": [
+        "This page does not exist."
+      ],
+      "emDashes": 0,
+      "enDashes": 0,
+      "docW": 360,
+      "innerW": 360,
+      "xOverflow": 0,
+      "overflow": [],
+      "broken": [],
+      "noAlt": 0,
+      "imageCount": 2,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        },
+        {
+          "src": "opsroom-mark-64.png?v=2",
+          "alt": "",
+          "w": 64
+        }
+      ],
+      "proLinks": [],
+      "emptyLinks": 0,
+      "buttonsNoName": 0,
+      "artifacts": [],
+      "links": 37,
+      "buttons": 2,
+      "textLen": 527,
+      "status": 200
+    }
+  },
+  "interactions": {
+    "desktop_hero": {
+      "h1": {
+        "x": 160,
+        "y": 155.390625,
+        "width": 442.359375,
+        "height": 199.21875,
+        "top": 155.390625,
+        "right": 602.359375,
+        "bottom": 354.609375,
+        "left": 160
+      },
+      "img": {
+        "x": 717.078125,
+        "y": 179.671875,
+        "width": 561.921875,
+        "height": 351.1875,
+        "top": 179.671875,
+        "right": 1279,
+        "bottom": 530.859375,
+        "left": 717.078125
+      },
+      "lead": {
+        "x": 160,
+        "y": 373,
+        "width": 486.4375,
+        "height": 119,
+        "top": 373,
+        "right": 646.4375,
+        "bottom": 492,
+        "left": 160
+      },
+      "vh": 900
+    },
+    "hear_play": {
+      "aria_pressed": "true",
+      "src": "/audio/crew/iris.mp3"
+    },
+    "hear_pause": {
+      "class": "crew-row is-active",
+      "live": "Paused Iris.",
+      "aria_pressed": "true"
+    },
+    "try_fo": {
+      "example": "Positive rate. Gear up.",
+      "status": "Voice relay is not answering. Playing a saved sample.",
+      "audio_src": "/audio/crew/rex.mp3"
+    },
+    "hero_anchor_scrollY": 701,
+    "mobile_hero": {
+      "h1": {
+        "x": 20,
+        "y": 127.390625,
+        "width": 350,
+        "height": 80,
+        "top": 127.390625,
+        "right": 370,
+        "bottom": 207.390625,
+        "left": 20
+      },
+      "img": {
+        "x": 21,
+        "y": 513.859375,
+        "width": 348,
+        "height": 217.5,
+        "top": 513.859375,
+        "right": 369,
+        "bottom": 731.359375,
+        "left": 21
+      },
+      "lead": {
+        "x": 20,
+        "y": 225.78125,
+        "width": 350,
+        "height": 104.125,
+        "top": 225.78125,
+        "right": 370,
+        "bottom": 329.90625,
+        "left": 20
+      },
+      "vh": 844
+    },
+    "mobile_menu": {
+      "class": "site-links open",
+      "links": [
+        "Modules",
+        "Setup",
+        "Flight story",
+        "Live demo",
+        "Download",
+        "Airline packs",
+        "Documentation",
+        "Screenshots",
+        "FAQ",
+        "Changelog",
+        "Support",
+        "Discord",
+        "Leaderboard",
+        "Press"
+      ]
+    }
+  },
+  "flag_on": {
+    "desktop_home": {
+      "nav": [
+        "Modules",
+        "Setup",
+        "Flight story",
+        "Live demo",
+        "Pro",
+        "Download",
+        "Airline packs",
+        "Documentation",
+        "Screenshots",
+        "FAQ",
+        "Changelog",
+        "Support",
+        "Discord",
+        "Leaderboard",
+        "Press"
+      ],
+      "footerPro": 1,
+      "homePro": 1,
+      "proLinks": [
+        "/pro"
+      ]
+    },
+    "desktop_pro": {
+      "h1s": [
+        "A first officer, a working cabin and a career."
+      ],
+      "title": "OPS ROOM Pro: first officer, cabin and career | OPS ROOM",
+      "buyButton": 0,
+      "comingSoon": [
+        "Pro is coming soon."
+      ],
+      "text": "OPS ROOM PRO\n\nA first officer, a working cabin and a career.\n\nOne licence adds the crew, the cabin, the career, the airline packs and the pilot tools to the free OPS ROOM app.\n\nFour first officers with PTT commands and callouts\nCabin service, PA score, special passengers and SOP packs\nSeven career ranks, up to 8 profiles and a fleet hangar\n140 more airline packs, cloud logbook and streamer kit\nGSX automation, live taxi guidance and diversion report\nOne-time licence\n\n\u20ac24.99\n\nPaid once \u00b7 up to 6 PCs\n\n\u20ac24.99 including VAT. Total charged at checkout: \u20ac24.99.\n\nNo extra tax is added at checkout.\n\nCo",
+      "proLinks": [
+        "/pro"
+      ]
+    },
+    "mobile_home": {
+      "nav": [
+        "Modules",
+        "Setup",
+        "Flight story",
+        "Live demo",
+        "Pro",
+        "Download",
+        "Airline packs",
+        "Documentation",
+        "Screenshots",
+        "FAQ",
+        "Changelog",
+        "Support",
+        "Discord",
+        "Leaderboard",
+        "Press"
+      ],
+      "footerPro": 1,
+      "homePro": 1,
+      "proLinks": [
+        "/pro"
+      ]
+    },
+    "mobile_pro": {
+      "h1s": [
+        "A first officer, a working cabin and a career."
+      ],
+      "title": "OPS ROOM Pro: first officer, cabin and career | OPS ROOM",
+      "buyButton": 0,
+      "comingSoon": [
+        "Pro is coming soon."
+      ],
+      "text": "OPS ROOM PRO\n\nA first officer, a working cabin and a career.\n\nOne licence adds the crew, the cabin, the career, the airline packs and the pilot tools to the free OPS ROOM app.\n\nFour first officers with PTT commands and callouts\nCabin service, PA score, special passengers and SOP packs\nSeven career ranks, up to 8 profiles and a fleet hangar\n140 more airline packs, cloud logbook and streamer kit\nGSX automation, live taxi guidance and diversion report\nOne-time licence\n\n\u20ac24.99\n\nPaid once \u00b7 up to 6 PCs\n\n\u20ac24.99 including VAT. Total charged at checkout: \u20ac24.99.\n\nNo extra tax is added at checkout.\n\nCo",
+      "proLinks": [
+        "/pro"
+      ]
+    }
+  },
+  "buy_on": {
+    "count": 1,
+    "text": "Buy Pro: \u20ac24.99",
+    "errorNote": [
+      "Checkout is not open yet. Nothing was charged."
+    ],
+    "buttonAfter": "Buy Pro: \u20ac24.99",
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "pageerr": []
+  },
+  "failures": [],
+  "finished": "2026-12-30T03:56:26Z",
+  "failure_count": 0
+}

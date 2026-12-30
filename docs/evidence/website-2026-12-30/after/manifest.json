@@ -1,0 +1,15 @@
+{
+  "captured": "2026-12-30T03:57:07Z",
+  "server_off": "http://127.0.0.1:4183",
+  "server_on": "http://127.0.0.1:4184",
+  "screens": [
+    "home-desktop-top.png, home-desktop-full.png",
+    "pro-off-desktop.png",
+    "home-desktop-proon-full.png",
+    "pro-desktop-top.png, pro-desktop-full.png",
+    "home-mobile-top.png, home-mobile-full.png",
+    "pro-off-mobile.png",
+    "home-mobile-proon-full.png",
+    "pro-mobile-top.png, pro-mobile-full.png"
+  ]
+}

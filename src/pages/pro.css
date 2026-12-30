@@ -1,8 +1,26 @@
-/* OPS ROOM Pro page and thank-you page.
-   Tokens come from src/index.css. Public preview: hero with price card,
-   every Pro item with its real screen, free band and activation steps. */
+/* OPS ROOM Pro page and thank-you page, website round 2026-12-30.
+   Tokens come from src/index.css. Gated by /api/pro-page.json; sales state
+   comes from /api/stripe/status. */
 
 .pro-page { padding-top: clamp(2.25rem, 4.5vw, 3.75rem); }
+.home-kicker {
+  margin-bottom: 0.85rem;
+  color: var(--acc);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.pro-price-tax { margin-top: 0.75rem; color: var(--text); font-size: 0.875rem; line-height: 1.5; }
+.pro-compare { max-width: 1020px; margin-left: auto; margin-right: auto; }
+.pro-shot figcaption {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
 
 /* ---------- Hero ---------- */
 .pro-hero {
@@ -132,6 +150,7 @@
   min-width: 0;
 }
 .pro-shot { margin: 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.pro-shot figcaption { border-top: 1px solid var(--border); border-bottom: 0; background: var(--bg-elev); }
 .pro-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
 .pro-item-body { padding: 1.15rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .pro-item-body h3 { font-size: 1.15rem; letter-spacing: -0.01em; }

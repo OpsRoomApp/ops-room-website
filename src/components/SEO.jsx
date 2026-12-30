@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { SITE, PAGE_KEYWORDS } from '../config/seo.js';
 
-export default function SEO({ title, description, path = '', keywords }) {
+export default function SEO({ title, description, path = '', keywords, noindex = false }) {
   const pageUrl = path ? `${SITE.url}${path}` : SITE.url;
   const kw = keywords || PAGE_KEYWORDS[path.replace(/^\//, '')] || PAGE_KEYWORDS.home;
 
@@ -9,6 +9,7 @@ export default function SEO({ title, description, path = '', keywords }) {
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
       <meta name="keywords" content={kw} />
       <link rel="canonical" href={pageUrl} />
       <meta property="og:title" content={title} />

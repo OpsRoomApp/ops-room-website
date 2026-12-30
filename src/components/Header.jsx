@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
+import { useProPage } from '../hooks/useProPage.js';
 
 /*
  * Short primary nav (5 links) + one "More" menu + one Download button.
@@ -8,7 +9,6 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 const NAV_LINKS = [
   { to: '/features', label: 'Modules' },
   { to: '/getting-started', label: 'Setup' },
-  { to: '/pro', label: 'Pro', soon: true },
   { to: '/flight', label: 'Flight story' },
   { to: '/demo', label: 'Live demo' },
 ];
@@ -49,6 +49,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
+  const { enabled: proEnabled } = useProPage();
   const toggleRef = useRef(null);
   const moreRef = useRef(null);
   const moreBtnRef = useRef(null);
@@ -104,9 +105,16 @@ export default function Header() {
               className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
             >
               {l.label}
-              {l.soon && <span className="site-link-tag">Soon</span>}
             </NavLink>
           ))}
+          {proEnabled && (
+            <NavLink
+              to="/pro"
+              className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
+            >
+              Pro
+            </NavLink>
+          )}
           <Link to="/download" className="site-link site-link--mobile">Download</Link>
           <div className="site-mobile-more">
             {MORE_GROUPS.map((g) => (

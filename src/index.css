@@ -31,8 +31,9 @@
   --red: #ff4d6a;
 
   /* Type */
-  --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+  /* System fonts only: no external font request on the critical path. */
+  --font-sans: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', monospace;
 
   /* Geometry */
   --r-sm: 8px;

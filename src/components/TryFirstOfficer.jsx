@@ -213,13 +213,10 @@ export default function TryFirstOfficer() {
   const disabled = busy || trimmed.length === 0;
 
   return (
-    <section className="section home-crew crew-studio crew-studio--try" id="try-the-first-officer" aria-labelledby="try-the-first-officer-title">
-      <div className="container">
-        <div className="section-head">
-          <h2 id="try-the-first-officer-title">Try the first officer.</h2>
-          <p>Type up to 120 characters. A real first officer voice speaks it.</p>
-        </div>
-        <div className="crew-panel crew-try">
+    <div className="crew-studio crew-studio--try home-proof-col">
+      <h3 id="try-the-first-officer-title">Type a line and hear it</h3>
+      <p className="home-proof-sub">Pick a voice and type up to 120 characters. The live relay speaks it; a saved clip plays if the relay is busy.</p>
+      <div className="crew-panel crew-try" aria-labelledby="try-the-first-officer-title">
           <form className="crew-try-grid" onSubmit={onSubmit}>
             <div className="crew-voice-col">
               <span className="crew-field-label" id="try-fo-voice-label">Voice</span>
@@ -279,8 +276,7 @@ export default function TryFirstOfficer() {
             </div>
           </form>
           <audio ref={audioRef} preload="none" aria-hidden="true" />
-        </div>
       </div>
-    </section>
+    </div>
   );
 }
