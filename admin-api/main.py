@@ -45,6 +45,7 @@ import app_stripe  # round 0.58.0: Stripe Checkout for Pro + licence key deliver
 import app_gifts  # round 5: gift Pro licences to current Discord members (prepared)
 import fo_relay  # round 0.79.0: First Officer casual conversation relay (server-side key)
 import app_try_voice  # round 3: public Try the first officer demo voice (rate limited, cached)
+import flightwatch  # round 2026-12-30: /flightwatch live map + Ops Room opt-in
 import server_admin  # round 0.80: Admin Server page (masked env keys, restarts, FreeLLMAPI usage)
 import freellmapi_admin  # round 0.80 follow-up: FreeLLMAPI dashboard proxy + provider key management
 import billing  # Billing page: Stripe sales (live/test apart), expenses, projections
@@ -99,6 +100,10 @@ async def _startup() -> None:
         pass
     try:
         feedback.init_db()
+    except Exception:
+        pass
+    try:
+        flightwatch.start_tasks()
     except Exception:
         pass
 
@@ -164,6 +169,7 @@ app.include_router(server_admin.router)
 app.include_router(freellmapi_admin.router)
 app.include_router(freellmapi_admin.dashboard_router)
 app.include_router(billing.router)
+app.include_router(flightwatch.router)
 
 
 @app.get("/api/ping")
