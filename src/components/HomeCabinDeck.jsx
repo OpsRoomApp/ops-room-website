@@ -46,41 +46,57 @@ export function buildModel(code) {
   const tailRows = 9;
   const cols = noseRows + L.rows + tailRows;
   const W = 960;
-  const H = 340;
-  const cy = H / 2;
   const padX = 34;
   const sx = (W - padX * 2) / cols;
-  const bandH = code === 'A320' ? 15 : 11.5;
-  const bayH = nB * bandH;
-  const fusH = Math.max(104, bayH + 20);
-  const y0 = cy - bayH / 2;
   const xOf = (c) => padX + (c + 0.5) * sx;
-  const yOf = (b) => y0 + (b + 0.5) * bandH;
   const colOfRow = (row) => noseRows - 1 + row;
+  // Owner reference a320-outline.svg: viewBox 0 0 2000 700, centreline y=350,
+  // straight sides x=200..1560 at y=290/410, nose tip x=20, tail end x=1908,
+  // stub tips y=120/580. One uniform scale maps the straight hull onto the
+  // cabin rows, so the outline keeps the exact reference shape.
+  const rowLeft = xOf(noseRows - 1) - sx / 2;
+  const rowRight = xOf(noseRows + L.rows - 1) + sx / 2;
+  const k = (rowRight - rowLeft) / 1360;
+  const fusH = 120 * k;
+  const half = fusH / 2;
+  const bandH = Math.max(2.6, (fusH - 8) / nB);
+  const bayH = nB * bandH;
+  const cy = Math.ceil(230 * k + 16);
+  const H = cy * 2;
+  const y0 = cy - bayH / 2;
+  const yOf = (b) => y0 + (b + 0.5) * bandH;
   const x0 = padX;
   const x1 = W - padX;
-  const top = cy - fusH / 2;
-  const bot = cy + fusH / 2;
+  const top = cy - half;
+  const bot = cy + half;
   const noseX = x0 + sx * noseRows;
   const tailX = x1 - sx * tailRows;
+  const tx = (x) => +(rowLeft + (x - 200) * k).toFixed(2);
+  const ty = (y) => +(cy + (y - 350) * k).toFixed(2);
 
-  // One hull: parallel straight sides for the cabin, a short rounded nose dome
-  // about 6 rows deep, and a tail cone that narrows over the last rows to a
-  // blunt end. No bulge along the length.
-  const noseLen = sx * noseRows;
-  const tailLen = sx * tailRows;
-  const endHalf = fusH * 0.17;
+  // Fuselage path from the owner's reference, straight sides x=200..1560,
+  // long elliptical nose to x=20, tapered tail cone to the blunt end x=1908.
   const hull = [
-    `M ${noseX} ${top}`,
-    `L ${tailX} ${top}`,
-    `C ${tailX + tailLen * 0.55} ${top}, ${x1} ${cy - fusH * 0.40}, ${x1} ${cy - endHalf}`,
-    `L ${x1} ${cy + endHalf}`,
-    `C ${x1} ${cy + fusH * 0.40}, ${tailX + tailLen * 0.55} ${bot}, ${tailX} ${bot}`,
-    `L ${noseX} ${bot}`,
-    `C ${x0 + noseLen * 0.38} ${bot}, ${x0} ${cy + fusH * 0.40}, ${x0} ${cy}`,
-    `C ${x0} ${cy - fusH * 0.40}, ${x0 + noseLen * 0.38} ${top}, ${noseX} ${top}`,
+    `M ${tx(200)},${ty(290)}`,
+    `C ${tx(150)},${ty(292)} ${tx(90)},${ty(300)} ${tx(60)},${ty(320)}`,
+    `C ${tx(34)},${ty(337)} ${tx(26)},${ty(345)} ${tx(20)},${ty(350)}`,
+    `C ${tx(26)},${ty(355)} ${tx(34)},${ty(363)} ${tx(60)},${ty(380)}`,
+    `C ${tx(90)},${ty(400)} ${tx(150)},${ty(408)} ${tx(200)},${ty(410)}`,
+    `L ${tx(1560)},${ty(410)}`,
+    `C ${tx(1650)},${ty(412)} ${tx(1740)},${ty(388)} ${tx(1840)},${ty(362)}`,
+    `L ${tx(1908)},${ty(350)}`,
+    `L ${tx(1840)},${ty(338)}`,
+    `C ${tx(1740)},${ty(312)} ${tx(1650)},${ty(288)} ${tx(1560)},${ty(290)}`,
     'Z',
   ].join(' ');
+  const tailTop = [[1660, 350], [1800, 238], [1870, 238], [1790, 350]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
+  const tailBot = [[1660, 350], [1800, 462], [1870, 462], [1790, 350]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
+  const stubTop = [[760, 292], [880, 120], [1010, 120], [1010, 132], [940, 292]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
+  const stubBot = [[760, 408], [880, 580], [1010, 580], [1010, 568], [940, 408]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
+  const pods = [[890, 176], [890, 494]].map((q) => ({
+    x: tx(q[0]), y: ty(q[1]), w: +(86 * k).toFixed(2), h: +(30 * k).toFixed(2), rx: +(15 * k).toFixed(2),
+  }));
+  const stroke = +(6 * k).toFixed(2);
 
   const seats = [];
   for (let row = 0; row < L.rows; row += 1) {
@@ -91,26 +107,6 @@ export function buildModel(code) {
       });
     });
   }
-
-  // Wing root stubs only: a short straight stub each side at the wing row, no
-  // sweep, no full span, with a small rounded engine pod on the stub.
-  const rootA = xOf(noseRows + L.rows * (code === 'A320' ? 0.38 : 0.36));
-  const stubLen = sx * 2.6;
-  const stubOut = Math.min(34, fusH * 0.30);
-  const stubTop = [[rootA, top + 2], [rootA, top - stubOut], [rootA + stubLen, top - stubOut], [rootA + stubLen * 1.08, top + 2]];
-  const stubBot = stubTop.map((p) => [p[0], H - p[1]]);
-  const podCx = rootA + stubLen * 0.5;
-  const podCy = top - stubOut * 0.58;
-  const pods = [[podCx, podCy], [podCx, H - podCy]];
-  const podRx = sx * 0.62;
-  const podRy = Math.min(9, stubOut * 0.30);
-
-  // Tailplane: one small trapezoid crossing the tail cone, attached.
-  const t0 = x1 - tailLen * 0.52;
-  const tExt = fusH * 0.34;
-  const tailplane = [
-    [t0, cy - tExt], [t0 + sx * 1.5, cy - tExt], [t0 + sx * 2.1, cy + tExt], [t0 + sx * 0.6, cy + tExt],
-  ].map((p) => p.join(',')).join(' ');
 
   const crossCol = code === 'A320' ? noseRows - 2 : noseRows - 2;
   const galleys = [
@@ -139,7 +135,7 @@ export function buildModel(code) {
   const cruiseEnd = boardEnd + 15;
 
   return {
-    L, W, H, cy, top, bot, fusH, hull, stubTop, stubBot, tailplane, pods, podRx, podRy, galleys,
+    L, W, H, cy, top, bot, fusH, hull, tailTop, tailBot, stubTop, stubBot, pods, stroke, k, galleys,
     seats, bands, aisleBands, sx, bandH, xOf, yOf, noseX, tailX, boarders, boardEnd, cruiseEnd,
     seatFill(cls) {
       if (cls === 'first') return 'rgba(88,183,255,.34)';
@@ -265,16 +261,15 @@ export default function HomeCabinDeck() {
         </defs>
         <rect x="0" y="0" width={m.W} height={m.H} fill="url(#deck-grid)" />
 
-        {/* wing root stubs with a small rounded pod each */}
-        <polygon points={m.stubTop.map((p) => p.join(',')).join(' ')} fill="rgba(160,190,225,.06)" stroke="#5b7a94" strokeWidth="1.2" />
-        <polygon points={m.stubBot.map((p) => p.join(',')).join(' ')} fill="rgba(160,190,225,.06)" stroke="#5b7a94" strokeWidth="1.2" />
-        {m.pods.map((p, i) => (
-          <ellipse key={i} cx={p[0]} cy={p[1]} rx={m.podRx} ry={m.podRy} fill="#16212b" stroke="#5b7a94" strokeWidth="1" />
+        {/* fuselage, tailplane crossing the tail cone, slanted wing root stubs and pods (owner reference geometry) */}
+        <path d={m.hull} fill="url(#hull-fill)" stroke="#5D7FA8" strokeWidth={m.stroke} />
+        <polygon points={m.tailTop} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.tailBot} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.stubTop} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.stubBot} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        {m.pods.map((q, i) => (
+          <rect key={i} x={q.x} y={q.y} width={q.w} height={q.h} rx={q.rx} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 4 / 6).toFixed(2)} />
         ))}
-
-        {/* one continuous hull, door to door */}
-        <path d={m.hull} fill="url(#hull-fill)" stroke="#4d6478" strokeWidth="1.8" />
-        <polygon points={m.tailplane} fill="#18232e" stroke="#5b7a94" strokeWidth="1.1" />
         {/* cabin floor */}
         <rect x={m.xOf(0.8)} y={m.yOf(0) - 8} width={m.xOf(m.L.rows + 5) - m.xOf(0.8)} height={m.bandH * m.bands.length + 16} rx="7" fill="#121a22" stroke="rgba(160,190,225,.08)" />
         {m.galleys.map((g, i) => (
