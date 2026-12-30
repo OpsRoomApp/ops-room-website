@@ -16,6 +16,7 @@ import health
 import releases
 import analytics
 import audit
+import voice_admin
 import pricing
 import licenses
 import opensky
@@ -177,6 +178,8 @@ app.include_router(freellmapi_admin.dashboard_router)
 app.include_router(billing.router)
 app.include_router(stt_relay_api.router)
 app.include_router(stt_relay_api.licence_router)
+app.include_router(voice_admin.router)
+app.include_router(voice_admin.public_router)
 app.include_router(flightwatch.router)
 
 

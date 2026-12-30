@@ -18,7 +18,7 @@ import secrets
 import sqlite3
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import urlencode
@@ -117,6 +117,7 @@ class Config:
     file_model: str = "assemblyai-stt-3-7"
     default_monthly_minutes: int = 120
     default_minute_seconds: int = 60
+    voice_config_path: str = "/opt/opsroom-releases/voice-relay-config.json"
     max_file_mb: int = 25
     max_stream_seconds: float = 900.0
     file_timeout_s: float = 120.0
@@ -154,6 +155,7 @@ class Config:
                 int,
             )),
             default_minute_seconds=max(1, number("DEFAULT_MINUTE_SECONDS", 60, int)),
+            voice_config_path=text("VOICE_CONFIG_FILE") or "/opt/opsroom-releases/voice-relay-config.json",
             max_file_mb=number("MAX_FILE_MB", 25, int),
             max_stream_seconds=number("MAX_STREAM_SECONDS", 900.0, float),
             file_timeout_s=number("AAI_FILE_TIMEOUT_SECONDS", 120.0, float),
@@ -473,6 +475,18 @@ def words_from_aai(raw: Any) -> list[dict[str, Any]]:
 
 def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> FastAPI:
     cfg = cfg or Config.from_env()
+    # Voice admin published config (optional sidecar written by the admin API):
+    # applies the STT monthly and per-minute caps as the default for new tokens.
+    try:
+        _vp = Path(os.environ.get("VOICE_CONFIG_FILE") or getattr(cfg, "voice_config_path", "") or "/opt/opsroom-releases/voice-relay-config.json")
+        if _vp.is_file():
+            _vc = json.loads(_vp.read_text(encoding="utf-8"))
+            if isinstance(_vc.get("monthly_cap_minutes"), int) and _vc["monthly_cap_minutes"] >= 1:
+                cfg = replace(cfg, default_monthly_minutes=min(MONTHLY_CAP_MAX_MINUTES, _vc["monthly_cap_minutes"]))
+            if isinstance(_vc.get("per_minute_cap_seconds"), int) and _vc["per_minute_cap_seconds"] >= 1:
+                cfg = replace(cfg, default_minute_seconds=_vc["per_minute_cap_seconds"])
+    except Exception:
+        pass
     store = store or Store(cfg.db_path)
     app = FastAPI(title=SERVICE, version=VERSION, docs_url=None, redoc_url=None)
     app.state.cfg = cfg

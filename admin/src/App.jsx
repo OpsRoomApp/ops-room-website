@@ -9,6 +9,7 @@ import Health from './pages/Health.jsx';
 import Support from './pages/Support.jsx';
 import AuditLog from './pages/AuditLog.jsx';
 import Pricing from './pages/Pricing.jsx';
+import Voice from './pages/Voice.jsx';
 import Licensing from './pages/Licensing.jsx';
 import DiscordAdmin from './pages/DiscordAdmin.jsx';
 import DiscordUsers from './pages/DiscordUsers.jsx';
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="support" element={<Support />} />
             <Route path="audit" element={<AuditLog />} />
             <Route path="pricing" element={<Pricing />} />
+            <Route path="voice" element={<Voice />} />
             <Route path="licensing" element={<Licensing />} />
             <Route path="orders" element={<Orders />} />
             <Route path="billing" element={<Billing />} />
