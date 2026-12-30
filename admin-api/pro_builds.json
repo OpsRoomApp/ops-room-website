@@ -1,8 +1,8 @@
 [
   {
     "version": "0.99.0",
-    "opsroom_dll_sha256": "afad70bce034cf6190764676b38b0a26bc1bff83bcb332d7bc0c5c85439b37e0",
-    "windows_dll_sha256": "a6f16720a26b399e09cea990ee832901d9da5739ec8a1a8427c17fa684390ec4",
+    "opsroom_dll_sha256": "285f371372e214002a91f19ca8e28fe6c53eff6773770ab532cc5ab61b8b3914",
+    "windows_dll_sha256": "d04df072f8cd8b460b167dd79a1b4cdca88fdccb02aa16b23599f18a682106e6",
     "native_core_sha256": "9caa1fd25f8b81d8666fe09dbc0f50bc0d361667c45eacdab1cd0dd8ba1b3161"
   }
 ]
