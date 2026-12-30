@@ -1,0 +1,26 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+--- qa_bak: type=list len=3
+  [0] {"key": "OPS****-****-****-B543", "tier": "standard", "status": "revoked", "email": "", "notes": "", "issued_at": "2026-07-27T08:17:54.243069+00:00", "expires_at": null, "activated_at": null, "activations": 0, "max_activations": 3, "revoked_at": "2026-07-27T08:18:00.295802+00:00"}
+  [1] {"key": "OPS****-****-****-5D83", "tier": "pro", "status": "active", "email": "qa-ui-test@example.com", "notes": "QA UI TEST KEY - REVOKE AFTER", "issued_at": "2026-12-29T00:04:57.052701+00:00", "expires_at": null, "activated_at": null, "activations": 0, "max_activations": 3}
+  [2] {"key": "OPS****-****-****-906A", "tier": "pro", "status": "active", "email": "", "notes": "QA UI GEN 2 - REVOKE AFTER", "issued_at": "2026-12-29T00:10:10.920685+00:00", "expires_at": null, "activated_at": null, "activations": 0, "max_activations": 3}
+--- legacy licenses.json: type=list len=1
+  [0] {"key": "OPS****-****-****-B543", "tier": "standard", "status": "revoked", "email": "", "notes": "", "issued_at": "2026-07-27T08:17:54.243069+00:00", "expires_at": null, "activated_at": null, "activations": 0, "max_activations": 3, "revoked_at": "2026-07-27T08:18:00.295802+00:00"}
+qa keys=3 legacy keys=1 overlap=1
+qa paths: ["[0].key", "[1].key", "[2].key"]
+db licences columns: ['created_at', 'expires_at', 'flags', 'licence_id', 'licence_key', 'note', 'plan', 'revoke_reason', 'revoked_at', 'seats', 'status']
+db total licences: 59
+  OPS****-****-****-906A [qa] db=absent
+  OPS****-****-****-B543 [qa/legacy] db=absent
+  OPS****-****-****-5D83 [qa] db=absent
+  db qa/test note: OR-****-****-****-V9KK plan=pro status=revoked note='drm hardening test 2026-12-28'
+  db qa/test note: OR-****-****-****-T7HE plan=pro status=revoked note='tester licence 2026-12-28'
+  db qa/test note: OR-****-****-****-P30N plan=pro status=active note='tester licence 2026-12-28'
+  db qa/test note: OR-****-****-****-2VJZ plan=pro status=active note='tester licence 2026-12-28'
+  db qa/test note: OR-****-****-****-YEFX plan=pro status=active note='tester licence 2026-12-28'
+  db qa/test note: OR-****-****-****-21NR plan=pro status=revoked note='tester licence 2026-12-28'
+  db qa/test note: OR-****-****-****-9NK5 plan=pro status=revoked note='Stripe cs_test_a0Fqga4fsv0eLTcIIJAEFRN8i'
+  db qa/test note: OR-****-****-****-PN4A plan=pro status=revoked note='Stripe cs_test_a0mSoOLRVkhum1mNrjEuuIxSd'
+  db qa/test note: OR-****-****-****-WDFJ plan=pro status=active note='expired-test'
+  db qa/test note: OR-****-****-****-7JBN plan=pro status=active note='round 0.45.0 live test'

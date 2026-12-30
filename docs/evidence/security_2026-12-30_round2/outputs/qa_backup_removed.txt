@@ -1,0 +1,26 @@
+=== host: delete qa_bak and list licence files
+-rw-r--r--.   1 root root       344 Dec 29 00:15 licenses.json
+ls: cannot access '/opt/opsroom-releases/licenses.json.qa_bak': No such file or directory
+--- remaining matching files under releases
+--- licence backup names (not web aliased)
+total 1634976
+drwx------. 2 opc  opc       4096 Dec 29 02:33 .
+drwx------. 5 opc  opc       4096 Dec 30 06:12 ..
+-rw-------. 1 opc  opc       4584 Dec 25 13:29 20261225T145148Z_main.py.pre_048.bak
+-rw-------. 1 opc  opc      17596 Dec 25 13:30 20261225T145148Z_nginx.conf.pre_048.bak
+-rw-------. 1 opc  opc      19890 Dec 25 16:09 20261225T160931Z_nginx.conf.pre_049.bak
+-rw-------. 1 opc  opc       4925 Dec 26 09:46 20261226T094613Z_main.py.pre_055.bak
+-rw-------. 1 opc  opc      20694 Dec 26 09:46 20261226T094613Z_nginx.conf.pre_055.bak
+=== live checks (main)
+404 text/html /downloads/licenses.json
+404 text/html /downloads/licenses.json.qa_bak
+404 text/html /downloads/licenses.pre-0.52.0.bak
+404 text/html /downloads/audit.jsonl
+404 text/html /packs/licenses.json.qa_bak
+=== live checks (admin)
+HTTP/1.1 200 OK Content-Type: text/html
+ /downloads/licenses.json.qa_bak body=<!doctype html>
+HTTP/1.1 200 OK Content-Type: text/html
+ /licenses.json.qa_bak body=<!doctype html>
+HTTP/1.1 401 Unauthorized Content-Type: application/json
+ /api/licenses body={"detail":"Not 

@@ -1,0 +1,6 @@
+opsroom-website | Up 4 minutes (healthy) | 0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+opsroom-admin-api | Up 7 minutes (healthy) | 127.0.0.1:8000->8000/tcp
+opsroom-stt-relay | Up 9 minutes (healthy) | 127.0.0.1:8787->8787/tcp
+ops-control-bot | Up 34 minutes | 
+--- stt relay local health
+local8787=200

@@ -1,0 +1,58 @@
+=== ITEM 5 headers after VATSIM connect-src fix (2026-12-30T06:24:25Z)
+--- https://opsroom.live/
+HTTP/1.1 200 OK
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://avatars.githubusercontent.com https://*.githubusercontent.com https://cdn.discordapp.com https://media.discordapp.net; font-src 'self' data:; connect-src 'self' https://data.vatsim.net https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+--- https://opsroom.live/faq/
+HTTP/1.1 200 OK
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://avatars.githubusercontent.com https://*.githubusercontent.com https://cdn.discordapp.com https://media.discordapp.net; font-src 'self' data:; connect-src 'self' https://data.vatsim.net https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+--- https://opsroom.live/pro
+HTTP/1.1 200 OK
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://avatars.githubusercontent.com https://*.githubusercontent.com https://cdn.discordapp.com https://media.discordapp.net; font-src 'self' data:; connect-src 'self' https://data.vatsim.net https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+--- https://opsroom.live/pro/
+HTTP/1.1 200 OK
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://avatars.githubusercontent.com https://*.githubusercontent.com https://cdn.discordapp.com https://media.discordapp.net; font-src 'self' data:; connect-src 'self' https://data.vatsim.net https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+--- https://admin.opsroom.live/
+HTTP/1.1 200 OK
+Server: nginx
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://*.githubusercontent.com https://cdn.discordapp.com https://media.discordapp.net; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+--- 404 /packs/x.zip headers
+HTTP/1.1 404 Not Found
+Content-Type: text/html
+Server: cloudflare
+--- CORS admin-api allowed origin (https://opsroom.live)
+HTTP/1.1 200 OK
+access-control-allow-credentials: true
+access-control-allow-origin: https://opsroom.live
+--- CORS admin-api localhost origin
+HTTP/1.1 400 Bad Request
+(end localhost)
+--- CORS main site own origin
+HTTP/1.1 200 OK
+access-control-allow-origin: https://opsroom.live
+--- CORS main site localhost origin
+HTTP/1.1 400 Bad Request
+(end localhost)

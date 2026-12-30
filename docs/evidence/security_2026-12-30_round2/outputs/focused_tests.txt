@@ -1,0 +1,9 @@
+=== test_app_packs.py
+Ran 27 tests in 4.755s
+OK
+=== test_admin_security_round2.py
+Ran 2 tests in 0.179s
+OK
+=== test_app_stripe.py
+Ran 33 tests in 3.350s
+OK

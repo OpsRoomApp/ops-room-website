@@ -1,0 +1,15 @@
+=== 2026-12-30T06:18:30Z state after
+pro-page: {"enabled": false}
+
+update version: 0.25.1
+stripe status: {"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}
+=== ITEM 1 packs
+404 text/html /packs/default-announcements-1.0.0.zip body=<html> <head><title>404 Not F
+404 text/html /packs/ body=<html> <head><title>404 Not F
+404 text/html /packs/licenses.json body=<html> <head><title>404 Not F
+404 text/html /_packs/default-announcements-1.0.0.zip body=<html> <head><title>404 Not F
+admin /packs/x: 404
+manifest: {"ok":true,"packs":[],"count":0}
+download no licence (unknown live id): {"ok":false,"error":"unknown_pack"}
+download hidden manifest: {"ok":false,"error":"unknown_pack"}
+download public alias path: 404

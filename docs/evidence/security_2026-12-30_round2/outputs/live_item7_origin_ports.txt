@@ -1,0 +1,37 @@
+=== ITEM 7 origin and port checks
+--- via Cloudflare
+200
+--- direct origin 443 (forced IP, normal SNI)
+403
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbi
+--- direct origin 443 with spoofed CF-Connecting-IP
+403
+--- direct origin 80 http
+403
+--- direct admin still reachable until Cloudflare proxy (expected 200)
+200
+--- external 8787 (expect 000 closed)
+000
+--- external 111 (expect still open until owner firewall)
+111 open
+--- host listeners
+LISTEN 0      4096       127.0.0.1:8787       0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:443        0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:80         0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:111        0.0.0.0:*   
+LISTEN 0      4096            [::]:443           [::]:*   
+LISTEN 0      4096            [::]:80            [::]:*   
+LISTEN 0      4096            [::]:111           [::]:*   
+--- nginx alias inventory after deploy
+221:        root /opt/opsroom/certbot;
+240:        root /opt/opsroom/certbot;
+260:    root /usr/share/nginx/html;
+288:        alias /opt/opsroom-releases/update.json;
+309:        alias /opt/opsroom-releases/pro-page.json;
+317:        alias /opt/opsroom-releases/;
+690:        alias /opt/opsroom-releases/packs/;
+800:    root /usr/share/nginx/html/admin;
+877:        alias /opt/opsroom-releases/packs/;

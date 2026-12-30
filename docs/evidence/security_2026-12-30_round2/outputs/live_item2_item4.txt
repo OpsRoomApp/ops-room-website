@@ -1,0 +1,17 @@
+=== ITEM 2 admin auth live
+--- GET /api/auth/session (no cookie)
+HTTP/1.1 200 OK
+{"authenticated":false}
+--- POST /api/auth/logout (no cookie)
+HTTP/1.1 204 No Content
+set-cookie: opsroom_admin_session=""; expires=Wed, 30 Dec 2026 06:18:52 GMT; HttpOnly; Max-Age=0; Path=/; SameSite=lax; Secure
+--- GET /api/licenses (no cookie)
+401
+--- deployed code markers
+audit_write= True audit_path= /opt/opsroom-releases/audit.jsonl dir_ok= True
+revoke= True revoked_check= True session_db_parent_ok= True
+stripe_audit= True licenses_audit= True discord_audit= True
+=== ITEM 4 stripe live
+checkout (must stay closed): {"ok":false,"error":"checkout_closed"}
+order fake session: {"ok":false,"error":"not_found"}
+status: {"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}

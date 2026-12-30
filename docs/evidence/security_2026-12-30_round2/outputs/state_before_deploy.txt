@@ -1,0 +1,7 @@
+=== before deploy state
+2026-12-30T06:16:47Z
+pro-page: {"enabled": false}
+
+update version: 0.25.1
+stripe: {"ok":true,"enabled":false,"sales_open":false,"mode":"live","price":"24.99 EUR"}
+packs manifest: {"ok":true,"packs":[],"count":0}
