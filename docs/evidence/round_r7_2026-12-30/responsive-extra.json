@@ -1,0 +1,21 @@
+{
+ "1024": {
+  "status": 200,
+  "dims": {
+   "sw": 1024,
+   "cw": 1024
+  },
+  "consoleErrors": []
+ },
+ "960-150pct": {
+  "status": 200,
+  "dims": {
+   "sw": 960,
+   "cw": 960
+  },
+  "consoleErrors": []
+ },
+ "pro": {
+  "gold": []
+ }
+}

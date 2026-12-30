@@ -1,0 +1,347 @@
+{
+ "sections": {
+  "1440": {
+   "01-hero": {
+    "x": 0,
+    "y": 65,
+    "width": 1440,
+    "height": 815.453125
+   },
+   "02-what": {
+    "x": 0,
+    "y": 880.453125,
+    "width": 1440,
+    "height": 608.78125
+   },
+   "03-first-officer": {
+    "x": 0,
+    "y": 1000.234375,
+    "width": 1440,
+    "height": 956.9375
+   },
+   "04-cabin": {
+    "x": 0,
+    "y": 1022.171875,
+    "width": 1440,
+    "height": 655.9375
+   },
+   "05-airline-packs": {
+    "x": 0,
+    "y": 872.109375,
+    "width": 1440,
+    "height": 462
+   },
+   "06-modules": {
+    "x": 0,
+    "y": 1000.109375,
+    "width": 1440,
+    "height": 900.046875
+   },
+   "07-career": {
+    "x": 0,
+    "y": 994.15625,
+    "width": 1440,
+    "height": 576.671875
+   },
+   "08-pro": {
+    "x": 0,
+    "y": 999.828125,
+    "width": 1440,
+    "height": 580.6875
+   },
+   "09-cta": {
+    "x": 0,
+    "y": 999.515625,
+    "width": 1440,
+    "height": 299.78125
+   }
+  },
+  "390": {
+   "01-hero": {
+    "x": 0,
+    "y": 65,
+    "width": 390,
+    "height": 1385.53125
+   },
+   "02-what": {
+    "x": 0,
+    "y": 1450.53125,
+    "width": 390,
+    "height": 1009.109375
+   },
+   "03-first-officer": {
+    "x": 0,
+    "y": 970.640625,
+    "width": 390,
+    "height": 1926.78125
+   },
+   "04-cabin": {
+    "x": 0,
+    "y": 1429.421875,
+    "width": 390,
+    "height": 913.65625
+   },
+   "05-airline-packs": {
+    "x": 0,
+    "y": 923.078125,
+    "width": 390,
+    "height": 711.515625
+   },
+   "06-modules": {
+    "x": 0,
+    "y": 821.59375,
+    "width": 390,
+    "height": 1766.296875
+   },
+   "07-career": {
+    "x": 0,
+    "y": 1853.890625,
+    "width": 390,
+    "height": 796.546875
+   },
+   "08-pro": {
+    "x": 0,
+    "y": 864.4375,
+    "width": 390,
+    "height": 819.90625
+   },
+   "09-cta": {
+    "x": 0,
+    "y": 876.34375,
+    "width": 390,
+    "height": 359.484375
+   }
+  }
+ },
+ "audio": {
+  "crew": [
+   {
+    "name": "Play Iris introduction",
+    "play": {
+     "paused": false,
+     "t": 0.305662,
+     "src": "/audio/crew/iris-intro.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Iris radio call",
+    "play": {
+     "paused": false,
+     "t": 0.473069,
+     "src": "/audio/crew/iris-sample.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Miles introduction",
+    "play": {
+     "paused": false,
+     "t": 0.472327,
+     "src": "/audio/crew/miles-intro.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Miles radio call",
+    "play": {
+     "paused": false,
+     "t": 0.471311,
+     "src": "/audio/crew/miles-sample.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Sana introduction",
+    "play": {
+     "paused": false,
+     "t": 0.473535,
+     "src": "/audio/crew/sana-intro.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Sana radio call",
+    "play": {
+     "paused": false,
+     "t": 0.475778,
+     "src": "/audio/crew/sana-sample.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Rex introduction",
+    "play": {
+     "paused": false,
+     "t": 0.467783,
+     "src": "/audio/crew/rex-intro.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   },
+   {
+    "name": "Play Rex radio call",
+    "play": {
+     "paused": false,
+     "t": 0.476939,
+     "src": "/audio/crew/rex-sample.mp3?v=2026-12-30f",
+     "playing": true
+    },
+    "paused_after": true
+   }
+  ],
+  "packs": [
+   {
+    "name": "Play British Airways Boarding welcome",
+    "playing": true,
+    "paused_after": true
+   },
+   {
+    "name": "Play Lufthansa Descent announcement",
+    "playing": true,
+    "paused_after": true
+   },
+   {
+    "name": "Play Ryanair Boarding welcome",
+    "playing": true,
+    "paused_after": true
+   },
+   {
+    "name": "Play Emirates Fasten seat belt",
+    "playing": true,
+    "paused_after": true
+   }
+  ],
+  "urls": {
+   "/audio/crew/iris-intro.mp3": 200,
+   "/audio/crew/iris-sample.mp3": 200,
+   "/audio/crew/miles-intro.mp3": 200,
+   "/audio/crew/miles-sample.mp3": 200,
+   "/audio/crew/sana-intro.mp3": 200,
+   "/audio/crew/sana-sample.mp3": 200,
+   "/audio/crew/rex-intro.mp3": 200,
+   "/audio/crew/rex-sample.mp3": 200
+  }
+ },
+ "tabs": {
+  "default_fids": true,
+  "status_visible": true,
+  "map_visible": true,
+  "map_canvas": 1,
+  "map_error": "",
+  "map_markers": 3,
+  "map_label": "RECORDED SAMPLE \u00b7 30 DEC 2026",
+  "keyboard_wraps_to_fids": true
+ },
+ "checks": {
+  "status_1440": 200,
+  "overflow_1440": {
+   "sw": 1440,
+   "cw": 1440,
+   "sh": 6319,
+   "iw": 1440
+  },
+  "gold_1440": [],
+  "focus_outline": {
+   "cls": "btn btn-primary",
+   "tag": "A",
+   "text": "Download for Windows",
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgb(88, 183, 255)"
+  },
+  "status_390": 200,
+  "overflow_390": {
+   "sw": 390,
+   "cw": 390,
+   "sh": 10996,
+   "iw": 390
+  },
+  "gold_390": [],
+  "reduced_motion": {
+   "cabinPax": "none",
+   "pulse": "none",
+   "scroll": "auto"
+  },
+  "pro_status": 200,
+  "pro_coming_soon": true,
+  "pro_overflow": {
+   "sw": 1440,
+   "cw": 1440
+  }
+ },
+ "consoleErrors": [
+  {
+   "viewport": "1440",
+   "errors": []
+  },
+  {
+   "viewport": "390",
+   "errors": []
+  }
+ ],
+ "text": {
+  "seventy": false,
+  "emDash": false,
+  "comingSoonInPro": "OPS ROOM PRO\n\nThe complete cockpit.\n\nThe voices, airline packs, cabin simulation, career and cloud logbook for the flights you fly most.\n\n\u20ac\n24.99\npaid once\n\nIncluding VAT. Not a subscription.\n\nComing soon\nSee the Pro page\n\nCheckout is not open yet. Nothing is charged today.\n\nVoices\n\nIris, Miles, Sana and Rex. Natural speech on every call.\n\nAirline packs\n\nAirline callouts, cabin and ground announcements.\n\nCabin simulation\n\nCabin crew and passengers, service and a PA score.\n\nCareer\n\nUp to 8 airline profiles, ranks, contracts and pay.\n\nLogbook\n\nEvery flight kept and charted, with cloud sync.\n\nUse on up to 6 PCs.",
+  "heroH1": "From cold and dark to shutdown, on one tablet.",
+  "heroLead": "Ops Room is your EFB, first officer, cabin and ground crew in MSFS 2020, 2024 and X-Plane 12. It stays with you from the first checklist to the last logbook entry.",
+  "heroBullets": [
+   "Charts, briefings and procedures in one place",
+   "A talking first officer who runs checklists and makes the callouts",
+   "Cabin and ground crew that answer you",
+   "Live map, Flight Watch, career and logbook"
+  ],
+  "heroButtons": [
+   "Download for Windows",
+   "See Pro"
+  ],
+  "coreRows": [
+   "01 First officer Four voices who talk and answer PTT commands.",
+   "02 Checklists and callouts Normal and non-normal checklists. Callouts from taxi to shutdown.",
+   "03 Cabin PA Plays boarding, safety, taxi, takeoff and arrival PAs.",
+   "04 Ground and GSX GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.",
+   "05 Briefing Route, weather, METAR, TAF and SimBrief OFP.",
+   "06 Charts ChartFox and Navigraph charts in the PDF viewer.",
+   "07 Map and Flight Watch VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.",
+   "08 Career and logbook Seven ranks, Cadet to Check Captain. Every flight logged.",
+   "09 Flights and status Dispatch plans route and fuel. Status Board shows the flight."
+  ],
+  "footer": "made with <3 by exzonom",
+  "foCards": [
+   "Iris",
+   "Miles",
+   "Sana",
+   "Rex"
+  ],
+  "foClips": 8,
+  "packRows": 4,
+  "modules": [
+   "Status Board",
+   "VATSIM FIDS",
+   "Dispatch",
+   "Briefing",
+   "Flight Watch",
+   "Performance",
+   "Runway Awareness",
+   "Network",
+   "Map",
+   "Datalink",
+   "Ground Control",
+   "Announcer",
+   "Procedures",
+   "Logbook",
+   "Black Box",
+   "Career",
+   "Cabin",
+   "Crew"
+  ],
+  "proText": "OPS ROOM PRO The complete cockpit. The voices, airline packs, cabin simulation, career and cloud logbook for the flights you fly most. \u20ac 24.99 paid once Including VAT. Not a subscription. Coming soon See the Pro page Checkout is not open yet. Nothing is charged today. Voices Iris, Miles, Sana and Rex. Natural speech on every call. Airline packs Airline callouts, cabin and ground announcements. Cabin simulation Cabin crew and passengers, service and a PA score. Career Up to 8 airline profiles, ranks, contracts and pay. Logbook Every flight kept and charted, with cloud sync. Use on up to 6 PCs."
+ }
+}
