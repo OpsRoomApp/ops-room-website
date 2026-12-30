@@ -1,0 +1,438 @@
+{
+  "failure_count": 0,
+  "failures": [],
+  "viewports": {
+    "1440": {
+      "status": 200,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2": [
+        "Meet your first officer.",
+        "What Pro adds.",
+        "Free to download. Not a trial.",
+        "Product",
+        "Resources",
+        "Community"
+      ],
+      "sections": 4,
+      "docH": 2709,
+      "xOverflow": 0,
+      "shadows": 0,
+      "gradients": 0,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 620,
+          "h": 387,
+          "shownW": 536
+        },
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        }
+      ],
+      "rows": [
+        "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+        "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+        "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct."
+      ],
+      "console": [],
+      "failed": [],
+      "top": {
+        "h1": {
+          "top": 153,
+          "bottom": 271,
+          "h": 118
+        },
+        "lead": {
+          "top": 295,
+          "bottom": 406,
+          "h": 112
+        },
+        "shot": {
+          "top": 137,
+          "bottom": 500,
+          "h": 363
+        },
+        "crew": {
+          "top": 582,
+          "bottom": 1152,
+          "h": 571
+        },
+        "vh": 900
+      }
+    },
+    "1024": {
+      "status": 200,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2": [
+        "Meet your first officer.",
+        "What Pro adds.",
+        "Free to download. Not a trial.",
+        "Product",
+        "Resources",
+        "Community"
+      ],
+      "sections": 4,
+      "docH": 2476,
+      "xOverflow": 0,
+      "shadows": 0,
+      "gradients": 0,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 620,
+          "h": 387,
+          "shownW": 448
+        },
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        }
+      ],
+      "rows": [
+        "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+        "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+        "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct."
+      ],
+      "console": [],
+      "failed": [],
+      "top": {
+        "h1": {
+          "top": 132,
+          "bottom": 218,
+          "h": 86
+        },
+        "lead": {
+          "top": 242,
+          "bottom": 354,
+          "h": 112
+        },
+        "shot": {
+          "top": 116,
+          "bottom": 424,
+          "h": 308
+        },
+        "crew": {
+          "top": 511,
+          "bottom": 1033,
+          "h": 522
+        },
+        "vh": 768
+      }
+    },
+    "768": {
+      "status": 200,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2": [
+        "Meet your first officer.",
+        "What Pro adds.",
+        "Free to download. Not a trial.",
+        "Product",
+        "Resources",
+        "Community"
+      ],
+      "sections": 4,
+      "docH": 3478,
+      "xOverflow": 0,
+      "shadows": 0,
+      "gradients": 0,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        },
+        {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 728,
+          "h": 454,
+          "shownW": 707
+        },
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        }
+      ],
+      "rows": [
+        "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+        "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+        "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct."
+      ],
+      "console": [],
+      "failed": [],
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 141,
+          "h": 36
+        },
+        "lead": {
+          "top": 165,
+          "bottom": 276,
+          "h": 112
+        },
+        "shot": {
+          "top": 420,
+          "bottom": 889,
+          "h": 469
+        },
+        "crew": {
+          "top": 937,
+          "bottom": 1549,
+          "h": 612
+        },
+        "vh": 1024
+      }
+    },
+    "390": {
+      "status": 200,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2": [
+        "Meet your first officer.",
+        "What Pro adds.",
+        "Free to download. Not a trial.",
+        "Product",
+        "Resources",
+        "Community"
+      ],
+      "sections": 4,
+      "docH": 4146,
+      "xOverflow": 0,
+      "shadows": 0,
+      "gradients": 0,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        },
+        {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 349,
+          "h": 218,
+          "shownW": 350
+        },
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        }
+      ],
+      "rows": [
+        "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+        "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+        "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct."
+      ],
+      "console": [],
+      "failed": [],
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 176,
+          "h": 71
+        },
+        "lead": {
+          "top": 200,
+          "bottom": 306,
+          "h": 105
+        },
+        "shot": {
+          "top": 453,
+          "bottom": 699,
+          "h": 246
+        },
+        "crew": {
+          "top": 747,
+          "bottom": 1429,
+          "h": 682
+        },
+        "vh": 844
+      }
+    },
+    "360": {
+      "status": 200,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2": [
+        "Meet your first officer.",
+        "What Pro adds.",
+        "Free to download. Not a trial.",
+        "Product",
+        "Resources",
+        "Community"
+      ],
+      "sections": 4,
+      "docH": 4155,
+      "xOverflow": 0,
+      "shadows": 0,
+      "gradients": 0,
+      "images": [
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        },
+        {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 320,
+          "h": 200,
+          "shownW": 320
+        },
+        {
+          "src": "opsroom-mark-64.png",
+          "alt": "",
+          "w": 64,
+          "h": 64,
+          "shownW": 28
+        }
+      ],
+      "rows": [
+        "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+        "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+        "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct."
+      ],
+      "console": [],
+      "failed": [],
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 176,
+          "h": 71
+        },
+        "lead": {
+          "top": 200,
+          "bottom": 306,
+          "h": 105
+        },
+        "shot": {
+          "top": 453,
+          "bottom": 680,
+          "h": 228
+        },
+        "crew": {
+          "top": 728,
+          "bottom": 1410,
+          "h": 682
+        },
+        "vh": 740
+      }
+    }
+  },
+  "audio": {
+    "iris": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 223650,
+      "head": "ID3"
+    },
+    "miles": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 193987,
+      "head": "ID3"
+    },
+    "sana": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 222786,
+      "head": "ID3"
+    },
+    "rex": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 204641,
+      "head": "ID3"
+    },
+    "desktop": {
+      "rowCount": 4,
+      "ended": {
+        "paused": true,
+        "ended": true,
+        "current": 18.530042,
+        "cls": "crew-row",
+        "time": "0:19",
+        "fill": "0%",
+        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Finished."
+      },
+      "anchorScrollY": 494,
+      "mp3Requests": [
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30"
+      ],
+      "voiceTryRequests": []
+    },
+    "phone": {
+      "rowCount": 4,
+      "anchorScrollY": 659,
+      "mp3Requests": [
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30"
+      ],
+      "voiceTryRequests": []
+    }
+  },
+  "old_clip": {
+    "status": 404,
+    "error": "HTTP Error 404: Not Found"
+  },
+  "pro_route_h1": "This page does not exist.",
+  "pro_page": {
+    "enabled": false
+  }
+}

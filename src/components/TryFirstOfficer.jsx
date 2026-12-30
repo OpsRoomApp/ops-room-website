@@ -18,11 +18,12 @@ const PERSONAS = [
 const EXAMPLES = ['Positive rate. Gear up.', 'Seat belts on. Cabin secure.'];
 const MAX_CHARS = 120;
 const TIMEOUT_MS = 12000;
-const SAVED_CLIPS = new Set(PERSONAS.map((p) => `/audio/crew/${p.id}.mp3`));
+const CLIP_VERSION = '2026-12-30'; // cache key only; see HearTheCrew.jsx
+const SAVED_IDS = new Set(PERSONAS.map((p) => p.id));
 
 function savedClip(id) {
-  const path = `/audio/crew/${id}.mp3`;
-  return SAVED_CLIPS.has(path) ? path : '/audio/crew/iris.mp3';
+  const safe = SAVED_IDS.has(id) ? id : 'iris';
+  return `/audio/crew/${safe}.mp3?v=${CLIP_VERSION}`;
 }
 
 export default function TryFirstOfficer() {
@@ -105,9 +106,10 @@ export default function TryFirstOfficer() {
     releaseBlob();
     setStatus(message);
     setStatusKind('warn');
-    const src = typeof fallbackPath === 'string' && SAVED_CLIPS.has(fallbackPath)
-      ? fallbackPath
-      : savedClip(persona.id);
+    const fallbackId = typeof fallbackPath === 'string'
+      ? (fallbackPath.match(/\/audio\/crew\/([a-z]+)\.mp3/) || [])[1]
+      : '';
+    const src = fallbackId && SAVED_IDS.has(fallbackId) ? savedClip(fallbackId) : savedClip(persona.id);
     playSource(src, seq, () => {
       setPhase('idle');
       setStatus('Audio did not play. Try again.');

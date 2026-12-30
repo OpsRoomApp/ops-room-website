@@ -1,0 +1,130 @@
+{
+  "clips": {
+    "iris": {
+      "id": "iris",
+      "intro_seconds": 13.82,
+      "sample_seconds": 4.36,
+      "total_seconds": 18.6,
+      "bytes": 223650,
+      "format": {
+        "format_name": "mp3",
+        "duration": "18.600000",
+        "bit_rate": "96193"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -16.2,
+        "peak_db": -1.8
+      },
+      "loudness": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 3.5
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "rex": {
+      "id": "rex",
+      "intro_seconds": 13.07,
+      "sample_seconds": 3.54,
+      "total_seconds": 17.02,
+      "bytes": 204641,
+      "format": {
+        "format_name": "mp3",
+        "duration": "17.016000",
+        "bit_rate": "96211"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.8,
+        "peak_db": -1.8
+      },
+      "loudness": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbfs": -1.6,
+        "lra_lu": 2.2
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "sana": {
+      "id": "sana",
+      "intro_seconds": 12.84,
+      "sample_seconds": 5.29,
+      "total_seconds": 18.53,
+      "bytes": 222786,
+      "format": {
+        "format_name": "mp3",
+        "duration": "18.528000",
+        "bit_rate": "96194"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.2,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 3.3
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "miles": {
+      "id": "miles",
+      "intro_seconds": 10.98,
+      "sample_seconds": 4.73,
+      "total_seconds": 16.13,
+      "bytes": 193987,
+      "format": {
+        "format_name": "mp3",
+        "duration": "16.128000",
+        "bit_rate": "96223"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.7,
+        "peak_db": -1.7
+      },
+      "loudness": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbfs": -1.7,
+        "lra_lu": 2.2
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    }
+  },
+  "web_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew",
+  "app_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples"
+}

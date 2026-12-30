@@ -1,0 +1,392 @@
+{
+  "started": "2026-12-30T10:43:59Z",
+  "http": {
+    "pro_page": {
+      "status": 200,
+      "type": "application/json",
+      "len": 19,
+      "head": "{\"enabled\": false}\n"
+    },
+    "update": {
+      "status": 200,
+      "type": "application/json",
+      "len": 1442,
+      "head": "{\n  \"latest_version\": \"0.25.1\",\n  \"version\": \"0.25.1\",\n  \"co"
+    },
+    "old_clip": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
+    },
+    "old_clip_bare": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 22557,
+      "head": "ID3\u0004\u0000\u0000\u0000\u0000\u0000#TSSE\u0000\u0000\u0000\u000f\u0000\u0000\u0003Lavf60.16.100\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00ff\u00f3\u0084\u00c0\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000In"
+    },
+    "iris": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 223650,
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0018TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00004\u0000\u0000\u0000Iris"
+    },
+    "miles": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 193987,
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0019TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00005\u0000\u0000\u0000Mile"
+    },
+    "sana": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 222786,
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0018TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00004\u0000\u0000\u0000Sana"
+    },
+    "rex": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 204641,
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0017TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00003\u0000\u0000\u0000Rex,"
+    }
+  },
+  "viewports": {
+    "1440": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 517
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 571
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 529
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 630
+          }
+        ],
+        "docW": 1440,
+        "innerW": 1440,
+        "xOverflow": 0,
+        "docH": 2709,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "proLinks": [],
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 536
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,414 pilots, 83 ATC",
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-RhL70avUIOQfsROUiRdkfID6bnjIHytD12HZJS5ctzs='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "loc": {
+            "url": "https://opsroom.live/",
+            "line": 78,
+            "column": 0,
+            "lineNumber": 78,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "1024": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 446
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 522
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 480
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 565
+          }
+        ],
+        "docW": 1024,
+        "innerW": 1024,
+        "xOverflow": 0,
+        "docH": 2476,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "proLinks": [],
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 448
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,414 pilots, 83 ATC",
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-fhXLeH7NL4GdoQlRxcGTfx5WEqjTkaULAxdpjk4MGWg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "loc": {
+            "url": "https://opsroom.live/",
+            "line": 78,
+            "column": 0,
+            "lineNumber": 78,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "390": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 682
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 682
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 763
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 752
+          }
+        ],
+        "docW": 390,
+        "innerW": 390,
+        "xOverflow": 0,
+        "docH": 4146,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "proLinks": [],
+        "heroImg": {
+          "src": "crew-099-150-400.webp",
+          "w": 349,
+          "shownW": 350
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,415 pilots, 83 ATC",
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Ge6GWmY+QBCIJoAwiH6FsUYIHZs+/E1pSYY8Rmfjedw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "loc": {
+            "url": "https://opsroom.live/",
+            "line": 78,
+            "column": 0,
+            "lineNumber": 78,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "failures": [
+    {
+      "where": "1440",
+      "issues": [
+        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-RhL70a\"]"
+      ]
+    },
+    {
+      "where": "1024",
+      "issues": [
+        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-fhXLeH\"]"
+      ]
+    },
+    {
+      "where": "390",
+      "issues": [
+        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Ge6GWm\"]"
+      ]
+    },
+    {
+      "where": "live audio",
+      "issues": [
+        "console=[{'type': 'error', 'text': \"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-KOnLnMfW3/b03qcMY0JemmrsaLSB0wyiFBV1qNaSob4='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.\", 'loc': {'url': 'https://opsroom.live/', 'line': 78, 'column': 0, 'lineNumber': 78, 'columnNumber': 0}}] pageerr=[]"
+      ]
+    }
+  ],
+  "audio_click": {
+    "src": "/audio/crew/iris.mp3?v=2026-12-30",
+    "current": 1.482076,
+    "duration": 18.530042,
+    "paused": false,
+    "cls": "crew-row is-active is-playing",
+    "fill": "7.35773%",
+    "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+    "live": "Playing Iris.",
+    "pausedAfterClick": true
+  },
+  "routes": {
+    "/flightwatch?callsign=BAW5": {
+      "status": 200,
+      "title": "flightwatch (1200\u00d7675)",
+      "h1": "",
+      "textStart": ""
+    },
+    "/pro": {
+      "status": 200,
+      "title": "Page not found: OPS ROOM",
+      "h1": "This page does not exist.",
+      "textStart": "This page does not exist.\nGo to the home page\nDownloads\nSupport"
+    },
+    "console": [
+      {
+        "type": "error",
+        "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-IKbFR6hvY4QysoDWsyB/5ue794fPKSY/4IPQl110/YU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "loc": {
+          "url": "https://opsroom.live/pro",
+          "line": 78,
+          "column": 0,
+          "lineNumber": 78,
+          "columnNumber": 0
+        }
+      }
+    ],
+    "pageErrors": []
+  },
+  "finished": "2026-12-30T10:44:31Z",
+  "failure_count": 4
+}

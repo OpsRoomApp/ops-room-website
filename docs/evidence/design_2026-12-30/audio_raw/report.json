@@ -1,0 +1,102 @@
+{
+  "iris": {
+    "job": {
+      "provider": "elevenlabs",
+      "voice": "bz9ZKXGSEr9POXBEKWV6",
+      "model": "eleven_multilingual_v2",
+      "speed": null,
+      "rate": null
+    },
+    "clips": {
+      "intro": {
+        "file": "iris-intro.wav",
+        "bytes": 688840,
+        "seconds": 14.35,
+        "chars": 229,
+        "took_s": 0.7
+      },
+      "sample": {
+        "file": "iris-sample.wav",
+        "bytes": 229642,
+        "seconds": 4.78,
+        "chars": 80,
+        "took_s": 0.4
+      }
+    }
+  },
+  "rex": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-US-LewisMultilingualNeural",
+      "rate": "+0%",
+      "model": null,
+      "speed": null
+    },
+    "clips": {
+      "intro": {
+        "file": "rex-intro.wav",
+        "bytes": 652844,
+        "seconds": 13.6,
+        "chars": 197,
+        "took_s": 2.3
+      },
+      "sample": {
+        "file": "rex-sample.wav",
+        "bytes": 193844,
+        "seconds": 4.04,
+        "chars": 45,
+        "took_s": 0.8
+      }
+    }
+  },
+  "sana": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-IN-AnanyaNeural",
+      "rate": "+20%",
+      "model": null,
+      "speed": null
+    },
+    "clips": {
+      "intro": {
+        "file": "sana-intro.wav",
+        "bytes": 664780,
+        "seconds": 13.85,
+        "chars": 204,
+        "took_s": 1.0
+      },
+      "sample": {
+        "file": "sana-sample.wav",
+        "bytes": 302452,
+        "seconds": 6.3,
+        "chars": 65,
+        "took_s": 0.6
+      }
+    }
+  },
+  "miles": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-GB-EthanNeural",
+      "rate": "+20%",
+      "model": null,
+      "speed": null
+    },
+    "clips": {
+      "intro": {
+        "file": "miles-intro.wav",
+        "bytes": 574326,
+        "seconds": 11.96,
+        "chars": 174,
+        "took_s": 1.3
+      },
+      "sample": {
+        "file": "miles-sample.wav",
+        "bytes": 272886,
+        "seconds": 5.68,
+        "chars": 55,
+        "took_s": 0.8
+      }
+    }
+  }
+}

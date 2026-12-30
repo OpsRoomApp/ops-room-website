@@ -2,21 +2,45 @@ import { useEffect, useRef, useState } from 'react';
 import './crew-studio.css';
 
 /*
- * Hear the crew: real clips from the voice listening test, copied into
- * public/audio/crew as small mono MP3s. One shared <audio preload="none">
- * element serves every row. Nothing loads until a visitor presses play.
- * These are voice-test clips, not the final in-app roster mapping.
+ * Hear the crew: one calm row per first officer. The same four characters, names and
+ * voice settings as the OPS ROOM app. Each /audio/crew/<id>.mp3 holds the spoken
+ * introduction first, then one short in-flight sample line. One shared audio element
+ * with preload="none" serves every row, so nothing loads until a visitor presses play.
+ * The ?v= date is a cache key only: Cloudflare cached the old clips at the bare
+ * /audio/crew/<id>.mp3 URLs for 4 hours, so the new files use a fresh URL.
  */
-const CLIPS = [
-  { id: 'iris', name: 'Iris', meta: 'Spanish voice test', src: '/audio/crew/iris.mp3', seconds: 2.2 },
-  { id: 'rex', name: 'Rex', meta: 'American voice test', src: '/audio/crew/rex.mp3', seconds: 2.8 },
-  { id: 'sana', name: 'Sana', meta: 'Indian voice test', src: '/audio/crew/sana.mp3', seconds: 2.6 },
-  { id: 'miles', name: 'Miles', meta: 'British voice test', src: '/audio/crew/miles.mp3', seconds: 2.1 },
-  { id: 'cabin', name: 'Cabin PA', meta: 'Voice test clip', src: '/audio/crew/cabin-madrid.mp3', seconds: 3.7, group: 'cabin' },
-];
+const CLIP_VERSION = '2026-12-30';
 
-const FIRST_OFFICERS = CLIPS.filter((clip) => clip.group !== 'cabin');
-const CABIN_CLIPS = CLIPS.filter((clip) => clip.group === 'cabin');
+const CLIPS = [
+  {
+    id: 'iris',
+    name: 'Iris',
+    meta: 'Bubbly, cheerful and friendly, with the occasional cute roast.',
+    src: `/audio/crew/iris.mp3?v=${CLIP_VERSION}`,
+    seconds: 19,
+  },
+  {
+    id: 'miles',
+    name: 'Miles',
+    meta: 'Relaxed veteran with a dry sense of humour who stays calm.',
+    src: `/audio/crew/miles.mp3?v=${CLIP_VERSION}`,
+    seconds: 16,
+  },
+  {
+    id: 'sana',
+    name: 'Sana',
+    meta: 'Warm, calm and reassuring, precise with every callout.',
+    src: `/audio/crew/sana.mp3?v=${CLIP_VERSION}`,
+    seconds: 19,
+  },
+  {
+    id: 'rex',
+    name: 'Rex',
+    meta: 'Stern, by-the-book and no-nonsense, short and direct.',
+    src: `/audio/crew/rex.mp3?v=${CLIP_VERSION}`,
+    seconds: 17,
+  },
+];
 
 function formatTime(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -58,6 +82,10 @@ export default function HearTheCrew() {
       setCurrent(audio.currentTime || 0);
       if (d) setDuration(d);
     };
+    const onMeta = () => {
+      const d = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      if (d) setDuration(d);
+    };
     const onEnded = () => {
       setPlayingId(null);
       setActiveId(null);
@@ -76,10 +104,12 @@ export default function HearTheCrew() {
     };
 
     audio.addEventListener('timeupdate', onTime);
+    audio.addEventListener('loadedmetadata', onMeta);
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('error', onError);
     return () => {
       audio.removeEventListener('timeupdate', onTime);
+      audio.removeEventListener('loadedmetadata', onMeta);
       audio.removeEventListener('ended', onEnded);
       audio.removeEventListener('error', onError);
       audio.pause();
@@ -128,6 +158,7 @@ export default function HearTheCrew() {
     setPlayingId(clip.id);
     setCurrent(0);
     setDuration(0);
+    audio.load();
     setAnnounce(`Playing ${clip.name}.`);
     const started = audio.play();
     if (started && typeof started.catch === 'function') {
@@ -138,65 +169,53 @@ export default function HearTheCrew() {
     }
   };
 
-  const renderRow = (clip) => {
-    const isActive = activeId === clip.id;
-    const isPlaying = playingId === clip.id;
-    const total = isActive && duration > 0 ? duration : clip.seconds;
-    const shownTime = isActive ? current : 0;
-    const pct = isActive && total > 0 ? Math.min(100, Math.max(0, (shownTime / total) * 100)) : 0;
-    const timeText = isActive
-      ? `${formatTime(current)} / ${formatTime(total)}`
-      : formatTime(clip.seconds);
-
-    return (
-      <li key={clip.id} className="crew-row-item">
-        <button
-          type="button"
-          className={`crew-row${isActive ? ' is-active' : ''}${isPlaying ? ' is-playing' : ''}`}
-          onClick={() => toggle(clip)}
-          aria-pressed={isActive}
-        >
-          <span className="crew-icon" aria-hidden="true">
-            {isPlaying ? <PauseIcon /> : <PlayIcon />}
-          </span>
-          <span className="crew-info">
-            <span className="crew-name">
-              <span className="sr-only">{isPlaying ? 'Pause ' : 'Play '}</span>
-              {clip.name}
-            </span>
-            <span className="crew-meta">{clip.meta}</span>
-          </span>
-          <span className="crew-progress" aria-hidden="true">
-            <span className="crew-progress-fill" style={{ width: `${pct}%` }} />
-          </span>
-          <span className="crew-time" aria-hidden="true">{timeText}</span>
-        </button>
-      </li>
-    );
-  };
-
   return (
-    <div className="crew-studio crew-studio--hear home-proof-col">
-      <h3 id="hear-crew-title">Hear five voice-test clips</h3>
-      <p className="home-proof-sub">Real clips from the listening test. Press play on any row.</p>
-      <div className="crew-panel crew-hear">
-        <ul className="crew-rows" aria-labelledby="hear-crew-title">
-          {FIRST_OFFICERS.map(renderRow)}
-          <li className="crew-divider">
-            <span>Cabin PA</span>
-          </li>
-          {CABIN_CLIPS.map(renderRow)}
-        </ul>
-        {error && (
-          <p className="crew-error" role="status">
-            {error}
-          </p>
-        )}
-        <audio ref={audioRef} preload="none" aria-hidden="true" />
-        <span className="sr-only" aria-live="polite">
-          {announce}
-        </span>
-      </div>
+    <div className="crew-studio">
+      <ul className="crew-list" aria-label="First officers">
+        {CLIPS.map((clip) => {
+          const isActive = activeId === clip.id;
+          const isPlaying = playingId === clip.id;
+          const total = isActive && duration > 0 ? duration : clip.seconds;
+          const shownTime = isActive ? current : 0;
+          const pct = isActive && total > 0 ? Math.min(100, Math.max(0, (shownTime / total) * 100)) : 0;
+          const totalText = formatTime(Math.round(total));
+          const timeText = isActive ? `${formatTime(current)} / ${totalText}` : totalText;
+
+          return (
+            <li key={clip.id} className="crew-item">
+              <button
+                type="button"
+                className={`crew-row${isActive ? ' is-active' : ''}${isPlaying ? ' is-playing' : ''}`}
+                onClick={() => toggle(clip)}
+                aria-label={`${isPlaying ? 'Pause' : 'Play'} ${clip.name}: ${clip.meta}`}
+              >
+                <span className="crew-play" aria-hidden="true">
+                  {isPlaying ? <PauseIcon /> : <PlayIcon />}
+                </span>
+                <span className="crew-main">
+                  <span className="crew-top">
+                    <span className="crew-name">{clip.name}</span>
+                    <span className="crew-time" aria-hidden="true">{timeText}</span>
+                  </span>
+                  <span className="crew-meta">{clip.meta}</span>
+                  <span className="crew-progress" aria-hidden="true">
+                    <span className="crew-progress-fill" style={{ width: `${pct}%` }} />
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {error && (
+        <p className="crew-error" role="status">
+          {error}
+        </p>
+      )}
+      <audio ref={audioRef} preload="none" aria-hidden="true" />
+      <span className="sr-only" aria-live="polite">
+        {announce}
+      </span>
     </div>
   );
 }

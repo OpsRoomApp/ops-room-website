@@ -1,0 +1,955 @@
+{
+  "started": "2026-12-30T10:42:20Z",
+  "viewports": {
+    "1440": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial.",
+          "Product",
+          "Resources",
+          "Community"
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 517
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 571
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 529
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 630
+          }
+        ],
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 620,
+          "h": 387,
+          "shownW": 536
+        },
+        "docW": 1440,
+        "innerW": 1440,
+        "xOverflow": 0,
+        "docH": 2709,
+        "overflow": [],
+        "broken": [],
+        "images": [
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          },
+          {
+            "src": "crew-099-150-800.webp",
+            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+            "w": 620,
+            "h": 387,
+            "shownW": 536
+          },
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          }
+        ],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,405 pilots, 82 ATC",
+        "anchors": [
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "#crew",
+            "text": "Hear the crew"
+          },
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "/features",
+            "text": "See every module"
+          },
+          {
+            "href": "/getting-started",
+            "text": "MSFS setup guide"
+          },
+          {
+            "href": "/getting-started",
+            "text": "X-Plane 12 setup"
+          }
+        ],
+        "proLinks": [],
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "top": {
+        "h1": {
+          "top": 153,
+          "bottom": 271,
+          "h": 118
+        },
+        "lead": {
+          "top": 295,
+          "bottom": 406,
+          "h": 112
+        },
+        "shot": {
+          "top": 137,
+          "bottom": 500,
+          "h": 363
+        },
+        "crew": {
+          "top": 582,
+          "bottom": 1152,
+          "h": 571
+        },
+        "vh": 900
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot_top": "home-1440-top.png",
+      "screenshot_full": "home-1440-full.png"
+    },
+    "1024": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial.",
+          "Product",
+          "Resources",
+          "Community"
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 446
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 522
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 480
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 565
+          }
+        ],
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 620,
+          "h": 387,
+          "shownW": 448
+        },
+        "docW": 1024,
+        "innerW": 1024,
+        "xOverflow": 0,
+        "docH": 2476,
+        "overflow": [],
+        "broken": [],
+        "images": [
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          },
+          {
+            "src": "crew-099-150-800.webp",
+            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+            "w": 620,
+            "h": 387,
+            "shownW": 448
+          },
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          }
+        ],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,405 pilots, 82 ATC",
+        "anchors": [
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "#crew",
+            "text": "Hear the crew"
+          },
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "/features",
+            "text": "See every module"
+          },
+          {
+            "href": "/getting-started",
+            "text": "MSFS setup guide"
+          },
+          {
+            "href": "/getting-started",
+            "text": "X-Plane 12 setup"
+          }
+        ],
+        "proLinks": [],
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "top": {
+        "h1": {
+          "top": 132,
+          "bottom": 218,
+          "h": 86
+        },
+        "lead": {
+          "top": 242,
+          "bottom": 354,
+          "h": 112
+        },
+        "shot": {
+          "top": 116,
+          "bottom": 424,
+          "h": 308
+        },
+        "crew": {
+          "top": 511,
+          "bottom": 1033,
+          "h": 522
+        },
+        "vh": 768
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot_top": "home-1024-top.png",
+      "screenshot_full": "home-1024-full.png"
+    },
+    "768": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial.",
+          "Product",
+          "Resources",
+          "Community"
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 872
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 612
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 656
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 533
+          }
+        ],
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 728,
+          "h": 454,
+          "shownW": 707
+        },
+        "docW": 768,
+        "innerW": 768,
+        "xOverflow": 0,
+        "docH": 3478,
+        "overflow": [],
+        "broken": [],
+        "images": [
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          },
+          {
+            "src": "crew-099-150-800.webp",
+            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+            "w": 728,
+            "h": 454,
+            "shownW": 707
+          },
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          }
+        ],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,405 pilots, 82 ATC",
+        "anchors": [
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "#crew",
+            "text": "Hear the crew"
+          },
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "/features",
+            "text": "See every module"
+          },
+          {
+            "href": "/getting-started",
+            "text": "MSFS setup guide"
+          },
+          {
+            "href": "/getting-started",
+            "text": "X-Plane 12 setup"
+          }
+        ],
+        "proLinks": [],
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 141,
+          "h": 36
+        },
+        "lead": {
+          "top": 165,
+          "bottom": 276,
+          "h": 112
+        },
+        "shot": {
+          "top": 420,
+          "bottom": 889,
+          "h": 469
+        },
+        "crew": {
+          "top": 937,
+          "bottom": 1549,
+          "h": 612
+        },
+        "vh": 1024
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot_top": "home-768-top.png",
+      "screenshot_full": "home-768-full.png"
+    },
+    "390": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial.",
+          "Product",
+          "Resources",
+          "Community"
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 682
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 682
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 763
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 752
+          }
+        ],
+        "heroImg": {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 349,
+          "h": 218,
+          "shownW": 350
+        },
+        "docW": 390,
+        "innerW": 390,
+        "xOverflow": 0,
+        "docH": 4146,
+        "overflow": [],
+        "broken": [],
+        "images": [
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          },
+          {
+            "src": "crew-099-150-400.webp",
+            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+            "w": 349,
+            "h": 218,
+            "shownW": 350
+          },
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          }
+        ],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,405 pilots, 82 ATC",
+        "anchors": [
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "#crew",
+            "text": "Hear the crew"
+          },
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "/features",
+            "text": "See every module"
+          },
+          {
+            "href": "/getting-started",
+            "text": "MSFS setup guide"
+          },
+          {
+            "href": "/getting-started",
+            "text": "X-Plane 12 setup"
+          }
+        ],
+        "proLinks": [],
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 176,
+          "h": 71
+        },
+        "lead": {
+          "top": 200,
+          "bottom": 306,
+          "h": 105
+        },
+        "shot": {
+          "top": 453,
+          "bottom": 699,
+          "h": 246
+        },
+        "crew": {
+          "top": 747,
+          "bottom": 1429,
+          "h": 682
+        },
+        "vh": 844
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot_top": "home-390-top.png",
+      "screenshot_full": "home-390-full.png"
+    },
+    "360": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "A first officer who knows your airline."
+        ],
+        "h2s": [
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial.",
+          "Product",
+          "Resources",
+          "Community"
+        ],
+        "sectionCount": 4,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 663
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 682
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 763
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 779
+          }
+        ],
+        "heroImg": {
+          "src": "crew-099-150-400.webp",
+          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+          "w": 320,
+          "h": 200,
+          "shownW": 320
+        },
+        "docW": 360,
+        "innerW": 360,
+        "xOverflow": 0,
+        "docH": 4155,
+        "overflow": [],
+        "broken": [],
+        "images": [
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          },
+          {
+            "src": "crew-099-150-400.webp",
+            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
+            "w": 320,
+            "h": 200,
+            "shownW": 320
+          },
+          {
+            "src": "opsroom-mark-64.png",
+            "alt": "",
+            "w": 64,
+            "h": 64,
+            "shownW": 28
+          }
+        ],
+        "emDashes": 0,
+        "enDashes": 0,
+        "shadows": 0,
+        "gradients": 0,
+        "rows": [
+          {
+            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,405 pilots, 82 ATC",
+        "anchors": [
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "#crew",
+            "text": "Hear the crew"
+          },
+          {
+            "href": "/download",
+            "text": "Download free"
+          },
+          {
+            "href": "/features",
+            "text": "See every module"
+          },
+          {
+            "href": "/getting-started",
+            "text": "MSFS setup guide"
+          },
+          {
+            "href": "/getting-started",
+            "text": "X-Plane 12 setup"
+          }
+        ],
+        "proLinks": [],
+        "tryForm": 0,
+        "questionDetails": 0
+      },
+      "top": {
+        "h1": {
+          "top": 105,
+          "bottom": 176,
+          "h": 71
+        },
+        "lead": {
+          "top": 200,
+          "bottom": 306,
+          "h": 105
+        },
+        "shot": {
+          "top": 453,
+          "bottom": 680,
+          "h": 228
+        },
+        "crew": {
+          "top": 728,
+          "bottom": 1410,
+          "h": 682
+        },
+        "vh": 740
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot_top": "home-360-top.png",
+      "screenshot_full": "home-360-full.png"
+    }
+  },
+  "audio": {
+    "iris": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 223650,
+      "head": "ID3"
+    },
+    "miles": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 193987,
+      "head": "ID3"
+    },
+    "sana": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 222786,
+      "head": "ID3"
+    },
+    "rex": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 204641,
+      "head": "ID3"
+    },
+    "desktop": {
+      "rowCount": 4,
+      "iris": {
+        "src": "/audio/crew/iris.mp3?v=2026-12-30",
+        "current": 0.977285,
+        "duration": 18.530042,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "4.56104%",
+        "time": "0:00 / 0:19",
+        "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Playing Iris."
+      },
+      "miles": {
+        "src": "/audio/crew/miles.mp3?v=2026-12-30",
+        "current": 1.141044,
+        "duration": 16.058292,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "6.15536%",
+        "time": "0:00 / 0:16",
+        "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+        "live": "Playing Miles."
+      },
+      "sana": {
+        "src": "/audio/crew/sana.mp3?v=2026-12-30",
+        "current": 1.131103,
+        "duration": 18.476458,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "5.29108%",
+        "time": "0:00 / 0:18",
+        "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
+        "live": "Playing Sana."
+      },
+      "rex": {
+        "src": "/audio/crew/rex.mp3?v=2026-12-30",
+        "current": 1.148209,
+        "duration": 16.962708,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "5.97401%",
+        "time": "0:01 / 0:17",
+        "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
+        "live": "Playing Rex."
+      },
+      "replay": {
+        "playing": true,
+        "src": "/audio/crew/iris.mp3?v=2026-12-30",
+        "duration": 18.530042
+      },
+      "ended": {
+        "paused": true,
+        "ended": true,
+        "current": 18.530042,
+        "cls": "crew-row",
+        "time": "0:19",
+        "fill": "0%",
+        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Finished."
+      },
+      "anchorScrollY": 494,
+      "mp3Requests": [
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30"
+      ],
+      "voiceTryRequests": [],
+      "screenshot_crew": "crew-desktop.png"
+    },
+    "phone": {
+      "rowCount": 4,
+      "iris": {
+        "src": "/audio/crew/iris.mp3?v=2026-12-30",
+        "current": 1.152116,
+        "duration": 18.530042,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "5.39447%",
+        "time": "0:00 / 0:19",
+        "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Playing Iris."
+      },
+      "miles": {
+        "src": "/audio/crew/miles.mp3?v=2026-12-30",
+        "current": 1.146357,
+        "duration": 16.058292,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "6.29424%",
+        "time": "0:01 / 0:16",
+        "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+        "live": "Playing Miles."
+      },
+      "sana": {
+        "src": "/audio/crew/sana.mp3?v=2026-12-30",
+        "current": 1.149969,
+        "duration": 18.476458,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "5.48466%",
+        "time": "0:01 / 0:18",
+        "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
+        "live": "Playing Sana."
+      },
+      "rex": {
+        "src": "/audio/crew/rex.mp3?v=2026-12-30",
+        "current": 1.065885,
+        "duration": 16.962708,
+        "paused": false,
+        "cls": "crew-row is-active is-playing",
+        "fillW": "5.86953%",
+        "time": "0:00 / 0:17",
+        "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
+        "live": "Playing Rex."
+      },
+      "anchorScrollY": 659,
+      "mp3Requests": [
+        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
+        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30"
+      ],
+      "voiceTryRequests": [],
+      "screenshot_crew": "crew-phone.png"
+    }
+  },
+  "failures": [],
+  "pro_page": {
+    "enabled": false
+  },
+  "old_clip": {
+    "status": 404,
+    "error": "HTTP Error 404: Not Found"
+  },
+  "pro_route_h1": "This page does not exist.",
+  "finished": "2026-12-30T10:43:22Z",
+  "failure_count": 0
+}

@@ -1,0 +1,363 @@
+{
+  "captured_at_utc": "2026-12-30T10:15:45Z",
+  "url": "https://opsroom.live/",
+  "sizes": {
+    "1440": {
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "height": 8273,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2Count": 10,
+      "sectionCount": 8,
+      "sections": [
+        {
+          "cls": "home-hero",
+          "id": "",
+          "top": 65,
+          "height": 724,
+          "headings": [
+            "A first officer who knows your airline."
+          ],
+          "imgs": 1,
+          "buttons": 2
+        },
+        {
+          "cls": "section home-proof",
+          "id": "hear-it",
+          "top": 789,
+          "height": 807,
+          "headings": [
+            "Press play. Then type a line.",
+            "Hear five voice-test clips",
+            "Type a line and hear it"
+          ],
+          "imgs": 0,
+          "buttons": 12
+        },
+        {
+          "cls": "section home-compare-section",
+          "id": "compare",
+          "top": 1596,
+          "height": 1222,
+          "headings": [
+            "What changes when you pay."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-pro",
+          "id": "pro",
+          "top": 2818,
+          "height": 2823,
+          "headings": [
+            "What Pro adds, screen by screen.",
+            "Four first officers. Not one generic voice.",
+            "The cabin and the ramp keep pace with you.",
+            "Seven ranks. Real gates. Your own airline.",
+            "Your airline on the tablet. Your flights on every PC.",
+            "Also in Pro"
+          ],
+          "imgs": 4,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-price",
+          "id": "price",
+          "top": 5641,
+          "height": 659,
+          "headings": [
+            "One payment. Six PCs.",
+            "Everything in Pro"
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-free",
+          "id": "free",
+          "top": 6300,
+          "height": 480,
+          "headings": [
+            "The free app is not a trial."
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-setup",
+          "id": "setup",
+          "top": 6780,
+          "height": 597,
+          "headings": [
+            "Two sims. One app.",
+            "MSFS 2024 and MSFS 2020",
+            "X-Plane 12"
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-faq",
+          "id": "faq",
+          "top": 7377,
+          "height": 499,
+          "headings": [
+            "Before you buy."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        }
+      ],
+      "imgCount": 7,
+      "emDashes": 0,
+      "enDashes": 0,
+      "textStart": "Skip to content\nOPS ROOM\nModules\nSetup\nFlight story\nLive demo\nMore\nDownload\n\nOPS ROOM PRO \u00b7 MSFS 2020, 2024 AND X-PLANE 12\n\nA first officer who knows your airline.\n\nOPS ROOM is a free flight ops suite. Pro adds four first officers, a working cabin, a seven-rank career and 140 more airline packs. One payment of \u20ac24.99, on up to 6 PCs.\n\nDownload free\nHear the crew\nMSFS 2020\nMSFS 2024\nX-Plane 12\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build v0.25.1\n\nCrew page in OPS ROOM 0.99 at 150% Windows scaling. The full roster opens with Pro.\n4\nfirst officers with voices and PTT\n146\nairline pac",
+      "console_errors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-+EuXRYJ4Quc9dbq8soRTfz9VUrhKhwIVfRunJmWAkkA='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ],
+      "page_errors": []
+    },
+    "1024": {
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "height": 7619,
+      "width": 1024,
+      "scrollWidth": 1024,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2Count": 10,
+      "sectionCount": 8,
+      "sections": [
+        {
+          "cls": "home-hero",
+          "id": "",
+          "top": 65,
+          "height": 659,
+          "headings": [
+            "A first officer who knows your airline."
+          ],
+          "imgs": 1,
+          "buttons": 2
+        },
+        {
+          "cls": "section home-proof",
+          "id": "hear-it",
+          "top": 724,
+          "height": 748,
+          "headings": [
+            "Press play. Then type a line.",
+            "Hear five voice-test clips",
+            "Type a line and hear it"
+          ],
+          "imgs": 0,
+          "buttons": 12
+        },
+        {
+          "cls": "section home-compare-section",
+          "id": "compare",
+          "top": 1472,
+          "height": 1154,
+          "headings": [
+            "What changes when you pay."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-pro",
+          "id": "pro",
+          "top": 2626,
+          "height": 2531,
+          "headings": [
+            "What Pro adds, screen by screen.",
+            "Four first officers. Not one generic voice.",
+            "The cabin and the ramp keep pace with you.",
+            "Seven ranks. Real gates. Your own airline.",
+            "Your airline on the tablet. Your flights on every PC.",
+            "Also in Pro"
+          ],
+          "imgs": 4,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-price",
+          "id": "price",
+          "top": 5157,
+          "height": 644,
+          "headings": [
+            "One payment. Six PCs.",
+            "Everything in Pro"
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-free",
+          "id": "free",
+          "top": 5801,
+          "height": 433,
+          "headings": [
+            "The free app is not a trial."
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-setup",
+          "id": "setup",
+          "top": 6234,
+          "height": 533,
+          "headings": [
+            "Two sims. One app.",
+            "MSFS 2024 and MSFS 2020",
+            "X-Plane 12"
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-faq",
+          "id": "faq",
+          "top": 6767,
+          "height": 455,
+          "headings": [
+            "Before you buy."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        }
+      ],
+      "imgCount": 7,
+      "emDashes": 0,
+      "enDashes": 0,
+      "textStart": "Skip to content\nOPS ROOM\n\nOPS ROOM PRO \u00b7 MSFS 2020, 2024 AND X-PLANE 12\n\nA first officer who knows your airline.\n\nOPS ROOM is a free flight ops suite. Pro adds four first officers, a working cabin, a seven-rank career and 140 more airline packs. One payment of \u20ac24.99, on up to 6 PCs.\n\nDownload free\nHear the crew\nMSFS 2020\nMSFS 2024\nX-Plane 12\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build v0.25.1\n\nCrew page in OPS ROOM 0.99 at 150% Windows scaling. The full roster opens with Pro.\n4\nfirst officers with voices and PTT\n146\nairline packs. 6 free, 140 with Pro\n7\ncareer ranks, Cadet to C",
+      "console_errors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-En/0tND7gg2JtPiHfq4R9eJelebjdlCbpKdE9HFrwUc='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ],
+      "page_errors": []
+    },
+    "390": {
+      "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+      "height": 12395,
+      "width": 390,
+      "scrollWidth": 390,
+      "h1": [
+        "A first officer who knows your airline."
+      ],
+      "h2Count": 10,
+      "sectionCount": 8,
+      "sections": [
+        {
+          "cls": "home-hero",
+          "id": "",
+          "top": 65,
+          "height": 969,
+          "headings": [
+            "A first officer who knows your airline."
+          ],
+          "imgs": 1,
+          "buttons": 2
+        },
+        {
+          "cls": "section home-proof",
+          "id": "hear-it",
+          "top": 1034,
+          "height": 1312,
+          "headings": [
+            "Press play. Then type a line.",
+            "Hear five voice-test clips",
+            "Type a line and hear it"
+          ],
+          "imgs": 0,
+          "buttons": 12
+        },
+        {
+          "cls": "section home-compare-section",
+          "id": "compare",
+          "top": 2346,
+          "height": 1730,
+          "headings": [
+            "What changes when you pay."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-pro",
+          "id": "pro",
+          "top": 4076,
+          "height": 3946,
+          "headings": [
+            "What Pro adds, screen by screen.",
+            "Four first officers. Not one generic voice.",
+            "The cabin and the ramp keep pace with you.",
+            "Seven ranks. Real gates. Your own airline.",
+            "Your airline on the tablet. Your flights on every PC.",
+            "Also in Pro"
+          ],
+          "imgs": 4,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-price",
+          "id": "price",
+          "top": 8021,
+          "height": 1136,
+          "headings": [
+            "One payment. Six PCs.",
+            "Everything in Pro"
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-free",
+          "id": "free",
+          "top": 9157,
+          "height": 766,
+          "headings": [
+            "The free app is not a trial."
+          ],
+          "imgs": 0,
+          "buttons": 1
+        },
+        {
+          "cls": "section home-setup",
+          "id": "setup",
+          "top": 9924,
+          "height": 767,
+          "headings": [
+            "Two sims. One app.",
+            "MSFS 2024 and MSFS 2020",
+            "X-Plane 12"
+          ],
+          "imgs": 0,
+          "buttons": 0
+        },
+        {
+          "cls": "section home-faq",
+          "id": "faq",
+          "top": 10690,
+          "height": 502,
+          "headings": [
+            "Before you buy."
+          ],
+          "imgs": 0,
+          "buttons": 0
+        }
+      ],
+      "imgCount": 7,
+      "emDashes": 0,
+      "enDashes": 0,
+      "textStart": "Skip to content\nOPS ROOM\n\nOPS ROOM PRO \u00b7 MSFS 2020, 2024 AND X-PLANE 12\n\nA first officer who knows your airline.\n\nOPS ROOM is a free flight ops suite. Pro adds four first officers, a working cabin, a seven-rank career and 140 more airline packs. One payment of \u20ac24.99, on up to 6 PCs.\n\nDownload free\nHear the crew\nMSFS 2020\nMSFS 2024\nX-Plane 12\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build v0.25.1\n\nCrew page in OPS ROOM 0.99 at 150% Windows scaling. The full roster opens with Pro.\n4\nfirst officers with voices and PTT\n146\nairline packs. 6 free, 140 with Pro\n7\ncareer ranks, Cadet to C",
+      "console_errors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-jrmxt9SFZy3bOQoDY5Pk61Mrm8uBqIaAof5ivEf1ZRg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ],
+      "page_errors": []
+    }
+  }
+}
