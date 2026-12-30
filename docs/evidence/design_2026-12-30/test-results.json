@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T10:42:20Z",
+  "started": "2026-12-30T11:10:27Z",
   "viewports": {
     "1440": {
       "status": 200,
@@ -11,10 +11,7 @@
         "h2s": [
           "Meet your first officer.",
           "What Pro adds.",
-          "Free to download. Not a trial.",
-          "Product",
-          "Resources",
-          "Community"
+          "Free to download. Not a trial."
         ],
         "sectionCount": 4,
         "sections": [
@@ -41,9 +38,7 @@
         ],
         "heroImg": {
           "src": "crew-099-150-800.webp",
-          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
           "w": 620,
-          "h": 387,
           "shownW": 536
         },
         "docW": 1440,
@@ -52,82 +47,32 @@
         "docH": 2709,
         "overflow": [],
         "broken": [],
-        "images": [
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          },
-          {
-            "src": "crew-099-150-800.webp",
-            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
-            "w": 620,
-            "h": 387,
-            "shownW": 536
-          },
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          }
-        ],
         "emDashes": 0,
         "enDashes": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,405 pilots, 82 ATC",
-        "anchors": [
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "#crew",
-            "text": "Hear the crew"
-          },
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "/features",
-            "text": "See every module"
-          },
-          {
-            "href": "/getting-started",
-            "text": "MSFS setup guide"
-          },
-          {
-            "href": "/getting-started",
-            "text": "X-Plane 12 setup"
-          }
-        ],
+        "live": "VATSIM live: 1,460 pilots, 67 ATC",
         "proLinks": [],
-        "tryForm": 0,
-        "questionDetails": 0
+        "tryForm": 0
       },
       "top": {
         "h1": {
@@ -154,9 +99,7 @@
       },
       "consoleErrors": [],
       "pageErrors": [],
-      "failedRequests": [],
-      "screenshot_top": "home-1440-top.png",
-      "screenshot_full": "home-1440-full.png"
+      "failedRequests": []
     },
     "1024": {
       "status": 200,
@@ -168,10 +111,7 @@
         "h2s": [
           "Meet your first officer.",
           "What Pro adds.",
-          "Free to download. Not a trial.",
-          "Product",
-          "Resources",
-          "Community"
+          "Free to download. Not a trial."
         ],
         "sectionCount": 4,
         "sections": [
@@ -198,9 +138,7 @@
         ],
         "heroImg": {
           "src": "crew-099-150-800.webp",
-          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
           "w": 620,
-          "h": 387,
           "shownW": 448
         },
         "docW": 1024,
@@ -209,82 +147,32 @@
         "docH": 2476,
         "overflow": [],
         "broken": [],
-        "images": [
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          },
-          {
-            "src": "crew-099-150-800.webp",
-            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
-            "w": 620,
-            "h": 387,
-            "shownW": 448
-          },
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          }
-        ],
         "emDashes": 0,
         "enDashes": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,405 pilots, 82 ATC",
-        "anchors": [
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "#crew",
-            "text": "Hear the crew"
-          },
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "/features",
-            "text": "See every module"
-          },
-          {
-            "href": "/getting-started",
-            "text": "MSFS setup guide"
-          },
-          {
-            "href": "/getting-started",
-            "text": "X-Plane 12 setup"
-          }
-        ],
+        "live": "VATSIM live: 1,460 pilots, 67 ATC",
         "proLinks": [],
-        "tryForm": 0,
-        "questionDetails": 0
+        "tryForm": 0
       },
       "top": {
         "h1": {
@@ -311,9 +199,7 @@
       },
       "consoleErrors": [],
       "pageErrors": [],
-      "failedRequests": [],
-      "screenshot_top": "home-1024-top.png",
-      "screenshot_full": "home-1024-full.png"
+      "failedRequests": []
     },
     "768": {
       "status": 200,
@@ -325,10 +211,7 @@
         "h2s": [
           "Meet your first officer.",
           "What Pro adds.",
-          "Free to download. Not a trial.",
-          "Product",
-          "Resources",
-          "Community"
+          "Free to download. Not a trial."
         ],
         "sectionCount": 4,
         "sections": [
@@ -355,9 +238,7 @@
         ],
         "heroImg": {
           "src": "crew-099-150-800.webp",
-          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
           "w": 728,
-          "h": 454,
           "shownW": 707
         },
         "docW": 768,
@@ -366,82 +247,32 @@
         "docH": 3478,
         "overflow": [],
         "broken": [],
-        "images": [
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          },
-          {
-            "src": "crew-099-150-800.webp",
-            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
-            "w": 728,
-            "h": 454,
-            "shownW": 707
-          },
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          }
-        ],
         "emDashes": 0,
         "enDashes": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,405 pilots, 82 ATC",
-        "anchors": [
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "#crew",
-            "text": "Hear the crew"
-          },
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "/features",
-            "text": "See every module"
-          },
-          {
-            "href": "/getting-started",
-            "text": "MSFS setup guide"
-          },
-          {
-            "href": "/getting-started",
-            "text": "X-Plane 12 setup"
-          }
-        ],
+        "live": "VATSIM live: 1,460 pilots, 67 ATC",
         "proLinks": [],
-        "tryForm": 0,
-        "questionDetails": 0
+        "tryForm": 0
       },
       "top": {
         "h1": {
@@ -468,9 +299,7 @@
       },
       "consoleErrors": [],
       "pageErrors": [],
-      "failedRequests": [],
-      "screenshot_top": "home-768-top.png",
-      "screenshot_full": "home-768-full.png"
+      "failedRequests": []
     },
     "390": {
       "status": 200,
@@ -482,10 +311,7 @@
         "h2s": [
           "Meet your first officer.",
           "What Pro adds.",
-          "Free to download. Not a trial.",
-          "Product",
-          "Resources",
-          "Community"
+          "Free to download. Not a trial."
         ],
         "sectionCount": 4,
         "sections": [
@@ -512,9 +338,7 @@
         ],
         "heroImg": {
           "src": "crew-099-150-400.webp",
-          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
           "w": 349,
-          "h": 218,
           "shownW": 350
         },
         "docW": 390,
@@ -523,82 +347,32 @@
         "docH": 4146,
         "overflow": [],
         "broken": [],
-        "images": [
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          },
-          {
-            "src": "crew-099-150-400.webp",
-            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
-            "w": 349,
-            "h": 218,
-            "shownW": 350
-          },
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          }
-        ],
         "emDashes": 0,
         "enDashes": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,405 pilots, 82 ATC",
-        "anchors": [
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "#crew",
-            "text": "Hear the crew"
-          },
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "/features",
-            "text": "See every module"
-          },
-          {
-            "href": "/getting-started",
-            "text": "MSFS setup guide"
-          },
-          {
-            "href": "/getting-started",
-            "text": "X-Plane 12 setup"
-          }
-        ],
+        "live": "VATSIM live: 1,460 pilots, 67 ATC",
         "proLinks": [],
-        "tryForm": 0,
-        "questionDetails": 0
+        "tryForm": 0
       },
       "top": {
         "h1": {
@@ -625,9 +399,7 @@
       },
       "consoleErrors": [],
       "pageErrors": [],
-      "failedRequests": [],
-      "screenshot_top": "home-390-top.png",
-      "screenshot_full": "home-390-full.png"
+      "failedRequests": []
     },
     "360": {
       "status": 200,
@@ -639,10 +411,7 @@
         "h2s": [
           "Meet your first officer.",
           "What Pro adds.",
-          "Free to download. Not a trial.",
-          "Product",
-          "Resources",
-          "Community"
+          "Free to download. Not a trial."
         ],
         "sectionCount": 4,
         "sections": [
@@ -669,9 +438,7 @@
         ],
         "heroImg": {
           "src": "crew-099-150-400.webp",
-          "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
           "w": 320,
-          "h": 200,
           "shownW": 320
         },
         "docW": 360,
@@ -680,82 +447,32 @@
         "docH": 4155,
         "overflow": [],
         "broken": [],
-        "images": [
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          },
-          {
-            "src": "crew-099-150-400.webp",
-            "alt": "OPS ROOM Crew page in the app, with Iris, Miles, Sana and Rex and the crew features",
-            "w": 320,
-            "h": 200,
-            "shownW": 320
-          },
-          {
-            "src": "opsroom-mark-64.png",
-            "alt": "",
-            "w": 64,
-            "h": 64,
-            "shownW": 28
-          }
-        ],
         "emDashes": 0,
         "enDashes": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,405 pilots, 82 ATC",
-        "anchors": [
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "#crew",
-            "text": "Hear the crew"
-          },
-          {
-            "href": "/download",
-            "text": "Download free"
-          },
-          {
-            "href": "/features",
-            "text": "See every module"
-          },
-          {
-            "href": "/getting-started",
-            "text": "MSFS setup guide"
-          },
-          {
-            "href": "/getting-started",
-            "text": "X-Plane 12 setup"
-          }
-        ],
+        "live": "VATSIM live: 1,460 pilots, 67 ATC",
         "proLinks": [],
-        "tryForm": 0,
-        "questionDetails": 0
+        "tryForm": 0
       },
       "top": {
         "h1": {
@@ -782,174 +499,260 @@
       },
       "consoleErrors": [],
       "pageErrors": [],
-      "failedRequests": [],
-      "screenshot_top": "home-360-top.png",
-      "screenshot_full": "home-360-full.png"
+      "failedRequests": []
     }
   },
   "audio": {
-    "iris": {
-      "status": 200,
-      "type": "audio/mpeg",
-      "bytes": 223650,
-      "head": "ID3"
-    },
-    "miles": {
-      "status": 200,
-      "type": "audio/mpeg",
-      "bytes": 193987,
-      "head": "ID3"
-    },
-    "sana": {
-      "status": 200,
-      "type": "audio/mpeg",
-      "bytes": 222786,
-      "head": "ID3"
-    },
-    "rex": {
-      "status": 200,
-      "type": "audio/mpeg",
-      "bytes": 204641,
-      "head": "ID3"
-    },
     "desktop": {
       "rowCount": 4,
-      "iris": {
-        "src": "/audio/crew/iris.mp3?v=2026-12-30",
-        "current": 0.977285,
-        "duration": 18.530042,
+      "iris_start": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 0.231255,
+        "duration": 13.818,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "4.56104%",
-        "time": "0:00 / 0:19",
+        "fill": "0.834498%",
+        "time": "0:00 / 0:14",
         "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
         "live": "Playing Iris."
       },
-      "miles": {
-        "src": "/audio/crew/miles.mp3?v=2026-12-30",
-        "current": 1.141044,
-        "duration": 16.058292,
+      "iris_end": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 13.818,
+        "duration": 13.818,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:14",
+        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Finished."
+      },
+      "miles_start": {
+        "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+        "current": 0.844979,
+        "duration": 10.975125,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "6.15536%",
-        "time": "0:00 / 0:16",
+        "fill": "6.77903%",
+        "time": "0:00 / 0:11",
         "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
         "live": "Playing Miles."
       },
-      "sana": {
-        "src": "/audio/crew/sana.mp3?v=2026-12-30",
-        "current": 1.131103,
-        "duration": 18.476458,
+      "miles_end": {
+        "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+        "current": 10.975125,
+        "duration": 10.975125,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:11",
+        "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+        "live": "Finished."
+      },
+      "sana_start": {
+        "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+        "current": 0.823749,
+        "duration": 12.841958,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "5.29108%",
-        "time": "0:00 / 0:18",
+        "fill": "5.77604%",
+        "time": "0:00 / 0:13",
         "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
         "live": "Playing Sana."
       },
-      "rex": {
-        "src": "/audio/crew/rex.mp3?v=2026-12-30",
-        "current": 1.148209,
-        "duration": 16.962708,
+      "sana_end": {
+        "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+        "current": 12.841958,
+        "duration": 12.841958,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:13",
+        "label": "Play Sana: Warm, calm and reassuring, precise with every callout.",
+        "live": "Finished."
+      },
+      "rex_start": {
+        "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+        "current": 0.834486,
+        "duration": 13.074792,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "5.97401%",
-        "time": "0:01 / 0:17",
+        "fill": "5.64333%",
+        "time": "0:00 / 0:13",
         "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
         "live": "Playing Rex."
       },
-      "replay": {
-        "playing": true,
-        "src": "/audio/crew/iris.mp3?v=2026-12-30",
-        "duration": 18.530042
-      },
-      "ended": {
+      "rex_end": {
+        "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+        "current": 13.074792,
+        "duration": 13.074792,
         "paused": true,
         "ended": true,
-        "current": 18.530042,
         "cls": "crew-row",
-        "time": "0:19",
         "fill": "0%",
-        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "time": "0:13",
+        "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct.",
         "live": "Finished."
       },
       "anchorScrollY": 494,
       "mp3Requests": [
-        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30"
+        "iris-intro.mp3",
+        "miles-intro.mp3",
+        "rex-intro.mp3",
+        "sana-intro.mp3"
       ],
-      "voiceTryRequests": [],
-      "screenshot_crew": "crew-desktop.png"
+      "voiceTryRequests": []
     },
     "phone": {
       "rowCount": 4,
-      "iris": {
-        "src": "/audio/crew/iris.mp3?v=2026-12-30",
-        "current": 1.152116,
-        "duration": 18.530042,
+      "iris_start": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 0.847184,
+        "duration": 13.818,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "5.39447%",
-        "time": "0:00 / 0:19",
+        "fill": "5.30692%",
+        "time": "0:00 / 0:14",
         "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
         "live": "Playing Iris."
       },
-      "miles": {
-        "src": "/audio/crew/miles.mp3?v=2026-12-30",
-        "current": 1.146357,
-        "duration": 16.058292,
+      "iris_end": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 13.818,
+        "duration": 13.818,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:14",
+        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Finished."
+      },
+      "miles_start": {
+        "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+        "current": 0.832108,
+        "duration": 10.975125,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "6.29424%",
-        "time": "0:01 / 0:16",
+        "fill": "6.75993%",
+        "time": "0:00 / 0:11",
         "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
         "live": "Playing Miles."
       },
-      "sana": {
-        "src": "/audio/crew/sana.mp3?v=2026-12-30",
-        "current": 1.149969,
-        "duration": 18.476458,
+      "sana_start": {
+        "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+        "current": 0.837162,
+        "duration": 12.841958,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "5.48466%",
-        "time": "0:01 / 0:18",
+        "fill": "5.79614%",
+        "time": "0:00 / 0:13",
         "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
         "live": "Playing Sana."
       },
-      "rex": {
-        "src": "/audio/crew/rex.mp3?v=2026-12-30",
-        "current": 1.065885,
-        "duration": 16.962708,
+      "rex_start": {
+        "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+        "current": 0.843397,
+        "duration": 13.074792,
         "paused": false,
+        "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fillW": "5.86953%",
-        "time": "0:00 / 0:17",
+        "fill": "5.71134%",
+        "time": "0:00 / 0:13",
         "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
         "live": "Playing Rex."
       },
       "anchorScrollY": 659,
       "mp3Requests": [
-        "http://127.0.0.1:4193/audio/crew/iris.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/miles.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/sana.mp3?v=2026-12-30",
-        "http://127.0.0.1:4193/audio/crew/rex.mp3?v=2026-12-30"
+        "iris-intro.mp3",
+        "miles-intro.mp3",
+        "rex-intro.mp3",
+        "sana-intro.mp3"
       ],
-      "voiceTryRequests": [],
-      "screenshot_crew": "crew-phone.png"
+      "voiceTryRequests": []
+    }
+  },
+  "files": {
+    "iris-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 166898,
+      "head": "ID3"
+    },
+    "iris-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 53435,
+      "head": "ID3"
+    },
+    "iris.mp3": {
+      "status": 404,
+      "is_html": false
+    },
+    "miles-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 132915,
+      "head": "ID3"
+    },
+    "miles-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 58044,
+      "head": "ID3"
+    },
+    "miles.mp3": {
+      "status": 404,
+      "is_html": false
+    },
+    "sana-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 155378,
+      "head": "ID3"
+    },
+    "sana-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 64667,
+      "head": "ID3"
+    },
+    "sana.mp3": {
+      "status": 404,
+      "is_html": false
+    },
+    "rex-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 157969,
+      "head": "ID3"
+    },
+    "rex-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 43642,
+      "head": "ID3"
+    },
+    "rex.mp3": {
+      "status": 404,
+      "is_html": false
     }
   },
   "failures": [],
   "pro_page": {
     "enabled": false
   },
-  "old_clip": {
-    "status": 404,
-    "error": "HTTP Error 404: Not Found"
-  },
   "pro_route_h1": "This page does not exist.",
-  "finished": "2026-12-30T10:43:22Z",
+  "finished": "2026-12-30T11:12:11Z",
   "failure_count": 0
 }

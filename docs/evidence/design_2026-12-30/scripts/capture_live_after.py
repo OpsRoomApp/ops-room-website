@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Capture and check the deployed opsroom.live home after the design + audio round.
+"""Capture and check the deployed opsroom.live home after the split FO clip fix.
 
-Screenshots to docs/evidence/design_2026-12-30/after/live/ and live-check.json.
+Live checks: all four rows play only <id>-intro.mp3 and reset at the natural end,
+0 new console errors (the one pre-existing Cloudflare CSP error is recorded
+separately), 0 overflow. Screenshots to after/live/ and live-check.json.
 """
 import json
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -13,8 +16,15 @@ EVID = Path(__file__).resolve().parents[1]
 OUT = EVID / "after" / "live"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "https://opsroom.live"
+VERSION = "2026-12-30b"
 
-EXPECTED = ["iris", "miles", "sana", "rex"]
+# fid, name, intro seconds, displayed total, intro min bytes, sample min bytes
+EXPECTED = [
+    ("iris", "Iris", 13.87, "0:14", 140000, 45000),
+    ("miles", "Miles", 11.04, "0:11", 110000, 45000),
+    ("sana", "Sana", 12.91, "0:13", 130000, 50000),
+    ("rex", "Rex", 13.13, "0:13", 130000, 35000),
+]
 
 AUDIT_JS = r"""() => {
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
@@ -51,9 +61,29 @@ AUDIT_JS = r"""() => {
     footerCredit: document.querySelector('.footer-credit')?.innerText || '',
     live: document.querySelector('.footer-live')?.innerText || '',
     tryForm: document.querySelectorAll('.crew-try, #try-fo-text').length,
-    questionDetails: document.querySelectorAll('.home-faq-item').length,
   };
 }"""
+
+STATE_JS = r"""(i) => {
+  const a = document.querySelector('#crew audio');
+  const r = document.querySelectorAll('#crew .crew-row')[i];
+  return {src: a.getAttribute('src'), current: a.currentTime, duration: a.duration, paused: a.paused, ended: a.ended,
+          cls: r.className, fill: r.querySelector('.crew-progress-fill')?.style.width || '',
+          time: r.querySelector('.crew-time')?.innerText || '', label: r.getAttribute('aria-label') || '',
+          live: document.querySelector('#crew .sr-only[aria-live]')?.innerText || ''};
+}"""
+
+FINISHED_JS = r"""(i) => {
+  const r = document.querySelectorAll('#crew .crew-row')[i];
+  const live = document.querySelector('#crew .sr-only[aria-live]')?.innerText || '';
+  return !r.classList.contains('is-active') && live === 'Finished.';
+}"""
+
+
+def is_known_csp(entry):
+    """Pre-existing Cloudflare edge-injected inline script blocked by the host CSP."""
+    text = entry.get("text", "") if isinstance(entry, dict) else str(entry)
+    return "Content Security Policy directive 'script-src 'self''" in text and "inline script" in text.lower()
 
 
 def get(path):
@@ -66,32 +96,45 @@ def get(path):
 
 
 def main():
-    rep = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "http": {}, "viewports": {}, "failures": []}
+    rep = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "http": {}, "viewports": {}, "audio_rows": {}, "failures": []}
 
     def fail(where, issue):
         rep["failures"].append({"where": where, "issues": [issue]})
 
     def head(path):
         st, hd, body = get(path)
-        return {"status": st, "type": hd.get("Content-Type"), "len": len(body), "head": body[:60].decode("latin1", "replace")}
+        return {"status": st, "type": hd.get("Content-Type"), "len": len(body), "cache": hd.get("cf-cache-status"),
+                "head": body[:60].decode("latin1", "replace")}
 
     rep["http"]["pro_page"] = head("/api/pro-page.json")
     rep["http"]["update"] = head("/api/update.json")
-    rep["http"]["old_clip"] = head("/audio/crew/cabin-madrid.mp3?fresh=1")
-    rep["http"]["old_clip_bare"] = head("/audio/crew/cabin-madrid.mp3")
-    for fid in EXPECTED:
-        rep["http"][fid] = head(f"/audio/crew/{fid}.mp3?v=2026-12-30")
+    rep["http"]["old_cabin_fresh"] = head("/audio/crew/cabin-madrid.mp3?fresh=1")
+    rep["http"]["old_cabin_bare"] = head("/audio/crew/cabin-madrid.mp3")
+    rep["http"]["old_combined_iris_fresh"] = head("/audio/crew/iris.mp3?fresh=1")
+    rep["http"]["old_combined_iris_bare"] = head("/audio/crew/iris.mp3")
+
+    expected_bytes = {}
+    for fid, _nm, _secs, _t, intro_min, sample_min in EXPECTED:
+        for kind, minimum in (("intro", intro_min), ("sample", sample_min)):
+            key = f"{fid}-{kind}.mp3"
+            h = head(f"/audio/crew/{key}?v={VERSION}")
+            rep["http"][key] = h
+            expected_bytes[key] = minimum
+            if h["status"] != 200 or "audio/mpeg" not in (h["type"] or "") or h["len"] < minimum:
+                fail("http", f"{key} live bad: {h}")
+        old = head(f"/audio/crew/{fid}.mp3?fresh=1")
+        rep["http"][f"old_{fid}_fresh"] = old
+        if old["status"] != 404:
+            fail("http", f"old combined {fid}.mp3 still on origin: {old}")
+
     if '"enabled": false' not in rep["http"]["pro_page"]["head"] and '"enabled":false' not in rep["http"]["pro_page"]["head"]:
         fail("http", f"/api/pro-page.json not off: {rep['http']['pro_page']}")
     if "0.25.1" not in rep["http"]["update"]["head"]:
         fail("http", f"/api/update.json changed: {rep['http']['update']}")
-    if rep["http"]["old_clip"]["status"] != 404:
-        fail("http", f"old clip still served: {rep['http']['old_clip']['status']}")
-    for fid in EXPECTED:
-        h = rep["http"][fid]
-        if h["status"] != 200 or "audio/mpeg" not in (h["type"] or "") or h["len"] < 150000:
-            fail("http", f"{fid}.mp3 live bad: {h}")
+    if rep["http"]["old_cabin_fresh"]["status"] != 404:
+        fail("http", f"old cabin clip still on origin: {rep['http']['old_cabin_fresh']['status']}")
 
+    known_csp = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True, args=["--autoplay-policy=no-user-gesture-required"])
         for name, w, h in [("1440", 1440, 900), ("1024", 1024, 768), ("390", 390, 844)]:
@@ -122,10 +165,15 @@ def main():
             pg.screenshot(path=str(OUT / f"home-{name}-full.png"), full_page=True)
             rep["viewports"][name] = rec
             errors = [c for c in console if c["type"] == "error"]
+            new_errors = [c for c in errors if not is_known_csp(c)]
+            known = [c for c in errors if is_known_csp(c)]
+            known_csp.extend(known)
+            rec["newConsoleErrors"] = new_errors
+            rec["knownCspErrors"] = len(known)
             if resp.status != 200:
                 fail(name, f"status {resp.status}")
-            if errors:
-                fail(name, f"console errors: {[e['text'][:160] for e in errors]}")
+            if new_errors:
+                fail(name, f"new console errors: {[e['text'][:160] for e in new_errors]}")
             if pageerr:
                 fail(name, f"page errors: {pageerr[:2]}")
             if rec["failedRequests"]:
@@ -146,43 +194,87 @@ def main():
                 fail(name, f"footer credit: {audit['footerCredit']!r}")
             if "VATSIM live" not in audit["live"]:
                 fail(name, f"live status: {audit['live']!r}")
-            if [r["text"].split(" | ")[0] for r in audit["rows"]] != ["Iris", "Miles", "Sana", "Rex"]:
+            if [r["text"].split(" | ")[0] for r in audit["rows"]] != [e[1] for e in EXPECTED]:
                 fail(name, f"rows {[r['text'] for r in audit['rows']]}")
+            for row, (fid, nm, _secs, tlabel, _imin, _smin) in zip(audit["rows"], EXPECTED):
+                if nm not in row["text"] or f"| {tlabel} |" not in row["text"]:
+                    fail(name, f"row {fid} time wrong: {row['text']!r} expected {tlabel}")
             ctx.close()
 
-        # Live audio click on desktop
+        # Live audio: all four rows play only the intro and reset at the natural end
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
         pg = ctx.new_page()
-        console, pageerr = [], []
-        pg.on("console", lambda m: console.append({"type": m.type, "text": m.text[:300], "loc": m.location}) if m.type == "error" else None)
+        console, pageerr, reqs = [], [], []
+        pg.on("console", lambda m: console.append({"type": m.type, "text": m.text[:400], "loc": m.location}) if m.type == "error" else None)
         pg.on("pageerror", lambda e: pageerr.append(str(e)[:300]))
+        pg.on("request", lambda r: reqs.append(r.url))
         pg.goto(BASE + "/", wait_until="load", timeout=60000)
         pg.wait_for_timeout(800)
-        row = pg.locator("#crew .crew-row").first
-        row.scroll_into_view_if_needed()
-        row.click()
-        pg.wait_for_timeout(1800)
-        st = pg.evaluate("""() => {
-          const a = document.querySelector('#crew audio');
-          const r = document.querySelectorAll('#crew .crew-row')[0];
-          return {src: a.getAttribute('src'), current: a.currentTime, duration: a.duration, paused: a.paused,
-                  cls: r.className, fill: r.querySelector('.crew-progress-fill')?.style.width || '',
-                  label: r.getAttribute('aria-label') || '', live: document.querySelector('#crew .sr-only[aria-live]')?.innerText || ''};
-        }""")
-        row.click()
-        pg.wait_for_timeout(300)
-        st["pausedAfterClick"] = pg.evaluate("() => document.querySelector('#crew audio').paused")
-        rep["audio_click"] = st
-        if st["paused"] or st["current"] < 0.5 or "/audio/crew/iris.mp3" not in str(st["src"]) or "is-playing" not in st["cls"]:
-            fail("live audio", f"iris not playing: {st}")
-        if not st["pausedAfterClick"]:
-            fail("live audio", "pause click failed")
+        rows = pg.locator("#crew .crew-row")
+        for i, (fid, nm, secs, tlabel, _imin, _smin) in enumerate(EXPECTED):
+            row = rows.nth(i)
+            row.scroll_into_view_if_needed()
+            row.click()
+            pg.wait_for_timeout(1000)
+            start = pg.evaluate(STATE_JS, i)
+            rec = {"start": start}
+            if f"/audio/crew/{fid}-intro.mp3" not in (start["src"] or ""):
+                fail("live audio", f"{fid}: wrong src {start['src']}")
+            if f"v={VERSION}" not in (start["src"] or ""):
+                fail("live audio", f"{fid}: missing cache version in {start['src']}")
+            if start["paused"] or start["current"] < 0.2:
+                fail("live audio", f"{fid}: not playing {start}")
+            if "is-playing" not in start["cls"] or not start["label"].startswith("Pause "):
+                fail("live audio", f"{fid}: state/label {start['cls']} {start['label']}")
+            if not (start["duration"] and abs(start["duration"] - secs) <= 0.35):
+                fail("live audio", f"{fid}: duration {start['duration']} expected about {secs}")
+            if not start["time"].startswith("0:0") or not start["time"].endswith(f"/ {tlabel}"):
+                fail("live audio", f"{fid}: time text {start['time']!r} expected / {tlabel}")
+            if not start["fill"] or start["fill"] == "0%":
+                fail("live audio", f"{fid}: progress not moving {start['fill']}")
+            try:
+                pg.wait_for_function(FINISHED_JS, arg=i, timeout=int((secs + 9) * 1000))
+            except Exception as exc:  # noqa: BLE001
+                fail("live audio", f"{fid}: end wait failed: {str(exc)[:110]}")
+            pg.wait_for_timeout(400)
+            end = pg.evaluate(STATE_JS, i)
+            rec["end"] = end
+            if (not end["paused"] or not end["ended"] or "is-active" in (end["cls"] or "")
+                    or "is-playing" in (end["cls"] or "") or end["time"] != tlabel
+                    or end["live"] != "Finished." or not end["label"].startswith(f"Play {nm}")
+                    or end["fill"] not in ("0%", "")):
+                fail("live audio", f"{fid}: end state wrong: {end}")
+            rep["audio_rows"][fid] = rec
+
+        mp3 = sorted(set(u.split("?")[0].rsplit("/", 1)[-1] for u in reqs if "/audio/crew/" in u))
+        rep["live_mp3_requests"] = mp3
+        want = sorted(f"{e[0]}-intro.mp3" for e in EXPECTED)
+        if mp3 != want:
+            fail("live audio", f"audio requests {mp3} expected only intros {want}")
+
+        # screenshot with Iris playing, then pause
+        rows.nth(0).scroll_into_view_if_needed()
+        rows.nth(0).click()
+        pg.wait_for_timeout(1500)
+        playing = pg.evaluate(STATE_JS, 0)
+        rep["audio_click"] = playing
+        if playing["paused"] or playing["current"] < 0.5 or "/audio/crew/iris-intro.mp3" not in str(playing["src"]):
+            fail("live audio", f"iris replay not playing: {playing}")
         pg.locator("#crew").scroll_into_view_if_needed()
         pg.evaluate("document.querySelector('#crew').scrollIntoView({block: 'start'})")
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(OUT / "crew-1440-playing.png"))
-        if console or pageerr:
-            fail("live audio", f"console={console[:2]} pageerr={pageerr[:2]}")
+        rows.nth(0).click()
+        pg.wait_for_timeout(300)
+        rep["audio_click"]["pausedAfterClick"] = pg.evaluate("() => document.querySelector('#crew audio').paused")
+        if not rep["audio_click"]["pausedAfterClick"]:
+            fail("live audio", "pause click failed")
+
+        errors = [c for c in console if c["type"] == "error"]
+        new_errors = [c for c in errors if not is_known_csp(c)]
+        known_csp.extend([c for c in errors if is_known_csp(c)])
+        if new_errors or pageerr:
+            fail("live audio", f"new console={new_errors[:2]} pageerr={pageerr[:2]}")
         ctx.close()
 
         # /flightwatch and /pro live baseline
@@ -198,22 +290,36 @@ def main():
             fw[route] = {"status": r.status if r else None, "title": pg.title(), "h1": pg.locator("h1").first.inner_text() if pg.locator("h1").count() else "",
                          "textStart": (pg.locator("main").inner_text()[:260] if pg.locator("main").count() else pg.locator("body").inner_text()[:260])}
             pg.screenshot(path=str(OUT / ("flightwatch-live.png" if "flightwatch" in route else "pro-live.png")))
-        fw["console"] = console
+        errs = [c for c in console if c["type"] == "error"]
+        new_e = [c for c in errs if not is_known_csp(c)]
+        known_csp.extend([c for c in errs if is_known_csp(c)])
+        fw["newConsoleErrors"] = new_e
+        fw["knownCspErrors"] = len(errs) - len(new_e)
         fw["pageErrors"] = pageerr
         rep["routes"] = fw
         ctx.close()
         browser.close()
 
+    rep["known_csp_error_count"] = len(known_csp)
     rep["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     rep["failure_count"] = len(rep["failures"])
     (EVID / "live-check.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
     brief = {
         "failure_count": rep["failure_count"], "failures": rep["failures"][:20],
-        "http": {k: (v if k in ("pro_page", "update", "old_clip", "old_clip_bare") else {"status": v["status"], "type": v["type"], "len": v["len"]}) for k, v in rep["http"].items()},
-        "viewports": {k: {"status": v["status"], "h1": v["audit"]["h1s"], "h2": v["audit"]["h2s"], "sections": v["audit"]["sectionCount"], "docH": v["audit"]["docH"],
-                          "xOverflow": v["audit"]["xOverflow"], "shadows": v["audit"]["shadows"], "gradients": v["audit"]["gradients"], "heroImg": v["audit"]["heroImg"],
-                          "rows": [r["text"] for r in v["audit"]["rows"]], "console": v["console"], "failed": v["failedRequests"]} for k, v in rep["viewports"].items()},
-        "audio_click": rep["audio_click"], "routes": rep["routes"],
+        "http": {k: {kk: v[kk] for kk in ("status", "type", "len", "cache")} for k, v in rep["http"].items() if k not in ("pro_page", "update")},
+        "pro_page": rep["http"]["pro_page"]["head"].strip(), "update": rep["http"]["update"]["head"][:80],
+        "viewports": {k: {"status": v["status"], "sections": v["audit"]["sectionCount"], "docH": v["audit"]["docH"],
+                          "xOverflow": v["audit"]["xOverflow"], "shadows": v["audit"]["shadows"], "gradients": v["audit"]["gradients"],
+                          "rows": [r["text"] for r in v["audit"]["rows"]], "newConsoleErrors": v["newConsoleErrors"],
+                          "knownCspErrors": v["knownCspErrors"], "failed": v["failedRequests"]} for k, v in rep["viewports"].items()},
+        "audio_rows": {fid: {"src": v["start"]["src"], "duration": round(v["start"]["duration"], 2), "time": v["start"]["time"],
+                             "end_time": v["end"]["time"], "end_live": v["end"]["live"], "end_cls": v["end"]["cls"],
+                             "end_fill": v["end"]["fill"], "end_paused": v["end"]["paused"], "end_ended": v["end"]["ended"]}
+                       for fid, v in rep["audio_rows"].items()},
+        "live_mp3_requests": rep["live_mp3_requests"],
+        "audio_click": rep["audio_click"],
+        "known_csp_error_count": rep["known_csp_error_count"],
+        "routes": rep["routes"],
     }
     print(json.dumps(brief, indent=2))
     return 1 if rep["failure_count"] else 0

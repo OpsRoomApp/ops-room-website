@@ -18,12 +18,12 @@ const PERSONAS = [
 const EXAMPLES = ['Positive rate. Gear up.', 'Seat belts on. Cabin secure.'];
 const MAX_CHARS = 120;
 const TIMEOUT_MS = 12000;
-const CLIP_VERSION = '2026-12-30'; // cache key only; see HearTheCrew.jsx
+const CLIP_VERSION = '2026-12-30b'; // cache key only; see HearTheCrew.jsx
 const SAVED_IDS = new Set(PERSONAS.map((p) => p.id));
 
 function savedClip(id) {
   const safe = SAVED_IDS.has(id) ? id : 'iris';
-  return `/audio/crew/${safe}.mp3?v=${CLIP_VERSION}`;
+  return `/audio/crew/${safe}-intro.mp3?v=${CLIP_VERSION}`;
 }
 
 export default function TryFirstOfficer() {
@@ -107,7 +107,7 @@ export default function TryFirstOfficer() {
     setStatus(message);
     setStatusKind('warn');
     const fallbackId = typeof fallbackPath === 'string'
-      ? (fallbackPath.match(/\/audio\/crew\/([a-z]+)\.mp3/) || [])[1]
+      ? (fallbackPath.match(/\/audio\/crew\/([a-z]+)(?:-intro|-sample)?\.mp3/) || [])[1]
       : '';
     const src = fallbackId && SAVED_IDS.has(fallbackId) ? savedClip(fallbackId) : savedClip(persona.id);
     playSource(src, seq, () => {

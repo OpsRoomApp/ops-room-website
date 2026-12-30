@@ -3,42 +3,42 @@ import './crew-studio.css';
 
 /*
  * Hear the crew: one calm row per first officer. The same four characters, names and
- * voice settings as the OPS ROOM app. Each /audio/crew/<id>.mp3 holds the spoken
- * introduction first, then one short in-flight sample line. One shared audio element
- * with preload="none" serves every row, so nothing loads until a visitor presses play.
- * The ?v= date is a cache key only: Cloudflare cached the old clips at the bare
- * /audio/crew/<id>.mp3 URLs for 4 hours, so the new files use a fresh URL.
+ * voice settings as the OPS ROOM app. Each row plays only the spoken introduction:
+ * /audio/crew/<id>-intro.mp3. The separate in-flight line lives in
+ * /audio/crew/<id>-sample.mp3 for the app crew page. One shared audio element with
+ * preload="none" serves every row, so nothing loads until a visitor presses play.
+ * The ?v= value is a cache key only.
  */
-const CLIP_VERSION = '2026-12-30';
+const CLIP_VERSION = '2026-12-30b';
 
 const CLIPS = [
   {
     id: 'iris',
     name: 'Iris',
     meta: 'Bubbly, cheerful and friendly, with the occasional cute roast.',
-    src: `/audio/crew/iris.mp3?v=${CLIP_VERSION}`,
-    seconds: 19,
+    src: `/audio/crew/iris-intro.mp3?v=${CLIP_VERSION}`,
+    seconds: 14,
   },
   {
     id: 'miles',
     name: 'Miles',
     meta: 'Relaxed veteran with a dry sense of humour who stays calm.',
-    src: `/audio/crew/miles.mp3?v=${CLIP_VERSION}`,
-    seconds: 16,
+    src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`,
+    seconds: 11,
   },
   {
     id: 'sana',
     name: 'Sana',
     meta: 'Warm, calm and reassuring, precise with every callout.',
-    src: `/audio/crew/sana.mp3?v=${CLIP_VERSION}`,
-    seconds: 19,
+    src: `/audio/crew/sana-intro.mp3?v=${CLIP_VERSION}`,
+    seconds: 13,
   },
   {
     id: 'rex',
     name: 'Rex',
     meta: 'Stern, by-the-book and no-nonsense, short and direct.',
-    src: `/audio/crew/rex.mp3?v=${CLIP_VERSION}`,
-    seconds: 17,
+    src: `/audio/crew/rex-intro.mp3?v=${CLIP_VERSION}`,
+    seconds: 13,
   },
 ];
 

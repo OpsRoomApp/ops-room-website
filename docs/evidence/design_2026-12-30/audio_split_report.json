@@ -1,0 +1,402 @@
+{
+  "created_utc": "2026-12-30T11:06:17Z",
+  "clips": {
+    "iris-intro.mp3": {
+      "file": "iris-intro.mp3",
+      "id": "iris",
+      "kind": "intro",
+      "text": "Hi Captain! I'm Iris, your first officer. I keep the radios tidy, call out speeds and altitudes, and help you through every checklist from taxi to shutdown. I'll cheer you on, and tease you a little when you deserve it. Let's go!",
+      "raw_seconds": 14.35,
+      "seconds": 13.87,
+      "bytes": 166898,
+      "sha256": "8ac45d2a7d91a5b453e42c6996e15b7185beca7d57c09a420ab8c8f5c4623a37",
+      "format": {
+        "format_name": "mp3",
+        "duration": "13.872000",
+        "bit_rate": "96250"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -16.2,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 3.6
+      },
+      "wave": {
+        "pcm_seconds": 13.82,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.92,
+        "speech_start_s": 0.0,
+        "speech_end_s": 13.82,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "iris-sample.mp3": {
+      "file": "iris-sample.mp3",
+      "id": "iris",
+      "kind": "sample",
+      "text": "Seventy knots! See, Captain? I told you I could count that high. Welcome aboard!",
+      "raw_seconds": 4.78,
+      "seconds": 4.42,
+      "bytes": 53435,
+      "sha256": "b37e077389f86561d0ea05b133bedc9f3938d8785514b72cd4bf0631c31d46dd",
+      "format": {
+        "format_name": "mp3",
+        "duration": "4.416000",
+        "bit_rate": "96802"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -16.5,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.6,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 1.8
+      },
+      "wave": {
+        "pcm_seconds": 4.36,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.89,
+        "speech_start_s": 0.0,
+        "speech_end_s": 4.36,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "miles-intro.mp3": {
+      "file": "miles-intro.mp3",
+      "id": "miles",
+      "kind": "intro",
+      "text": "Hello Captain. I'm Miles, your first officer. I keep an eye on the radios, the checklists and the flight path, so you can focus on flying. I stay calm and keep things simple.",
+      "raw_seconds": 11.96,
+      "seconds": 11.04,
+      "bytes": 132915,
+      "sha256": "70001f74dba9a38e5bbfe43a2d7b7d76d2ec86fb5612c7be8280c4e03ba5dccc",
+      "format": {
+        "format_name": "mp3",
+        "duration": "11.040000",
+        "bit_rate": "96315"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.5,
+        "peak_db": -1.8
+      },
+      "loudness": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 1.9
+      },
+      "wave": {
+        "pcm_seconds": 10.98,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.83,
+        "speech_start_s": 0.0,
+        "speech_end_s": 10.98,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "miles-sample.mp3": {
+      "file": "miles-sample.mp3",
+      "id": "miles",
+      "kind": "sample",
+      "text": "Seventy knots. Nice and easy, Captain. Try to enjoy it.",
+      "raw_seconds": 5.68,
+      "seconds": 4.8,
+      "bytes": 58044,
+      "sha256": "1e4e99508b687f2de15ee6f6896c7acb7e7038c4a43c90c3358a77d150151805",
+      "format": {
+        "format_name": "mp3",
+        "duration": "4.800000",
+        "bit_rate": "96740"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.8,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.3,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 2.5
+      },
+      "wave": {
+        "pcm_seconds": 4.73,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.88,
+        "speech_start_s": 0.0,
+        "speech_end_s": 4.73,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "sana-intro.mp3": {
+      "file": "sana-intro.mp3",
+      "id": "sana",
+      "kind": "intro",
+      "text": "Hello Captain. I'm Sana, your first officer. I keep the radios clear, watch the numbers and call out every change precisely, so nothing slips past us. Whatever the flight brings, I am right here with you.",
+      "raw_seconds": 13.85,
+      "seconds": 12.91,
+      "bytes": 155378,
+      "sha256": "42f8147c3fe19d980b83acd1f6e1a123e04f81de5f4c6b9e5ec4d8a0d2b9d696",
+      "format": {
+        "format_name": "mp3",
+        "duration": "12.912000",
+        "bit_rate": "96268"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.0,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 3.1
+      },
+      "wave": {
+        "pcm_seconds": 12.84,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.95,
+        "speech_start_s": 0.0,
+        "speech_end_s": 12.84,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "sana-sample.mp3": {
+      "file": "sana-sample.mp3",
+      "id": "sana",
+      "kind": "sample",
+      "text": "Seventy knots. Right on schedule. All parameters normal, Captain.",
+      "raw_seconds": 6.3,
+      "seconds": 5.35,
+      "bytes": 64667,
+      "sha256": "ab7ec9580508286badb87b8029449901f57fa6af46cdc6023ea4a265cee74669",
+      "format": {
+        "format_name": "mp3",
+        "duration": "5.352000",
+        "bit_rate": "96662"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.6,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.2,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 3.8
+      },
+      "wave": {
+        "pcm_seconds": 5.29,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.91,
+        "speech_start_s": 0.0,
+        "speech_end_s": 5.29,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "rex-intro.mp3": {
+      "file": "rex-intro.mp3",
+      "id": "rex",
+      "kind": "intro",
+      "text": "Captain. I'm Rex, your first officer. I run the checklist, watch the profile and call every deviation as it happens. Follow the book, keep it stable, and we will get along fine. Ready when you are.",
+      "raw_seconds": 13.6,
+      "seconds": 13.13,
+      "bytes": 157969,
+      "sha256": "b351c46e720412ccc84fa4589035087b7a243ddedbdacaa65ab3c2002fb169e7",
+      "format": {
+        "format_name": "mp3",
+        "duration": "13.128000",
+        "bit_rate": "96263"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.7,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.6,
+        "true_peak_dbfs": -1.6,
+        "lra_lu": 2.4
+      },
+      "wave": {
+        "pcm_seconds": 13.07,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.91,
+        "speech_start_s": 0.0,
+        "speech_end_s": 13.07,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "rex-sample.mp3": {
+      "file": "rex-sample.mp3",
+      "id": "rex",
+      "kind": "sample",
+      "text": "Seventy knots. Call it. Maintain the profile.",
+      "raw_seconds": 4.04,
+      "seconds": 3.6,
+      "bytes": 43642,
+      "sha256": "e21b417f4a90237a0fd57c6631fab8ba7801e806b3d5760f9132814edae29afc",
+      "format": {
+        "format_name": "mp3",
+        "duration": "3.600000",
+        "bit_rate": "96982"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.8,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.1,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 0.6
+      },
+      "wave": {
+        "pcm_seconds": 3.54,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.91,
+        "speech_start_s": 0.0,
+        "speech_end_s": 3.54,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    }
+  },
+  "order": [
+    "iris",
+    "miles",
+    "sana",
+    "rex"
+  ],
+  "web_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew",
+  "app_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples",
+  "removed_combined_files": [
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\iris.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\miles.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\sana.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\rex.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex.mp3"
+  ],
+  "app_copies": {
+    "iris-intro.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris-intro.mp3",
+      "sha256": "8ac45d2a7d91a5b453e42c6996e15b7185beca7d57c09a420ab8c8f5c4623a37",
+      "identical_to_site": true
+    },
+    "iris-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris-sample.mp3",
+      "sha256": "b37e077389f86561d0ea05b133bedc9f3938d8785514b72cd4bf0631c31d46dd",
+      "identical_to_site": true
+    },
+    "miles-intro.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles-intro.mp3",
+      "sha256": "70001f74dba9a38e5bbfe43a2d7b7d76d2ec86fb5612c7be8280c4e03ba5dccc",
+      "identical_to_site": true
+    },
+    "miles-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles-sample.mp3",
+      "sha256": "1e4e99508b687f2de15ee6f6896c7acb7e7038c4a43c90c3358a77d150151805",
+      "identical_to_site": true
+    },
+    "rex-intro.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex-intro.mp3",
+      "sha256": "b351c46e720412ccc84fa4589035087b7a243ddedbdacaa65ab3c2002fb169e7",
+      "identical_to_site": true
+    },
+    "rex-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex-sample.mp3",
+      "sha256": "e21b417f4a90237a0fd57c6631fab8ba7801e806b3d5760f9132814edae29afc",
+      "identical_to_site": true
+    },
+    "sana-intro.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana-intro.mp3",
+      "sha256": "42f8147c3fe19d980b83acd1f6e1a123e04f81de5f4c6b9e5ec4d8a0d2b9d696",
+      "identical_to_site": true
+    },
+    "sana-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana-sample.mp3",
+      "sha256": "ab7ec9580508286badb87b8029449901f57fa6af46cdc6023ea4a265cee74669",
+      "identical_to_site": true
+    }
+  },
+  "failures": []
+}

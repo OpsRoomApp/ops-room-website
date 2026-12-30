@@ -1,53 +1,131 @@
 {
-  "started": "2026-12-30T10:43:59Z",
+  "started": "2026-12-30T11:12:55Z",
   "http": {
     "pro_page": {
       "status": 200,
       "type": "application/json",
       "len": 19,
+      "cache": "DYNAMIC",
       "head": "{\"enabled\": false}\n"
     },
     "update": {
       "status": 200,
       "type": "application/json",
       "len": 1442,
+      "cache": "DYNAMIC",
       "head": "{\n  \"latest_version\": \"0.25.1\",\n  \"version\": \"0.25.1\",\n  \"co"
     },
-    "old_clip": {
+    "old_cabin_fresh": {
       "status": 404,
       "type": "text/html",
       "len": 15401,
+      "cache": "EXPIRED",
       "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
     },
-    "old_clip_bare": {
+    "old_cabin_bare": {
       "status": 200,
       "type": "audio/mpeg",
       "len": 22557,
+      "cache": "HIT",
       "head": "ID3\u0004\u0000\u0000\u0000\u0000\u0000#TSSE\u0000\u0000\u0000\u000f\u0000\u0000\u0003Lavf60.16.100\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00ff\u00f3\u0084\u00c0\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000In"
     },
-    "iris": {
-      "status": 200,
-      "type": "audio/mpeg",
-      "len": 223650,
-      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0018TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00004\u0000\u0000\u0000Iris"
+    "old_combined_iris_fresh": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "cache": "HIT",
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
     },
-    "miles": {
+    "old_combined_iris_bare": {
       "status": 200,
       "type": "audio/mpeg",
-      "len": 193987,
-      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0019TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00005\u0000\u0000\u0000Mile"
+      "len": 13485,
+      "cache": "HIT",
+      "head": "ID3\u0004\u0000\u0000\u0000\u0000\u0000#TSSE\u0000\u0000\u0000\u000f\u0000\u0000\u0003Lavf60.16.100\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00ff\u00f3\u0084\u00c0\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000In"
     },
-    "sana": {
+    "iris-intro.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "len": 222786,
-      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0018TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00004\u0000\u0000\u0000Sana"
+      "len": 166898,
+      "cache": "HIT",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\bTALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000$\u0000\u0000\u0000Iris"
     },
-    "rex": {
+    "iris-sample.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "len": 204641,
-      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0017TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u00003\u0000\u0000\u0000Rex,"
+      "len": 53435,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0011TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000-\u0000\u0000\u0000Iris"
+    },
+    "old_iris_fresh": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "cache": "HIT",
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
+    },
+    "miles-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 132915,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\tTALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000%\u0000\u0000\u0000Mile"
+    },
+    "miles-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 58044,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0012TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000.\u0000\u0000\u0000Mile"
+    },
+    "old_miles_fresh": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "cache": "MISS",
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
+    },
+    "sana-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 155378,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\bTALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000$\u0000\u0000\u0000Sana"
+    },
+    "sana-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 64667,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0011TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000-\u0000\u0000\u0000Sana"
+    },
+    "old_sana_fresh": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "cache": "MISS",
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
+    },
+    "rex-intro.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 157969,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0007TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000#\u0000\u0000\u0000Rex,"
+    },
+    "rex-sample.mp3": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "len": 43642,
+      "cache": "MISS",
+      "head": "ID3\u0003\u0000\u0000\u0000\u0000\u0001\u0010TALB\u0000\u0000\u0000\u0019\u0000\u0000\u0000OPS ROOM First Officers\u0000TIT2\u0000\u0000\u0000,\u0000\u0000\u0000Rex,"
+    },
+    "old_rex_fresh": {
+      "status": 404,
+      "type": "text/html",
+      "len": 15401,
+      "cache": "MISS",
+      "head": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta chars"
     }
   },
   "viewports": {
@@ -104,31 +182,30 @@
         },
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,414 pilots, 83 ATC",
-        "tryForm": 0,
-        "questionDetails": 0
+        "live": "VATSIM live: 1,472 pilots, 65 ATC",
+        "tryForm": 0
       },
       "console": [
         {
           "type": "error",
-          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-RhL70avUIOQfsROUiRdkfID6bnjIHytD12HZJS5ctzs='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-MZ3wvCmHFvsG7ZDuZ8LBi7C2bGKPLJqmQ1630EHMXnE='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
           "loc": {
             "url": "https://opsroom.live/",
             "line": 78,
@@ -139,7 +216,9 @@
         }
       ],
       "pageErrors": [],
-      "failedRequests": []
+      "failedRequests": [],
+      "newConsoleErrors": [],
+      "knownCspErrors": 1
     },
     "1024": {
       "status": 200,
@@ -194,31 +273,30 @@
         },
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,414 pilots, 83 ATC",
-        "tryForm": 0,
-        "questionDetails": 0
+        "live": "VATSIM live: 1,472 pilots, 65 ATC",
+        "tryForm": 0
       },
       "console": [
         {
           "type": "error",
-          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-fhXLeH7NL4GdoQlRxcGTfx5WEqjTkaULAxdpjk4MGWg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-1M3Wg1c/ZAw099yCW3PjG2ObrWPC/MELILznHKKYO1w='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
           "loc": {
             "url": "https://opsroom.live/",
             "line": 78,
@@ -229,7 +307,9 @@
         }
       ],
       "pageErrors": [],
-      "failedRequests": []
+      "failedRequests": [],
+      "newConsoleErrors": [],
+      "knownCspErrors": 1
     },
     "390": {
       "status": 200,
@@ -284,31 +364,30 @@
         },
         "rows": [
           {
-            "text": "Iris | 0:19 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
             "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
           },
           {
-            "text": "Miles | 0:16 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
             "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
           },
           {
-            "text": "Sana | 0:19 | Warm, calm and reassuring, precise with every callout.",
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
             "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
           },
           {
-            "text": "Rex | 0:17 | Stern, by-the-book and no-nonsense, short and direct.",
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
             "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,415 pilots, 83 ATC",
-        "tryForm": 0,
-        "questionDetails": 0
+        "live": "VATSIM live: 1,470 pilots, 65 ATC",
+        "tryForm": 0
       },
       "console": [
         {
           "type": "error",
-          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Ge6GWmY+QBCIJoAwiH6FsUYIHZs+/E1pSYY8Rmfjedw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-IIbTIJM3w90xMXKcKwxShUKetIc/m0sZAQQ1l31SgXY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
           "loc": {
             "url": "https://opsroom.live/",
             "line": 78,
@@ -319,42 +398,133 @@
         }
       ],
       "pageErrors": [],
-      "failedRequests": []
+      "failedRequests": [],
+      "newConsoleErrors": [],
+      "knownCspErrors": 1
     }
   },
-  "failures": [
-    {
-      "where": "1440",
-      "issues": [
-        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-RhL70a\"]"
-      ]
+  "audio_rows": {
+    "iris": {
+      "start": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 0.668878,
+        "duration": 13.818,
+        "paused": false,
+        "ended": false,
+        "cls": "crew-row is-active is-playing",
+        "fill": "4.15656%",
+        "time": "0:00 / 0:14",
+        "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Playing Iris."
+      },
+      "end": {
+        "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+        "current": 13.818,
+        "duration": 13.818,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:14",
+        "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+        "live": "Finished."
+      }
     },
-    {
-      "where": "1024",
-      "issues": [
-        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-fhXLeH\"]"
-      ]
+    "miles": {
+      "start": {
+        "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+        "current": 0.815208,
+        "duration": 10.975125,
+        "paused": false,
+        "ended": false,
+        "cls": "crew-row is-active is-playing",
+        "fill": "6.8058%",
+        "time": "0:00 / 0:11",
+        "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+        "live": "Playing Miles."
+      },
+      "end": {
+        "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+        "current": 10.975125,
+        "duration": 10.975125,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:11",
+        "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+        "live": "Finished."
+      }
     },
-    {
-      "where": "390",
-      "issues": [
-        "console errors: [\"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Ge6GWm\"]"
-      ]
+    "sana": {
+      "start": {
+        "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+        "current": 0.878349,
+        "duration": 12.841958,
+        "paused": false,
+        "ended": false,
+        "cls": "crew-row is-active is-playing",
+        "fill": "5.79934%",
+        "time": "0:00 / 0:13",
+        "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
+        "live": "Playing Sana."
+      },
+      "end": {
+        "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+        "current": 12.841958,
+        "duration": 12.841958,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:13",
+        "label": "Play Sana: Warm, calm and reassuring, precise with every callout.",
+        "live": "Finished."
+      }
     },
-    {
-      "where": "live audio",
-      "issues": [
-        "console=[{'type': 'error', 'text': \"Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-KOnLnMfW3/b03qcMY0JemmrsaLSB0wyiFBV1qNaSob4='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.\", 'loc': {'url': 'https://opsroom.live/', 'line': 78, 'column': 0, 'lineNumber': 78, 'columnNumber': 0}}] pageerr=[]"
-      ]
+    "rex": {
+      "start": {
+        "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+        "current": 0.828445,
+        "duration": 13.074792,
+        "paused": false,
+        "ended": false,
+        "cls": "crew-row is-active is-playing",
+        "fill": "5.6771%",
+        "time": "0:00 / 0:13",
+        "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
+        "live": "Playing Rex."
+      },
+      "end": {
+        "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+        "current": 13.074792,
+        "duration": 13.074792,
+        "paused": true,
+        "ended": true,
+        "cls": "crew-row",
+        "fill": "0%",
+        "time": "0:13",
+        "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct.",
+        "live": "Finished."
+      }
     }
+  },
+  "failures": [],
+  "live_mp3_requests": [
+    "iris-intro.mp3",
+    "miles-intro.mp3",
+    "rex-intro.mp3",
+    "sana-intro.mp3"
   ],
   "audio_click": {
-    "src": "/audio/crew/iris.mp3?v=2026-12-30",
-    "current": 1.482076,
-    "duration": 18.530042,
+    "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+    "current": 1.447585,
+    "duration": 13.818,
     "paused": false,
+    "ended": false,
     "cls": "crew-row is-active is-playing",
-    "fill": "7.35773%",
+    "fill": "9.23857%",
+    "time": "0:01 / 0:14",
     "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
     "live": "Playing Iris.",
     "pausedAfterClick": true
@@ -372,21 +542,11 @@
       "h1": "This page does not exist.",
       "textStart": "This page does not exist.\nGo to the home page\nDownloads\nSupport"
     },
-    "console": [
-      {
-        "type": "error",
-        "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-IKbFR6hvY4QysoDWsyB/5ue794fPKSY/4IPQl110/YU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-        "loc": {
-          "url": "https://opsroom.live/pro",
-          "line": 78,
-          "column": 0,
-          "lineNumber": 78,
-          "columnNumber": 0
-        }
-      }
-    ],
+    "newConsoleErrors": [],
+    "knownCspErrors": 1,
     "pageErrors": []
   },
-  "finished": "2026-12-30T10:44:31Z",
-  "failure_count": 4
+  "known_csp_error_count": 5,
+  "finished": "2026-12-30T11:14:23Z",
+  "failure_count": 0
 }
