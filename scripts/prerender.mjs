@@ -30,6 +30,7 @@ const tmpOut = join(root, '.prerender-ssr');
 // catch-all are deliberately excluded, they keep the SPA fallback.
 const ROUTES = [
   '/',
+  '/pro',
   '/features',
   '/flight',
   '/airline-packs',

@@ -1,22 +1,23 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { useProPage } from '../hooks/useProPage.js';
 
 /*
  * Short primary nav (5 links) + one "More" menu + one Download button.
  * The mobile drawer holds the same links plus the More links, grouped.
  */
 const NAV_LINKS = [
-  { to: '/features', label: 'Modules' },
-  { to: '/getting-started', label: 'Setup' },
-  { to: '/flight', label: 'Flight story' },
-  { to: '/demo', label: 'Live demo' },
+  { to: '/#features', label: 'What it does', hash: true },
+  { to: '/#first-officer', label: 'First officer', hash: true },
+  { to: '/pro', label: 'Pro' },
 ];
 
 const MORE_GROUPS = [
   {
     label: 'Resources',
     links: [
+      { to: '/features', label: 'All modules' },
+      { to: '/getting-started', label: 'Setup' },
+      { to: '/flight', label: 'Flight story' },
       { to: '/airline-packs', label: 'Airline packs' },
       { to: '/documentation', label: 'Documentation' },
       { to: '/screenshots', label: 'Screenshots' },
@@ -49,7 +50,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
-  const { enabled: proEnabled } = useProPage();
   const toggleRef = useRef(null);
   const moreRef = useRef(null);
   const moreBtnRef = useRef(null);
@@ -98,7 +98,11 @@ export default function Header() {
           <span className="site-brand-name">OPS ROOM</span>
         </Link>
         <nav id="primary-nav" className={`site-links ${open ? 'open' : ''}`} aria-label="Primary">
-          {NAV_LINKS.map((l) => (
+          {NAV_LINKS.map((l) => (l.hash ? (
+            <Link key={l.to} to={l.to} className="site-link">
+              {l.label}
+            </Link>
+          ) : (
             <NavLink
               key={l.to}
               to={l.to}
@@ -106,15 +110,7 @@ export default function Header() {
             >
               {l.label}
             </NavLink>
-          ))}
-          {proEnabled && (
-            <NavLink
-              to="/pro"
-              className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
-            >
-              Pro
-            </NavLink>
-          )}
+          )))}
           <Link to="/download" className="site-link site-link--mobile">Download</Link>
           <div className="site-mobile-more">
             {MORE_GROUPS.map((g) => (

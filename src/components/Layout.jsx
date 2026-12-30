@@ -80,14 +80,18 @@ function useHashJump() {
 
 export default function Layout() {
   useHashJump();
+  const { pathname } = useLocation();
+  const warm = pathname === '/' || pathname === '/pro';
   return (
     <ProPageProvider>
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Outlet />
-      </main>
-      <Footer />
+      <div className={warm ? 'site site-warm' : 'site'}>
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Header />
+        <main id="main">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
     </ProPageProvider>
   );
 }

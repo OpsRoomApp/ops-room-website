@@ -56,7 +56,7 @@ export function AppRoutes() {
         <Route path="efb-apps" element={<EfbApps />} />
         <Route path="press" element={<PressRelease />} />
         <Route path="f/:id" element={<LandingCard />} />
-        {/* Hidden Pro page. The page checks /api/pro-page.json and renders NotFound while it is off; Header, Footer and Features only link to /pro when that switch is on. */}
+        {/* Pro page is public with the Coming soon state. Checkout still comes from /api/stripe/status. */}
         <Route path="pro" element={<Pro />} />
         <Route path="pro/thanks" element={<ProThanks />} />
         <Route path="*" element={<NotFound />} />

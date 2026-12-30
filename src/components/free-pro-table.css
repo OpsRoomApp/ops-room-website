@@ -1,12 +1,11 @@
-/* Free vs Pro table (round 0.67.0). Tokens come from src/index.css. */
+/* Free vs Pro table, round r6. Flat rows, warm hairlines, no card shadow. */
 
 .fpt-wrap {
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
   overflow: hidden;
 }
-
 .fpt {
   width: 100%;
   border-collapse: collapse;
@@ -14,76 +13,64 @@
   font-size: 0.9rem;
   line-height: 1.5;
 }
-
 .fpt th,
 .fpt td {
   text-align: left;
   vertical-align: top;
-  padding: 0.85rem 1.25rem;
+  padding: 12px 16px 12px 0;
   border-top: 1px solid var(--border);
 }
-
 .fpt thead th {
   border-top: 0;
-  background: var(--bg-elev);
   color: var(--text-faint);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
-
-.fpt thead th:first-child { width: 38%; }
-.fpt-pro-col { color: var(--acc); }
-
-.fpt-label {
-  color: var(--text);
-  font-weight: 400;
-}
-
-.fpt-cell { color: var(--text-dim); }
+.fpt tbody tr:first-child th,
+.fpt tbody tr:first-child td { border-top: 0; }
+.fpt thead th:first-child { width: 21%; }
+.fpt thead th:nth-child(2) { width: 37%; }
+.fpt thead th:nth-child(3) { width: 42%; }
+.fpt-pro-col { color: var(--acc) !important; }
+.fpt-label { color: var(--text); font-weight: 600; padding-right: 16px; }
+.fpt-cell { color: var(--text-dim); padding-right: 20px; }
 .fpt-cell--pro { color: var(--text); }
 .fpt-none { color: var(--text-faint); }
 .fpt-tag { display: none; font-style: normal; }
 
 @media (max-width: 760px) {
+  .fpt-wrap { border-bottom: 0; }
   .fpt { display: block; table-layout: auto; }
   .fpt thead { display: none; }
   .fpt tbody { display: block; }
-
   .fpt tr {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    padding: 1rem 1.125rem;
+    gap: 6px;
+    padding: 12px 0;
     border-top: 1px solid var(--border);
   }
-  .fpt tbody tr:first-child { border-top: 0; }
-
+  .fpt tbody tr:first-child { border-top: 1px solid var(--border); }
   .fpt th,
   .fpt td {
     display: grid;
-    grid-template-columns: 2.9rem minmax(0, 1fr);
-    gap: 0.5rem;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 8px;
     align-items: baseline;
     padding: 0;
     border: 0;
     width: auto;
   }
-
   .fpt th.fpt-label {
     display: block;
     width: auto;
     font-size: 0.95rem;
-    font-weight: 500;
-    margin-bottom: 0.15rem;
+    font-weight: 600;
+    margin-bottom: 2px;
   }
-
-  .fpt-tag {
-    display: inline;
-    color: var(--text-faint);
-    font-size: 0.72rem;
-    font-weight: 500;
-  }
+  .fpt-tag { display: inline; color: var(--text-faint); font-size: 0.72rem; font-weight: 500; }
   .fpt-cell--pro .fpt-tag { color: var(--acc); }
 }

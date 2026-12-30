@@ -428,3 +428,38 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
 }
+
+
+/* ---------- Warm landing and Pro surface (round r6) ----------
+   Scoped to the Home and Pro pages only (Layout adds .site-warm).
+   Other pages and the VATSIM FIDS component keep their existing tokens. */
+.site-warm {
+  --bg: #0c0b09;
+  --bg-elev: #12100d;
+  --surface: #17140f;
+  --surface-2: #1d1912;
+  --surface-hover: #242017;
+  --border: rgba(240, 227, 207, 0.11);
+  --border-strong: rgba(240, 227, 207, 0.22);
+  --text: #f2e9d8;
+  --text-dim: #b9ad99;
+  --text-faint: #8d8271;
+  --acc: #e6a23c;
+  --acc-dim: #c98a2c;
+  --acc-soft: rgba(230, 162, 60, 0.13);
+  --amber: #e6a23c;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+.site-warm a { color: var(--acc); }
+.site-warm a:hover { color: #f3bd66; }
+.site-warm .site-header { background: rgba(12, 11, 9, 0.9); border-bottom-color: var(--border); }
+.site-warm .site-footer { background: var(--bg-elev); border-top-color: var(--border); }
+.site-warm .btn-primary { background: var(--acc); color: #1b1307; }
+.site-warm .btn-primary:hover { background: #f0b45a; color: #1b1307; }
+.site-warm .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.site-warm .btn-secondary:hover { background: var(--surface-2); color: var(--text); }
+.site-warm .site-link.active { color: var(--text); }
+.site-warm ::selection { background: var(--acc); color: #1b1307; }
+.site-warm :focus-visible { outline-color: var(--acc); }

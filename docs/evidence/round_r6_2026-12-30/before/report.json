@@ -1,0 +1,62 @@
+{
+  "/@1440": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-0rNRmJq5xJH/She1ETmPrMsGo5xpmp0wpjpFlDM/i2Y='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "Run your airline from the cockpit.",
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\home-1440.png"
+  },
+  "/@1024": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-mllM3NNfcjeEbRFrRGs0B43ldlyh6npswwrgidI1N4E='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "Run your airline from the cockpit.",
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\home-1024.png"
+  },
+  "/@390": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Dl+pyTyY93o4loS5uK+81Uqyh4EfHAEErQLBcWWhs4M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "Run your airline from the cockpit.",
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\home-390.png"
+  },
+  "/pro@1440": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-c0FzUuO3Urt8rJkDe10rRFVek2ShgYzZ/Pu+HSTjYlo='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "This page does not exist.",
+    "title": "Page not found: OPS ROOM",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\pro-1440.png"
+  },
+  "/pro@1024": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-pHI2t2eIGvxgBbaNfn5Qn9Y5GlVYEqPEwW4RoTxmmws='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "This page does not exist.",
+    "title": "Page not found: OPS ROOM",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\pro-1024.png"
+  },
+  "/pro@390": {
+    "status": 200,
+    "overflow": 0,
+    "console_errors": [
+      "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-+eh+gX7Xi4W43YGD1kLook3wFgLDk2PNFDEoequySMU='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    ],
+    "h1": "This page does not exist.",
+    "title": "Page not found: OPS ROOM",
+    "screenshot": "docs\\evidence\\round_r6_2026-12-30\\before\\pro-390.png"
+  }
+}
