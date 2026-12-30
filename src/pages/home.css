@@ -187,36 +187,22 @@
 .home-cabin-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 44px); align-items: center; }
 .home-cabin-visual { min-width: 0; }
 .cabin-deck { padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev); overflow: hidden; }
-.cabin-deck-svg { display: block; width: 100%; height: auto; max-height: 390px; }
+.cabin-deck-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 9px; }
+.cabin-deck-type { color: var(--text-dim); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cabin-deck-switch { display: inline-flex; flex: none; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.cabin-deck-switch button { appearance: none; background: transparent; border: 0; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; padding: 4px 9px; cursor: pointer; }
+.cabin-deck-switch button + button { border-left: 1px solid var(--border); }
+.cabin-deck-switch button.is-on { color: var(--acc); background: rgba(88, 183, 255, 0.1); }
+.cabin-deck-switch button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.cabin-deck-svg { display: block; width: 100%; height: auto; max-height: 440px; }
 .cabin-deck-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 4px 2px; border-top: 1px solid var(--border); margin-top: 8px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.66rem; }
 .cabin-deck-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cabin-deck-legend .key { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .cabin-deck-legend .key--pax { background: #d7e3f4; }
 .cabin-deck-legend .key--crew { background: var(--acc); }
-.cabin-deck-legend .key--exit { background: #7fcfae; border-radius: 1px; }
+.cabin-deck-legend .key--trolley { background: transparent; border: 1px solid #7fb6e6; border-radius: 2px; }
 .cabin-deck-live { margin-left: auto; color: var(--acc); }
 .cabin-deck-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); animation: homePulse 1.8s ease-in-out infinite; }
-.cabin-pax { animation: cabinBoard 7.5s linear infinite; }
-.cabin-pax--1 { animation-delay: 0s; }
-.cabin-pax--2 { animation-delay: -2.2s; }
-.cabin-pax--3 { animation-delay: -4.1s; }
-.cabin-pax--4 { animation: cabinCrew 9s ease-in-out infinite alternate; }
-.cabin-crew--front { animation: cabinCrewFront 5.5s ease-in-out infinite alternate; }
-.cabin-crew--aft { animation: cabinCrew 7s ease-in-out infinite alternate-reverse; }
-@keyframes cabinBoard {
-  0% { transform: translateY(6px); opacity: 0; }
-  12% { opacity: 1; }
-  82% { opacity: 1; }
-  100% { transform: translateY(-208px); opacity: 0; }
-}
-@keyframes cabinCrew {
-  0% { transform: translateY(-10px); }
-  100% { transform: translateY(16px); }
-}
-@keyframes cabinCrewFront {
-  0% { transform: translateY(-8px); }
-  100% { transform: translateY(10px); }
-}
 .home-pro-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 4px; }
 .home-pro-heading h2 { margin: 0; }
 .home-pro-badge { flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid rgba(88, 183, 255, 0.5); border-radius: 4px; color: var(--acc); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -343,6 +329,7 @@
   .home-does-row p { grid-column: 2; }
   .home-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cabin-deck { padding: 8px; }
+  .cabin-deck-bar { padding: 0 0 7px; }
   .cabin-deck-legend { gap: 6px 10px; font-size: 0.62rem; }
   .home-pro-features li { padding: 12px 0; }
   .home-cta-inner .btn-row { width: 100%; }
@@ -355,10 +342,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-live-pulse,
-  .cabin-deck-live i,
-  .cabin-pax,
-  .cabin-crew--front,
-  .cabin-crew--aft { animation: none; }
+  .cabin-deck-live i { animation: none; }
   .home-live-tab,
   .crew-clip,
   .crew-progress-fill { transition: none; }
