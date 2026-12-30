@@ -293,6 +293,27 @@ class Airport:
     lon: float
 
 
+def _clean_airport_name(value: Any) -> str:
+    """Keep glyphs the bundled DejaVu fonts can draw (Latin + punctuation).
+
+    Some airport names start with local-script text (for example Japanese at
+    RJAA).  DejaVu has no CJK glyphs, which would render as empty boxes, so
+    those characters are dropped and the Latin part is kept.
+    """
+    chars: list[str] = []
+    for ch in str(value or ""):
+        code = ord(ch)
+        if (
+            32 <= code < 0x250
+            or 0x1E00 <= code <= 0x1EFF
+            or ch in "\u2018\u2019\u201c\u201d\u2013\u2014"
+        ):
+            chars.append(ch)
+        else:
+            chars.append(" ")
+    return re.sub(r"\s+", " ", "".join(chars)).strip()
+
+
 def load_airports() -> dict[str, Airport]:
     global _AIRPORTS
     if _AIRPORTS is not None:
@@ -312,7 +333,7 @@ def load_airports() -> dict[str, Airport]:
                     continue
                 table[ident] = Airport(
                     ident=ident,
-                    name=(row.get("name") or "").strip(),
+                    name=_clean_airport_name(row.get("name")),
                     lat=lat,
                     lon=lon,
                 )

@@ -557,6 +557,10 @@ check("airport table loaded", len(fw.load_airports()) > 1000)
 kennedy = fw.get_airport("KJFK")
 heathrow = fw.get_airport("EGLL")
 check("airport lookup by ICAO", kennedy is not None and heathrow is not None)
+narita = fw.get_airport("RJAA")
+check("airport names keep only drawable glyphs",
+      narita is not None and narita.name.isascii() and "Narita" in narita.name,
+      str(narita.name if narita else None))
 dist = fw.haversine_nm(kennedy.lat, kennedy.lon, heathrow.lat, heathrow.lon)
 check("KJFK-EGLL great-circle distance is sane", 2900 < dist < 3300, str(dist))
 points = fw.great_circle_points(kennedy.lat, kennedy.lon, heathrow.lat, heathrow.lon)
