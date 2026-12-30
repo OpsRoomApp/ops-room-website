@@ -23,31 +23,33 @@
 }
 .crew-studio .crew-person {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   min-width: 0;
 }
 .crew-studio .crew-portrait {
   position: relative;
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
 }
 .crew-studio .crew-portrait img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 .crew-studio .fo-flag {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 22px;
-  height: 15px;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 19px;
   border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(6, 10, 17, 0.8);
 }

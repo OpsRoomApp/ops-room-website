@@ -27,7 +27,7 @@ const CREW = [
     name: 'Miles',
     nationality: 'British',
     flag: 'gb',
-    meta: 'Relaxed veteran with a dry sense of humour who stays calm.',
+    meta: 'Young, relaxed and friendly, with a dry sense of humour.',
     clips: [
       { key: 'miles-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`, seconds: 11.0 },
       { key: 'miles-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/miles-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.6 },
@@ -224,10 +224,10 @@ export default function HearTheCrew() {
             <div className="crew-person">
               <div className="crew-portrait">
                 <img
-                  src={`/crew/${person.id}.jpg`}
+                  src={`/crew/${person.id}.jpg?v=2026-12-30b`}
                   alt={`${person.name}, OPS ROOM first officer`}
-                  width="360"
-                  height="360"
+                  width="2048"
+                  height="2048"
                   loading="lazy"
                   decoding="async"
                 />
