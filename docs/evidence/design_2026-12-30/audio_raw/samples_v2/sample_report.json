@@ -1,0 +1,62 @@
+{
+  "iris": {
+    "job": {
+      "provider": "elevenlabs",
+      "voice": "bz9ZKXGSEr9POXBEKWV6",
+      "model": "eleven_multilingual_v2",
+      "speed": null,
+      "rate": null
+    },
+    "text": "Contact departure! Have a lovely flight, Captain. You were great today!",
+    "file": "iris-sample.wav",
+    "bytes": 207352,
+    "seconds": 4.32,
+    "chars": 71,
+    "took_s": 0.4
+  },
+  "miles": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-GB-EthanNeural",
+      "rate": "+20%",
+      "model": null,
+      "speed": null
+    },
+    "text": "Contact departure. Nice and easy, Captain. Try to enjoy it.",
+    "file": "miles-sample.wav",
+    "bytes": 279386,
+    "seconds": 5.82,
+    "chars": 59,
+    "took_s": 0.7
+  },
+  "sana": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-IN-AnanyaNeural",
+      "rate": "+20%",
+      "model": null,
+      "speed": null
+    },
+    "text": "Contact departure. Frequency set. All checks complete, Captain.",
+    "file": "sana-sample.wav",
+    "bytes": 299800,
+    "seconds": 6.24,
+    "chars": 63,
+    "took_s": 0.8
+  },
+  "rex": {
+    "job": {
+      "provider": "azure",
+      "voice": "en-US-LewisMultilingualNeural",
+      "rate": "+0%",
+      "model": null,
+      "speed": null
+    },
+    "text": "Contact departure. Standard handoff. Maintain the profile, Captain.",
+    "file": "rex-sample.wav",
+    "bytes": 250244,
+    "seconds": 5.21,
+    "chars": 67,
+    "took_s": 0.9
+  }
+}

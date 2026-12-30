@@ -34,13 +34,13 @@ ORDER = ["iris", "miles", "sana", "rex"]
 KINDS = ["intro", "sample"]
 TITLES = {
     ("iris", "intro"): "Iris, First Officer. Introduction.",
-    ("iris", "sample"): "Iris, First Officer. In-flight sample line.",
+    ("iris", "sample"): "Iris, First Officer. Departure handoff line.",
     ("miles", "intro"): "Miles, First Officer. Introduction.",
-    ("miles", "sample"): "Miles, First Officer. In-flight sample line.",
+    ("miles", "sample"): "Miles, First Officer. Departure handoff line.",
     ("sana", "intro"): "Sana, First Officer. Introduction.",
-    ("sana", "sample"): "Sana, First Officer. In-flight sample line.",
+    ("sana", "sample"): "Sana, First Officer. Departure handoff line.",
     ("rex", "intro"): "Rex, First Officer. Introduction.",
-    ("rex", "sample"): "Rex, First Officer. In-flight sample line.",
+    ("rex", "sample"): "Rex, First Officer. Departure handoff line.",
 }
 
 # Trim leading silence; the same filter after areverse trims trailing silence.
@@ -195,14 +195,18 @@ def main():
     raw_report = json.loads((RAW / "report.json").read_text(encoding="utf-8"))
     failures = []
 
-    # Text guards: intro has no seventy knots; sample is the seventy knots line.
+    # Text guards: intro and sample carry no old callout wording and no numbers;
+    # each sample is a departure handoff line.
+    old_words = ("seven" + "ty", "kn" + "ots")
     for fid in ORDER:
         intro = texts[fid]["intro"]
         sample = texts[fid]["sample"]
-        if re.search(r"seventy|knots", intro, re.I):
-            failures.append(f"{fid} intro text contains seventy/knots")
-        if "seventy knots" not in sample.lower():
-            failures.append(f"{fid} sample text is not the seventy knots line")
+        if any(w in intro.lower() for w in old_words):
+            failures.append(f"{fid} intro text contains old callout wording")
+        if any(w in sample.lower() for w in old_words) or re.search(r"\d", sample):
+            failures.append(f"{fid} sample text has old wording or a number")
+        if "departure" not in sample.lower():
+            failures.append(f"{fid} sample text is not a departure handoff line")
         if raw_report[fid]["clips"]["intro"]["chars"] != len(intro):
             failures.append(f"{fid} intro raw WAV was not made from the intro text")
         if raw_report[fid]["clips"]["sample"]["chars"] != len(sample):

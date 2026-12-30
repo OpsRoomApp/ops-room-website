@@ -159,11 +159,11 @@ class TryVoiceTests(unittest.TestCase):
     # -- cache and daily cap ------------------------------------------------
 
     def test_cache_hit_returns_same_bytes_and_is_free(self):
-        a = self._post({"persona": "sana", "text": "Seventy knots. Welcome aboard, Captain."}, ip=self._new_ip())
+        a = self._post({"persona": "sana", "text": "Positive rate. Welcome aboard, Captain."}, ip=self._new_ip())
         self.assertEqual(a.status_code, 200, a.text)
         self.assertEqual(a.headers["x-voice-cache"], "miss")
         first_remaining = int(a.headers["x-try-daily-chars-remaining"])
-        b = self._post({"persona": "sana", "text": "Seventy knots.  Welcome aboard, Captain. "}, ip=self._new_ip())
+        b = self._post({"persona": "sana", "text": "Positive rate.  Welcome aboard, Captain. "}, ip=self._new_ip())
         self.assertEqual(b.status_code, 200, b.text)
         self.assertEqual(b.headers["x-voice-cache"], "hit")
         self.assertEqual(a.content, b.content)
@@ -172,9 +172,9 @@ class TryVoiceTests(unittest.TestCase):
         conn = sqlite3.connect(str(self.db))
         row = conn.execute("SELECT chars, requests FROM try_voice_usage").fetchone()
         conn.close()
-        self.assertEqual(row, (len("Seventy knots. Welcome aboard, Captain."), 1))
+        self.assertEqual(row, (len("Positive rate. Welcome aboard, Captain."), 1))
         # different persona, same text is a separate cache entry
-        c = self._post({"persona": "iris", "text": "Seventy knots. Welcome aboard, Captain."}, ip=self._new_ip())
+        c = self._post({"persona": "iris", "text": "Positive rate. Welcome aboard, Captain."}, ip=self._new_ip())
         self.assertEqual(c.headers["x-voice-cache"], "miss")
         self.assertEqual(len(self.calls), 2)
 
@@ -194,7 +194,7 @@ class TryVoiceTests(unittest.TestCase):
         self.assertEqual(b.status_code, 429)
         body = b.json()
         self.assertEqual(body["error"], "daily_cap")
-        self.assertEqual(body["fallback"], "/audio/crew/iris.mp3")
+        self.assertEqual(body["fallback"], "/audio/crew/iris-intro.mp3")
         self.assertIn("retry-after", b.headers)
         self.assertEqual(len(self.calls), 1)
         # a hit on the first phrase is still served while the cap is full
@@ -207,7 +207,7 @@ class TryVoiceTests(unittest.TestCase):
         self.fail = True
         r = self._post({"persona": "miles", "text": "Gear up."}, ip=self._new_ip())
         self.assertEqual(r.status_code, 503)
-        self.assertEqual(r.json(), {"ok": False, "error": "unavailable", "fallback": "/audio/crew/miles.mp3"})
+        self.assertEqual(r.json(), {"ok": False, "error": "unavailable", "fallback": "/audio/crew/miles-intro.mp3"})
         conn = sqlite3.connect(str(self.db))
         rows = conn.execute("SELECT COUNT(*) FROM try_voice_usage").fetchone()[0]
         cached = conn.execute("SELECT COUNT(*) FROM try_voice_cache").fetchone()[0]
@@ -242,7 +242,7 @@ class TryVoiceTests(unittest.TestCase):
         c = self._post({"persona": "iris", "text": "Welcome aboard."}, ip=ip)
         self.assertEqual(c.status_code, 429)
         self.assertEqual(c.json()["error"], "rate_limited")
-        self.assertEqual(c.json()["fallback"], "/audio/crew/iris.mp3")
+        self.assertEqual(c.json()["fallback"], "/audio/crew/iris-intro.mp3")
         self.assertGreaterEqual(c.json()["retry_after"], 1)
         self.assertIn("retry-after", c.headers)
         self.assertEqual(len(self.calls), 1)

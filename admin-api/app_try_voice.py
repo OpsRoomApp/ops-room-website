@@ -24,7 +24,7 @@ Limits (all overridable from the process environment):
     (``TRY_VOICE_DAILY_CHARS``).  Cache hits are free.  Over the cap:
     HTTP 429 ``daily_cap``.
 
-Every limit or provider failure carries ``"fallback": "/audio/crew/<persona>.mp3"``
+Every limit or provider failure carries ``"fallback": "/audio/crew/<persona>-intro.mp3"``
 so the page can play a prebuilt clip.  A successful response is ``audio/wav``
 (24 kHz mono 16-bit) with ``X-Voice-Cache: hit|miss``, ``X-Try-Remaining`` and
 ``X-Try-Daily-Chars-Remaining`` headers.
@@ -103,7 +103,7 @@ def _json(status: int, payload: dict, headers: Optional[dict[str, str]] = None) 
 
 
 def _fallback(persona: str) -> str:
-    return "/audio/crew/%s.mp3" % persona
+    return "/audio/crew/%s-intro.mp3" % persona
 
 
 def _reset_for_tests() -> None:

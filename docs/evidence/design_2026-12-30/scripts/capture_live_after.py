@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Capture and check the deployed opsroom.live home after the split FO clip fix.
+"""Capture and check the deployed opsroom.live home after the FO sample line fix.
 
-Live checks: all four rows play only <id>-intro.mp3 and reset at the natural end,
-0 new console errors (the one pre-existing Cloudflare CSP error is recorded
-separately), 0 overflow. Screenshots to after/live/ and live-check.json.
+Live checks: all four intro rows play only <id>-intro.mp3 and reset at the natural
+end; all four <id>-sample.mp3 files at ?v=2026-12-30c return 200 and play to the
+natural end; 0 new console errors (the one pre-existing Cloudflare CSP error is
+recorded separately), 0 overflow, no old sample wording on the page. Screenshots
+to after/live/ and live-check.json.
 """
 import json
 import time
@@ -16,14 +18,17 @@ EVID = Path(__file__).resolve().parents[1]
 OUT = EVID / "after" / "live"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "https://opsroom.live"
-VERSION = "2026-12-30b"
+VERSION = "2026-12-30b"  # intro cache key (intros unchanged)
+SAMPLE_VERSION = "2026-12-30c"  # sample cache key (new departure lines)
+SAMPLE_SECONDS = {"iris": 3.84, "miles": 4.92, "sana": 5.28, "rex": 4.78}
+SAMPLE_BYTES = {"iris": 46524, "miles": 59485, "sana": 63804, "rex": 57755}
 
 # fid, name, intro seconds, displayed total, intro min bytes, sample min bytes
 EXPECTED = [
     ("iris", "Iris", 13.87, "0:14", 140000, 45000),
-    ("miles", "Miles", 11.04, "0:11", 110000, 45000),
-    ("sana", "Sana", 12.91, "0:13", 130000, 50000),
-    ("rex", "Rex", 13.13, "0:13", 130000, 35000),
+    ("miles", "Miles", 11.04, "0:11", 110000, 55000),
+    ("sana", "Sana", 12.91, "0:13", 130000, 60000),
+    ("rex", "Rex", 13.13, "0:13", 130000, 55000),
 ]
 
 AUDIT_JS = r"""() => {
@@ -32,6 +37,7 @@ AUDIT_JS = r"""() => {
   const attrs = [...document.querySelectorAll('[alt],[aria-label],[title],[placeholder]')].map(e => [e.getAttribute('alt'), e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].filter(Boolean).join(' ')).join(' ');
   const em = (txt.match(/\u2014/g) || []).length + (attrs.match(/\u2014/g) || []).length;
   const en = (txt.match(/\u2013/g) || []).length + (attrs.match(/\u2013/g) || []).length;
+  const bad = ((txt + ' ' + attrs).match(/seventy|knots/gi) || []).length;
   const overflow = [];
   for (const e of document.querySelectorAll('body *')) {
     if (!vis(e)) continue;
@@ -55,7 +61,7 @@ AUDIT_JS = r"""() => {
     sectionCount: sections.length, sections,
     docW: document.documentElement.scrollWidth, innerW: innerWidth, xOverflow: document.documentElement.scrollWidth - innerWidth,
     docH: document.documentElement.scrollHeight, overflow: overflow.slice(0, 8), broken,
-    emDashes: em, enDashes: en, shadows, gradients, proLinks,
+    emDashes: em, enDashes: en, badWords: bad, shadows, gradients, proLinks,
     heroImg: heroEl ? {src: heroEl.currentSrc.split('/').pop(), w: heroEl.naturalWidth, shownW: Math.round(heroEl.getBoundingClientRect().width)} : null,
     rows: [...document.querySelectorAll('#crew .crew-row')].map(b => ({text: b.innerText.replace(/\n/g, ' | '), label: b.getAttribute('aria-label') || ''})),
     footerCredit: document.querySelector('.footer-credit')?.innerText || '',
@@ -79,6 +85,18 @@ FINISHED_JS = r"""(i) => {
   return !r.classList.contains('is-active') && live === 'Finished.';
 }"""
 
+PLAY_JS = r"""async (url) => new Promise((resolve) => {
+  const a = new Audio();
+  const out = {};
+  let done = false;
+  const finish = (extra) => { if (done) return; done = true; Object.assign(out, extra); resolve(out); };
+  a.addEventListener('ended', () => finish({ended: true, duration: a.duration, currentTime: a.currentTime, paused: a.paused}));
+  a.addEventListener('error', () => finish({error: (a.error && a.error.code) || 'error', duration: a.duration || 0}));
+  setTimeout(() => finish({timeout: true, duration: a.duration || 0, currentTime: a.currentTime || 0, paused: a.paused}), 12000);
+  a.src = url;
+  a.play().catch((e) => finish({playError: String(e), duration: a.duration || 0}));
+})"""
+
 
 def is_known_csp(entry):
     """Pre-existing Cloudflare edge-injected inline script blocked by the host CSP."""
@@ -96,7 +114,7 @@ def get(path):
 
 
 def main():
-    rep = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "http": {}, "viewports": {}, "audio_rows": {}, "failures": []}
+    rep = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "http": {}, "viewports": {}, "audio_rows": {}, "sample_playback": {}, "failures": []}
 
     def fail(where, issue):
         rep["failures"].append({"where": where, "issues": [issue]})
@@ -117,11 +135,14 @@ def main():
     for fid, _nm, _secs, _t, intro_min, sample_min in EXPECTED:
         for kind, minimum in (("intro", intro_min), ("sample", sample_min)):
             key = f"{fid}-{kind}.mp3"
-            h = head(f"/audio/crew/{key}?v={VERSION}")
+            ver = VERSION if kind == "intro" else SAMPLE_VERSION
+            h = head(f"/audio/crew/{key}?v={ver}")
             rep["http"][key] = h
             expected_bytes[key] = minimum
-            if h["status"] != 200 or "audio/mpeg" not in (h["type"] or "") or h["len"] < minimum:
-                fail("http", f"{key} live bad: {h}")
+            ok_len = (h["len"] == SAMPLE_BYTES[fid]) if kind == "sample" else (h["len"] >= minimum)
+            if h["status"] != 200 or "audio/mpeg" not in (h["type"] or "") or not ok_len:
+                fail("http", f"{key} live bad: {h} (want {SAMPLE_BYTES[fid]} bytes for sample)")
+        rep["http"][f"old_{fid}_sample_vb"] = head(f"/audio/crew/{fid}-sample.mp3?v={VERSION}")
         old = head(f"/audio/crew/{fid}.mp3?fresh=1")
         rep["http"][f"old_{fid}_fresh"] = old
         if old["status"] != 404:
@@ -186,6 +207,8 @@ def main():
                 fail(name, f"h1/sections {audit['h1s']} {audit['sectionCount']}")
             if audit["emDashes"] or audit["enDashes"]:
                 fail(name, f"dashes em={audit['emDashes']} en={audit['enDashes']}")
+            if audit["badWords"]:
+                fail(name, f"old sample wording on page: {audit['badWords']}")
             if audit["shadows"] or audit["gradients"]:
                 fail(name, f"shadows/gradients {audit['shadows']}/{audit['gradients']}")
             if audit["proLinks"]:
@@ -252,6 +275,36 @@ def main():
         if mp3 != want:
             fail("live audio", f"audio requests {mp3} expected only intros {want}")
 
+        # Live sample clips (app / in-flight line): each returns 200 and plays to its natural end
+        sample_resp = []
+
+        def on_sample_resp(r):
+            if "-sample.mp3" in r.url:
+                sample_resp.append({"url": r.url, "status": r.status, "type": r.headers.get("content-type", "")})
+
+        pg.on("response", on_sample_resp)
+        for fid, _nm, _secs, _t, _imin, _smin in EXPECTED:
+            url = f"{BASE}/audio/crew/{fid}-sample.mp3?v={SAMPLE_VERSION}"
+            res = pg.evaluate(PLAY_JS, url)
+            res["expected_seconds"] = SAMPLE_SECONDS[fid]
+            rep["sample_playback"][fid] = res
+            if res.get("error") or res.get("playError") or res.get("timeout") or not res.get("ended"):
+                fail("live sample", f"{fid}: did not play to end: {res}")
+            else:
+                if not (3.0 <= res["duration"] <= 6.1) or abs(res["duration"] - SAMPLE_SECONDS[fid]) > 0.25:
+                    fail("live sample", f"{fid}: duration {res['duration']} not near {SAMPLE_SECONDS[fid]}")
+                if abs(res.get("currentTime", 0) - res["duration"]) > 0.2:
+                    fail("live sample", f"{fid}: did not reach end: {res}")
+        pg.remove_listener("response", on_sample_resp)
+        rep["live_sample_requests"] = sorted(r["url"] for r in sample_resp)
+        got = sorted(u.split("?")[0].rsplit("/", 1)[-1] for u in rep["live_sample_requests"])
+        want_samples = sorted(f"{e[0]}-sample.mp3" for e in EXPECTED)
+        if got != want_samples:
+            fail("live sample", f"sample requests {got} expected {want_samples}")
+        # Media range requests answer 206 Partial Content with audio/mpeg; both 200 and 206 are good.
+        if any(r["status"] not in (200, 206) or "audio/mpeg" not in r["type"] for r in sample_resp):
+            fail("live sample", f"sample response not 200/206 audio/mpeg: {sample_resp}")
+
         # screenshot with Iris playing, then pause
         rows.nth(0).scroll_into_view_if_needed()
         rows.nth(0).click()
@@ -317,6 +370,8 @@ def main():
                              "end_fill": v["end"]["fill"], "end_paused": v["end"]["paused"], "end_ended": v["end"]["ended"]}
                        for fid, v in rep["audio_rows"].items()},
         "live_mp3_requests": rep["live_mp3_requests"],
+        "sample_playback": {fid: {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()} for fid, r in rep["sample_playback"].items()},
+        "live_sample_requests": rep.get("live_sample_requests"),
         "audio_click": rep["audio_click"],
         "known_csp_error_count": rep["known_csp_error_count"],
         "routes": rep["routes"],

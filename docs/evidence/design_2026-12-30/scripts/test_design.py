@@ -21,14 +21,16 @@ EVID = Path(__file__).resolve().parents[1]
 OUT = EVID / "after"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "http://127.0.0.1:4193"
-VERSION = "2026-12-30b"
+VERSION = "2026-12-30b"  # intro cache key (intros unchanged)
+SAMPLE_VERSION = "2026-12-30c"  # sample cache key (new departure lines)
+SAMPLE_BYTES = {"iris": 46524, "miles": 59485, "sana": 63804, "rex": 57755}
 
 # fid, name, app tagline, intro seconds, displayed total, intro min bytes, sample min bytes
 EXPECTED = [
     ("iris", "Iris", "Bubbly, cheerful and friendly, with the occasional cute roast.", 13.87, "0:14", 140000, 45000),
-    ("miles", "Miles", "Relaxed veteran with a dry sense of humour who stays calm.", 11.04, "0:11", 110000, 45000),
-    ("sana", "Sana", "Warm, calm and reassuring, precise with every callout.", 12.91, "0:13", 130000, 50000),
-    ("rex", "Rex", "Stern, by-the-book and no-nonsense, short and direct.", 13.13, "0:13", 130000, 35000),
+    ("miles", "Miles", "Relaxed veteran with a dry sense of humour who stays calm.", 11.04, "0:11", 110000, 55000),
+    ("sana", "Sana", "Warm, calm and reassuring, precise with every callout.", 12.91, "0:13", 130000, 60000),
+    ("rex", "Rex", "Stern, by-the-book and no-nonsense, short and direct.", 13.13, "0:13", 130000, 55000),
 ]
 
 AUDIT_JS = r"""() => {
@@ -37,6 +39,7 @@ AUDIT_JS = r"""() => {
   const attrs = [...document.querySelectorAll('[alt],[aria-label],[title],[placeholder]')].map(e => [e.getAttribute('alt'), e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('placeholder')].filter(Boolean).join(' ')).join(' ');
   const em = (txt.match(/\u2014/g) || []).length + (attrs.match(/\u2014/g) || []).length;
   const en = (txt.match(/\u2013/g) || []).length + (attrs.match(/\u2013/g) || []).length;
+  const bad = ((txt + ' ' + attrs).match(/seventy|knots/gi) || []).length;
   const overflow = [];
   for (const e of document.querySelectorAll('body *')) {
     if (!vis(e)) continue;
@@ -64,7 +67,7 @@ AUDIT_JS = r"""() => {
     docW: document.documentElement.scrollWidth, innerW: innerWidth,
     xOverflow: document.documentElement.scrollWidth - innerWidth,
     docH: document.documentElement.scrollHeight,
-    overflow: overflow.slice(0, 8), broken, emDashes: em, enDashes: en,
+    overflow: overflow.slice(0, 8), broken, emDashes: em, enDashes: en, badWords: bad,
     shadows, gradients, rows, footerCredit, live, proLinks,
     tryForm: document.querySelectorAll('.crew-try, #try-fo-text').length,
   };
@@ -112,11 +115,13 @@ def main():
         fail("api", f"/api/pro-page.json not off: {status} {pro}")
     for fid, _nm, _meta, _secs, _t, intro_min, sample_min in EXPECTED:
         for kind, minimum in (("intro", intro_min), ("sample", sample_min)):
-            path = f"/audio/crew/{fid}-{kind}.mp3"
+            ver = VERSION if kind == "intro" else SAMPLE_VERSION
+            path = f"/audio/crew/{fid}-{kind}.mp3?v={ver}"
             st, hd, data = get(path)
-            report["files"][f"{fid}-{kind}.mp3"] = {"status": st, "type": hd.get("Content-Type"), "bytes": len(data), "head": data[:3].decode("latin1")}
-            if st != 200 or "audio/mpeg" not in (hd.get("Content-Type") or "") or len(data) < minimum or data[:3] != b"ID3":
-                fail("audio", f"{fid}-{kind}.mp3 bad response {st} {hd.get('Content-Type')} {len(data)}")
+            report["files"][f"{fid}-{kind}.mp3"] = {"status": st, "type": hd.get("Content-Type"), "bytes": len(data), "head": data[:3].decode("latin1"), "version": ver}
+            ok_len = (len(data) == SAMPLE_BYTES[fid]) if kind == "sample" else (len(data) >= minimum)
+            if st != 200 or "audio/mpeg" not in (hd.get("Content-Type") or "") or not ok_len or data[:3] != b"ID3":
+                fail("audio", f"{fid}-{kind}.mp3 bad response {st} {hd.get('Content-Type')} {len(data)} (want sample {SAMPLE_BYTES[fid]})")
         st, hd, data = get(f"/audio/crew/{fid}.mp3")
         report["files"][f"{fid}.mp3"] = {"status": st, "is_html": data[:15].lower().startswith(b"<!doctype")}
         if st != 404 and not data[:15].lower().startswith(b"<!doctype"):
@@ -173,6 +178,8 @@ def main():
                 fail(f"{name}", f"h1/sections {audit['h1s']} {audit['sectionCount']}")
             if audit["emDashes"] or audit["enDashes"]:
                 fail(f"{name}", f"dashes em={audit['emDashes']} en={audit['enDashes']}")
+            if audit["badWords"]:
+                fail(f"{name}", f"old sample wording on page: {audit['badWords']}")
             if audit["proLinks"]:
                 fail(f"{name}", f"/pro links present while OFF: {audit['proLinks']}")
             if audit["tryForm"]:

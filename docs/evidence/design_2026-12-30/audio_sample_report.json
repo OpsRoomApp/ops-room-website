@@ -1,0 +1,236 @@
+{
+  "created_utc": "2026-12-30T11:22:22Z",
+  "clips": {
+    "iris-sample.mp3": {
+      "file": "iris-sample.mp3",
+      "id": "iris",
+      "kind": "sample",
+      "text": "Contact departure! Have a lovely flight, Captain. You were great today!",
+      "raw_seconds": 4.32,
+      "seconds": 3.84,
+      "bytes": 46524,
+      "sha256": "392637ee1ec1e346407d83193e72d6dd4b771860b39dc7db6895aeb7f7497a95",
+      "format": {
+        "format_name": "mp3",
+        "duration": "3.840000",
+        "bit_rate": "96925"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -15.7,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 0.6
+      },
+      "wave": {
+        "pcm_seconds": 3.79,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.93,
+        "speech_start_s": 0.0,
+        "speech_end_s": 3.79,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "miles-sample.mp3": {
+      "file": "miles-sample.mp3",
+      "id": "miles",
+      "kind": "sample",
+      "text": "Contact departure. Nice and easy, Captain. Try to enjoy it.",
+      "raw_seconds": 5.82,
+      "seconds": 4.92,
+      "bytes": 59485,
+      "sha256": "a08d2dd365c221309c809fef79ba97e8b242a73cf55005c2422c20e291280188",
+      "format": {
+        "format_name": "mp3",
+        "duration": "4.920000",
+        "bit_rate": "96723"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -18.1,
+        "peak_db": -1.8
+      },
+      "loudness": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 2.2
+      },
+      "wave": {
+        "pcm_seconds": 4.87,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.78,
+        "speech_start_s": 0.0,
+        "speech_end_s": 4.87,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "sana-sample.mp3": {
+      "file": "sana-sample.mp3",
+      "id": "sana",
+      "kind": "sample",
+      "text": "Contact departure. Frequency set. All checks complete, Captain.",
+      "raw_seconds": 6.24,
+      "seconds": 5.28,
+      "bytes": 63804,
+      "sha256": "c5a8e6707154b25def3d02040c4fc3d0e41a1d0b5b47d4fc511f7d84a9ce1e07",
+      "format": {
+        "format_name": "mp3",
+        "duration": "5.280000",
+        "bit_rate": "96672"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.5,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.1,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 3.9
+      },
+      "wave": {
+        "pcm_seconds": 5.23,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.87,
+        "speech_start_s": 0.0,
+        "speech_end_s": 5.23,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    },
+    "rex-sample.mp3": {
+      "file": "rex-sample.mp3",
+      "id": "rex",
+      "kind": "sample",
+      "text": "Contact departure. Standard handoff. Maintain the profile, Captain.",
+      "raw_seconds": 5.21,
+      "seconds": 4.78,
+      "bytes": 57755,
+      "sha256": "521badbb9876fa9111126d4f12b89a2a0a2dac27a3f350eec2063651e6f1f1e1",
+      "format": {
+        "format_name": "mp3",
+        "duration": "4.776000",
+        "bit_rate": "96742"
+      },
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "24000",
+          "channels": 1,
+          "bit_rate": "96000"
+        }
+      ],
+      "volumedetect": {
+        "mean_db": -17.6,
+        "peak_db": -1.9
+      },
+      "loudness": {
+        "integrated_lufs": -16.1,
+        "true_peak_dbfs": -1.8,
+        "lra_lu": 2.0
+      },
+      "wave": {
+        "pcm_seconds": 4.72,
+        "clipped_samples": 0,
+        "pcm_peak_dbfs": -1.86,
+        "speech_start_s": 0.0,
+        "speech_end_s": 4.72,
+        "tail_s": 0.0
+      },
+      "decodes_clean": true,
+      "decode_error": ""
+    }
+  },
+  "order": [
+    "iris",
+    "miles",
+    "sana",
+    "rex"
+  ],
+  "web_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew",
+  "app_dir": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples",
+  "removed_old_sample_files": [
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\iris-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\miles-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\sana-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-website\\public\\audio\\crew\\rex-sample.mp3",
+    "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex-sample.mp3"
+  ],
+  "app_copies": {
+    "iris-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris-sample.mp3",
+      "sha256": "392637ee1ec1e346407d83193e72d6dd4b771860b39dc7db6895aeb7f7497a95",
+      "identical_to_site": true
+    },
+    "miles-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles-sample.mp3",
+      "sha256": "a08d2dd365c221309c809fef79ba97e8b242a73cf55005c2422c20e291280188",
+      "identical_to_site": true
+    },
+    "rex-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex-sample.mp3",
+      "sha256": "521badbb9876fa9111126d4f12b89a2a0a2dac27a3f350eec2063651e6f1f1e1",
+      "identical_to_site": true
+    },
+    "sana-sample.mp3": {
+      "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana-sample.mp3",
+      "sha256": "c5a8e6707154b25def3d02040c4fc3d0e41a1d0b5b47d4fc511f7d84a9ce1e07",
+      "identical_to_site": true
+    }
+  },
+  "intro_checks": {
+    "iris-intro.mp3": {
+      "sha256": "8ac45d2a7d91a5b453e42c6996e15b7185beca7d57c09a420ab8c8f5c4623a37",
+      "matches_round3": true,
+      "app_identical": true
+    },
+    "miles-intro.mp3": {
+      "sha256": "70001f74dba9a38e5bbfe43a2d7b7d76d2ec86fb5612c7be8280c4e03ba5dccc",
+      "matches_round3": true,
+      "app_identical": true
+    },
+    "sana-intro.mp3": {
+      "sha256": "42f8147c3fe19d980b83acd1f6e1a123e04f81de5f4c6b9e5ec4d8a0d2b9d696",
+      "matches_round3": true,
+      "app_identical": true
+    },
+    "rex-intro.mp3": {
+      "sha256": "b351c46e720412ccc84fa4589035087b7a243ddedbdacaa65ab3c2002fb169e7",
+      "matches_round3": true,
+      "app_identical": true
+    }
+  },
+  "failures": []
+}

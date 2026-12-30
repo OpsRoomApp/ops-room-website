@@ -4,10 +4,11 @@ import './crew-studio.css';
 /*
  * Hear the crew: one calm row per first officer. The same four characters, names and
  * voice settings as the OPS ROOM app. Each row plays only the spoken introduction:
- * /audio/crew/<id>-intro.mp3. The separate in-flight line lives in
- * /audio/crew/<id>-sample.mp3 for the app crew page. One shared audio element with
- * preload="none" serves every row, so nothing loads until a visitor presses play.
- * The ?v= value is a cache key only.
+ * /audio/crew/<id>-intro.mp3. The separate departure handoff line lives in
+ * /audio/crew/<id>-sample.mp3 for the app crew page and is not played here. One
+ * shared audio element with preload="none" serves every row, so nothing loads
+ * until a visitor presses play. The intro ?v= value (2026-12-30b) is a cache key
+ * only; the sample files use the newer key 2026-12-30c.
  */
 const CLIP_VERSION = '2026-12-30b';
 

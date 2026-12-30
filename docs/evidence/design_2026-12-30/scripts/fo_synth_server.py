@@ -24,8 +24,7 @@ TEXTS = {
             "you deserve it. Let's go!"
         ),
         "sample": (
-            "Seventy knots! See, Captain? I told you I could count that high. "
-            "Welcome aboard!"
+            "Contact departure! Have a lovely flight, Captain. You were great today!"
         ),
     },
     "miles": {
@@ -35,7 +34,7 @@ TEXTS = {
             "I stay calm and keep things simple."
         ),
         "sample": (
-            "Seventy knots. Nice and easy, Captain. Try to enjoy it."
+            "Contact departure. Nice and easy, Captain. Try to enjoy it."
         ),
     },
     "sana": {
@@ -45,7 +44,7 @@ TEXTS = {
             "past us. Whatever the flight brings, I am right here with you."
         ),
         "sample": (
-            "Seventy knots. Right on schedule. All parameters normal, Captain."
+            "Contact departure. Frequency set. All checks complete, Captain."
         ),
     },
     "rex": {
@@ -55,7 +54,7 @@ TEXTS = {
             "stable, and we will get along fine. Ready when you are."
         ),
         "sample": (
-            "Seventy knots. Call it. Maintain the profile."
+            "Contact departure. Standard handoff. Maintain the profile, Captain."
         ),
     },
 }

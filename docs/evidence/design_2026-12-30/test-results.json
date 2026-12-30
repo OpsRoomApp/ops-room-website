@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T11:10:27Z",
+  "started": "2026-12-30T11:23:55Z",
   "viewports": {
     "1440": {
       "status": 200,
@@ -49,6 +49,7 @@
         "broken": [],
         "emDashes": 0,
         "enDashes": 0,
+        "badWords": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
@@ -70,7 +71,7 @@
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,460 pilots, 67 ATC",
+        "live": "VATSIM live: 1,490 pilots, 70 ATC",
         "proLinks": [],
         "tryForm": 0
       },
@@ -149,6 +150,7 @@
         "broken": [],
         "emDashes": 0,
         "enDashes": 0,
+        "badWords": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
@@ -170,7 +172,7 @@
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,460 pilots, 67 ATC",
+        "live": "VATSIM live: 1,490 pilots, 70 ATC",
         "proLinks": [],
         "tryForm": 0
       },
@@ -249,6 +251,7 @@
         "broken": [],
         "emDashes": 0,
         "enDashes": 0,
+        "badWords": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
@@ -270,7 +273,7 @@
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,460 pilots, 67 ATC",
+        "live": "VATSIM live: 1,490 pilots, 70 ATC",
         "proLinks": [],
         "tryForm": 0
       },
@@ -349,6 +352,7 @@
         "broken": [],
         "emDashes": 0,
         "enDashes": 0,
+        "badWords": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
@@ -370,7 +374,7 @@
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,460 pilots, 67 ATC",
+        "live": "VATSIM live: 1,490 pilots, 70 ATC",
         "proLinks": [],
         "tryForm": 0
       },
@@ -449,6 +453,7 @@
         "broken": [],
         "emDashes": 0,
         "enDashes": 0,
+        "badWords": 0,
         "shadows": 0,
         "gradients": 0,
         "rows": [
@@ -470,7 +475,7 @@
           }
         ],
         "footerCredit": "made with <3 by exzonom",
-        "live": "VATSIM live: 1,460 pilots, 67 ATC",
+        "live": "VATSIM live: 1,490 pilots, 70 ATC",
         "proLinks": [],
         "tryForm": 0
       },
@@ -507,12 +512,12 @@
       "rowCount": 4,
       "iris_start": {
         "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
-        "current": 0.231255,
+        "current": 0.650093,
         "duration": 13.818,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "0.834498%",
+        "fill": "4.12475%",
         "time": "0:00 / 0:14",
         "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
         "live": "Playing Iris."
@@ -531,12 +536,12 @@
       },
       "miles_start": {
         "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
-        "current": 0.844979,
+        "current": 0.828523,
         "duration": 10.975125,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "6.77903%",
+        "fill": "6.60751%",
         "time": "0:00 / 0:11",
         "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
         "live": "Playing Miles."
@@ -555,12 +560,12 @@
       },
       "sana_start": {
         "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
-        "current": 0.823749,
+        "current": 0.850836,
         "duration": 12.841958,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "5.77604%",
+        "fill": "5.69896%",
         "time": "0:00 / 0:13",
         "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
         "live": "Playing Sana."
@@ -579,12 +584,12 @@
       },
       "rex_start": {
         "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
-        "current": 0.834486,
+        "current": 0.855736,
         "duration": 13.074792,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "5.64333%",
+        "fill": "5.58576%",
         "time": "0:00 / 0:13",
         "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
         "live": "Playing Rex."
@@ -614,12 +619,12 @@
       "rowCount": 4,
       "iris_start": {
         "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
-        "current": 0.847184,
+        "current": 0.807465,
         "duration": 13.818,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "5.30692%",
+        "fill": "5.257%",
         "time": "0:00 / 0:14",
         "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
         "live": "Playing Iris."
@@ -638,36 +643,36 @@
       },
       "miles_start": {
         "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
-        "current": 0.832108,
+        "current": 0.830438,
         "duration": 10.975125,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "6.75993%",
+        "fill": "6.89119%",
         "time": "0:00 / 0:11",
         "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
         "live": "Playing Miles."
       },
       "sana_start": {
         "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
-        "current": 0.837162,
+        "current": 0.839779,
         "duration": 12.841958,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "5.79614%",
+        "fill": "5.6683%",
         "time": "0:00 / 0:13",
         "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
         "live": "Playing Sana."
       },
       "rex_start": {
         "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
-        "current": 0.843397,
+        "current": 0.835244,
         "duration": 13.074792,
         "paused": false,
         "ended": false,
         "cls": "crew-row is-active is-playing",
-        "fill": "5.71134%",
+        "fill": "5.65035%",
         "time": "0:00 / 0:13",
         "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
         "live": "Playing Rex."
@@ -687,13 +692,15 @@
       "status": 200,
       "type": "audio/mpeg",
       "bytes": 166898,
-      "head": "ID3"
+      "head": "ID3",
+      "version": "2026-12-30b"
     },
     "iris-sample.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "bytes": 53435,
-      "head": "ID3"
+      "bytes": 46524,
+      "head": "ID3",
+      "version": "2026-12-30c"
     },
     "iris.mp3": {
       "status": 404,
@@ -703,13 +710,15 @@
       "status": 200,
       "type": "audio/mpeg",
       "bytes": 132915,
-      "head": "ID3"
+      "head": "ID3",
+      "version": "2026-12-30b"
     },
     "miles-sample.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "bytes": 58044,
-      "head": "ID3"
+      "bytes": 59485,
+      "head": "ID3",
+      "version": "2026-12-30c"
     },
     "miles.mp3": {
       "status": 404,
@@ -719,13 +728,15 @@
       "status": 200,
       "type": "audio/mpeg",
       "bytes": 155378,
-      "head": "ID3"
+      "head": "ID3",
+      "version": "2026-12-30b"
     },
     "sana-sample.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "bytes": 64667,
-      "head": "ID3"
+      "bytes": 63804,
+      "head": "ID3",
+      "version": "2026-12-30c"
     },
     "sana.mp3": {
       "status": 404,
@@ -735,13 +746,15 @@
       "status": 200,
       "type": "audio/mpeg",
       "bytes": 157969,
-      "head": "ID3"
+      "head": "ID3",
+      "version": "2026-12-30b"
     },
     "rex-sample.mp3": {
       "status": 200,
       "type": "audio/mpeg",
-      "bytes": 43642,
-      "head": "ID3"
+      "bytes": 57755,
+      "head": "ID3",
+      "version": "2026-12-30c"
     },
     "rex.mp3": {
       "status": 404,
@@ -753,6 +766,6 @@
     "enabled": false
   },
   "pro_route_h1": "This page does not exist.",
-  "finished": "2026-12-30T11:12:11Z",
+  "finished": "2026-12-30T11:25:39Z",
   "failure_count": 0
 }
