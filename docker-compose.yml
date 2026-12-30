@@ -188,6 +188,10 @@ services:
       - BILLING_USAGE_DB=/opt/opsroom-backups/billing-usage.sqlite3
       - BILLING_RATES_FILE=/opt/opsroom-backups/billing-rates.json
       - STT_RELAY_DB=/opt/opsroom-stt-relay/relay.db
+      # Round 2: per-licence STT caps. Admin-api writes the relay token rows into the relay DB.
+      - STT_MONTHLY_MINUTES=${STT_MONTHLY_MINUTES:-120}
+      - STT_BURST_SECONDS=${STT_BURST_SECONDS:-60}
+      - STT_RELAY_PUBLIC_URL=${STT_RELAY_PUBLIC_URL:-}
       # Optional Azure Cost Management feed (service principal edited on the Server page).
       - AZURE_TENANT_ID=${AZURE_TENANT_ID:-}
       - AZURE_CLIENT_ID=${AZURE_CLIENT_ID:-}
@@ -218,8 +222,9 @@ services:
       # timestamped backups/status, and the Docker socket for whitelisted restarts.
       - /opt/opsroom-website/.env:/host-opsroom/.env
       - /home/opc/opsroom-env-backups:/opt/opsroom-backups
-      # STT relay SQLite store (read-only) for the AssemblyAI usage meter on the Billing page.
-      - /var/lib/docker/volumes/opsroom-stt-relay-data/_data:/opt/opsroom-stt-relay:ro
+      # STT relay SQLite store (read-write, round 2): AssemblyAI usage meter on the Billing page
+      # plus per-licence relay tokens (minted on Pro activation, revoked on revoke).
+      - /var/lib/docker/volumes/opsroom-stt-relay-data/_data:/opt/opsroom-stt-relay:rw
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - opsroom-net

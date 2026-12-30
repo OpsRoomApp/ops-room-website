@@ -231,7 +231,7 @@ class BillingTests(unittest.TestCase):
         self.assertIsNone(billing._project(None, 10, 31))
 
         items = body["expenses"]["items"]
-        self.assertEqual(["stripe_fees", "cerebras", "assemblyai", "azure", "oci", "domain"], [i["id"] for i in items])
+        self.assertEqual(["stripe_fees", "cerebras", "assemblyai", "azure", "elevenlabs", "oci"], [i["id"] for i in items])
         fees = items[0]
         self.assertEqual("auto", fees["kind"])
         self.assertEqual(1.20, fees["live"])
@@ -254,13 +254,13 @@ class BillingTests(unittest.TestCase):
             return {"amount": amount, "currency": currency}
 
         resp = self.client.put("/api/billing/costs", json={
-            "items": {"cerebras": cost(20), "assemblyai": cost(5), "azure": None, "oci": cost(30), "domain": None},
+            "items": {"cerebras": cost(20), "assemblyai": cost(5), "azure": None, "oci": cost(30)},
         })
         self.assertEqual(200, resp.status_code, resp.text)
         saved = resp.json()
         self.assertTrue(saved["ok"])
         self.assertEqual(
-            {"cerebras": cost(20.0), "assemblyai": cost(5.0), "azure": None, "oci": cost(30.0), "domain": None},
+            {"cerebras": cost(20.0), "assemblyai": cost(5.0), "azure": None, "elevenlabs": None, "oci": cost(30.0)},
             saved["settings"]["items"],
         )
         self.assertEqual("github:tester", saved["settings"]["updated_by"])
@@ -284,8 +284,19 @@ class BillingTests(unittest.TestCase):
         self.assertFalse(items["azure"]["set"])
         self.assertEqual(30.0, items["oci"]["live"])
         self.assertEqual(93.0, items["oci"]["projected"])
-        self.assertFalse(items["domain"]["set"])
         self.assertEqual("EUR", items["cerebras"]["currency"])
+
+        # Yearly fixed costs are separate from the monthly totals and survive a monthly save.
+        yearly = {i["id"]: i for i in after["expenses"]["yearly"]["items"]}
+        self.assertEqual("opsroom.live", yearly["domain"]["name"])
+        self.assertEqual(53.08, yearly["domain"]["amount"])
+        self.assertEqual("EUR", yearly["domain"]["currency"])
+        self.assertEqual("2027-07-25", yearly["domain"]["next_charge"])
+        self.assertFalse(yearly["domain"]["auto_renew"])
+        self.assertEqual(
+            [{"currency": "EUR", "yearly": 53.08, "items_set": 1}],
+            after["expenses"]["yearly"]["totals"],
+        )
 
         # Total: Stripe fees + every set manual cost in EUR.
         self.assertEqual(
@@ -369,7 +380,7 @@ class BillingTests(unittest.TestCase):
         self.assertEqual(30.0, items["oci"]["live"])
         self.assertEqual("USD", items["azure"]["currency"])
         self.assertEqual("EUR", items["stripe_fees"]["currency"])
-        self.assertEqual("EUR", items["domain"]["currency"])  # unset uses the default currency
+        self.assertEqual("EUR", body["expenses"]["yearly"]["items"][0]["currency"])
         totals = {t["currency"]: t for t in body["expenses"]["totals"]}
         self.assertEqual({"EUR", "USD"}, set(totals))
         # Per-currency totals never add different currencies together.
@@ -385,6 +396,35 @@ class BillingTests(unittest.TestCase):
         self.assertEqual({"amount": 15.0, "currency": "USD"}, body["settings"]["items"]["cerebras"])
         self.assertEqual("USD", items["cerebras"]["currency"])
         self.assertEqual(15.0, items["cerebras"]["live"])
+
+    def test_yearly_domain_reading_overrides_from_file(self) -> None:
+        self.data_file.write_text(
+            json.dumps({
+                "currency": "EUR",
+                "items": {},
+                "yearly": {
+                    "domain": {
+                        "name": "opsroom.live",
+                        "amount": 53.08,
+                        "currency": "EUR",
+                        "next_charge": "2027-07-25",
+                        "auto_renew": False,
+                    }
+                },
+            }),
+            encoding="utf-8",
+        )
+        body = self._summary()
+        domain = body["expenses"]["yearly"]["items"][0]
+        self.assertEqual("opsroom.live", domain["name"])
+        self.assertEqual(53.08, domain["amount"])
+        self.assertEqual("2027-07-25", domain["next_charge"])
+        self.assertEqual((datetime(2027, 7, 25).date() - NOW.date()).days, domain["days_until"])
+        self.assertFalse(domain["auto_renew"])
+        self.assertIn("Automatic renewal is off", domain["note"])
+        self.assertEqual([{"currency": "EUR", "yearly": 53.08, "items_set": 1}], body["expenses"]["yearly"]["totals"])
+        # Monthly totals do not include the yearly domain cost.
+        self.assertEqual([], body["expenses"]["totals"])
 
     # -- keys, masking and errors --------------------------------------------
 

@@ -663,6 +663,11 @@ def _fulfil_order(
             )
             conn.commit()
             row = conn.execute("SELECT * FROM stripe_orders WHERE session_id=?", (session_id,)).fetchone()
+            try:
+                import stt_relay_link
+                stt_relay_link.sync_licence(licence_key)
+            except Exception:  # noqa: BLE001
+                pass
             return dict(row)
         except Exception:
             try:
@@ -1199,6 +1204,7 @@ def _revoke_order_by_payment_intent(payment_intent: str, reason: str, now: int) 
         return False
     discord_id = 0
     changed = False
+    revoked_key = ""
     with _db_lock:
         conn = _connect()
         try:
@@ -1217,6 +1223,7 @@ def _revoke_order_by_payment_intent(payment_intent: str, reason: str, now: int) 
             )
             if row["licence_key"]:
                 conn.execute("UPDATE licences SET status='revoked' WHERE licence_key=?", (row["licence_key"],))
+                revoked_key = str(row["licence_key"])
             conn.commit()
             discord_id = int(row["discord_id"] or 0)
             changed = True
@@ -1228,6 +1235,12 @@ def _revoke_order_by_payment_intent(payment_intent: str, reason: str, now: int) 
             raise
         finally:
             conn.close()
+    if changed and revoked_key:
+        try:
+            import stt_relay_link
+            stt_relay_link.revoke_for_licence_key(revoked_key)
+        except Exception:  # noqa: BLE001
+            pass
     if changed and discord_id:
         _enqueue_pro_role(discord_id, "remove", "order_" + reason, sid)
     return changed
@@ -1239,6 +1252,7 @@ def _restore_order_by_payment_intent(payment_intent: str, now: int) -> bool:
     if not sid:
         return False
     discord_id = 0
+    restored_key = ""
     with _db_lock:
         conn = _connect()
         try:
@@ -1253,6 +1267,7 @@ def _restore_order_by_payment_intent(payment_intent: str, now: int) -> bool:
             )
             if row["licence_key"]:
                 conn.execute("UPDATE licences SET status='active' WHERE licence_key=?", (row["licence_key"],))
+                restored_key = str(row["licence_key"])
             conn.commit()
             discord_id = int(row["discord_id"] or 0)
         except Exception:
@@ -1263,6 +1278,12 @@ def _restore_order_by_payment_intent(payment_intent: str, now: int) -> bool:
             raise
         finally:
             conn.close()
+    if restored_key:
+        try:
+            import stt_relay_link
+            stt_relay_link.sync_licence(restored_key)
+        except Exception:  # noqa: BLE001
+            pass
     if discord_id:
         _enqueue_pro_role(discord_id, "add", "dispute_won", sid)
     return True

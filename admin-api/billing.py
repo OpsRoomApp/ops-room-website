@@ -9,10 +9,15 @@ own ``livemode`` flag, so test payments can never join live totals. Stripe fees
 come from the real ``fee`` field of each balance transaction; no fee percentage
 is hardcoded. Refunds are included as negative amounts.
 
-Manual costs (Cerebras, AssemblyAI, Azure, OCI, Domain) are month-to-date
+Manual costs (Cerebras, AssemblyAI, Azure, ElevenLabs, OCI) are month-to-date
 amounts saved server-side in a private JSON file, each with its own currency.
 A blank value is stored as null and shown as "not set". Changing a currency
 never converts or relabels another item. Stripe fees are never entered by hand.
+
+Yearly fixed costs (Domain) live in the same JSON file under ``yearly``. They
+are recurring yearly charges with an amount, a currency, a next charge date and
+the auto-renew flag. They are shown with their own yearly total and are not
+included in the monthly expense totals.
 
 Secrets are never returned by the API or written to logs. Key state is only
 "set / not set" plus the masked last four characters.
@@ -62,11 +67,25 @@ MANUAL_ITEMS: tuple[tuple[str, str], ...] = (
     ("cerebras", "Cerebras"),
     ("assemblyai", "AssemblyAI"),
     ("azure", "Azure (Speech)"),
+    ("elevenlabs", "ElevenLabs"),
     ("oci", "OCI"),
-    ("domain", "Domain"),
 )
 MANUAL_IDS: tuple[str, ...] = tuple(item_id for item_id, _label in MANUAL_ITEMS)
 ITEM_LABELS: dict[str, str] = dict(MANUAL_ITEMS)
+
+YEARLY_ITEMS: tuple[tuple[str, str], ...] = (
+    ("domain", "Domain"),
+)
+YEARLY_IDS: tuple[str, ...] = tuple(item_id for item_id, _label in YEARLY_ITEMS)
+DEFAULT_YEARLY: dict[str, dict[str, Any]] = {
+    "domain": {
+        "name": "opsroom.live",
+        "amount": 53.08,
+        "currency": "EUR",
+        "next_charge": "2027-07-25",
+        "auto_renew": False,
+    },
+}
 
 _lock = threading.Lock()
 
@@ -93,10 +112,15 @@ def _data_path() -> Path:
     return Path(os.environ.get("BILLING_DATA_FILE") or DEFAULT_DATA_FILE)
 
 
+def _default_yearly() -> dict[str, dict[str, Any]]:
+    return {item_id: dict(entry) for item_id, entry in DEFAULT_YEARLY.items()}
+
+
 def _default_settings() -> dict[str, Any]:
     return {
         "currency": "EUR",
         "items": {item_id: None for item_id in MANUAL_IDS},
+        "yearly": _default_yearly(),
         "updated_at": "",
         "updated_by": "",
     }
@@ -136,6 +160,35 @@ def _read_settings() -> dict[str, Any]:
         number = float(amount)
         if math.isfinite(number) and 0 <= number <= MAX_AMOUNT:
             settings["items"][item_id] = {"amount": round(number, 2), "currency": item_currency}
+    yearly = _default_yearly()
+    raw_yearly = raw.get("yearly") if isinstance(raw.get("yearly"), dict) else {}
+    for item_id in YEARLY_IDS:
+        value = raw_yearly.get(item_id)
+        if not isinstance(value, dict):
+            continue
+        base = yearly[item_id]
+        amount = value.get("amount")
+        if not isinstance(amount, bool) and isinstance(amount, (int, float)):
+            number = float(amount)
+            if math.isfinite(number) and 0 <= number <= MAX_AMOUNT:
+                base["amount"] = round(number, 2)
+        item_currency = str(value.get("currency") or base["currency"]).upper()
+        if item_currency in CURRENCIES:
+            base["currency"] = item_currency
+        name = value.get("name")
+        if isinstance(name, str) and name.strip():
+            base["name"] = name.strip()
+        next_charge = value.get("next_charge")
+        if isinstance(next_charge, str):
+            try:
+                datetime.strptime(next_charge.strip(), "%Y-%m-%d")
+                base["next_charge"] = next_charge.strip()
+            except ValueError:
+                pass
+        auto_renew = value.get("auto_renew")
+        if isinstance(auto_renew, bool):
+            base["auto_renew"] = auto_renew
+    settings["yearly"] = yearly
     settings["updated_at"] = str(raw.get("updated_at") or "")
     settings["updated_by"] = str(raw.get("updated_by") or "")
     return settings
@@ -403,6 +456,63 @@ def _manual_items(settings: dict[str, Any], day: int, days_in_month: int) -> lis
     return items
 
 
+def _yearly_items(settings: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for item_id, label in YEARLY_ITEMS:
+        entry = settings["yearly"].get(item_id) or {}
+        amount = entry.get("amount")
+        currency = entry.get("currency") or settings["currency"]
+        name = str(entry.get("name") or label)
+        next_charge = str(entry.get("next_charge") or "")
+        days_until: Optional[int] = None
+        if next_charge:
+            try:
+                target = datetime.strptime(next_charge, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                days_until = (target.date() - now.date()).days
+            except ValueError:
+                next_charge = ""
+        auto_renew = bool(entry.get("auto_renew", False))
+        note = ""
+        if not auto_renew:
+            if next_charge:
+                note = f"Automatic renewal is off. {name} lapses on {next_charge} unless it is renewed."
+            else:
+                note = f"Automatic renewal is off. {name} lapses unless it is renewed."
+        items.append({
+            "id": item_id,
+            "label": label,
+            "name": name,
+            "kind": "yearly",
+            "currency": currency,
+            "amount": amount,
+            "period": "year",
+            "next_charge": next_charge,
+            "days_until": days_until,
+            "auto_renew": auto_renew,
+            "set": amount is not None,
+            "note": note,
+        })
+    return items
+
+
+def _yearly_totals(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[str, dict[str, Any]] = {}
+    for item in items:
+        value = item.get("amount")
+        if value is None:
+            continue
+        currency = str(item.get("currency") or "EUR").upper()
+        group = groups.setdefault(currency, {"currency": currency, "yearly": 0.0, "items_set": 0})
+        group["yearly"] += float(value)
+        group["items_set"] += 1
+    out: list[dict[str, Any]] = []
+    for currency in sorted(groups):
+        group = groups[currency]
+        group["yearly"] = round(group["yearly"], 2)
+        out.append(group)
+    return out
+
+
 def _expense_totals(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     groups: dict[str, dict[str, Any]] = {}
     for item in items:
@@ -431,6 +541,11 @@ def _expense_totals(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 # Defaults read 2026-12-28: Cerebras gpt-oss-120b $0.35/M in, $0.75/M out;
 # Azure Speech Neural TTS $15 per 1M characters; AssemblyAI STT-3.7 streaming
 # $0.30/session hour and STT-3.7 files $0.21/audio hour.
+# ElevenLabs (read 2026-12-30 from the ElevenLabs pricing page FAQ): Creator plan
+# $22 per month with 131,000 credits; API credit cost per character: Eleven v4,
+# v3 and Multilingual v2 = 1 credit; Turbo, Flash and v3 Conversational = 0.5 credit.
+# Those rates are an estimate until the first real invoice; edit them in the rates
+# file or with BILLING_RATE_ELEVENLABS_* env values.
 DEFAULT_RATES: dict[str, float] = {
     "cerebras_input_usd_per_mtok": 0.35,
     "cerebras_output_usd_per_mtok": 0.75,
@@ -438,10 +553,19 @@ DEFAULT_RATES: dict[str, float] = {
     "azure_speech_usd_per_hour": 0.0,
     "assemblyai_stream_usd_per_hour": 0.30,
     "assemblyai_file_usd_per_hour": 0.21,
+    "elevenlabs_usd_per_month": 22.0,
+    "elevenlabs_credits_per_month": 131000.0,
+    "elevenlabs_credits_per_char_flash": 0.5,
+    "elevenlabs_credits_per_char_turbo": 0.5,
+    "elevenlabs_credits_per_char_conversational": 0.5,
+    "elevenlabs_credits_per_char_multilingual": 1.0,
+    "elevenlabs_credits_per_char_v3": 1.0,
+    "elevenlabs_credits_per_char_v4": 1.0,
+    "elevenlabs_credits_per_char_default": 1.0,
 }
 DEFAULT_RATES_FILE = "/opt/opsroom-backups/billing-rates.json"
 DEFAULT_STT_RELAY_DB = "/opt/opsroom-stt-relay/relay.db"
-USAGE_LABELS: dict[str, str] = {"cerebras": "Cerebras", "azure": "Azure (Speech)", "assemblyai": "AssemblyAI"}
+USAGE_LABELS: dict[str, str] = {"cerebras": "Cerebras", "azure": "Azure (Speech)", "elevenlabs": "ElevenLabs", "assemblyai": "AssemblyAI"}
 
 
 def _rates() -> dict[str, float]:
@@ -528,6 +652,31 @@ def _relay_assembly_usage(start_ts: int, end_ts: int) -> Optional[dict[str, Any]
         shutil.rmtree(tmpdir, ignore_errors=True)
 
 
+def _elevenlabs_credit_rate(model_id: str, rates: dict[str, float]) -> float:
+    """Credits per character for one ElevenLabs model id from the configurable rates.
+
+    Flash and Turbo cost 0.5 credit per character; v3, v4 and Multilingual cost 1.0;
+    v3 Conversational costs 0.5 (ElevenLabs pricing FAQ, 2026-12-30). Unknown models
+    use elevenlabs_credits_per_char_default. Every value can be changed in
+    BILLING_RATES_FILE or with BILLING_RATE_ELEVENLABS_CREDITS_PER_CHAR_* env values.
+    """
+    name = str(model_id or "").strip().lower()
+    suffix = "default"
+    if "conversational" in name:
+        suffix = "conversational"
+    elif "flash" in name:
+        suffix = "flash"
+    elif "turbo" in name:
+        suffix = "turbo"
+    elif "multilingual" in name:
+        suffix = "multilingual"
+    elif "v4" in name:
+        suffix = "v4"
+    elif "v3" in name:
+        suffix = "v3"
+    return float(rates.get("elevenlabs_credits_per_char_" + suffix, rates["elevenlabs_credits_per_char_default"]))
+
+
 def _usage_items(
     month: str,
     rates: dict[str, float],
@@ -573,6 +722,45 @@ def _usage_items(
     add("azure", {"calls": int(round(a_calls)), "characters": int(round(chars)), "seconds": round(seconds, 1)},
         cost, a_calls > 0 or chars > 0 or seconds > 0,
         "Counts Azure Speech synthesis calls only (cache hits are free).")
+
+    # ElevenLabs: characters are recorded per model id, so each model gets its own credit rate.
+    e_metrics = raw.get("elevenlabs") or {}
+    e_calls = val("elevenlabs", "calls")
+    e_chars = val("elevenlabs", "characters")
+    e_by_model: dict[str, int] = {}
+    e_credits = 0.0
+    e_model_chars = 0.0
+    for metric, raw_value in sorted(e_metrics.items()):
+        key = str(metric)
+        if not key.startswith("model:"):
+            continue
+        model_id = key[6:].strip()
+        try:
+            number = float(raw_value or 0.0)
+        except (TypeError, ValueError):
+            number = 0.0
+        if not model_id or number <= 0:
+            continue
+        e_by_model[model_id] = int(round(number))
+        e_model_chars += number
+        e_credits += number * _elevenlabs_credit_rate(model_id, rates)
+    e_unlabelled = max(0.0, e_chars - e_model_chars)
+    if e_unlabelled > 0:
+        e_credits += e_unlabelled * float(rates["elevenlabs_credits_per_char_default"])
+    e_plan_credits = max(1.0, float(rates["elevenlabs_credits_per_month"]))
+    e_cost = e_credits / e_plan_credits * float(rates["elevenlabs_usd_per_month"])
+    add("elevenlabs", {
+            "calls": int(round(e_calls)),
+            "characters": int(round(e_chars)),
+            "credits": round(e_credits, 2),
+            "by_model": e_by_model,
+            "credits_per_month": int(round(e_plan_credits)),
+        },
+        e_cost, e_calls > 0 or e_chars > 0 or e_credits > 0,
+        "Characters are counted per request and per model (cache hits and failed calls are not counted). "
+        "Cost is the share of the plan: credits used / credits per month x monthly price. API credit rates: "
+        "Flash and Turbo 0.5 per character; v3, v4 and Multilingual 1.0. Rates are estimates until the first "
+        "real invoice; change them in billing-rates.json or BILLING_RATE_ELEVENLABS_* env values.")
 
     if relay is None:
         add("assemblyai", {"minutes_stream": 0.0, "minutes_file": 0.0, "sessions": 0, "customers": 0}, 0.0, False,
@@ -797,6 +985,96 @@ def _usage_totals(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     }]
 
 
+def _licence_usage(month: str) -> dict[str, Any]:
+    """Per-licence month summary: cloud STT minutes (relay) plus cloud TTS characters (voice DB).
+
+    Imports both modules lazily and never fails the Billing page: a missing module, relay store
+    or voice store simply leaves the matching columns at zero.
+    """
+    stt_rows: list[dict[str, Any]] = []
+    relay_store = False
+    try:
+        import stt_relay_link  # local import: optional module, created in the same round
+
+        report = stt_relay_link.licence_usage_report(month)
+        if isinstance(report, dict):
+            relay_store = bool(report.get("relay_store"))
+            stt_rows = [row for row in (report.get("licences") or []) if isinstance(row, dict)]
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("billing: STT licence usage unavailable: %s", type(exc).__name__)
+    tts_rows: list[dict[str, Any]] = []
+    try:
+        import app_voice
+
+        tts_rows = [row for row in (app_voice.monthly_licence_tts(month) or []) if isinstance(row, dict)]
+    except Exception as exc:  # noqa: BLE001
+        _log.warning("billing: TTS licence usage unavailable: %s", type(exc).__name__)
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+
+    def entry(licence_id: str) -> dict[str, Any]:
+        if licence_id not in merged:
+            order.append(licence_id)
+            merged[licence_id] = {
+                "licence_id": licence_id,
+                "label": "",
+                "key_masked": "",
+                "plan": "",
+                "status": "",
+                "stt_used_minutes": 0.0,
+                "stt_cap_minutes": 0,
+                "stt_remaining_minutes": 0.0,
+                "tts_characters": 0,
+                "tts_requests": 0,
+            }
+        return merged[licence_id]
+
+    for row in stt_rows:
+        licence_id = str(row.get("licence_id") or "").strip()
+        if not licence_id:
+            continue
+        item = entry(licence_id)
+        item["label"] = str(row.get("label") or row.get("key_masked") or licence_id)
+        item["key_masked"] = str(row.get("key_masked") or "")
+        item["plan"] = str(row.get("plan") or "")
+        item["status"] = str(row.get("status") or "")
+        try:
+            item["stt_used_minutes"] = round(float(row.get("used_minutes") or 0.0), 2)
+            item["stt_cap_minutes"] = int(row.get("monthly_minutes") or 0)
+            item["stt_remaining_minutes"] = round(float(row.get("remaining_minutes") or 0.0), 2)
+        except (TypeError, ValueError):
+            pass
+    for row in tts_rows:
+        licence_id = str(row.get("licence_id") or "").strip()
+        if not licence_id:
+            continue
+        item = entry(licence_id)
+        if not item["label"]:
+            item["label"] = str(row.get("label") or licence_id)
+        if not item["plan"]:
+            item["plan"] = str(row.get("plan") or "")
+        if not item["status"]:
+            item["status"] = str(row.get("status") or "")
+        try:
+            item["tts_characters"] = int(round(float(row.get("characters") or 0.0)))
+            item["tts_requests"] = int(round(float(row.get("requests") or 0.0)))
+        except (TypeError, ValueError):
+            pass
+    items = [merged[licence_id] for licence_id in order]
+    items.sort(key=lambda it: (-float(it["stt_used_minutes"]), -int(it["tts_characters"]), str(it["label"]).lower()))
+    return {
+        "month": month,
+        "relay_store": relay_store,
+        "items": items,
+        "totals": {
+            "licences": len(items),
+            "stt_minutes": round(sum(float(it["stt_used_minutes"]) for it in items), 2),
+            "tts_characters": sum(int(it["tts_characters"]) for it in items),
+            "tts_requests": sum(int(it["tts_requests"]) for it in items),
+        },
+    }
+
+
 def build_summary(now: Optional[datetime] = None) -> dict[str, Any]:
     now = now or _now()
     start, end, days_in_month = _month_window(now)
@@ -819,6 +1097,7 @@ def build_summary(now: Optional[datetime] = None) -> dict[str, Any]:
     expense_items = _stripe_fee_items(live_sales, settings, day, days_in_month) + _manual_items(settings, day, days_in_month)
     expense_items = _apply_usage_to_expenses(expense_items, usage_items)
     azure_feed = _azure_cost_feed(month, start, end)
+    yearly_items = _yearly_items(settings, now)
 
     return {
         "ok": True,
@@ -835,6 +1114,10 @@ def build_summary(now: Optional[datetime] = None) -> dict[str, Any]:
         "expenses": {
             "items": expense_items,
             "totals": _expense_totals(expense_items),
+            "yearly": {
+                "items": yearly_items,
+                "totals": _yearly_totals(yearly_items),
+            },
         },
         "usage": {
             "month": month,
@@ -842,6 +1125,7 @@ def build_summary(now: Optional[datetime] = None) -> dict[str, Any]:
             "totals": _usage_totals(usage_items),
             "rates": rates,
             "assemblyai_store": relay_usage is not None,
+            "licences": _licence_usage(month),
             "note": "Usage is metered by our own servers. Enter a monthly cost above to override any provider by hand.",
         },
         "azure_feed": azure_feed,
@@ -913,6 +1197,7 @@ async def billing_save_costs(request: Request, session: dict[str, Any] = Depends
     settings = {
         "currency": currency,
         "items": items,
+        "yearly": current["yearly"],
         "updated_at": updated_at,
         "updated_by": user,
     }

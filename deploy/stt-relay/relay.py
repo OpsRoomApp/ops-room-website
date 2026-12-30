@@ -10,6 +10,7 @@ Run: python relay.py   (configuration comes from environment variables)
 from __future__ import annotations
 
 import asyncio
+import calendar
 import hashlib
 import json
 import os
@@ -29,8 +30,13 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
 SERVICE = "opsroom-stt-relay"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 TOKEN_PREFIX = "opsr_"
+# Round 2: monthly per-licence cap (default 120 minutes, UTC calendar month) plus a
+# 60 s rolling minute burst. Over the cap the relay refuses cloud STT with a clear
+# code so the app can continue with local STT instead of showing a hard error.
+CLOUD_LIMIT_TEXT = "Cloud STT limit reached for this licence. Continue with local STT."
+MONTHLY_CAP_MAX_MINUTES = 100000
 
 # WebSocket close codes (4000-4999 are application defined).
 CLOSE_UNAUTHORIZED = 4401
@@ -42,6 +48,19 @@ CLOSE_NOT_CONFIGURED = 4503
 
 def hash_token(token: str) -> str:
     return hashlib.sha256((token or "").encode("utf-8")).hexdigest()
+
+
+def month_bounds(now: Optional[float] = None) -> tuple[float, float]:
+    """Epoch bounds of the UTC calendar month that contains ``now``: (start, next start)."""
+    stamp = time.time() if now is None else float(now)
+    tm = time.gmtime(stamp)
+    start = calendar.timegm((tm.tm_year, tm.tm_mon, 1, 0, 0, 0, 0, 0, 0))
+    if tm.tm_mon == 12:
+        next_year, next_month = tm.tm_year + 1, 1
+    else:
+        next_year, next_month = tm.tm_year, tm.tm_mon + 1
+    nxt = calendar.timegm((next_year, next_month, 1, 0, 0, 0, 0, 0, 0))
+    return float(start), float(nxt)
 
 
 def new_token() -> str:
@@ -96,7 +115,7 @@ class Config:
     aai_http_url: str = "https://api.assemblyai.com"
     stream_model: str = "assemblyai-stt-3-7-realtime"
     file_model: str = "assemblyai-stt-3-7"
-    default_daily_minutes: int = 120
+    default_monthly_minutes: int = 120
     default_minute_seconds: int = 60
     max_file_mb: int = 25
     max_stream_seconds: float = 900.0
@@ -128,8 +147,13 @@ class Config:
             aai_http_url=text("AAI_HTTP_URL", "https://api.assemblyai.com").rstrip("/"),
             stream_model=text("AAI_STREAM_MODEL", "assemblyai-stt-3-7-realtime"),
             file_model=text("AAI_FILE_MODEL", "assemblyai-stt-3-7"),
-            default_daily_minutes=number("DEFAULT_DAILY_MINUTES", 120, int),
-            default_minute_seconds=number("DEFAULT_MINUTE_SECONDS", 60, int),
+            # DEFAULT_MONTHLY_MINUTES wins; DEFAULT_DAILY_MINUTES is the legacy fallback name.
+            default_monthly_minutes=max(1, number(
+                "DEFAULT_MONTHLY_MINUTES",
+                number("DEFAULT_DAILY_MINUTES", 120, int),
+                int,
+            )),
+            default_minute_seconds=max(1, number("DEFAULT_MINUTE_SECONDS", 60, int)),
             max_file_mb=number("MAX_FILE_MB", 25, int),
             max_stream_seconds=number("MAX_STREAM_SECONDS", 900.0, float),
             file_timeout_s=number("AAI_FILE_TIMEOUT_SECONDS", 120.0, float),
@@ -160,7 +184,9 @@ class Store:
                     created_at REAL NOT NULL,
                     revoked_at REAL,
                     daily_minutes INTEGER NOT NULL,
-                    minute_seconds INTEGER NOT NULL
+                    minute_seconds INTEGER NOT NULL,
+                    licence_id TEXT NOT NULL DEFAULT '',
+                    monthly_minutes INTEGER NOT NULL DEFAULT 120
                 );
                 CREATE TABLE IF NOT EXISTS usage_log(
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -185,27 +211,58 @@ class Store:
                 self._db.execute(
                     "ALTER TABLE usage_log ADD COLUMN session_duration_seconds REAL NOT NULL DEFAULT 0"
                 )
+            # Round 2: older relay DBs get the per-licence monthly cap fields.
+            token_cols = {row[1] for row in self._db.execute("PRAGMA table_info(tokens)")}
+            if "licence_id" not in token_cols:
+                self._db.execute("ALTER TABLE tokens ADD COLUMN licence_id TEXT NOT NULL DEFAULT ''")
+            if "monthly_minutes" not in token_cols:
+                self._db.execute(
+                    "ALTER TABLE tokens ADD COLUMN monthly_minutes INTEGER NOT NULL DEFAULT 120"
+                )
             self._db.commit()
 
     def close(self) -> None:
         with self._lock:
             self._db.close()
 
-    def create_token(self, name: str, daily_minutes: int, minute_seconds: int) -> tuple[int, str]:
+    def create_token(self, name: str, monthly_minutes: int, minute_seconds: int,
+                     licence_id: str = "") -> tuple[int, str]:
+        """Create a token: monthly minutes cap (UTC calendar month) + rolling minute burst.
+
+        daily_minutes is kept only as a legacy column and is filled with the monthly cap;
+        it is no longer enforced.
+        """
         name = (name or "").strip()
         if not name:
             raise ValueError("token name is required")
-        if daily_minutes < 1 or minute_seconds < 1:
+        monthly_minutes = int(monthly_minutes)
+        minute_seconds = int(minute_seconds)
+        if monthly_minutes < 1 or monthly_minutes > MONTHLY_CAP_MAX_MINUTES or minute_seconds < 1:
             raise ValueError("caps must be positive")
         token = new_token()
         now = time.time()
         with self._lock:
             cur = self._db.execute(
-                "INSERT INTO tokens(name, token_hash, created_at, daily_minutes, minute_seconds) VALUES(?,?,?,?,?)",
-                (name, hash_token(token), now, int(daily_minutes), int(minute_seconds)),
+                "INSERT INTO tokens(name, token_hash, created_at, daily_minutes, minute_seconds, licence_id, "
+                "monthly_minutes) VALUES(?,?,?,?,?,?,?)",
+                (name, hash_token(token), now, monthly_minutes, minute_seconds,
+                 (licence_id or "").strip()[:80], monthly_minutes),
             )
             self._db.commit()
             return int(cur.lastrowid), token
+
+    def set_monthly_cap(self, ident: str, monthly_minutes: int) -> bool:
+        """Change the monthly minutes cap of a token (by name or id). False when unknown."""
+        row = self.get_token(ident)
+        if row is None:
+            return False
+        with self._lock:
+            self._db.execute(
+                "UPDATE tokens SET monthly_minutes=?, daily_minutes=? WHERE id=?",
+                (int(monthly_minutes), int(monthly_minutes), row["id"]),
+            )
+            self._db.commit()
+        return True
 
     # One active session (stream or file) per token, so parallel requests cannot
     # spend the same remaining cap twice. In-flight stream seconds are visible
@@ -275,6 +332,11 @@ class Store:
         day_start = now - (now % 86400)
         return self.usage_since(token_id, day_start)
 
+    def monthly_seconds(self, token_id: int, now: Optional[float] = None) -> float:
+        """Billed audio seconds of the UTC calendar month that contains ``now``."""
+        start, _next = month_bounds(now)
+        return self.usage_since(token_id, start)
+
     def minute_seconds(self, token_id: int, now: Optional[float] = None) -> float:
         now = time.time() if now is None else now
         return self.usage_since(token_id, now - 60.0)
@@ -313,24 +375,40 @@ class Store:
 
 def token_report(store: Store, row: sqlite3.Row, now: Optional[float] = None) -> dict[str, Any]:
     now = time.time() if now is None else now
+    keys = set(row.keys())
+    monthly_minutes = int(row["monthly_minutes"]) if "monthly_minutes" in keys else 120
+    licence_id = str(row["licence_id"] or "") if "licence_id" in keys else ""
     active = store.active_seconds(row["id"])
     daily = store.daily_seconds(row["id"], now) + active
+    month_start, next_month = month_bounds(now)
+    month_used = store.monthly_seconds(row["id"], now) + active
     minute = store.minute_seconds(row["id"], now) + active
+    monthly_cap = float(monthly_minutes) * 60.0
+    remaining = max(0.0, monthly_cap - month_used)
     return {
         "id": row["id"],
         "name": row["name"],
+        "licence_id": licence_id,
         "created_at": round(row["created_at"], 3),
         "revoked": row["revoked_at"] is not None,
         "revoked_at": round(row["revoked_at"], 3) if row["revoked_at"] else None,
-        "daily_minutes": row["daily_minutes"],
+        "monthly_minutes": monthly_minutes,
         "minute_seconds": row["minute_seconds"],
         "usage": {
             "today_seconds": round(daily, 2),
             "today_minutes": round(daily / 60.0, 2),
-            "daily_cap_seconds": row["daily_minutes"] * 60,
+            "month": time.strftime("%Y-%m", time.gmtime(now)),
+            "month_seconds": round(month_used, 2),
+            "month_minutes": round(month_used / 60.0, 2),
+            "monthly_cap_seconds": int(monthly_cap),
+            "month_remaining_seconds": round(remaining, 2),
+            "month_remaining_minutes": round(remaining / 60.0, 2),
+            "resets_at": round(next_month, 3),
             "last_minute_seconds": round(minute, 2),
             "minute_cap_seconds": row["minute_seconds"],
             "active_seconds": round(active, 2),
+            # Legacy alias kept for older clients that read daily_cap_seconds.
+            "daily_cap_seconds": int(monthly_cap),
         },
     }
 
@@ -352,16 +430,24 @@ def usage_row(row: sqlite3.Row) -> dict[str, Any]:
 
 
 def check_caps(store: Store, row: sqlite3.Row, now: float, need: float = 1.0) -> tuple[float, str]:
-    """Return (allowed_seconds, reason). allowed_seconds is negative when capped."""
-    daily_cap = float(row["daily_minutes"]) * 60.0
+    """Return (allowed_seconds, reason). allowed_seconds is negative when capped.
+
+    Two limits: the monthly minutes cap of the licence (UTC calendar month) and the
+    rolling minute burst (minute_seconds of audio in any 60 s). In-flight stream
+    seconds count against both. Reasons: monthly_cap_reached, minute_cap_reached.
+    """
+    keys = set(row.keys())
+    monthly_minutes = int(row["monthly_minutes"]) if "monthly_minutes" in keys else 120
+    active = store.active_seconds(row["id"])
+    monthly_cap = float(monthly_minutes) * 60.0
     minute_cap = float(row["minute_seconds"])
-    daily_left = daily_cap - store.daily_seconds(row["id"], now)
-    minute_left = minute_cap - store.minute_seconds(row["id"], now)
-    if daily_left < need:
-        return -1.0, "daily_cap_reached"
+    monthly_left = monthly_cap - (store.monthly_seconds(row["id"], now) + active)
+    minute_left = minute_cap - (store.minute_seconds(row["id"], now) + active)
+    if monthly_left < need:
+        return -1.0, "monthly_cap_reached"
     if minute_left < need:
         return -1.0, "minute_cap_reached"
-    return min(daily_left, minute_left), ""
+    return min(monthly_left, minute_left), ""
 
 
 def words_from_aai(raw: Any) -> list[dict[str, Any]]:
@@ -416,6 +502,8 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
             "stream_model": cfg.stream_model,
             "file_model": cfg.file_model,
             "admin_configured": bool(cfg.admin_key),
+            "monthly_minutes_default": cfg.default_monthly_minutes,
+            "minute_seconds_default": cfg.default_minute_seconds,
         }
 
     # -- admin routes ----------------------------------------------------------
@@ -431,16 +519,22 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
         if not isinstance(body, dict):
             body = {}
         name = str(body.get("name") or "").strip()
+        licence_id = str(body.get("licence_id") or "").strip()[:80]
         try:
-            daily = int(body.get("daily_minutes", cfg.default_daily_minutes))
+            # daily_minutes is the legacy request field; monthly_minutes wins.
+            raw_monthly = body.get("monthly_minutes", body.get("daily_minutes", cfg.default_monthly_minutes))
+            monthly = int(raw_monthly)
             minute = int(body.get("minute_seconds", cfg.default_minute_seconds))
-            token_id, token = store.create_token(name, daily, minute)
-        except ValueError as exc:
+            token_id, token = store.create_token(name, monthly, minute, licence_id=licence_id)
+        except (TypeError, ValueError) as exc:
             message = "A token with that name already exists." if "UNIQUE" in str(exc) else str(exc)
-            return JSONResponse({"ok": False, "detail": message}, status_code=400 if "UNIQUE" not in str(exc) else 409)
+            status = 409 if "UNIQUE" in str(exc) else 400
+            if status == 400 and "caps must be positive" not in message:
+                message = "monthly_minutes and minute_seconds must be positive integers."
+            return JSONResponse({"ok": False, "detail": message}, status_code=status)
         return JSONResponse({
             "ok": True, "id": token_id, "name": name, "token": token,
-            "daily_minutes": daily, "minute_seconds": minute,
+            "monthly_minutes": monthly, "minute_seconds": minute, "licence_id": licence_id,
             "note": "Keep this token: it is shown once and stored only as a hash.",
         }, status_code=201)
 
@@ -450,6 +544,38 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
             return JSONResponse({"ok": False, "detail": "Admin key required."}, status_code=401)
         now = time.time()
         return {"ok": True, "tokens": [token_report(store, row, now) for row in store.list_tokens()]}
+
+    @app.patch("/admin/tokens/{ident}/cap")
+    async def admin_set_cap(ident: str, request: Request):
+        """Change the monthly minutes cap of one token (licence)."""
+        if not admin_ok(request):
+            return JSONResponse({"ok": False, "detail": "Admin key required."}, status_code=401)
+        try:
+            body = await request.json()
+        except Exception:
+            body = {}
+        if not isinstance(body, dict):
+            body = {}
+        raw = body.get("monthly_minutes")
+        if isinstance(raw, bool) or not isinstance(raw, int):
+            return JSONResponse({"ok": False, "detail": "monthly_minutes must be a whole number."}, status_code=400)
+        if raw < 1 or raw > MONTHLY_CAP_MAX_MINUTES:
+            return JSONResponse({
+                "ok": False,
+                "detail": f"monthly_minutes must be between 1 and {MONTHLY_CAP_MAX_MINUTES}.",
+            }, status_code=400)
+        if not store.set_monthly_cap(ident, raw):
+            return JSONResponse({"ok": False, "detail": "Token not found."}, status_code=404)
+        row = store.get_token(ident)
+        now = time.time()
+        return {
+            "ok": True,
+            "id": row["id"],
+            "name": row["name"],
+            "licence_id": str(row["licence_id"] or "") if "licence_id" in row.keys() else "",
+            "monthly_minutes": int(row["monthly_minutes"]),
+            "usage": usage_json(row, now),
+        }
 
     @app.post("/admin/tokens/{ident}/revoke")
     async def admin_revoke_token(ident: str, request: Request):
@@ -478,14 +604,15 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
         token = bearer(request.headers.get("authorization")) or request.query_params.get("token") or ""
         row = store.resolve(token)
         if row is None:
-            return JSONResponse({"ok": False, "detail": "Invalid token."}, status_code=401)
+            return JSONResponse({"ok": False, "code": "unauthorized", "detail": "Invalid token."}, status_code=401)
         if row["revoked_at"]:
-            return JSONResponse({"ok": False, "detail": "Token revoked."}, status_code=403)
+            return JSONResponse({"ok": False, "code": "revoked", "detail": "Token revoked."}, status_code=403)
         now = time.time()
         report = token_report(store, row, now)
         return {
             "ok": True,
             "name": row["name"],
+            "licence_id": report["licence_id"],
             "usage": report["usage"],
             "log": [usage_row(item) for item in store.recent_usage(row["id"], 20)],
         }
@@ -544,7 +671,7 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
         allowed, reason = check_caps(store, row, now, need=need)
         if allowed < 0:
             return JSONResponse(
-                {"ok": False, "code": reason, "detail": "Token cap reached. Try again later.",
+                {"ok": False, "code": reason, "detail": CLOUD_LIMIT_TEXT,
                  "usage": usage_json(row, now)}, status_code=429)
 
         started = now
@@ -665,11 +792,18 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
     async def _stream_session(websocket: WebSocket, row: sqlite3.Row, started: float, cfg: Config, store: Store):
         allowed, reason = check_caps(store, row, started, need=1.0)
         if allowed < 0:
-            await websocket.send_json({"type": "error", "code": reason, "message": "Token cap reached. Try again later.",
+            await websocket.send_json({"type": "error", "code": reason, "message": CLOUD_LIMIT_TEXT,
                                        "usage": usage_json(row, started)})
             await websocket.close(code=CLOSE_CAP)
             return
 
+        # Which licence limit applies if this stream runs into the cap mid-session.
+        monthly_minutes = int(row["monthly_minutes"]) if "monthly_minutes" in row.keys() else 120
+        monthly_left = float(monthly_minutes) * 60.0 - store.monthly_seconds(row["id"], started)
+        minute_left = float(row["minute_seconds"]) - store.minute_seconds(row["id"], started)
+        mid_cap_reason = "monthly_cap_reached" if monthly_left <= minute_left else "minute_cap_reached"
+        if allowed >= cfg.max_stream_seconds:
+            mid_cap_reason = ""
         limit = max(0.5, min(allowed, cfg.max_stream_seconds))
         query = urlencode({"sample_rate": 16000, "speech_model": cfg.stream_model})
         try:
@@ -690,7 +824,7 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
             return
 
         state: dict[str, Any] = {
-            "seconds": 0.0, "ending": False, "terminated": False, "cap_hit": False,
+            "seconds": 0.0, "ending": False, "terminated": False, "cap_hit": False, "cap_code": "",
             "upstream_failed": False, "final_text": "",
         }
 
@@ -721,12 +855,14 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
                         remaining = limit - state["seconds"]
                         if remaining <= 0:
                             state["cap_hit"] = True
+                            state["cap_code"] = mid_cap_reason
                             state["ending"] = True
                             await send_upstream_text({"type": "Terminate"})
                             break
                         if chunk_seconds > remaining:
                             data = data[: int(remaining * 32000) // 2 * 2]
                             state["cap_hit"] = True
+                            state["cap_code"] = mid_cap_reason
                         await upstream.send(data)
                         state["seconds"] += len(data) / 32000.0
                         store.note_session_seconds(row["id"], state["seconds"])
@@ -816,18 +952,22 @@ def create_app(cfg: Optional[Config] = None, store: Optional[Store] = None) -> F
 
         ended = time.time()
         ok = not state["upstream_failed"] and not state["cap_hit"]
-        error = "cap_reached" if state["cap_hit"] else ("upstream_lost" if state["upstream_failed"] else "")
+        cap_code = state["cap_code"] if state["cap_hit"] else ""
+        error = (cap_code or "cap_reached") if state["cap_hit"] else ("upstream_lost" if state["upstream_failed"] else "")
         store.record_usage(row["id"], "stream", started, ended, state["seconds"], ok, error,
                            customer_id=row["name"], session_duration_seconds=ended - started)
         store.end_session(row["id"])
 
         if state["cap_hit"]:
-            await send_client({"type": "error", "code": "cap_reached", "message": "Stream reached the token cap and was stopped."})
+            await send_client({
+                "type": "error", "code": cap_code or "cap_reached",
+                "message": CLOUD_LIMIT_TEXT if cap_code else "Stream reached the token cap and was stopped.",
+            })
         try:
             await websocket.send_json({
                 "type": "done", "seconds": round(state["seconds"], 3),
                 "text": state["final_text"], "usage": usage_json(row, ended),
-                "cap_reached": bool(state["cap_hit"]),
+                "cap_reached": bool(state["cap_hit"]), "cap_code": cap_code,
             })
             close_code = CLOSE_CAP if state["cap_hit"] else (CLOSE_UPSTREAM if state["upstream_failed"] else 1000)
             await websocket.close(code=close_code)

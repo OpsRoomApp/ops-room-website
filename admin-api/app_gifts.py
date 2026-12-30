@@ -235,6 +235,12 @@ async def gift_apply(request: Request):
                 raise
             finally:
                 conn.close()
+        try:
+            import stt_relay_link
+            for item in granted:
+                stt_relay_link.sync_licence(item.get("licence_key"))
+        except Exception:  # noqa: BLE001
+            pass
     except sqlite3.Error:
         return _err(503, "unavailable")
     return _json({

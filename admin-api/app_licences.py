@@ -908,6 +908,11 @@ def _auto_revoke(conn: sqlite3.Connection, licence_key: str, reason: str) -> boo
             _log.warning("licence.autorevoke key=%s reason=%s", mask_key(licence_key), reason)
         except Exception:  # noqa: BLE001
             pass
+        try:
+            import stt_relay_link
+            stt_relay_link.revoke_for_licence_key(licence_key)
+        except Exception:  # noqa: BLE001
+            pass
         return True
     except sqlite3.Error:
         return False
@@ -1167,6 +1172,11 @@ def revoke_licence(licence_key: Any, revoke_activations: bool = True) -> bool:
                     (now, key),
                 )
             conn.commit()
+            try:
+                import stt_relay_link
+                stt_relay_link.revoke_for_licence_key(key)
+            except Exception:  # noqa: BLE001
+                pass
             return True
     finally:
         conn.close()
@@ -1677,6 +1687,11 @@ async def activate(request: Request):
     if deny is not None:
         return await _deny(request, key, deny[0], "activate", deny[1])
     assert result is not None
+    try:
+        import stt_relay_link
+        stt_relay_link.sync_licence(key)
+    except Exception:  # noqa: BLE001
+        pass
     return result
 
 
@@ -1757,6 +1772,11 @@ async def verify(request: Request):
     if deny is not None:
         return await _deny(request, key, deny[0], "verify", deny[1])
     assert result is not None
+    try:
+        import stt_relay_link
+        stt_relay_link.sync_licence(key)
+    except Exception:  # noqa: BLE001
+        pass
     return result
 
 

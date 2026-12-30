@@ -1221,6 +1221,24 @@ def _azure_synthesize(text: str, voice: str, style: Optional[str] = None, rate: 
     raise ProviderError("azure_unreachable")
 
 
+def _meter_elevenlabs(text: str, model_id: str) -> None:
+    """Record ElevenLabs characters for the Billing page (never raises).
+
+    One record per successful provider call: total characters, calls and characters per model id
+    (metric ``model:<model_id>``), so billing.py can apply the per-model credit rate
+    (Flash and Turbo 0.5 credit per character; v3, v4 and Multilingual 1.0; configurable).
+    Cache hits and failed calls never reach this function, so they are not metered.
+    """
+    try:
+        usage_meter.record_many("elevenlabs", {
+            "characters": len(text),
+            "calls": 1,
+            "model:" + str(model_id or "unknown"): len(text),
+        })
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None, speed: Optional[str] = None) -> bytes:
     cfg = _voice_cfg()
     key = (cfg.get("ELEVENLABS_API_KEY") or "").strip()
@@ -1247,6 +1265,7 @@ def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None, speed
     if status != 200 or not data:
         raise ProviderError("elevenlabs_status_%d" % status)
     if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        _meter_elevenlabs(text, model_id)
         return data
     # pcm_24000: raw signed 16-bit little-endian mono at 24 kHz -> WAV for the app.
     if len(data) % 2:
@@ -1262,6 +1281,7 @@ def _eleven_synthesize(text: str, voice: str, model: Optional[str] = None, speed
         writer.writeframes(data)
     finally:
         writer.close()
+    _meter_elevenlabs(text, model_id)
     return buf.getvalue()
 
 
@@ -1331,7 +1351,8 @@ def _meter_provider(provider: str, text: str, audio: bytes) -> None:
 
     Only paid-key Azure successes reach usage_meter (student F0 phrases are free
     tier), so cache hits, failures, student-key calls and other providers never
-    add billable Azure Speech usage. Never raises.
+    add billable Azure Speech usage. ElevenLabs characters are recorded inside
+    _eleven_synthesize, and local voices are never metered. Never raises.
     """
     return
 
@@ -2076,6 +2097,46 @@ def _voice_usage_payload(day: Optional[str]) -> tuple[int, dict]:
             "last_at": int(round(metrics.get("test_last_at", 0.0))) or None,
         },
     }
+
+
+def monthly_licence_tts(month: str) -> list[dict]:
+    """Per-licence cloud TTS characters for one UTC month ("YYYY-MM") from voice_usage.
+
+    Used by the Billing page monthly summary per licence. Counts cloud characters already
+    charged to the licence's fair-use counter (Azure and ElevenLabs together; local lines are
+    free and never stored). Returns [] when the store or table is not available; never raises.
+    """
+    try:
+        chosen = str(month or "").strip()[:7]
+        if not re.match(r"^\d{4}-\d{2}$", chosen):
+            return []
+        path = _db_path()
+        if not path.is_file():
+            return []
+        conn = _connect(path)
+        try:
+            rows = conn.execute(
+                "SELECT u.licence_id AS licence_id, SUM(u.chars) AS chars, SUM(u.requests) AS requests, "
+                "l.licence_key AS licence_key, l.note AS note, l.plan AS plan, l.status AS status "
+                "FROM voice_usage u LEFT JOIN licences l ON l.licence_id = u.licence_id "
+                "WHERE substr(u.day, 1, 7) = ? GROUP BY u.licence_id ORDER BY SUM(u.chars) DESC",
+                (chosen,),
+            ).fetchall()
+        finally:
+            conn.close()
+        out: list[dict] = []
+        for row in rows:
+            out.append({
+                "licence_id": str(row["licence_id"]),
+                "label": _masked_licence(row["note"], row["licence_key"]),
+                "plan": str(row["plan"] or "") if row["plan"] is not None else "",
+                "status": str(row["status"] or "") if row["status"] is not None else "",
+                "characters": int(row["chars"] or 0),
+                "requests": int(row["requests"] or 0),
+            })
+        return out
+    except Exception:  # noqa: BLE001
+        return []
 
 
 @router.get("/admin/usage")

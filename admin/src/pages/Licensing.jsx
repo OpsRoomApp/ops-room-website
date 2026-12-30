@@ -12,6 +12,8 @@ import {
 } from '../components/ui.jsx';
 
 const LICENSE_API = '/api/licenses';
+const STT_USAGE_API = '/api/stt/admin/usage';
+const STT_SYNC_API = '/api/stt/admin/sync';
 
 const STATUS_TONE = { active: 'ok', expired: 'warn', revoked: 'err' };
 const MONTHS_MIN = 1;
@@ -62,6 +64,11 @@ export default function Licensing() {
   const [revealed, setRevealed] = useState({});
   const [reports, setReports] = useState([]);
   const [reportsError, setReportsError] = useState('');
+  const [stt, setStt] = useState(null);
+  const [sttLoading, setSttLoading] = useState(true);
+  const [sttError, setSttError] = useState('');
+  const [syncing, setSyncing] = useState(false);
+  const [sttNotice, setSttNotice] = useState('');
 
   const load = () => {
     fetch(LICENSE_API, { credentials: 'include' })
@@ -79,7 +86,43 @@ export default function Licensing() {
       .catch(() => { setReports([]); setReportsError('Failed to load client reports'); });
   };
 
-  useEffect(() => { load(); loadReports(); }, []);
+  const loadStt = () => {
+    setSttError('');
+    setSttLoading(true);
+    return fetch(STT_USAGE_API, { credentials: 'include', cache: 'no-store' })
+      .then(async (r) => {
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok || body.ok === false) throw new Error(body.detail || `HTTP ${r.status}`);
+        setStt(body);
+      })
+      .catch((err) => {
+        setStt(null);
+        setSttError(err?.message ? `Failed to load cloud STT usage: ${err.message}` : 'Failed to load cloud STT usage');
+      })
+      .finally(() => setSttLoading(false));
+  };
+
+  const handleSync = async () => {
+    setSyncing(true);
+    setSttNotice('');
+    setSttError('');
+    try {
+      const resp = await fetch(STT_SYNC_API, { method: 'POST', credentials: 'include' });
+      const body = await resp.json().catch(() => ({}));
+      if (!resp.ok || body.ok === false) {
+        setSttError(body.detail || `Sync failed (HTTP ${resp.status}).`);
+      } else {
+        setSttNotice(`Checked ${body.checked ?? 0} licences: ${body.active ?? 0} active, ${body.revoked ?? 0} revoked, ${body.errors ?? 0} errors.`);
+        await loadStt();
+      }
+    } catch {
+      setSttError('Network error while syncing relay tokens.');
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  useEffect(() => { load(); loadReports(); loadStt(); }, []);
 
   const handleGenerate = async () => {
     setGenerating(true);
@@ -232,6 +275,97 @@ export default function Licensing() {
               <Stat label="Expired" value={expired.length} />
               <Stat label="Revoked" value={revoked.length} />
             </div>
+          </Section>
+
+          <Section
+            title="Cloud STT (speech relay) this month"
+            subtitle="Monthly cloud speech-to-text minutes and relay token state per licence. Pro licences get one relay token; it is revoked when the licence is revoked."
+            actions={(
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button type="button" className="btn btn-sm" onClick={loadStt} disabled={sttLoading}>
+                  {sttLoading ? 'Refreshing...' : 'Refresh'}
+                </button>
+                <button type="button" className="btn btn-sm btn-primary" onClick={handleSync} disabled={syncing}>
+                  {syncing ? 'Syncing...' : 'Sync tokens'}
+                </button>
+              </div>
+            )}
+          >
+            {sttError && <ErrorState message={sttError} onRetry={loadStt} />}
+            {sttNotice && <div className="notice" role="status" style={{ marginBottom: 'var(--sp-3)' }}>{sttNotice}</div>}
+            {sttLoading && !stt && !sttError && <Loading label="Loading cloud STT usage..." />}
+            {stt && (
+              <>
+                <div className="grid-3" style={{ marginBottom: 'var(--sp-4)' }}>
+                  <Stat
+                    label="Cloud STT minutes used"
+                    value={stt.totals?.used_minutes ?? 0}
+                    sub={`of ${stt.totals?.cap_minutes ?? 0} minutes of cap across ${stt.totals?.licences ?? 0} licences`}
+                  />
+                  <Stat
+                    label="Pro licences"
+                    value={stt.totals?.pro_active ?? 0}
+                    sub={`${stt.totals?.with_token ?? 0} with a relay token`}
+                  />
+                  <Stat
+                    label="Month"
+                    value={stt.month || '-'}
+                    sub={stt.relay_store ? 'Relay store readable' : 'Relay store not readable'}
+                  />
+                </div>
+                {(stt.licences || []).length === 0 ? (
+                  <EmptyState title="No licences in the licence store">
+                    Cloud STT usage per licence appears here once licences exist.
+                  </EmptyState>
+                ) : (
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Licence</th>
+                          <th>Plan</th>
+                          <th>State</th>
+                          <th>Relay token</th>
+                          <th className="num">Used minutes</th>
+                          <th className="num">Remaining minutes</th>
+                          <th className="num">Cap minutes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(stt.licences || []).map((row) => (
+                          <tr key={row.licence_id || row.key_masked}>
+                            <td>
+                              {row.label || row.key_masked || '-'}
+                              {row.key_masked && row.key_masked !== row.label && (
+                                <div className="dim" style={{ fontSize: 11.5 }}>{row.key_masked}</div>
+                              )}
+                            </td>
+                            <td>
+                              <Badge tone={(row.plan || '').toLowerCase() === 'pro' ? 'accent' : 'neutral'}>{row.plan || 'standard'}</Badge>
+                            </td>
+                            <td><Badge tone={STATUS_TONE[row.status] || 'neutral'}>{row.status || '-'}</Badge></td>
+                            <td>
+                              <Badge tone={row.relay_token === 'active' ? 'ok' : row.relay_token === 'revoked' ? 'err' : 'neutral'}>
+                                {row.relay_token || 'none'}
+                              </Badge>
+                            </td>
+                            <td className="num">{row.used_minutes ?? 0}</td>
+                            <td className="num">{row.remaining_minutes ?? 0}</td>
+                            <td className="num">{row.monthly_minutes ?? 0}</td>
+                          </tr>
+                        ))}
+                        <tr className="billing-total-row">
+                          <td colSpan={4}>Total</td>
+                          <td className="num">{stt.totals?.used_minutes ?? 0}</td>
+                          <td className="num">-</td>
+                          <td className="num">{stt.totals?.cap_minutes ?? 0}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
           </Section>
 
           <Section

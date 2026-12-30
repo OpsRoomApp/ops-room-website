@@ -117,6 +117,14 @@ function usageText(id, m = {}) {
   if (id === 'assemblyai') {
     return `${m.minutes_stream ?? 0} min stream · ${m.minutes_file ?? 0} min files · ${fmtCount(m.sessions || 0)} sessions · ${fmtCount(m.customers || 0)} customers`;
   }
+  if (id === 'elevenlabs') {
+    const models = Object.entries(m.by_model || {});
+    const modelText = models.length > 0
+      ? ` (${models.map(([name, chars]) => `${name} ${fmtCount(chars)}`).join(', ')})`
+      : '';
+    const credits = Number(m.credits) || 0;
+    return `${fmtCount(m.characters || 0)} characters${modelText} · ~${fmtCount(Math.round(credits))} credits · ${fmtCount(m.calls || 0)} calls`;
+  }
   return '-';
 }
 
@@ -130,6 +138,13 @@ function rateText(id, r = {}) {
   }
   if (id === 'assemblyai') {
     return `${fmtRate(r.assemblyai_stream_usd_per_hour)}/h stream · ${fmtRate(r.assemblyai_file_usd_per_hour)}/h files`;
+  }
+  if (id === 'elevenlabs') {
+    const plan = r.elevenlabs_usd_per_month === undefined ? 'plan not set' : `${fmtRate(r.elevenlabs_usd_per_month)}/month plan (Creator)`;
+    const credits = r.elevenlabs_credits_per_month === undefined ? 'credits not set' : `${fmtCount(r.elevenlabs_credits_per_month)} credits`;
+    const cheap = r.elevenlabs_credits_per_char_flash ?? '-';
+    const full = r.elevenlabs_credits_per_char_v3 ?? '-';
+    return `${plan} · ${credits} · Flash/Turbo ${cheap} credit/char · v3/v4/Multilingual ${full} credit/char`;
   }
   return '-';
 }
@@ -239,9 +254,15 @@ export default function Billing() {
 
   const items = summary?.expenses?.items || [];
   const totals = summary?.expenses?.totals || [];
+  const yearly = summary?.expenses?.yearly || null;
+  const yearlyItems = yearly?.items || [];
+  const yearlyTotals = yearly?.totals || [];
   const usage = summary?.usage || null;
   const usageProviders = usage?.providers || [];
   const usageTotals = usage?.totals || [];
+  const licenceUsage = usage?.licences || null;
+  const licenceRows = Array.isArray(licenceUsage?.items) ? licenceUsage.items : [];
+  const licenceTotals = licenceUsage?.totals || {};
   const usageRates = usage?.rates || {};
   const azureFeed = summary?.azure_feed || null;
   const expenseById = useMemo(() => {
@@ -368,6 +389,61 @@ export default function Billing() {
             </div>
           </Section>
 
+          <Section
+            title="Per licence this month"
+            subtitle="Cloud STT minutes (speech relay, monthly cap) and cloud TTS characters (Azure and ElevenLabs, cache hits excluded) for each licence."
+            flush
+          >
+            <div className="table-wrap">
+              <table className="data-table billing-table">
+                <thead>
+                  <tr>
+                    <th>Licence</th>
+                    <th>Plan</th>
+                    <th>State</th>
+                    <th>Cloud STT minutes used / cap</th>
+                    <th className="num">STT remaining</th>
+                    <th className="num">TTS characters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {licenceRows.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="dim">No licence usage this month yet. Rows appear when a licence exists and usage arrives.</td>
+                    </tr>
+                  )}
+                  {licenceRows.map((row) => (
+                    <tr key={row.licence_id || `${row.label}-${row.key_masked}`}>
+                      <td>
+                        <span>{row.label || row.key_masked || '-'}</span>
+                        {row.key_masked && row.key_masked !== row.label && <span className="dim billing-tag">{row.key_masked}</span>}
+                      </td>
+                      <td><Badge tone={(row.plan || '').toLowerCase() === 'pro' ? 'accent' : 'neutral'}>{row.plan || 'standard'}</Badge></td>
+                      <td className="dim">{row.status || '-'}</td>
+                      <td>{row.stt_used_minutes ?? 0} / {row.stt_cap_minutes ?? '-'} min</td>
+                      <td className="num">{row.stt_remaining_minutes ?? '-'} min</td>
+                      <td className="num">{fmtCount(row.tts_characters || 0)}</td>
+                    </tr>
+                  ))}
+                  {licenceRows.length > 0 && (
+                    <tr className="billing-total-row">
+                      <td>Total ({fmtCount(licenceTotals.licences ?? licenceRows.length)} licences)</td>
+                      <td />
+                      <td />
+                      <td>{licenceTotals.stt_minutes ?? 0} min</td>
+                      <td />
+                      <td className="num">{fmtCount(licenceTotals.tts_characters || 0)}</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <div className="billing-foot">
+              {licenceUsage?.month ? `Month ${licenceUsage.month}. ` : ''}
+              Cloud STT minutes count audio seconds sent through the speech relay; the cap resets on the 1st of each month (UTC). TTS characters count only cloud synthesis (Azure and ElevenLabs); cache hits and local voices are free.
+            </div>
+          </Section>
+
           <Section title="Expenses" subtitle="Month to date and projected to the end of the month." flush>
             <div className="table-wrap">
               <table className="data-table billing-table">
@@ -419,7 +495,68 @@ export default function Billing() {
             </div>
           </Section>
 
-          <Section title="Monthly costs" subtitle="Enter a month-to-date amount to override a metered usage cost by hand, or to set OCI and Domain. Leave a field blank to use the metered usage cost (or not set).">
+          <Section
+            title="Yearly fixed costs"
+            subtitle="Recurring yearly charges. They are not in the monthly totals."
+            flush
+          >
+            <div className="table-wrap">
+              <table className="data-table billing-table">
+                <thead>
+                  <tr>
+                    <th>Cost</th>
+                    <th className="num">Amount per year</th>
+                    <th>Next charge</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {yearlyItems.map((item) => (
+                    <tr key={`yearly-${item.id}`}>
+                      <td>
+                        <span>{item.name || item.label}</span>
+                        <span className="dim billing-tag">{item.currency} / year</span>
+                      </td>
+                      <td className="num">
+                        {item.set ? fmtMoney(item.amount, item.currency) : <span className="dim">not set</span>}
+                      </td>
+                      <td>
+                        {item.next_charge || <span className="dim">not set</span>}
+                        {item.next_charge && item.days_until !== null && item.days_until !== undefined && (
+                          <span className="dim"> (in {fmtCount(item.days_until)} days)</span>
+                        )}
+                      </td>
+                      <td>
+                        {item.set ? <Badge tone="ok">yearly</Badge> : <Badge tone="neutral">not set</Badge>}
+                        {item.auto_renew
+                          ? <Badge tone="ok">auto-renew on</Badge>
+                          : <Badge tone="warn">auto-renew off</Badge>}
+                        {item.note && <span className="dim billing-inline-note">{item.note}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                  {yearlyItems.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="dim">No yearly fixed costs are set.</td>
+                    </tr>
+                  )}
+                  {yearlyTotals.map((total) => (
+                    <tr key={`yearly-total-${total.currency}`} className="billing-total-row">
+                      <td>Total per year ({total.currency})</td>
+                      <td className="num">{fmtMoney(total.yearly, total.currency)}</td>
+                      <td />
+                      <td><span className="dim">{total.items_set} of {yearlyItems.length} items set</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {yearlyTotals.length > 1 ? (
+              <div className="billing-foot">Totals are shown per currency and are not added together.</div>
+            ) : null}
+          </Section>
+
+          <Section title="Monthly costs" subtitle="Enter a month-to-date amount to override a metered usage cost by hand, or to set OCI. Leave a field blank to use the metered usage cost (or not set).">
             <div className="billing-form-grid">
               {manualItems.map((item) => {
                 const row = rows[item.id] || { value: '', currency: 'EUR' };

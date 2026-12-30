@@ -49,6 +49,8 @@ import flightwatch  # round 2026-12-30: /flightwatch live map + Ops Room opt-in
 import server_admin  # round 0.80: Admin Server page (masked env keys, restarts, FreeLLMAPI usage)
 import freellmapi_admin  # round 0.80 follow-up: FreeLLMAPI dashboard proxy + provider key management
 import billing  # Billing page: Stripe sales (live/test apart), expenses, projections
+import stt_relay_link  # Round 2: per-licence STT relay tokens (mint on Pro activation, revoke on revoke)
+import stt_relay_api  # Round 2: STT caps admin routes + app /api/licence/stt-relay route
 
 app = FastAPI(title="OPS ROOM Admin API")
 
@@ -104,6 +106,10 @@ async def _startup() -> None:
         pass
     try:
         flightwatch.start_tasks()
+    except Exception:
+        pass
+    try:
+        stt_relay_link.reconcile()
     except Exception:
         pass
 
@@ -169,6 +175,8 @@ app.include_router(server_admin.router)
 app.include_router(freellmapi_admin.router)
 app.include_router(freellmapi_admin.dashboard_router)
 app.include_router(billing.router)
+app.include_router(stt_relay_api.router)
+app.include_router(stt_relay_api.licence_router)
 app.include_router(flightwatch.router)
 
 

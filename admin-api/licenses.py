@@ -198,6 +198,11 @@ def _revoke_app_licence(key: str, reason: str = "admin") -> bool:
                 (now, key),
             )
             conn.commit()
+            try:
+                import stt_relay_link
+                stt_relay_link.revoke_for_licence_key(key)
+            except Exception:  # noqa: BLE001
+                pass
             return True
         finally:
             conn.close()
