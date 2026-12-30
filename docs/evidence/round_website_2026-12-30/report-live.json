@@ -1,0 +1,301 @@
+{
+ "base": "https://opsroom.live",
+ "tag": "live",
+ "pages": {
+  "/": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/",
+   "text_len": 7566,
+   "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+   "h1": "From cold and dark to shutdown, on one tablet.",
+   "console": []
+  },
+  "/features": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/features/",
+   "text_len": 2501,
+   "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+   "h1": "16 modules. One app on your PC.",
+   "console": []
+  },
+  "/download": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/download/",
+   "text_len": 1231,
+   "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+   "h1": "OPS ROOM for Windows.",
+   "console": []
+  },
+  "/getting-started": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/getting-started/",
+   "text_len": 6871,
+   "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+   "h1": "Set up OPS ROOM.",
+   "console": []
+  },
+  "/pro": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/pro",
+   "text_len": 6211,
+   "title": "OPS ROOM Pro: Coming Soon",
+   "h1": "A first officer, a working cabin and a career.",
+   "console": []
+  },
+  "/changelog": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/changelog/",
+   "text_len": 12816,
+   "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+   "h1": "What's new.",
+   "console": []
+  },
+  "/support": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/support/",
+   "text_len": 738,
+   "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+   "h1": "Get help with OPS ROOM.",
+   "console": []
+  },
+  "/contact": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/contact/",
+   "text_len": 738,
+   "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+   "h1": "Get help with OPS ROOM.",
+   "console": []
+  },
+  "/faq": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/faq/",
+   "text_len": 1272,
+   "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+   "h1": "Frequently asked questions.",
+   "console": []
+  },
+  "/discord": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/discord/",
+   "text_len": 797,
+   "title": "OPS ROOM Discord: Community Help and Feedback",
+   "h1": "OPS ROOM on Discord.",
+   "console": []
+  },
+  "/demo": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/demo/",
+   "text_len": 749,
+   "title": "Live demo: OPS ROOM",
+   "h1": "See OPS ROOM before you install.",
+   "console": []
+  },
+  "/screenshots": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/screenshots/",
+   "text_len": 838,
+   "title": "OPS ROOM Screenshots: Real Panels from the App",
+   "h1": "Inside OPS ROOM.",
+   "console": []
+  },
+  "/airline-packs": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/airline-packs/",
+   "text_len": 1291,
+   "title": "Airline announcement packs: hear real clips | OPS ROOM",
+   "h1": "Every airline, its own crew.",
+   "console": []
+  },
+  "/documentation": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/documentation/",
+   "text_len": 4422,
+   "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+   "h1": "Reference guides.",
+   "console": []
+  },
+  "/flight": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/flight/",
+   "text_len": 4288,
+   "title": "One flight, from cold and dark to shutdown | OPS ROOM",
+   "h1": "One flight, from cold and dark to shutdown.",
+   "console": []
+  },
+  "/leaderboard": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/leaderboard/",
+   "text_len": 2661,
+   "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+   "h1": "Community flight leaderboard.",
+   "console": []
+  },
+  "/efb-apps": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/efb-apps/",
+   "text_len": 1078,
+   "title": "Best MSFS 2024 EFB Apps (Free & Paid) | OPS ROOM",
+   "h1": "Best MSFS 2024 EFB apps in 2026.",
+   "console": []
+  },
+  "/press": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/press/",
+   "text_len": 6000,
+   "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+   "h1": "Press release.",
+   "console": []
+  },
+  "/privacy": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/privacy/",
+   "text_len": 9912,
+   "title": "Privacy Policy: OPS ROOM",
+   "h1": "Privacy Policy",
+   "console": []
+  },
+  "/appeal": {
+   "status": 200,
+   "bad_responses": [],
+   "final_url": "/appeal/",
+   "text_len": 786,
+   "title": "Appeal a Moderation Action",
+   "h1": "Appeal a moderation action",
+   "console": []
+  }
+ },
+ "home": {
+  "version_0251": true,
+  "versions_found": [
+   "0.25.1"
+  ],
+  "footer": "OPS ROOM\n\nA free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.\n\nMSFS 2020\nMSFS 2024\nX-Plane 12\nProduct\nModules\nSetup Guide\nPro\nFlight story\nAirline packs\nLive D",
+  "h1": "From cold and dark to shutdown, on one tablet.",
+  "sections": [
+   "features",
+   "first-officer",
+   "cabin",
+   "airline-packs",
+   "modules",
+   "career",
+   "pro"
+  ],
+  "live_tabs": [
+   "VATSIM FIDS",
+   "Status Board",
+   "Live Map"
+  ],
+  "crew_cards": 4,
+  "crew_names": [
+   "Iris",
+   "Miles",
+   "Sana",
+   "Rex"
+  ],
+  "cabin_deck": 1,
+  "ann_rows": 4,
+  "pro_button_disabled": true,
+  "pro_state_text": "Checkout is not open yet. Nothing is charged today.",
+  "footer_build": "Build v0.25.1",
+  "horizontal_overflow": false,
+  "broken_images": [],
+  "crew_imgs": [
+   {
+    "src": "/crew/iris.jpg",
+    "ok": true
+   },
+   {
+    "src": "/crew/miles.jpg",
+    "ok": true
+   },
+   {
+    "src": "/crew/sana.jpg",
+    "ok": true
+   },
+   {
+    "src": "/crew/rex.jpg",
+    "ok": true
+   }
+  ],
+  "crew_audio_responses": [
+   {
+    "url": "/audio/crew/iris-intro.mp3?v=2026-12-30f",
+    "status": 206
+   }
+  ],
+  "crew_error_text": "",
+  "ann_audio_responses": [
+   {
+    "url": "/audio/baw-boarding-welcome.mp3",
+    "status": 206
+   }
+  ],
+  "home_console_errors": [],
+  "bg_dark": "rgb(6, 10, 17)",
+  "tabs": {
+   "fids": {
+    "text": "OPS ROOM / VATSIM FIDS | AGE 0s | 21:56:55Z | EGLL | 60 ACFT | ATIS | NO ATIS AVAILABLE | DEP NO ATIS AVAILABLE | ARR NO ATIS AVAILABLE | AIRPORT | TYPE ICAO AND PRESS ENTER TO LOAD | Departures 30 | Arrivals 30 | Prefiles 4 | CALLSIGN\tACFT\tDEST\tETD\tPHASE\tALT\tSPD\tSTATUS | SIA305\tA359/\tWSSS\t0935Z\tCLB",
+    "text_len": 793,
+    "rows": 10
+   },
+   "status": {
+    "text": "RECORDED SAMPLE FLIGHTS · 30 DEC 2026 · LIVE UTC CLOCK |  | SAMPLE FLIGHTS | DLH 400 | BAW 117 | KLM 1007 | 21:57:00 | UTC | DLH 400 | Lufthansa, Airbus A350-900 | FRA | Frankfurt | 13:20 | 21:55 | New York | JFK | STATUS | En route | ALTITUDE | FL370 | SPEED | 486 kt | STAND | B44 | Top of climb | ",
+    "text_len": 311,
+    "cards": 1
+   },
+   "map": {
+    "text": "OPS ROOM / LIVE NETWORK | 3 AIRBORNE | © OpenStreetMap contributors © CARTO |  OPT-IN COMMUNITY FEED | SOURCE · OPS ROOM",
+    "text_len": 112,
+    "canvas": 1
+   }
+  },
+  "console_all": [],
+  "bg_light": "rgb(6, 10, 17)",
+  "light_console_errors": []
+ },
+ "pro": {
+  "status": 200,
+  "coming_soon": true,
+  "checkout_not_open": true,
+  "stripe_links": [],
+  "enabled_buy_buttons": [],
+  "console_errors": []
+ },
+ "errors": [],
+ "issues": [],
+ "mobile": {
+  "status": 200,
+  "horizontal_overflow": false,
+  "scroll_width": 390,
+  "viewport": 390,
+  "console_errors": [],
+  "h1": "From cold and dark to shutdown, on one tablet."
+ },
+ "request_failures": [
+  {
+   "page": "/demo@1440",
+   "url": "https://opsroom.live/demo/panels/home.html",
+   "failure": "net::ERR_ABORTED"
+  }
+ ],
+ "all_console_errors": {}
+}
