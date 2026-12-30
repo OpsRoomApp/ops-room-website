@@ -7,12 +7,17 @@ All login attempts are audit-logged to an append-only log.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import os
 import secrets
+import sqlite3
+import threading
 import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -51,6 +56,59 @@ COOKIE_KWARGS: dict[str, Any] = {
 # Simple in-memory rate limiter for login attempts.
 _login_attempts: dict[str, list[float]] = defaultdict(list)
 
+# Revoked session tokens survive restarts in a small SQLite table.
+_revoked_lock = threading.Lock()
+
+
+def _revoked_db_path() -> Path:
+    return Path(os.environ.get("ADMIN_SESSION_DB", "/opt/opsroom-backups/admin-sessions.sqlite3"))
+
+
+def _token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def _revoke_token(token: str, exp: int) -> None:
+    """Record a session token as revoked until its normal expiry."""
+    now = int(time.time())
+    try:
+        with _revoked_lock:
+            path = _revoked_db_path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            conn = sqlite3.connect(str(path), timeout=5)
+            try:
+                conn.execute(
+                    "CREATE TABLE IF NOT EXISTS revoked_sessions ("
+                    "token_hash TEXT PRIMARY KEY, exp INTEGER NOT NULL, revoked_at INTEGER NOT NULL)"
+                )
+                conn.execute("DELETE FROM revoked_sessions WHERE exp <= ?", (now,))
+                conn.execute(
+                    "INSERT OR REPLACE INTO revoked_sessions(token_hash, exp, revoked_at) VALUES (?,?,?)",
+                    (_token_hash(token), int(exp), now),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+    except Exception:  # noqa: BLE001
+        _log.exception("Could not persist revoked admin session")
+
+
+def _is_token_revoked(token: str) -> bool:
+    try:
+        path = _revoked_db_path()
+        if not path.is_file():
+            return False
+        conn = sqlite3.connect(str(path), timeout=5)
+        try:
+            row = conn.execute(
+                "SELECT 1 FROM revoked_sessions WHERE token_hash=?", (_token_hash(token),)
+            ).fetchone()
+            return row is not None
+        finally:
+            conn.close()
+    except Exception:  # noqa: BLE001
+        return False
+
 
 def _rate_limit(key: str, max_per_min: int) -> bool:
     """Return True if the request is within the rate limit."""
@@ -82,6 +140,7 @@ def _create_token(username: str, avatar_url: str) -> str:
     payload = {
         "sub": username,
         "avatar": avatar_url,
+        "jti": secrets.token_urlsafe(16),
         "iat": now,
         "exp": now + timedelta(hours=JWT_EXPIRY_HOURS),
     }
@@ -107,6 +166,9 @@ def verify_session(request: Request) -> dict[str, Any]:
         raise HTTPException(status_code=401, detail="Session expired")
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid session")
+
+    if _is_token_revoked(token):
+        raise HTTPException(status_code=401, detail="Session revoked")
 
     sub = str(payload.get("sub") or "")
     if sub.startswith("discord:"):
@@ -363,8 +425,17 @@ async def session(request: Request):
 
 
 @router.post("/logout")
-async def logout():
-    """Clear the session cookie."""
+async def logout(request: Request):
+    """Revoke the session token and clear the cookie."""
+    token = request.cookies.get(SESSION_COOKIE)
+    if token:
+        exp = int(time.time()) + JWT_EXPIRY_HOURS * 3600
+        try:
+            payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+            exp = int(payload.get("exp") or exp)
+        except Exception:  # noqa: BLE001
+            pass
+        _revoke_token(token, exp)
     response = Response(status_code=204)
-    response.delete_cookie(SESSION_COOKIE, path="/")
+    response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, secure=True, samesite="lax")
     return response

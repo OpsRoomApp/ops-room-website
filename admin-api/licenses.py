@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
+from audit import write_audit
 from auth import verify_session
 from config import RELEASES_DIR
 
@@ -292,6 +293,12 @@ async def reveal_license(body: dict[str, Any], _session: dict = Depends(verify_s
     key = _resolve_ref(body.get("ref"))
     if not key:
         raise HTTPException(status_code=404, detail="License not found")
+    write_audit(
+        "license_reveal",
+        str(_session.get("sub") or ""),
+        ref=_key_ref(key),
+        key_masked=_mask_key(key),
+    )
     return {"ref": _key_ref(key), "key": key, "key_masked": _mask_key(key)}
 
 

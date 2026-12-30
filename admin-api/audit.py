@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,22 @@ _log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/audit", tags=["audit"])
 
 _AUDIT_LOG_PATH = Path(RELEASES_CATALOG_PATH).parent / "audit.jsonl"
+
+
+def write_audit(action: str, user: str, **detail: Any) -> None:
+    """Append one structured audit entry (who, when, what). Secrets stay masked."""
+    entry: dict[str, Any] = {
+        "t": datetime.now(timezone.utc).isoformat(),
+        "action": str(action),
+        "user": str(user or "unknown"),
+    }
+    entry.update(detail)
+    try:
+        _AUDIT_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with _AUDIT_LOG_PATH.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        _log.exception("Failed to write audit log")
 
 
 def _read_audit_log(limit: int = 100) -> list[dict[str, Any]]:

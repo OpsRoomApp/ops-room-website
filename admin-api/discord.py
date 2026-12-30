@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from audit import write_audit
 from auth import verify_session
 import allowlist
 
@@ -1217,6 +1218,13 @@ async def add_staff_allowlist(
         result = allowlist.add_entry(provider, identifier, display, added_by=int(_session.get("discord_id") or 0) or None)
     except (RuntimeError, ValueError) as exc:
         raise HTTPException(status_code=503, detail=str(exc))
+    write_audit(
+        "staff_allowlist_add",
+        str(_session.get("sub") or ""),
+        provider=provider,
+        identifier=identifier,
+        display=display or "",
+    )
     return result
 
 
@@ -1231,4 +1239,11 @@ async def remove_staff_allowlist(
     if provider not in ("github", "discord") or not identifier:
         raise HTTPException(status_code=400, detail="provider and identifier are required")
     removed = allowlist.remove_entry(provider, identifier)
+    write_audit(
+        "staff_allowlist_remove",
+        str(_session.get("sub") or ""),
+        provider=provider,
+        identifier=identifier,
+        removed=bool(removed),
+    )
     return {"ok": removed}

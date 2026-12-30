@@ -61,6 +61,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
 import app_mail
+from audit import write_audit
 from auth import verify_session
 
 DEFAULT_DB_PATH = "/opt/opsroom-licences/licences.sqlite3"
@@ -947,6 +948,13 @@ async def admin_order_licence_key(session_id: str, request: Request, _session: d
     if row is None:
         return _err(404, "not_found")
     key = str(row["licence_key"] or "")
+    if key:
+        write_audit(
+            "stripe_order_key_reveal",
+            str(_session.get("sub") or ""),
+            session_id=session_id,
+            licence_key_masked=_mask_key(key),
+        )
     return _json({"ok": True, "licence_key": key, "licence_key_masked": _mask_key(key) if key else ""})
 
 
@@ -1017,6 +1025,12 @@ async def admin_resend_email(session_id: str, request: Request, _session: dict =
         return _err(409, "not_fulfilled")
     if not row["email"]:
         return _err(409, "no_email")
+    write_audit(
+        "stripe_order_key_resend",
+        str(_session.get("sub") or ""),
+        session_id=sid,
+        licence_key_masked=_mask_key(str(row["licence_key"] or "")),
+    )
     try:
         result = app_mail.send_key_email(
             row["email"], row["licence_key"], sid, _public_base(), str(row["customer_name"] or "") if "customer_name" in row.keys() else ""
