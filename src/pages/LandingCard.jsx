@@ -45,9 +45,13 @@ export default function LandingCard() {
           )}
 
           {state.card?.html && (
-            <div
+            <iframe
               className="landing-card"
-              dangerouslySetInnerHTML={{ __html: state.card.html }}
+              title="Landing report card"
+              sandbox=""
+              referrerPolicy="no-referrer"
+              srcDoc={state.card.html}
+              style={{ display: 'block', width: '100%', minHeight: 560, border: 0, background: 'transparent' }}
             />
           )}
 

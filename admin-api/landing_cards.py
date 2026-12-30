@@ -12,12 +12,15 @@ import json
 import logging
 import re
 import sqlite3
+import threading
 import time
+from collections import defaultdict, deque
 from contextlib import contextmanager
 from typing import Iterator
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 
+from clientip import client_ip
 from community import _db as _community_db  # reuse the shared SQLite connection/commit
 
 _LOGGER = logging.getLogger("opsroom.landing_cards")
@@ -25,6 +28,22 @@ router = APIRouter(prefix="/api/landing-cards", tags=["landing-cards"])
 
 _MAX_HTML = 300_000  # self-contained card HTML is ~5-10 KB; cap generously
 _ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_RATE_LIMIT = 20
+_RATE_WINDOW = 60.0
+_rate_hits: dict[str, deque] = defaultdict(deque)
+_rate_lock = threading.Lock()
+
+
+def _rate_ok(ip: str) -> bool:
+    now = time.monotonic()
+    with _rate_lock:
+        q = _rate_hits[ip]
+        while q and now - q[0] > _RATE_WINDOW:
+            q.popleft()
+        if len(q) >= _RATE_LIMIT:
+            return False
+        q.append(now)
+        return True
 
 
 def _ensure_tables(conn: sqlite3.Connection) -> None:
@@ -49,7 +68,9 @@ def _db() -> Iterator[sqlite3.Connection]:
 
 
 @router.post("")
-def landing_card_upsert(payload: dict) -> dict:
+def landing_card_upsert(payload: dict, request: Request) -> dict:
+    if not _rate_ok(client_ip(request)):
+        raise HTTPException(status_code=429, detail="Too many requests")
     card_id = str((payload.get("id") or "")).strip()
     if not _ID_RE.match(card_id):
         raise HTTPException(status_code=400, detail="Invalid card id")
@@ -61,9 +82,10 @@ def landing_card_upsert(payload: dict) -> dict:
         card_payload = {}
     data = json.dumps(card_payload, ensure_ascii=False)
     with _db() as conn:
+        # First write wins: an unauthenticated caller must not be able to
+        # overwrite another pilot's existing public landing card.
         conn.execute(
-            "INSERT INTO landing_cards (id, payload, html, created_at) VALUES (?, ?, ?, ?) "
-            "ON CONFLICT(id) DO UPDATE SET payload=excluded.payload, html=excluded.html, created_at=excluded.created_at",
+            "INSERT OR IGNORE INTO landing_cards (id, payload, html, created_at) VALUES (?, ?, ?, ?)",
             (card_id, data, html, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
         )
     return {"ok": True, "id": card_id, "url": f"https://opsroom.live/f/{card_id}"}
