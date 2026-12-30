@@ -233,14 +233,14 @@ class SttRelayLinkTests(unittest.TestCase):
         now = time.time()
         month_start, month_end = link.month_bounds(now)
         self._seed_usage(token, 300.0, now - 30)                      # this month, ok
-        self._seed_usage(token, 120.0, now - 20, ok=0)                # failed session, not counted
+        self._seed_usage(token, 120.0, now - 20, ok=0)                # capped session, counted like the relay cap
         self._seed_usage(token, 500.0, month_start - 3600)            # last month, not counted
         self._seed_usage(token, 240.0, month_end + 10)                # next month, not counted
 
         usage = link.usage_for_month()
         self.assertIn(ident, usage)
-        self.assertAlmostEqual(300.0, usage[ident]["used_seconds"], places=2)
-        self.assertAlmostEqual(5.0, usage[ident]["used_minutes"], places=2)
+        self.assertAlmostEqual(420.0, usage[ident]["used_seconds"], places=2)
+        self.assertAlmostEqual(7.0, usage[ident]["used_minutes"], places=2)
 
         report = link.licence_usage_report()
         self.assertTrue(report["ok"])
@@ -249,8 +249,8 @@ class SttRelayLinkTests(unittest.TestCase):
         item = report["licences"][0]
         self.assertEqual(ident, item["licence_id"])
         self.assertEqual(120, item["monthly_minutes"])
-        self.assertAlmostEqual(5.0, item["used_minutes"], places=2)
-        self.assertAlmostEqual(115.0, item["remaining_minutes"], places=2)
+        self.assertAlmostEqual(7.0, item["used_minutes"], places=2)
+        self.assertAlmostEqual(113.0, item["remaining_minutes"], places=2)
         self.assertEqual("active", item["relay_token"])
         self.assertTrue(item["pro_active"])
         self.assertEqual(month_end, item["resets_at"])

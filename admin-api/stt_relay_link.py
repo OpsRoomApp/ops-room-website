@@ -753,7 +753,7 @@ def usage_for_month(month: Optional[str] = None) -> dict[str, dict[str, float]]:
             rows = conn.execute(
                 "SELECT t.licence_id AS licence_id, COALESCE(SUM(u.seconds), 0) AS secs "
                 "FROM usage_log u JOIN tokens t ON t.id = u.token_id "
-                "WHERE u.ok = 1 AND t.licence_id <> '' AND u.started_at >= ? AND u.started_at < ? "
+                "WHERE t.licence_id <> '' AND u.started_at >= ? AND u.started_at < ? "
                 "GROUP BY t.licence_id",
                 (int(start), int(end)),
             ).fetchall()
