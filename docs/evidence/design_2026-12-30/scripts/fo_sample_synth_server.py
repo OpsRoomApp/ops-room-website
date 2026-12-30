@@ -1,10 +1,11 @@
-"""Run inside the opsroom-admin-api container: synth only the four FO departure sample WAVs.
+"""Run inside the opsroom-admin-api container: synth only the four FO sample WAVs.
 
 Voices and rates match the app FO map and the existing intros (Iris ElevenLabs Gigi
 bz9ZKXGSEr9POXBEKWV6 eleven_multilingual_v2 default, Miles Azure en-GB-EthanNeural +20%,
 Sana Azure en-IN-AnanyaNeural +20%, Rex Azure en-US-LewisMultilingualNeural +0%).
-One TTS call per FO, sample line only. Writes {id}-sample.wav and sample_report.json
-to /tmp/foaudio. Intros are not touched.
+One TTS call per FO. The text is the exact departure line from
+voice-listening-test-2-2026-12-29/manifest.json item 05, the same for all four.
+Writes {id}-sample.wav and sample_report.json to /tmp/foaudio. Intros are not touched.
 """
 import io
 import json
@@ -19,12 +20,14 @@ import app_voice as v  # noqa: E402
 OUT = "/tmp/foaudio"
 os.makedirs(OUT, exist_ok=True)
 
-# Short departure handoff lines, one per FO style. No numbers.
+# Exact line from voice-listening-test-2-2026-12-29/manifest.json item 05
+# (fo_lines index 4). Same text for all four first officers, nothing added or dropped.
+LINE = "Contact departure one two four decimal five. Good day."
 TEXTS = {
-    "iris": "Contact departure! Have a lovely flight, Captain. You were great today!",
-    "miles": "Contact departure. Nice and easy, Captain. Try to enjoy it.",
-    "sana": "Contact departure. Frequency set. All checks complete, Captain.",
-    "rex": "Contact departure. Standard handoff. Maintain the profile, Captain.",
+    "iris": "Contact departure one two four decimal five. Good day.",
+    "miles": "Contact departure one two four decimal five. Good day.",
+    "sana": "Contact departure one two four decimal five. Good day.",
+    "rex": "Contact departure one two four decimal five. Good day.",
 }
 
 JOBS = {

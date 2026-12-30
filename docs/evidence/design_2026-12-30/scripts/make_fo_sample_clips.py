@@ -1,4 +1,9 @@
-"""Rebuild only the four FO sample clips as departure handoff lines.
+"""Rebuild only the four FO sample clips with the exact listening-test line.
+
+Line source: voice-listening-test-2-2026-12-29/manifest.json, fo_lines item 05
+(index 4). The same text is used for all four first officers. Text guards check
+the script, the manifest, the TTS script and the raw TTS report character for
+character.
 
 Inputs: the new cloud TTS WAVs in audio_raw/samples_v2/ (one TTS call per FO,
 sample line only, logged in sample_report.json) and the sample texts in
@@ -35,6 +40,9 @@ FFPROBE = str(FF / "ffprobe.exe")
 
 ORDER = ["iris", "miles", "sana", "rex"]
 NAMES = {"iris": "Iris", "miles": "Miles", "sana": "Sana", "rex": "Rex"}
+# Exact line from voice-listening-test-2-2026-12-29/manifest.json, fo_lines item 05.
+LINE = "Contact departure one two four decimal five. Good day."
+MANIFEST = WS / "voice-listening-test-2-2026-12-29" / "manifest.json"
 # Round 3 intro hashes: the intros must stay byte-identical.
 INTRO_SHA = {
     "iris": "8ac45d2a7d91a5b453e42c6996e15b7185beca7d57c09a420ab8c8f5c4623a37",
@@ -207,21 +215,26 @@ def main():
         if app_sha != web_sha:
             failures.append(f"{fid}-intro.mp3 app copy differs from site")
 
-    # Text guards: a short departure handoff, no digits, no old callout wording.
-    old_words = ("seven" + "ty", "kn" + "ots")
+    # Text guard: script line, manifest item 05, TTS script text and raw TTS report
+    # must all match the exact line character for character.
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest_line = manifest["fo_lines"][4]
+    line_matches_manifest = manifest_line == LINE
+    if not line_matches_manifest:
+        failures.append(f"script LINE does not match manifest fo_lines[4]: {manifest_line!r}")
+    if len(LINE) != 54:
+        failures.append(f"LINE length is {len(LINE)}, expected 54")
     for fid in ORDER:
         sample = texts[fid]
-        if "departure" not in sample.lower():
-            failures.append(f"{fid} sample text is not a departure handoff line")
-        if any(w in sample.lower() for w in old_words):
-            failures.append(f"{fid} sample text has old callout wording")
+        if sample != LINE:
+            failures.append(f"{fid} TTS script text differs from the exact line: {sample!r}")
         if re.search(r"\d", sample):
-            failures.append(f"{fid} sample text has a number")
+            failures.append(f"{fid} sample text has a digit")
         raw_rec = raw_report.get(fid) or {}
-        if raw_rec.get("text") != sample:
-            failures.append(f"{fid} raw WAV text does not match the sample text")
-        if raw_rec.get("chars") != len(sample):
-            failures.append(f"{fid} raw WAV char count {raw_rec.get('chars')} != {len(sample)}")
+        if raw_rec.get("text") != LINE:
+            failures.append(f"{fid} raw WAV text does not match the exact line: {raw_rec.get('text')!r}")
+        if raw_rec.get("chars") != len(LINE):
+            failures.append(f"{fid} raw WAV char count {raw_rec.get('chars')} != {len(LINE)}")
 
     # Delete the old sample files at the origin (site and app folder) before writing new ones.
     removed = []
@@ -281,6 +294,11 @@ def main():
         "removed_old_sample_files": removed,
         "app_copies": copied,
         "intro_checks": intro_checks,
+        "expected_line": LINE,
+        "line_chars": len(LINE),
+        "line_source": "voice-listening-test-2-2026-12-29/manifest.json fo_lines[4] (item 05)",
+        "manifest_line": manifest_line,
+        "line_matches_manifest": line_matches_manifest,
         "failures": failures,
     }
     (EVID / "audio_sample_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

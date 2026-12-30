@@ -24,7 +24,7 @@ TEXTS = {
             "you deserve it. Let's go!"
         ),
         "sample": (
-            "Contact departure! Have a lovely flight, Captain. You were great today!"
+            "Contact departure one two four decimal five. Good day."
         ),
     },
     "miles": {
@@ -34,7 +34,7 @@ TEXTS = {
             "I stay calm and keep things simple."
         ),
         "sample": (
-            "Contact departure. Nice and easy, Captain. Try to enjoy it."
+            "Contact departure one two four decimal five. Good day."
         ),
     },
     "sana": {
@@ -44,7 +44,7 @@ TEXTS = {
             "past us. Whatever the flight brings, I am right here with you."
         ),
         "sample": (
-            "Contact departure. Frequency set. All checks complete, Captain."
+            "Contact departure one two four decimal five. Good day."
         ),
     },
     "rex": {
@@ -54,7 +54,7 @@ TEXTS = {
             "stable, and we will get along fine. Ready when you are."
         ),
         "sample": (
-            "Contact departure. Standard handoff. Maintain the profile, Captain."
+            "Contact departure one two four decimal five. Good day."
         ),
     },
 }

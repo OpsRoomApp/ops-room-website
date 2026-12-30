@@ -22,8 +22,8 @@ OUT = EVID / "after"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "http://127.0.0.1:4193"
 VERSION = "2026-12-30b"  # intro cache key (intros unchanged)
-SAMPLE_VERSION = "2026-12-30c"  # sample cache key (new departure lines)
-SAMPLE_BYTES = {"iris": 46524, "miles": 59485, "sana": 63804, "rex": 57755}
+SAMPLE_VERSION = "2026-12-30d"  # sample cache key (contact departure line)
+SAMPLE_BYTES = {"iris": 40764, "miles": 43645, "sana": 41916, "rex": 45659}
 
 # fid, name, app tagline, intro seconds, displayed total, intro min bytes, sample min bytes
 EXPECTED = [

@@ -2,7 +2,7 @@
 """Capture and check the deployed opsroom.live home after the FO sample line fix.
 
 Live checks: all four intro rows play only <id>-intro.mp3 and reset at the natural
-end; all four <id>-sample.mp3 files at ?v=2026-12-30c return 200 and play to the
+end; all four <id>-sample.mp3 files at ?v=2026-12-30d return 200 and play to the
 natural end; 0 new console errors (the one pre-existing Cloudflare CSP error is
 recorded separately), 0 overflow, no old sample wording on the page. Screenshots
 to after/live/ and live-check.json.
@@ -19,9 +19,9 @@ OUT = EVID / "after" / "live"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "https://opsroom.live"
 VERSION = "2026-12-30b"  # intro cache key (intros unchanged)
-SAMPLE_VERSION = "2026-12-30c"  # sample cache key (new departure lines)
-SAMPLE_SECONDS = {"iris": 3.84, "miles": 4.92, "sana": 5.28, "rex": 4.78}
-SAMPLE_BYTES = {"iris": 46524, "miles": 59485, "sana": 63804, "rex": 57755}
+SAMPLE_VERSION = "2026-12-30d"  # sample cache key (contact departure line)
+SAMPLE_SECONDS = {"iris": 3.36, "miles": 3.60, "sana": 3.46, "rex": 3.77}
+SAMPLE_BYTES = {"iris": 40764, "miles": 43645, "sana": 41916, "rex": 45659}
 
 # fid, name, intro seconds, displayed total, intro min bytes, sample min bytes
 EXPECTED = [
@@ -143,6 +143,7 @@ def main():
             if h["status"] != 200 or "audio/mpeg" not in (h["type"] or "") or not ok_len:
                 fail("http", f"{key} live bad: {h} (want {SAMPLE_BYTES[fid]} bytes for sample)")
         rep["http"][f"old_{fid}_sample_vb"] = head(f"/audio/crew/{fid}-sample.mp3?v={VERSION}")
+        rep["http"][f"old_{fid}_sample_vc"] = head(f"/audio/crew/{fid}-sample.mp3?v=2026-12-30c")
         old = head(f"/audio/crew/{fid}.mp3?fresh=1")
         rep["http"][f"old_{fid}_fresh"] = old
         if old["status"] != 404:

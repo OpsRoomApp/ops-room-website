@@ -7,12 +7,12 @@
       "speed": null,
       "rate": null
     },
-    "text": "Contact departure! Have a lovely flight, Captain. You were great today!",
+    "text": "Contact departure one two four decimal five. Good day.",
     "file": "iris-sample.wav",
-    "bytes": 207352,
-    "seconds": 4.32,
-    "chars": 71,
-    "took_s": 0.4
+    "bytes": 178374,
+    "seconds": 3.72,
+    "chars": 54,
+    "took_s": 0.5
   },
   "miles": {
     "job": {
@@ -22,12 +22,12 @@
       "model": null,
       "speed": null
     },
-    "text": "Contact departure. Nice and easy, Captain. Try to enjoy it.",
+    "text": "Contact departure one two four decimal five. Good day.",
     "file": "miles-sample.wav",
-    "bytes": 279386,
-    "seconds": 5.82,
-    "chars": 59,
-    "took_s": 0.7
+    "bytes": 215408,
+    "seconds": 4.49,
+    "chars": 54,
+    "took_s": 0.2
   },
   "sana": {
     "job": {
@@ -37,12 +37,12 @@
       "model": null,
       "speed": null
     },
-    "text": "Contact departure. Frequency set. All checks complete, Captain.",
+    "text": "Contact departure one two four decimal five. Good day.",
     "file": "sana-sample.wav",
-    "bytes": 299800,
-    "seconds": 6.24,
-    "chars": 63,
-    "took_s": 0.8
+    "bytes": 211898,
+    "seconds": 4.41,
+    "chars": 54,
+    "took_s": 0.2
   },
   "rex": {
     "job": {
@@ -52,11 +52,11 @@
       "model": null,
       "speed": null
     },
-    "text": "Contact departure. Standard handoff. Maintain the profile, Captain.",
+    "text": "Contact departure one two four decimal five. Good day.",
     "file": "rex-sample.wav",
-    "bytes": 250244,
-    "seconds": 5.21,
-    "chars": 67,
-    "took_s": 0.9
+    "bytes": 204044,
+    "seconds": 4.25,
+    "chars": 54,
+    "took_s": 0.8
   }
 }

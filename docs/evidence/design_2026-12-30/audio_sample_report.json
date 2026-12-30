@@ -1,19 +1,19 @@
 {
-  "created_utc": "2026-12-30T11:22:22Z",
+  "created_utc": "2026-12-30T11:36:18Z",
   "clips": {
     "iris-sample.mp3": {
       "file": "iris-sample.mp3",
       "id": "iris",
       "kind": "sample",
-      "text": "Contact departure! Have a lovely flight, Captain. You were great today!",
-      "raw_seconds": 4.32,
-      "seconds": 3.84,
-      "bytes": 46524,
-      "sha256": "392637ee1ec1e346407d83193e72d6dd4b771860b39dc7db6895aeb7f7497a95",
+      "text": "Contact departure one two four decimal five. Good day.",
+      "raw_seconds": 3.72,
+      "seconds": 3.36,
+      "bytes": 40764,
+      "sha256": "1e1d9fe7b60da05ecda1983c7ec6d306d295cd7b05a4c40d453bc99834140517",
       "format": {
         "format_name": "mp3",
-        "duration": "3.840000",
-        "bit_rate": "96925"
+        "duration": "3.360000",
+        "bit_rate": "97057"
       },
       "streams": [
         {
@@ -24,20 +24,20 @@
         }
       ],
       "volumedetect": {
-        "mean_db": -15.7,
+        "mean_db": -15.8,
         "peak_db": -1.9
       },
       "loudness": {
         "integrated_lufs": -16.4,
         "true_peak_dbfs": -1.9,
-        "lra_lu": 0.6
+        "lra_lu": 20.4
       },
       "wave": {
-        "pcm_seconds": 3.79,
+        "pcm_seconds": 3.31,
         "clipped_samples": 0,
-        "pcm_peak_dbfs": -1.93,
+        "pcm_peak_dbfs": -1.94,
         "speech_start_s": 0.0,
-        "speech_end_s": 3.79,
+        "speech_end_s": 3.31,
         "tail_s": 0.0
       },
       "decodes_clean": true,
@@ -47,15 +47,15 @@
       "file": "miles-sample.mp3",
       "id": "miles",
       "kind": "sample",
-      "text": "Contact departure. Nice and easy, Captain. Try to enjoy it.",
-      "raw_seconds": 5.82,
-      "seconds": 4.92,
-      "bytes": 59485,
-      "sha256": "a08d2dd365c221309c809fef79ba97e8b242a73cf55005c2422c20e291280188",
+      "text": "Contact departure one two four decimal five. Good day.",
+      "raw_seconds": 4.49,
+      "seconds": 3.6,
+      "bytes": 43645,
+      "sha256": "7f178607a5520b8abcf908132e5cdc116f63ad48fe11541e0c9ea434ff02005f",
       "format": {
         "format_name": "mp3",
-        "duration": "4.920000",
-        "bit_rate": "96723"
+        "duration": "3.600000",
+        "bit_rate": "96988"
       },
       "streams": [
         {
@@ -66,20 +66,20 @@
         }
       ],
       "volumedetect": {
-        "mean_db": -18.1,
+        "mean_db": -17.1,
         "peak_db": -1.8
       },
       "loudness": {
-        "integrated_lufs": -16.5,
+        "integrated_lufs": -16.3,
         "true_peak_dbfs": -1.8,
-        "lra_lu": 2.2
+        "lra_lu": 0.5
       },
       "wave": {
-        "pcm_seconds": 4.87,
+        "pcm_seconds": 3.54,
         "clipped_samples": 0,
-        "pcm_peak_dbfs": -1.78,
+        "pcm_peak_dbfs": -1.84,
         "speech_start_s": 0.0,
-        "speech_end_s": 4.87,
+        "speech_end_s": 3.54,
         "tail_s": 0.0
       },
       "decodes_clean": true,
@@ -89,15 +89,15 @@
       "file": "sana-sample.mp3",
       "id": "sana",
       "kind": "sample",
-      "text": "Contact departure. Frequency set. All checks complete, Captain.",
-      "raw_seconds": 6.24,
-      "seconds": 5.28,
-      "bytes": 63804,
-      "sha256": "c5a8e6707154b25def3d02040c4fc3d0e41a1d0b5b47d4fc511f7d84a9ce1e07",
+      "text": "Contact departure one two four decimal five. Good day.",
+      "raw_seconds": 4.41,
+      "seconds": 3.46,
+      "bytes": 41916,
+      "sha256": "c5ae0c5774e337fafbcd4d94328d322bd591f879c4dc0121c926c8d399cec267",
       "format": {
         "format_name": "mp3",
-        "duration": "5.280000",
-        "bit_rate": "96672"
+        "duration": "3.456000",
+        "bit_rate": "97027"
       },
       "streams": [
         {
@@ -108,20 +108,20 @@
         }
       ],
       "volumedetect": {
-        "mean_db": -17.5,
-        "peak_db": -1.9
+        "mean_db": -17.4,
+        "peak_db": -2.2
       },
       "loudness": {
-        "integrated_lufs": -16.1,
-        "true_peak_dbfs": -1.9,
-        "lra_lu": 3.9
+        "integrated_lufs": -16.4,
+        "true_peak_dbfs": -2.2,
+        "lra_lu": 20.2
       },
       "wave": {
-        "pcm_seconds": 5.23,
+        "pcm_seconds": 3.39,
         "clipped_samples": 0,
-        "pcm_peak_dbfs": -1.87,
+        "pcm_peak_dbfs": -2.22,
         "speech_start_s": 0.0,
-        "speech_end_s": 5.23,
+        "speech_end_s": 3.39,
         "tail_s": 0.0
       },
       "decodes_clean": true,
@@ -131,15 +131,15 @@
       "file": "rex-sample.mp3",
       "id": "rex",
       "kind": "sample",
-      "text": "Contact departure. Standard handoff. Maintain the profile, Captain.",
-      "raw_seconds": 5.21,
-      "seconds": 4.78,
-      "bytes": 57755,
-      "sha256": "521badbb9876fa9111126d4f12b89a2a0a2dac27a3f350eec2063651e6f1f1e1",
+      "text": "Contact departure one two four decimal five. Good day.",
+      "raw_seconds": 4.25,
+      "seconds": 3.77,
+      "bytes": 45659,
+      "sha256": "5aae071ddc8e551a4184291e40a5d57e780934cdc639a65a17b524cdf235231d",
       "format": {
         "format_name": "mp3",
-        "duration": "4.776000",
-        "bit_rate": "96742"
+        "duration": "3.768000",
+        "bit_rate": "96940"
       },
       "streams": [
         {
@@ -150,20 +150,20 @@
         }
       ],
       "volumedetect": {
-        "mean_db": -17.6,
+        "mean_db": -17.2,
         "peak_db": -1.9
       },
       "loudness": {
-        "integrated_lufs": -16.1,
-        "true_peak_dbfs": -1.8,
-        "lra_lu": 2.0
+        "integrated_lufs": -16.5,
+        "true_peak_dbfs": -1.9,
+        "lra_lu": 1.0
       },
       "wave": {
-        "pcm_seconds": 4.72,
+        "pcm_seconds": 3.7,
         "clipped_samples": 0,
-        "pcm_peak_dbfs": -1.86,
+        "pcm_peak_dbfs": -1.89,
         "speech_start_s": 0.0,
-        "speech_end_s": 4.72,
+        "speech_end_s": 3.7,
         "tail_s": 0.0
       },
       "decodes_clean": true,
@@ -191,22 +191,22 @@
   "app_copies": {
     "iris-sample.mp3": {
       "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\iris-sample.mp3",
-      "sha256": "392637ee1ec1e346407d83193e72d6dd4b771860b39dc7db6895aeb7f7497a95",
+      "sha256": "1e1d9fe7b60da05ecda1983c7ec6d306d295cd7b05a4c40d453bc99834140517",
       "identical_to_site": true
     },
     "miles-sample.mp3": {
       "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\miles-sample.mp3",
-      "sha256": "a08d2dd365c221309c809fef79ba97e8b242a73cf55005c2422c20e291280188",
+      "sha256": "7f178607a5520b8abcf908132e5cdc116f63ad48fe11541e0c9ea434ff02005f",
       "identical_to_site": true
     },
     "rex-sample.mp3": {
       "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\rex-sample.mp3",
-      "sha256": "521badbb9876fa9111126d4f12b89a2a0a2dac27a3f350eec2063651e6f1f1e1",
+      "sha256": "5aae071ddc8e551a4184291e40a5d57e780934cdc639a65a17b524cdf235231d",
       "identical_to_site": true
     },
     "sana-sample.mp3": {
       "app_path": "E:\\Ops Room Project\\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\\OPS_ROOM_v0_24_106_SOURCE\\opsroom-app\\source-dotnet\\src\\OpsRoom\\wwwroot\\static\\first-officer\\samples\\sana-sample.mp3",
-      "sha256": "c5a8e6707154b25def3d02040c4fc3d0e41a1d0b5b47d4fc511f7d84a9ce1e07",
+      "sha256": "c5ae0c5774e337fafbcd4d94328d322bd591f879c4dc0121c926c8d399cec267",
       "identical_to_site": true
     }
   },
@@ -232,5 +232,10 @@
       "app_identical": true
     }
   },
+  "expected_line": "Contact departure one two four decimal five. Good day.",
+  "line_chars": 54,
+  "line_source": "voice-listening-test-2-2026-12-29/manifest.json fo_lines[4] (item 05)",
+  "manifest_line": "Contact departure one two four decimal five. Good day.",
+  "line_matches_manifest": true,
   "failures": []
 }
