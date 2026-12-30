@@ -1,0 +1,196 @@
+{
+ "1440": {
+  "cards": [
+   {
+    "name": "Iris",
+    "role": "Spanish first officer",
+    "meta": "Bubbly, cheerful and friendly, with the occasional cute roast.",
+    "src": "/crew/iris.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     232,
+     232
+    ],
+    "box": [
+     234,
+     234
+    ],
+    "flag": "Spanish flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Miles",
+    "role": "British first officer",
+    "meta": "Young, relaxed and friendly, with a dry sense of humour.",
+    "src": "/crew/miles.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     232,
+     232
+    ],
+    "box": [
+     234,
+     234
+    ],
+    "flag": "British flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Sana",
+    "role": "Indian first officer",
+    "meta": "Warm, calm and reassuring, precise with every callout.",
+    "src": "/crew/sana.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     232,
+     232
+    ],
+    "box": [
+     234,
+     234
+    ],
+    "flag": "Indian flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Rex",
+    "role": "American first officer",
+    "meta": "Stern, by-the-book and no-nonsense, short and direct.",
+    "src": "/crew/rex.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     232,
+     232
+    ],
+    "box": [
+     234,
+     234
+    ],
+    "flag": "American flag",
+    "flagSvg": "no-svg"
+   }
+  ],
+  "overflow": false,
+  "scrollWidth": 1440,
+  "crewBg": "rgb(10, 16, 25)",
+  "console_errors": [],
+  "status_ok": true
+ },
+ "390": {
+  "cards": [
+   {
+    "name": "Iris",
+    "role": "Spanish first officer",
+    "meta": "Bubbly, cheerful and friendly, with the occasional cute roast.",
+    "src": "/crew/iris.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     314,
+     314
+    ],
+    "box": [
+     316,
+     316
+    ],
+    "flag": "Spanish flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Miles",
+    "role": "British first officer",
+    "meta": "Young, relaxed and friendly, with a dry sense of humour.",
+    "src": "/crew/miles.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     314,
+     314
+    ],
+    "box": [
+     316,
+     316
+    ],
+    "flag": "British flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Sana",
+    "role": "Indian first officer",
+    "meta": "Warm, calm and reassuring, precise with every callout.",
+    "src": "/crew/sana.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     314,
+     314
+    ],
+    "box": [
+     316,
+     316
+    ],
+    "flag": "Indian flag",
+    "flagSvg": "no-svg"
+   },
+   {
+    "name": "Rex",
+    "role": "American first officer",
+    "meta": "Stern, by-the-book and no-nonsense, short and direct.",
+    "src": "/crew/rex.jpg?v=2026-12-30b",
+    "natural": [
+     2048,
+     2048
+    ],
+    "loaded": true,
+    "objectFit": "contain",
+    "shown": [
+     314,
+     314
+    ],
+    "box": [
+     316,
+     316
+    ],
+    "flag": "American flag",
+    "flagSvg": "no-svg"
+   }
+  ],
+  "overflow": false,
+  "scrollWidth": 390,
+  "crewBg": "rgb(10, 16, 25)",
+  "console_errors": [],
+  "status_ok": true
+ }
+}

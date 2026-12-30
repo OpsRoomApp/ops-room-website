@@ -84,7 +84,28 @@ Admin-api, relay and admin UI files were not changed and their containers were n
 - `live-fids-1440.png`, `live-status-1440.png`, `live-map-1440.png`
 - `report-live.json` (machine results)
 
+## Portrait fix (same day, commit 5242dac)
+
+- `public/crew/{iris,miles,sana,rex}.jpg` replaced byte for byte with the owner's files
+  `F:/dOWNLOADS/FO_Iris.jpeg`, `FO_Miles.jpeg`, `FO_Sana.jpeg`, `FO_Rex.jpeg` (2048x2048, no crop,
+  no zoom, no recolour). Old images removed. sha256 (first 16): iris b334ee01913fcda6, miles
+  13fe8a1ec9c462dc, sana 7230ee90a59e69fd, rex 7044632f378e8e4c.
+- Crew card now shows the full 1:1 portrait at the top of the card (`object-fit: contain`, face
+  centred) with the flag on the corner. Image URL carries `?v=2026-12-30b`.
+- Bios checked against the faces. Miles changed to "Young, relaxed and friendly, with a dry sense
+  of humour." Iris, Sana and Rex already matched. Flags checked against the app
+  `first_officer_characters.json` (Spanish, British, Indian, American): all correct.
+- Live: `/crew/<name>.jpg?v=2026-12-30b` returns 200 and the body hash equals the owner's original
+  for all four. Home has 0 console errors at 1440 and 390, no overflow; version still 0.25.1,
+  `/pro` still Coming soon, checkout off.
+- Note: the plain `/crew/<name>.jpg` URL (no query) still serves the old image from the Cloudflare
+  edge cache (nginx sends a 180-day immutable cache header and OCI has no Cloudflare purge token).
+  The live page only uses the versioned URL.
+- Screenshots: `crew-1440.png`, `crew-390.png`; data: `crew-report-live.json`.
+
 ## Rollback (not used)
+
+- Portrait fix rollback image: `opsroom-website-opsroom-website:pre-portrait-fix` on OCI.
 
 - `docker tag opsroom-website-opsroom-website:pre-website-round opsroom-website-opsroom-website:latest`
   then `cd /opt/opsroom-website && docker compose up -d --no-deps opsroom-website`.
