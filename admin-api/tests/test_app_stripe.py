@@ -143,6 +143,8 @@ class CheckoutTests(StripeTestCase):
         self.assertEqual(form["mode"], "payment")
         self.assertEqual(form["line_items[0][price_data][unit_amount]"], "2499")
         self.assertEqual(form["line_items[0][price_data][currency]"], "eur")
+        self.assertEqual(form["line_items[0][price_data][tax_behavior]"], "inclusive")
+        self.assertEqual(form["automatic_tax[enabled]"], "true")
         self.assertEqual(form["success_url"], "https://opsroom.live/pro/thanks?session_id={CHECKOUT_SESSION_ID}")
         self.assertEqual(form["cancel_url"], "https://opsroom.live/pro")
         self.assertEqual(form["customer_email"], "Buyer@Example.com")
@@ -412,6 +414,14 @@ class OrderClaimStatusTests(StripeTestCase):
         key = r2.json()["licence_key"]
         self.assertTrue(r2.json()["paid"])
         self.assertTrue(key.startswith("OR-"))
+        self.assertFalse(r2.json()["key_returned"])
+        # Security round 2: a second lookup with the same session ID gets no key.
+        r3 = self.client.get("/api/stripe/order?session_id=cs_test_058")
+        self.assertEqual(r3.status_code, 200)
+        self.assertTrue(r3.json()["paid"])
+        self.assertIsNone(r3.json()["licence_key"])
+        self.assertIsNone(r3.json()["licence_id"])
+        self.assertTrue(r3.json()["key_returned"])
         self.assertEqual(self.client.get("/api/stripe/order?session_id=cs_missing").status_code, 404)
 
     def test_claim_flow(self):

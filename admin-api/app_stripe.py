@@ -151,7 +151,8 @@ CREATE TABLE IF NOT EXISTS stripe_orders (
     discord_claimed_at INTEGER,
     revoked_at      INTEGER,
     revoked_reason  TEXT NOT NULL DEFAULT '',
-    stripe_verified_at INTEGER
+    stripe_verified_at INTEGER,
+    key_returned_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_stripe_orders_claim ON stripe_orders(claim_token);
 CREATE TABLE IF NOT EXISTS pro_gifts (
@@ -248,6 +249,8 @@ def _connect() -> sqlite3.Connection:
             ("revoked_at", "INTEGER"),
             ("revoked_reason", "TEXT NOT NULL DEFAULT ''"),
             ("stripe_verified_at", "INTEGER"),
+            # Security round 2: the order lookup returns the full key once.
+            ("key_returned_at", "INTEGER"),
         ):
             if _col not in cols:
                 conn.execute(f"ALTER TABLE stripe_orders ADD COLUMN {_col} {_ddl}")
@@ -526,6 +529,10 @@ async def checkout(request: Request):
         "line_items[0][quantity]": "1",
         "line_items[0][price_data][currency]": currency,
         "line_items[0][price_data][unit_amount]": str(cents),
+        # Security round 2: 24.99 EUR is the VAT-inclusive price; Stripe Tax
+        # computes the VAT breakdown on the receipt without adding a second tax line.
+        "line_items[0][price_data][tax_behavior]": "inclusive",
+        "automatic_tax[enabled]": "true",
         "line_items[0][price_data][product_data][name]": "OPS ROOM Pro licence",
         "line_items[0][price_data][product_data][description]": "One-time licence key, up to 6 PCs",
     }
@@ -800,13 +807,42 @@ async def order_lookup(request: Request, session_id: str = ""):
         and row["revoked_at"] is None
         and row["status"] not in ("refunded", "charged_back")
     )
+    # Security round 2: the full key is returned exactly once per paid order.
+    # Later lookups with the same session ID get the status but not the key.
+    licence_key = None
+    licence_id = None
+    key_already_returned = False
+    if paid:
+        if row["key_returned_at"] is not None:
+            key_already_returned = True
+        else:
+            try:
+                with _db_lock:
+                    conn = _connect()
+                    try:
+                        cur = conn.execute(
+                            "UPDATE stripe_orders SET key_returned_at=? "
+                            "WHERE session_id=? AND key_returned_at IS NULL",
+                            (_now(), sid),
+                        )
+                        conn.commit()
+                        if cur.rowcount == 1:
+                            licence_key = row["licence_key"]
+                            licence_id = row["licence_id"]
+                        else:
+                            key_already_returned = True
+                    finally:
+                        conn.close()
+            except sqlite3.Error:
+                return _err(503, "unavailable")
     return _json(
         {
             "ok": True,
             "status": row["status"],
             "paid": paid,
-            "licence_key": row["licence_key"] if paid else None,
-            "licence_id": row["licence_id"] if paid else None,
+            "licence_key": licence_key,
+            "licence_id": licence_id,
+            "key_returned": key_already_returned,
             "delivery": row["delivery"],
             "email": _mask_email(row["email"]),
         }

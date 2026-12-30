@@ -9,7 +9,8 @@ import './pro.css';
  * Stripe redirects here after payment with ?session_id=...
  * The page asks the admin API for the order and shows the licence key once it is paid.
  * It sits behind the same /api/pro-page.json flag as /pro and stays noindex.
- * The key is always shown here, even when the email is not sent, so nobody is locked out.
+ * The API returns the full key only on the first paid lookup; later visits show a
+ * "shown once" notice and point to the order email or support.
  */
 
 const POLL_MS = 2000;
@@ -66,7 +67,8 @@ function ThanksPage() {
   }, [sessionId, loadOrder]);
 
   const fulfilled = !!(order && (order.status === 'fulfilled' || order.paid === true) && order.licence_key);
-  const waiting = !!sessionId && !fulfilled && !error && !timedOut;
+  const keyAlreadyShown = !!(order && order.paid === true && !order.licence_key && order.key_returned === true);
+  const waiting = !!sessionId && !fulfilled && !keyAlreadyShown && !error && !timedOut;
 
   useEffect(() => {
     if (!waiting) return undefined;
@@ -109,7 +111,7 @@ function ThanksPage() {
       <section className="page pro-page">
         <div className="container container--narrow">
           <h1 className="thanks-title">
-            {fulfilled ? 'Thank you. Your Pro licence is ready.' : 'Thank you for your order.'}
+            {fulfilled || keyAlreadyShown ? 'Thank you. Your Pro licence is ready.' : 'Thank you for your order.'}
           </h1>
 
           {!sessionId && (
@@ -167,7 +169,27 @@ function ThanksPage() {
             </div>
           )}
 
-          {sessionId && !error && !fulfilled && timedOut && (
+          {sessionId && !error && keyAlreadyShown && (
+            <div className="surface surface-pad thanks-card" role="status">
+              <h2 className="thanks-label">Licence key shown once</h2>
+              <p className="thanks-text">
+                Payment received. For your security, the licence key is shown on this page only once.
+              </p>
+              <p className="thanks-small">
+                {order.delivery === 'sent'
+                  ? `We emailed your key to ${maskEmail(order.email)}. Check your inbox and spam folder.`
+                  : 'Check the email from your order for the key.'}{' '}
+                If you cannot find it, write to support@opsroom.live with order reference{' '}
+                <span className="mono">{order.order_ref || sessionId.slice(-12)}</span>.
+              </p>
+              <div className="btn-row" style={{ marginTop: '1.25rem' }}>
+                <Link to="/support" className="btn btn-primary">Contact support</Link>
+                <Link to="/" className="btn btn-secondary">Back to OPS ROOM</Link>
+              </div>
+            </div>
+          )}
+
+          {sessionId && !error && !fulfilled && !keyAlreadyShown && timedOut && (
             <div className="surface surface-pad thanks-card" role="status">
               <p className="thanks-text">
                 Payment is still being confirmed. This can take a moment after the card is charged.
