@@ -1,0 +1,265 @@
+{
+  "started": "2026-12-30T12:34:52Z",
+  "url": "https://opsroom.live",
+  "viewports": {
+    "1440": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 515
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 832
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 571
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 529
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 630
+          }
+        ],
+        "docH": 3538,
+        "docW": 1440,
+        "innerW": 1440,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 536
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,672 pilots, 103 ATC",
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": 41,
+        "text": "Skip to content\nOPS ROOM\nModules\nSetup\nFlight story\nLive demo\nMore\nDownload\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM does.\nSee every module\nFirst officer\n\nFour voices who talk and answer PTT commands.\n\nChecklists and callouts\n\nNormal and non-normal checklists. Callouts from taxi to shutdown.\n\nCabin PA\n\nPlays boarding, safety, taxi, takeoff and arrival PAs.\n\nGround and GSX\n\nGSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.\n\nBriefing\n\nRoute, weather, METAR, TAF and SimBrief OFP.\n\nCharts\n\nChartFox and Navigraph charts in the PDF viewer.\n\nMap and Flight Watch\n\nVATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.\n\nCareer and logbook\n\nSeven ranks, Cadet to Check Captain. Every flight logged.\n\nFlights and status\n\nDispatch plans route and fuel. Status Board shows the flight.\n\nMeet your first officer.\n\nFour voices, each with their own personality. Press play to hear one.\n\nIris\n0:14\nBubbly, cheerful and friendly, with the occasional cute roast.\nMiles\n0:11\nRelaxed veteran with a dry sense of humour who stays calm.\nSana\n0:13\nWarm, calm and reassuring, precise with every callout.\nRex\n0:13\nStern, by-the-book and no-nonsense, short and direct.\nWhat Pro adds.\n\n\u20ac\n24.99\n\nIncluding VAT, once. Up to 6 PCs.\n\nPro is coming soon. Checkout is not open yet, so noth"
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 1,
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "1024": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 420
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 805
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 522
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 480
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 565
+          }
+        ],
+        "docH": 3255,
+        "docW": 1024,
+        "innerW": 1024,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 448
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,672 pilots, 103 ATC",
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": 41,
+        "text": "Skip to content\nOPS ROOM\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM does.\nSee every module\nFirst officer\n\nFour voices who talk and answer PTT commands.\n\nChecklists and callouts\n\nNormal and non-normal checklists. Callouts from taxi to shutdown.\n\nCabin PA\n\nPlays boarding, safety, taxi, takeoff and arrival PAs.\n\nGround and GSX\n\nGSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.\n\nBriefing\n\nRoute, weather, METAR, TAF and SimBrief OFP.\n\nCharts\n\nChartFox and Navigraph charts in the PDF viewer.\n\nMap and Flight Watch\n\nVATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.\n\nCareer and logbook\n\nSeven ranks, Cadet to Check Captain. Every flight logged.\n\nFlights and status\n\nDispatch plans route and fuel. Status Board shows the flight.\n\nMeet your first officer.\n\nFour voices, each with their own personality. Press play to hear one.\n\nIris\n0:14\nBubbly, cheerful and friendly, with the occasional cute roast.\nMiles\n0:11\nRelaxed veteran with a dry sense of humour who stays calm.\nSana\n0:13\nWarm, calm and reassuring, precise with every callout.\nRex\n0:13\nStern, by-the-book and no-nonsense, short and direct.\nWhat Pro adds.\n\n\u20ac\n24.99\n\nIncluding VAT, once. Up to 6 PCs.\n\nPro is coming soon. Checkout is not open yet, so nothing is charged today.\n\nFour first officers with PTT"
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 1,
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "390": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 682
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 976
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 682
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 763
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 752
+          }
+        ],
+        "docH": 5122,
+        "docW": 390,
+        "innerW": 390,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-400.webp",
+          "w": 349,
+          "shownW": 350
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,672 pilots, 103 ATC",
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": 41,
+        "text": "Skip to content\nOPS ROOM\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM does.\nSee every module\nFirst officer\n\nFour voices who talk and answer PTT commands.\n\nChecklists and callouts\n\nNormal and non-normal checklists. Callouts from taxi to shutdown.\n\nCabin PA\n\nPlays boarding, safety, taxi, takeoff and arrival PAs.\n\nGround and GSX\n\nGSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.\n\nBriefing\n\nRoute, weather, METAR, TAF and SimBrief OFP.\n\nCharts\n\nChartFox and Navigraph charts in the PDF viewer.\n\nMap and Flight Watch\n\nVATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.\n\nCareer and logbook\n\nSeven ranks, Cadet to Check Captain. Every flight logged.\n\nFlights and status\n\nDispatch plans route and fuel. Status Board shows the flight.\n\nMeet your first officer.\n\nFour voices, each with their own personality. Press play to hear one.\n\nIris\n0:14\nBubbly, cheerful and friendly, with the occasional cute roast.\nMiles\n0:11\nRelaxed veteran with a dry sense of humour who stays calm.\nSana\n0:13\nWarm, calm and reassuring, precise with every callout.\nRex\n0:13\nStern, by-the-book and no-nonsense, short and direct.\nWhat Pro adds.\n\n\u20ac\n24.99\n\nIncluding VAT, once. Up to 6 PCs.\n\nPro is coming soon. Checkout is not open yet, so nothing is charged today.\n\nFour first officers with PTT"
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 1,
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "finished": "2026-12-30T12:35:08Z"
+}

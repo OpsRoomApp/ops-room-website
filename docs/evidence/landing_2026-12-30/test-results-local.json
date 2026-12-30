@@ -1,0 +1,695 @@
+{
+  "started": "2026-12-30T12:36:35Z",
+  "base": "http://127.0.0.1:4193",
+  "live": false,
+  "viewports": {
+    "1440": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "metaDescription": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground. Free download for Windows.",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "features": [
+          {
+            "name": "First officer",
+            "line": "Four voices who talk and answer PTT commands."
+          },
+          {
+            "name": "Checklists and callouts",
+            "line": "Normal and non-normal checklists. Callouts from taxi to shutdown."
+          },
+          {
+            "name": "Cabin PA",
+            "line": "Plays boarding, safety, taxi, takeoff and arrival PAs."
+          },
+          {
+            "name": "Ground and GSX",
+            "line": "GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround."
+          },
+          {
+            "name": "Briefing",
+            "line": "Route, weather, METAR, TAF and SimBrief OFP."
+          },
+          {
+            "name": "Charts",
+            "line": "ChartFox and Navigraph charts in the PDF viewer."
+          },
+          {
+            "name": "Map and Flight Watch",
+            "line": "VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel."
+          },
+          {
+            "name": "Career and logbook",
+            "line": "Seven ranks, Cadet to Check Captain. Every flight logged."
+          },
+          {
+            "name": "Flights and status",
+            "line": "Dispatch plans route and fuel. Status Board shows the flight."
+          }
+        ],
+        "featureLink": "See every module",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 515
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 832
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 571
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 529
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 630
+          }
+        ],
+        "docH": 3538,
+        "docW": 1440,
+        "innerW": 1440,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 536
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,682 pilots, 104 ATC",
+        "hasVersion": true,
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": [
+          "#main",
+          "/",
+          "/features",
+          "/getting-started",
+          "/flight",
+          "/demo",
+          "/download",
+          "/airline-packs",
+          "/documentation",
+          "/screenshots",
+          "/faq",
+          "/changelog",
+          "/support",
+          "/discord",
+          "/leaderboard",
+          "/press",
+          "#crew",
+          "/efb-apps",
+          "/privacy"
+        ],
+        "audioSrcs": [
+          ""
+        ],
+        "textStart": "Skip to content\nOPS ROOM\nModules\nSetup\nFlight story\nLive demo\nMore\nDownload\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM "
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 0,
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "1024": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "metaDescription": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground. Free download for Windows.",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "features": [
+          {
+            "name": "First officer",
+            "line": "Four voices who talk and answer PTT commands."
+          },
+          {
+            "name": "Checklists and callouts",
+            "line": "Normal and non-normal checklists. Callouts from taxi to shutdown."
+          },
+          {
+            "name": "Cabin PA",
+            "line": "Plays boarding, safety, taxi, takeoff and arrival PAs."
+          },
+          {
+            "name": "Ground and GSX",
+            "line": "GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround."
+          },
+          {
+            "name": "Briefing",
+            "line": "Route, weather, METAR, TAF and SimBrief OFP."
+          },
+          {
+            "name": "Charts",
+            "line": "ChartFox and Navigraph charts in the PDF viewer."
+          },
+          {
+            "name": "Map and Flight Watch",
+            "line": "VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel."
+          },
+          {
+            "name": "Career and logbook",
+            "line": "Seven ranks, Cadet to Check Captain. Every flight logged."
+          },
+          {
+            "name": "Flights and status",
+            "line": "Dispatch plans route and fuel. Status Board shows the flight."
+          }
+        ],
+        "featureLink": "See every module",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 420
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 805
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 522
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 480
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 565
+          }
+        ],
+        "docH": 3255,
+        "docW": 1024,
+        "innerW": 1024,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-800.webp",
+          "w": 620,
+          "shownW": 448
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,682 pilots, 104 ATC",
+        "hasVersion": true,
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": [
+          "#main",
+          "/",
+          "/features",
+          "/getting-started",
+          "/flight",
+          "/demo",
+          "/download",
+          "/airline-packs",
+          "/documentation",
+          "/screenshots",
+          "/faq",
+          "/changelog",
+          "/support",
+          "/discord",
+          "/leaderboard",
+          "/press",
+          "#crew",
+          "/efb-apps",
+          "/privacy"
+        ],
+        "audioSrcs": [
+          ""
+        ],
+        "textStart": "Skip to content\nOPS ROOM\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM does.\nSee every module\nFirst officer\n\nFour voices w"
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 0,
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "390": {
+      "status": 200,
+      "audit": {
+        "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+        "metaDescription": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground. Free download for Windows.",
+        "h1s": [
+          "Run your airline from the cockpit."
+        ],
+        "h2s": [
+          "What OPS ROOM does.",
+          "Meet your first officer.",
+          "What Pro adds.",
+          "Free to download. Not a trial."
+        ],
+        "lead": "OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.",
+        "features": [
+          {
+            "name": "First officer",
+            "line": "Four voices who talk and answer PTT commands."
+          },
+          {
+            "name": "Checklists and callouts",
+            "line": "Normal and non-normal checklists. Callouts from taxi to shutdown."
+          },
+          {
+            "name": "Cabin PA",
+            "line": "Plays boarding, safety, taxi, takeoff and arrival PAs."
+          },
+          {
+            "name": "Ground and GSX",
+            "line": "GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround."
+          },
+          {
+            "name": "Briefing",
+            "line": "Route, weather, METAR, TAF and SimBrief OFP."
+          },
+          {
+            "name": "Charts",
+            "line": "ChartFox and Navigraph charts in the PDF viewer."
+          },
+          {
+            "name": "Map and Flight Watch",
+            "line": "VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel."
+          },
+          {
+            "name": "Career and logbook",
+            "line": "Seven ranks, Cadet to Check Captain. Every flight logged."
+          },
+          {
+            "name": "Flights and status",
+            "line": "Dispatch plans route and fuel. Status Board shows the flight."
+          }
+        ],
+        "featureLink": "See every module",
+        "sectionCount": 5,
+        "sections": [
+          {
+            "id": "",
+            "cls": "home-hero",
+            "h": 682
+          },
+          {
+            "id": "features",
+            "cls": "section home-features",
+            "h": 976
+          },
+          {
+            "id": "crew",
+            "cls": "section home-crew",
+            "h": 682
+          },
+          {
+            "id": "pro",
+            "cls": "section home-pro",
+            "h": 763
+          },
+          {
+            "id": "free",
+            "cls": "section home-free",
+            "h": 752
+          }
+        ],
+        "docH": 5122,
+        "docW": 390,
+        "innerW": 390,
+        "xOverflow": 0,
+        "overflow": [],
+        "broken": [],
+        "emDashes": 0,
+        "enDashes": 0,
+        "heroImg": {
+          "src": "crew-099-150-400.webp",
+          "w": 349,
+          "shownW": 350
+        },
+        "rows": [
+          {
+            "text": "Iris | 0:14 | Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast."
+          },
+          {
+            "text": "Miles | 0:11 | Relaxed veteran with a dry sense of humour who stays calm.",
+            "label": "Play Miles: Relaxed veteran with a dry sense of humour who stays calm."
+          },
+          {
+            "text": "Sana | 0:13 | Warm, calm and reassuring, precise with every callout.",
+            "label": "Play Sana: Warm, calm and reassuring, precise with every callout."
+          },
+          {
+            "text": "Rex | 0:13 | Stern, by-the-book and no-nonsense, short and direct.",
+            "label": "Play Rex: Stern, by-the-book and no-nonsense, short and direct."
+          }
+        ],
+        "footerCredit": "made with <3 by exzonom",
+        "live": "VATSIM live: 1,682 pilots, 104 ATC",
+        "hasVersion": true,
+        "proLinks": [],
+        "shadows": 0,
+        "gradients": 0,
+        "links": [
+          "#main",
+          "/",
+          "/features",
+          "/getting-started",
+          "/flight",
+          "/demo",
+          "/download",
+          "/airline-packs",
+          "/documentation",
+          "/screenshots",
+          "/faq",
+          "/changelog",
+          "/support",
+          "/discord",
+          "/leaderboard",
+          "/press",
+          "#crew",
+          "/efb-apps",
+          "/privacy"
+        ],
+        "audioSrcs": [
+          ""
+        ],
+        "textStart": "Skip to content\nOPS ROOM\nRun your airline from the cockpit.\n\nOPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground alongside you.\n\nDownload free\nHear the crew\n\nFree app \u00b7 Pro is coming soon \u00b7 Windows 10 and 11 \u00b7 Build\u00a0v0.25.1\n\nCrew page in OPS ROOM 0.99.\nWhat OPS ROOM does.\nSee every module\nFirst officer\n\nFour voices w"
+      },
+      "newConsoleErrors": [],
+      "knownCspErrors": 0,
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "audio": {
+    "desktop": {
+      "rows": {
+        "iris": {
+          "ok": true,
+          "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:14",
+          "duration": 13.818,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+          "fill": "4.53943%",
+          "end": {
+            "paused": true,
+            "ended": true,
+            "cls": "crew-row",
+            "time": "0:14",
+            "live": "Finished.",
+            "label": "Play Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+            "fill": "0%"
+          }
+        },
+        "miles": {
+          "ok": true,
+          "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:11",
+          "duration": 10.975125,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+          "fill": "6.6312%"
+        },
+        "sana": {
+          "ok": true,
+          "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:13",
+          "duration": 12.841958,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
+          "fill": "5.82546%"
+        },
+        "rex": {
+          "ok": true,
+          "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:13",
+          "duration": 13.074792,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
+          "fill": "5.67455%"
+        }
+      },
+      "rowCount": 4,
+      "mp3Requests": [
+        "iris-intro.mp3",
+        "miles-intro.mp3",
+        "rex-intro.mp3",
+        "sana-intro.mp3"
+      ],
+      "anchorScrollY": 1323,
+      "featuresLinkPath": "/features",
+      "knownCspErrors": 0
+    },
+    "phone": {
+      "rows": {
+        "iris": {
+          "ok": true,
+          "src": "/audio/crew/iris-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:14",
+          "duration": 13.818,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Iris: Bubbly, cheerful and friendly, with the occasional cute roast.",
+          "fill": "5.36016%"
+        },
+        "miles": {
+          "ok": true,
+          "src": "/audio/crew/miles-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:11",
+          "duration": 10.975125,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Miles: Relaxed veteran with a dry sense of humour who stays calm.",
+          "fill": "6.78053%"
+        },
+        "sana": {
+          "ok": true,
+          "src": "/audio/crew/sana-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:13",
+          "duration": 12.841958,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Sana: Warm, calm and reassuring, precise with every callout.",
+          "fill": "5.6562%"
+        },
+        "rex": {
+          "ok": true,
+          "src": "/audio/crew/rex-intro.mp3?v=2026-12-30b",
+          "time": "0:00 / 0:13",
+          "duration": 13.074792,
+          "cls": "crew-row is-active is-playing",
+          "label": "Pause Rex: Stern, by-the-book and no-nonsense, short and direct.",
+          "fill": "5.75029%"
+        }
+      },
+      "rowCount": 4,
+      "mp3Requests": [
+        "iris-intro.mp3",
+        "miles-intro.mp3",
+        "rex-intro.mp3",
+        "sana-intro.mp3"
+      ],
+      "anchorScrollY": 1635,
+      "featuresLinkPath": "/features",
+      "knownCspErrors": 0
+    }
+  },
+  "http": {
+    "pro_page": {
+      "status": 200,
+      "body": "{\"enabled\": false}"
+    },
+    "update": {
+      "status": 200,
+      "has_0251": true
+    },
+    "iris-intro": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 166898
+    },
+    "miles-intro": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 132915
+    },
+    "sana-intro": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 155378
+    },
+    "rex-intro": {
+      "status": 200,
+      "type": "audio/mpeg",
+      "bytes": 157969
+    }
+  },
+  "links": {
+    "#crew": {
+      "kind": "anchor"
+    },
+    "#main": {
+      "kind": "anchor"
+    },
+    "/": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/airline-packs": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/changelog": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/demo": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/discord": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/documentation": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/download": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/efb-apps": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/faq": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/features": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/flight": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/getting-started": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/leaderboard": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/press": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/privacy": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/screenshots": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    },
+    "/support": {
+      "kind": "http",
+      "status": 200,
+      "type": "text/html; charset=utf-8"
+    }
+  },
+  "failures": [],
+  "pro_route_h1": "This page does not exist.",
+  "finished": "2026-12-30T12:37:21Z",
+  "failure_count": 0
+}

@@ -7,9 +7,21 @@ import HearTheCrew from '../components/HearTheCrew.jsx';
 import { PRICE_EUR, PRO_LEADS } from '../data/proOffer.js';
 import './home.css';
 
-/* Home page, design round 2026-12-30.
-   Four sections: hero, first officers with audio, Pro offer, free download and setup.
+/* Home page, landing round 2026-12-30.
+   Five sections: hero, features, first officers with audio, Pro offer, free download and setup.
    One 12 column grid, one spacing scale, one type scale. Flat surfaces, real app screens only. */
+const FEATURES = [
+  { name: 'First officer', line: 'Four voices who talk and answer PTT commands.' },
+  { name: 'Checklists and callouts', line: 'Normal and non-normal checklists. Callouts from taxi to shutdown.' },
+  { name: 'Cabin PA', line: 'Plays boarding, safety, taxi, takeoff and arrival PAs.' },
+  { name: 'Ground and GSX', line: (<>GSX Pro boarding, fueling and pushback on MSFS. <span className="home-nowrap">X-Plane 12</span> uses its own turnaround.</>) },
+  { name: 'Briefing', line: 'Route, weather, METAR, TAF and SimBrief OFP.' },
+  { name: 'Charts', line: 'ChartFox and Navigraph charts in the PDF viewer.' },
+  { name: 'Map and Flight Watch', line: 'VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.' },
+  { name: 'Career and logbook', line: 'Seven ranks, Cadet to Check Captain. Every flight logged.' },
+  { name: 'Flights and status', line: 'Dispatch plans route and fuel. Status Board shows the flight.' },
+];
+
 export default function Home() {
   const version = useLatestVersion();
 
@@ -17,7 +29,7 @@ export default function Home() {
     <div className="home">
       <SEO
         title={PAGE_TITLES.home}
-        description="OPS ROOM is a free flight ops suite for MSFS 2020, 2024 and X-Plane 12. Pro adds four first officers, a working cabin, a seven-rank career and 140 more airline packs for €24.99 once, up to 6 PCs."
+        description="OPS ROOM is a cockpit companion for MSFS 2020, 2024 and X-Plane 12. It talks, calls, runs checklists and handles the cabin and ground. Free download for Windows."
         path="/"
       />
 
@@ -25,10 +37,11 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="container home-grid">
           <div className="home-hero-copy">
-            <h1 id="home-title">A first officer who knows your airline.</h1>
+            <h1 id="home-title">Run your airline from the cockpit.</h1>
             <p className="lead">
-              OPS ROOM is a free flight ops suite for MSFS 2020, 2024 and X-Plane 12. Pro adds four
-              first officers, a working cabin, a seven-rank career and 140 more airline packs.
+              OPS ROOM is a cockpit companion for MSFS 2020, 2024 and{' '}
+              <span className="home-nowrap">X-Plane 12</span>. It talks, calls, runs checklists and
+              handles the cabin and ground alongside you.
             </p>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download free</Link>
@@ -51,6 +64,24 @@ export default function Home() {
             />
             <figcaption>Crew page in OPS ROOM 0.99.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* Features: one plain row per module, no cards or icons */}
+      <section className="section home-features" id="features" aria-labelledby="features-title">
+        <div className="container home-grid">
+          <div className="home-features-head">
+            <h2 id="features-title">What OPS ROOM does.</h2>
+            <Link to="/features" className="text-link">See every module</Link>
+          </div>
+          <ul className="home-features-list">
+            {FEATURES.map((f) => (
+              <li key={f.name} className="home-feature">
+                <h3 className="home-feature-name">{f.name}</h3>
+                <p className="home-feature-line">{f.line}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
