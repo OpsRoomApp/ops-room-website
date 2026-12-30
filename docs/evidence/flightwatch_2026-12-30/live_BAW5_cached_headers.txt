@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 06:49:34 GMT
+Content-Type: image/png
+Content-Length: 223597
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=arSuXtg5mZ%2BMWusg6Aq9%2B1wqIzdnAF3qhxSVtijlTmfYJa7tZNFoASBG%2FjYmPO1yeZevRHPxFXpUrHag2beUWsmcjE7owgaECHpdQ7ijLnJ0XxLwcp9Gtfkrb3Z5GBk%3D"}]}
+cache-control: public, max-age=53
+x-content-type-options: nosniff
+X-Content-Type-Options: nosniff
+x-flightwatch-cache: hit
+x-flightwatch-state: live
+x-flightwatch-source: vatsim
+vary: Origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+cf-cache-status: DYNAMIC
+CF-RAY: a71f1af64c894459-FRA
+alt-svc: h3=":443"; ma=86400
+

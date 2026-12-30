@@ -1,0 +1,22 @@
+{
+  "callsign": "OR456",
+  "posted_utc": "2026-12-30T06:52:05Z",
+  "before": {
+    "elapsed_seconds": 36.1,
+    "state": "live",
+    "source": "opsroom",
+    "cache": "miss",
+    "cache_control": "public, max-age=60",
+    "tiles_rendered": "0",
+    "tiles_cached": "15"
+  },
+  "after": {
+    "elapsed_seconds": 136.7,
+    "lookup_status": 404,
+    "lookup_error": "not_found",
+    "state": "not_found",
+    "source": "none",
+    "cache": "miss",
+    "cache_control": "public, max-age=30"
+  }
+}

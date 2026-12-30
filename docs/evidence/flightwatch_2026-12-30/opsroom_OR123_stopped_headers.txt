@@ -1,0 +1,19 @@
+date: Wed, 30 Dec 2026 06:52:09 GMT
+content-type: image/png
+content-length: 60273
+connection: keep-alive
+server: cloudflare
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cache-control: public, max-age=30
+x-content-type-options: nosniff, nosniff
+x-flightwatch-cache: miss
+x-flightwatch-state: not_found
+x-flightwatch-source: none
+x-flightwatch-tiles-rendered: 0
+x-flightwatch-tiles-cached: 18
+vary: Origin
+strict-transport-security: max-age=31536000; includeSubDomains
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=G19Ruonr%2F29QtGuXnGGCJcDNHegmKsRggC6oiTCFDSLTgl1TnZZpEMTFerI4nMONbDT6vfCbFb8LpJWxhd%2FAFCqZjDSy%2FP7PS9d4lVD6PNrHQWoqmrm9shYE4ko34XA%3D"}]}
+cf-ray: a71f1ebca9670de3-FRA
+alt-svc: h3=":443"; ma=86400

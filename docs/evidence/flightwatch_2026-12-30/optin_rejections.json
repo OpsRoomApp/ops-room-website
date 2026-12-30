@@ -1,0 +1,93 @@
+[
+  {
+    "case": "claim unknown code",
+    "status": 403,
+    "error": "unknown_code",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "claim code from wrong machine",
+    "status": 403,
+    "error": "device_mismatch",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "claim with malformed device_id",
+    "status": 400,
+    "error": "invalid_field",
+    "field": "device_id",
+    "pass": true
+  },
+  {
+    "case": "claim same code twice",
+    "status": 403,
+    "error": "code_used",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "position without token",
+    "status": 403,
+    "error": "bad_token",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "position with unknown token",
+    "status": 403,
+    "error": "bad_token",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "position missing latitude",
+    "status": 400,
+    "error": "missing_field",
+    "field": "latitude",
+    "pass": true
+  },
+  {
+    "case": "position latitude out of range",
+    "status": 400,
+    "error": "invalid_field",
+    "field": "latitude",
+    "pass": true
+  },
+  {
+    "case": "position wrong altitude type",
+    "status": 400,
+    "error": "invalid_field",
+    "field": "altitude_ft",
+    "pass": true
+  },
+  {
+    "case": "position callsign mismatch",
+    "status": 400,
+    "error": "callsign_mismatch",
+    "field": "callsign",
+    "pass": true
+  },
+  {
+    "case": "position unknown extra field",
+    "status": 400,
+    "error": "unknown_field",
+    "field": "extra_field",
+    "pass": true
+  },
+  {
+    "case": "position malformed JSON",
+    "status": 400,
+    "error": "invalid_json",
+    "field": null,
+    "pass": true
+  },
+  {
+    "case": "position after stop reuses token",
+    "status": 403,
+    "error": "bad_token",
+    "field": null,
+    "pass": true
+  }
+]

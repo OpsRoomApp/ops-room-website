@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 06:49:35 GMT
+Content-Type: image/png
+Content-Length: 59478
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cache-control: public, max-age=30
+x-content-type-options: nosniff
+X-Content-Type-Options: nosniff
+x-flightwatch-cache: miss
+x-flightwatch-state: not_found
+x-flightwatch-source: none
+x-flightwatch-tiles-rendered: 0
+x-flightwatch-tiles-cached: 18
+vary: Origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=eNHT3cp37skTxlJCmupAasegWlyEEkHs%2FLV0pI6bQhIxNNoSV8thX5L60xJ5aJKZz4jRLqv8KkN0jXrL1y%2F%2FrzlpIHfH%2FnoTardARJvfKF2KjXsE4yLgsBpQUCg3ANI%3D"}]}
+CF-RAY: a71f1afe2932f53e-FRA
+alt-svc: h3=":443"; ma=86400
+

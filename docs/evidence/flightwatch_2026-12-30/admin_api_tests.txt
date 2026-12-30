@@ -1,0 +1,144 @@
+C:\Users\badgu\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+VATSIM feed fetch failed: simulated outage
+E:\Ops Room Project\OPS_ROOM_v0_24_106_PUBLIC_BETA_BLACK_BOX_RC4_SOURCE_READY\OPS_ROOM_v0_24_106_SOURCE\opsroom-website\admin-api\tests\test_flightwatch.py:579: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  check("live image has real pixel variance", len(set(Image.open(io.BytesIO(live_png)).convert("RGB").resize((40, 24)).getdata())) > 20)
+=== flightwatch tests ===
+
+=== 1. Live VATSIM flight, render cache and tile cache ===
+  PASS  live map returns 200
+  PASS  live map is image/png
+  PASS  live map is 1200x675 PNG
+  PASS  live map well under Discord 8 MB limit
+  PASS  live state header
+  PASS  live source header is vatsim
+  PASS  first request is a cache miss
+  PASS  cache header public max-age=60
+  PASS  first render built self-hosted tiles
+  PASS  second request within 60 s is a cache hit
+  PASS  cache hit returns identical bytes
+  PASS  v= parameter does not break the cache key
+  PASS  re-render after cache clear is a miss
+  PASS  re-render reuses disk-cached tiles
+  PASS  after 60 s the map re-renders
+  PASS  VATSIM trail recorded on feed refresh
+  PASS  missing callsign rejected with 400
+  PASS  bad callsign rejected with 400
+  PASS  lowercase callsign accepted
+
+=== 2. No flight found ===
+  PASS  unknown callsign returns 200 PNG
+  PASS  unknown callsign state is not_found
+  PASS  unknown callsign source is none
+  PASS  not-found image is 1200x675
+  PASS  not-found image differs from live image
+  PASS  not-found checked time in Cache-Control
+  PASS  not-found result is cached for a short window
+  PASS  not-found cache expires
+
+=== 3. Feed down and stale feed ===
+  PASS  feed fetch failure is recorded
+  PASS  feed down returns PNG
+  PASS  feed down state header
+  PASS  feed down source is none
+  PASS  feed down image is 1200x675
+  PASS  stale VATSIM flight returns stale state
+  PASS  stale flight keeps vatsim source
+  PASS  stale image is 1200x675
+  PASS  stale feed with unknown callsign is feed_down
+  PASS  missing position returns 200 PNG
+  PASS  missing position state is no_position
+  PASS  missing position image differs from live
+  PASS  0,0 position is treated as no_position
+
+=== 4. Ops Room opt-in: pairing codes ===
+  PASS  code request missing callsign rejected
+  PASS  code request unknown field rejected
+  PASS  code request bad device_id rejected
+  PASS  code request bad callsign rejected
+  PASS  valid code request returns 200
+  PASS  code format XXXX-XXXX
+  PASS  code is short lived (600 s)
+  PASS  code bound to callsign
+  PASS  code response sets no-store
+  PASS  unknown code rejected with 403 unknown_code
+  PASS  code bound to the requesting machine
+  PASS  correct device claims code
+  PASS  claim returns bearer token
+  PASS  claim returns callsign
+  PASS  token response sets no-store
+  PASS  code is single use
+  PASS  expired code rejected with 403 code_expired
+  PASS  code issuance is rate limited
+
+=== 5. Ops Room opt-in: position validation ===
+  PASS  missing token rejected
+  PASS  unknown token rejected
+  PASS  missing field rejected
+  PASS  wrong extra field rejected
+  PASS  wrong field type rejected
+  PASS  boolean masquerading as number rejected
+  PASS  latitude out of range rejected
+  PASS  longitude out of range rejected
+  PASS  negative altitude rejected
+  PASS  altitude over range rejected
+  PASS  groundspeed over range rejected
+  PASS  heading over 360 rejected
+  PASS  bad aircraft type rejected
+  PASS  bad departure airport rejected
+  PASS  bad on_ground rejected
+  PASS  mismatched callsign rejected
+  PASS  invalid JSON rejected
+  PASS  invalid posts did not store a position
+  PASS  ops lookup is 404 before any valid position
+
+=== 6. Ops Room live map, trail, privacy and drop after quiet ===
+  PASS  valid position accepted
+  PASS  position response has next update hint
+  PASS  ops lookup returns active flight
+  PASS  ops lookup marks source opsroom
+  PASS  ops lookup has telemetry fields
+  PASS  ops lookup hidden fields not exposed
+  PASS  ops flight renders as live
+  PASS  ops map source header is opsroom
+  PASS  ops map cache header is 60 s max
+  PASS  ops map is 1200x675 PNG
+  PASS  VATSIM takes precedence when callsigns collide
+  PASS  ops map cached
+  PASS  second position accepted
+  PASS  short trail kept in memory
+  PASS  trail grows with movement
+  PASS  trail is capped to 8 points
+  PASS  no public list endpoint
+  PASS  no positions collection endpoint
+  PASS  no history endpoint
+  PASS  state is memory only (only basemap tiles on disk)
+  PASS  ops position has no device_id or token
+  PASS  ops flight drops after 120 s quiet (lookup 404)
+  PASS  position removed from memory
+  PASS  map returns not_found after quiet drop
+  PASS  flight visible before stop
+  PASS  stop accepted
+  PASS  stop returns callsign
+  PASS  stop removes the live position
+  PASS  map updates immediately after stop
+  PASS  reusing token after stop rejected
+  PASS  posting after stop rejected
+  PASS  stop without token rejected
+  PASS  stop with bad token rejected
+  PASS  expired token rejected
+  PASS  position posts are rate limited
+
+=== 7. Map geometry helpers ===
+  PASS  airport table loaded
+  PASS  airport lookup by ICAO
+  PASS  airport names keep only drawable glyphs
+  PASS  KJFK-EGLL great-circle distance is sane
+  PASS  great circle samples 73 points
+  PASS  great circle starts at departure
+  PASS  great circle ends at arrival
+  PASS  great circle bows north of the straight rhumb line
+  PASS  antimeridian flight renders
+  PASS  live image has real pixel variance
+
+=== 122 passed, 0 failed ===

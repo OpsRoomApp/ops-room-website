@@ -1,0 +1,9 @@
+tile png count: 63
+tile cache size: 292K
+sample files:
+/opt/opsroom-releases/flightwatch-tiles/2/0/0.png
+/opt/opsroom-releases/flightwatch-tiles/2/0/1.png
+/opt/opsroom-releases/flightwatch-tiles/2/0/2.png
+/opt/opsroom-releases/flightwatch-tiles/2/1/0.png
+/opt/opsroom-releases/flightwatch-tiles/2/1/1.png
+/opt/opsroom-releases/flightwatch-tiles/2/1/2.png

@@ -1,0 +1,7 @@
+...............Flightwatch edit failed for TEST123: temporary edit failure
+Flightwatch edit failed for TEST123: temporary edit failure
+.....
+----------------------------------------------------------------------
+Ran 20 tests in 1.475s
+
+OK
