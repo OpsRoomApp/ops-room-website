@@ -4,31 +4,31 @@
    No fake terminal bars, no glow text, no emoji, no walls of cards. */
 
 :root {
-  /* Surfaces */
-  --bg: #0a0b0d;
-  --bg-elev: #0f1115;
-  --surface: #14161b;
-  --surface-2: #191c22;
-  --surface-hover: #1e222a;
+  /* Surfaces: near-black navy with slightly lighter navy panels. */
+  --bg: #060a11;
+  --bg-elev: #0a1019;
+  --surface: #0e1622;
+  --surface-2: #131d2c;
+  --surface-hover: #1a2739;
 
   /* Borders */
-  --border: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --border: rgba(160, 190, 225, 0.12);
+  --border-strong: rgba(160, 190, 225, 0.22);
 
-  /* Text */
-  --text: #e8eaee;
-  --text-dim: #9aa1ad;
-  --text-faint: #7e8693;
+  /* Text: ice-blue range. */
+  --text: #d7e3f4;
+  --text-dim: #9eb0c7;
+  --text-faint: #7e90a8;
 
-  /* One accent */
-  --acc: #00bcd4;
-  --acc-dim: #0e9fb5;
-  --acc-soft: rgba(0, 188, 212, 0.12);
+  /* One cool blue accent. */
+  --acc: #58b7ff;
+  --acc-dim: #3c9be2;
+  --acc-soft: rgba(88, 183, 255, 0.13);
 
   /* Status */
-  --green: #22c55e;
-  --amber: #f5a623;
-  --red: #ff4d6a;
+  --green: #3fbf85;
+  --amber: #8fb9e0;
+  --red: #ff6b7a;
 
   /* Type */
   /* System fonts only: no external font request on the critical path. */
@@ -70,9 +70,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: transp
 input, textarea, select { font-family: inherit; }
 
 a { color: var(--acc); text-decoration: none; }
-a:hover { color: #4fd6e8; }
+a:hover { color: #8ad0ff; }
 
-::selection { background: var(--acc); color: #04161b; }
+::selection { background: var(--acc); color: #04111d; }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 
@@ -131,8 +131,8 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
 .btn:active:not(:disabled) { transform: translateY(1px); }
-.btn-primary { background: var(--acc); color: #04161b; }
-.btn-primary:hover { background: #3bcde0; color: #04161b; }
+.btn-primary { background: var(--acc); color: #04111d; }
+.btn-primary:hover { background: #7ac8ff; color: #04111d; }
 .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
 .btn-secondary:hover { background: var(--surface-hover); color: var(--text); }
 .btn-ghost { color: var(--text-dim); border-color: transparent; }
@@ -147,7 +147,7 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
-.text-link:hover { color: #4fd6e8; text-decoration-color: currentColor; }
+.text-link:hover { color: #8ad0ff; text-decoration-color: currentColor; }
 
 /* ---------- Surfaces ---------- */
 .surface {
@@ -190,13 +190,13 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
 }
 .pill--acc { color: var(--acc); border-color: rgba(0, 188, 212, 0.32); background: var(--acc-soft); }
 .pill--ok { color: var(--green); border-color: rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.08); }
-.pill--warn { color: var(--amber); border-color: rgba(245, 166, 35, 0.3); background: rgba(245, 166, 35, 0.08); }
+.pill--warn { color: var(--amber); border-color: rgba(143, 185, 224, 0.3); background: rgba(143, 185, 224, 0.08); }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
 
 /* ---------- Site header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(10, 11, 13, 0.84);
+  background: rgba(6, 10, 17, 0.86);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--border);
@@ -226,9 +226,9 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   margin-left: 0.4rem;
   padding: 0.1rem 0.4rem;
   border-radius: 999px;
-  border: 1px solid rgba(245, 166, 35, 0.35);
-  background: rgba(245, 166, 35, 0.08);
-  color: var(--amber);
+  border: 1px solid rgba(88, 183, 255, 0.35);
+  background: rgba(88, 183, 255, 0.08);
+  color: var(--acc);
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -428,38 +428,3 @@ h4 { font-size: 0.9375rem; line-height: 1.4; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
 }
-
-
-/* ---------- Warm landing and Pro surface (round r6) ----------
-   Scoped to the Home and Pro pages only (Layout adds .site-warm).
-   Other pages and the VATSIM FIDS component keep their existing tokens. */
-.site-warm {
-  --bg: #0c0b09;
-  --bg-elev: #12100d;
-  --surface: #17140f;
-  --surface-2: #1d1912;
-  --surface-hover: #242017;
-  --border: rgba(240, 227, 207, 0.11);
-  --border-strong: rgba(240, 227, 207, 0.22);
-  --text: #f2e9d8;
-  --text-dim: #b9ad99;
-  --text-faint: #8d8271;
-  --acc: #e6a23c;
-  --acc-dim: #c98a2c;
-  --acc-soft: rgba(230, 162, 60, 0.13);
-  --amber: #e6a23c;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-}
-.site-warm a { color: var(--acc); }
-.site-warm a:hover { color: #f3bd66; }
-.site-warm .site-header { background: rgba(12, 11, 9, 0.9); border-bottom-color: var(--border); }
-.site-warm .site-footer { background: var(--bg-elev); border-top-color: var(--border); }
-.site-warm .btn-primary { background: var(--acc); color: #1b1307; }
-.site-warm .btn-primary:hover { background: #f0b45a; color: #1b1307; }
-.site-warm .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
-.site-warm .btn-secondary:hover { background: var(--surface-2); color: var(--text); }
-.site-warm .site-link.active { color: var(--text); }
-.site-warm ::selection { background: var(--acc); color: #1b1307; }
-.site-warm :focus-visible { outline-color: var(--acc); }

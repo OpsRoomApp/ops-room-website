@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
-import useLatestVersion from '../hooks/useLatestVersion.js';
 import { PAGE_TITLES } from '../config/seo.js';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import HearTheCrew from '../components/HearTheCrew.jsx';
-import FreeProTable from '../components/FreeProTable.jsx';
-import { PRICE_EUR, PRO_LEADS, FREE_PACKS_LINE } from '../data/proOffer.js';
+import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
+import HomeLivePanel from '../components/HomeLivePanel.jsx';
+import HomeCabinDeck from '../components/HomeCabinDeck.jsx';
+import { PRICE_EUR, FREE_PACKS, PRO_PACK_COUNT } from '../data/proOffer.js';
+import { PACK_COUNT } from '../data/packs.js';
 import './home.css';
 
-/*
- * Home page, round r6 (2026-12-30).
- * Order: what it is, the unique first officer section with real audio, the
- * nine core modules, free proof, then Pro so the gap is visible, then download.
- * Warm amber and cream on near black, flat surfaces, one spacing scale.
- */
+/* OPS ROOM home page, round r7 (2026-12-30).
+   One static brand: near-black navy panels, ice-blue text, one cool blue
+   accent. No gold or amber, no airline colour switching. The page order is
+   hero with the live app panel, nine core rows, first officer, cabin and
+   ground crew, airline packs, modules, career, Pro, closing download. */
+
 const HERO_BULLETS = [
   'Charts, briefings and procedures in one place',
   'A talking first officer who runs checklists and makes the callouts',
@@ -21,11 +22,11 @@ const HERO_BULLETS = [
   'Live map, Flight Watch, career and logbook',
 ];
 
-const FEATURES = [
+const CORE_ROWS = [
   { name: 'First officer', line: 'Four voices who talk and answer PTT commands.' },
   { name: 'Checklists and callouts', line: 'Normal and non-normal checklists. Callouts from taxi to shutdown.' },
   { name: 'Cabin PA', line: 'Plays boarding, safety, taxi, takeoff and arrival PAs.' },
-  { name: 'Ground and GSX', line: (<>GSX Pro boarding, fueling and pushback on MSFS. <span className="home-nowrap">X-Plane 12</span> uses its own turnaround.</>) },
+  { name: 'Ground and GSX', line: 'GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.' },
   { name: 'Briefing', line: 'Route, weather, METAR, TAF and SimBrief OFP.' },
   { name: 'Charts', line: 'ChartFox and Navigraph charts in the PDF viewer.' },
   { name: 'Map and Flight Watch', line: 'VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.' },
@@ -33,18 +34,44 @@ const FEATURES = [
   { name: 'Flights and status', line: 'Dispatch plans route and fuel. Status Board shows the flight.' },
 ];
 
-const CHEMISTRY_STAGES = [
-  { name: 'Newcomer', hours: '0 hours', tone: 'Formal. Short, polite and by the book.' },
-  { name: 'Regular', hours: '1 hour together', tone: 'Friendly. Warmer callouts and a little small talk.' },
-  { name: 'Trusted', hours: '5 hours together', tone: 'Warm. More personal lines and the odd joke.' },
-  { name: 'Partner', hours: '20 hours together', tone: 'Casual. Roasts, memories and a crew that knows you.' },
+const MODULES = [
+  { name: 'Status Board', line: 'Active flight, weather and services at a glance.' },
+  { name: 'VATSIM FIDS', line: 'Live departures, arrivals and ATIS for any airport.' },
+  { name: 'Dispatch', line: 'Plan the route, fuel and load before you fly.' },
+  { name: 'Briefing', line: 'OFP, weather, NOTAMs and charts in one view.' },
+  { name: 'Flight Watch', line: 'Watch phase, fuel and progress during the flight.' },
+  { name: 'Performance', line: 'Takeoff, landing and fuel numbers for your aircraft.' },
+  { name: 'Runway Awareness', line: 'Runway and taxiway callouts in the cockpit.' },
+  { name: 'Network', line: 'VATSIM pilots, controllers and radio traffic.' },
+  { name: 'Map', line: 'Live traffic, navaids, airspace and airport surfaces.' },
+  { name: 'Datalink', line: 'CPDLC and ACARS messages in one place.' },
+  { name: 'Ground Control', line: 'Services, gates and pushback from one panel.' },
+  { name: 'Announcer', line: 'Cabin and PA announcements with real voices.' },
+  { name: 'Procedures', line: 'Normal and non-normal checklists at your side.' },
+  { name: 'Logbook', line: 'Every flight logged with landings and totals.' },
+  { name: 'Black Box', line: 'Record, replay and export the flight data.' },
+  { name: 'Career', line: 'Ranks, contracts, pay and a flying career.' },
+  { name: 'Cabin', line: 'Top-down cabin view with crew and passengers.', pro: true },
+  { name: 'Crew', line: 'First officers with voices, callouts and chemistry.', pro: true },
 ];
 
-const NOTIFY_HREF = 'mailto:support@opsroom.live?subject=Tell%20me%20when%20Ops%20Room%20Pro%20opens&body=Please%20tell%20me%20when%20Ops%20Room%20Pro%20opens.';
+const CAREER_STEPS = [
+  { name: 'Profile', line: 'Name, date of birth, home airport and airline. Up to eight profiles.' },
+  { name: 'Rank', line: 'Cadet to Check Captain. Hours, sectors, landing quality and pay move you up.' },
+  { name: 'Dispatch', line: 'Real routes for your airline, real-world schedules or your own route.' },
+  { name: 'SimBrief', line: 'Open SimBrief with the flight filled in. Matching plans show the Career flight label.' },
+  { name: 'Logbook', line: 'Every sector, landing and hour kept and charted.' },
+];
+
+const PRO_FEATURES = [
+  { name: 'Voices', line: 'Iris, Miles, Sana and Rex. Natural speech on every call.' },
+  { name: 'Airline packs', line: 'Airline callouts, cabin and ground announcements.' },
+  { name: 'Cabin simulation', line: 'Cabin crew and passengers, service and a PA score.' },
+  { name: 'Career', line: 'Up to 8 airline profiles, ranks, contracts and pay.' },
+  { name: 'Logbook', line: 'Every flight kept and charted, with cloud sync.' },
+];
 
 export default function Home() {
-  const version = useLatestVersion();
-
   return (
     <div className="home">
       <SEO
@@ -54,8 +81,9 @@ export default function Home() {
       />
 
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="container home-grid">
+        <div className="container home-hero-grid">
           <div className="home-hero-copy">
+            <p className="home-kicker">Cockpit operations suite for flight simulators</p>
             <h1 id="home-title">From cold and dark to shutdown, on one tablet.</h1>
             <p className="lead">
               Ops Room is your EFB, first officer, cabin and ground crew in MSFS 2020, 2024 and X-Plane 12. It stays with you from the first checklist to the last logbook entry.
@@ -65,193 +93,204 @@ export default function Home() {
             </ul>
             <div className="btn-row home-hero-actions">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <Link to="/pro" className="btn btn-secondary">See what Pro adds</Link>
+              <a href="#pro" className="btn btn-secondary">See Pro</a>
             </div>
-            <p className="home-meta">Free app for Windows 10 and 11. Pro is coming soon. Current app build v{version}.</p>
+            <p className="home-hero-note">Free download for Windows 10 and 11. No account needed.</p>
           </div>
-          <figure className="home-shot">
-            <img
-              src={shotWebp('status-board-099.png', 800)}
-              srcSet={shotWebpSet('status-board-099.png')}
-              sizes="(max-width: 900px) calc(100vw - 40px), 600px"
-              alt="OPS ROOM Status Board in the app, showing the active flight, route, flight details and advisories"
-              width={1600}
-              height={1000}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <figcaption>Status Board in OPS ROOM with a SimBrief flight loaded.</figcaption>
-          </figure>
+          <HomeLivePanel />
         </div>
       </section>
 
-      <section className="section home-fo" id="first-officer" aria-labelledby="fo-title">
-        <div className="container home-grid">
-          <div className="home-fo-head">
-            <h2 id="fo-title">Talk to your first officer. Chemistry grows as you fly.</h2>
-            <p>
-              A long cruise on your own is quiet. Your first officer answers you on the radio, runs
-              the callouts and remembers the hours you fly together. No other flight sim addon
-              does this.
-            </p>
-          </div>
-
-          <div className="home-fo-copy">
-            <h3>Press to talk, and they answer.</h3>
-            <p>
-              Ask for gear, flaps, heading, speed, altitude, autopilot and lights. They run normal
-              and non-normal checklists and call out from taxi to shutdown. Core callouts never
-              depend on chemistry.
-            </p>
-            <p>
-              Chemistry grows with real flight time together, completed flights, landings, landing
-              quality and time in the same airline profile. The tone moves from formal to casual.
-              Personal lines, roasts and memories of past flights open as it grows.
-            </p>
-          </div>
-
-          <div className="home-chem" aria-label="Chemistry levels">
-            <div className="home-chem-head">
-              <span>Level</span>
-              <span>Hours together</span>
-              <span>How they talk</span>
+      <section className="section home-does" id="features" aria-labelledby="features-title">
+        <div className="container">
+          <div className="home-section-head">
+            <div>
+              <h2 id="features-title">What OPS ROOM does.</h2>
             </div>
-            {CHEMISTRY_STAGES.map((stage) => (
-              <div className="home-chem-row" key={stage.name}>
-                <strong>{stage.name}</strong>
-                <span>{stage.hours}</span>
-                <span>{stage.tone}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="home-fo-audio">
-            <div className="home-fo-audio-head">
-              <h3>Hear all four.</h3>
-              <p>Real clips from the app. Each first officer has an introduction and a short radio call.</p>
-            </div>
-            <HearTheCrew />
-          </div>
-        </div>
-      </section>
-
-      <section className="section home-features" id="features" aria-labelledby="features-title">
-        <div className="container home-grid">
-          <div className="home-features-head">
-            <h2 id="features-title">What OPS ROOM does.</h2>
-            <p>Nine parts of the flight, from the first checklist to the last logbook entry.</p>
             <Link to="/features" className="text-link">See every module</Link>
           </div>
-          <ul className="home-features-list">
-            {FEATURES.map((f) => (
-              <li key={f.name} className="home-feature">
-                <h3 className="home-feature-name">{f.name}</h3>
-                <p className="home-feature-line">{f.line}</p>
+          <ul className="home-does-list">
+            {CORE_ROWS.map((row, index) => (
+              <li key={row.name} className="home-does-row">
+                <span className="home-does-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{row.name}</h3>
+                <p>{row.line}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section home-core" id="free" aria-labelledby="core-title">
-        <div className="container home-grid">
-          <div className="home-core-copy">
-            <h2 id="core-title">The core app is free. Not a trial.</h2>
-            <p>
-              Every VATSIM module stays free forever: FIDS, Network and Comms, Live Map, Datalink,
-              Ground Control and Runway Awareness. Status Board, Dispatch, Briefing, Flight Watch,
-              Performance, Procedures and Logbook are in the free download too.
-            </p>
-            <p>
-              Local announcer voices, six airline packs and the local logbook work without an
-              account. Install it, load a flight and fly.
-            </p>
-            <div className="btn-row">
-              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <Link to="/getting-started" className="text-link">Setup guide</Link>
+      <section className="section home-fo" id="first-officer" aria-labelledby="fo-title">
+        <div className="container">
+          <div className="home-section-head">
+            <div>
+              <p className="home-kicker">Your first officer</p>
+              <h2 id="fo-title">Talk to them about anything, or let them run the flight with you.</h2>
+              <p className="home-section-lead">Both are part of the crew. No other flight sim addon gives you a first officer who answers on the radio and remembers the hours you fly together.</p>
             </div>
           </div>
-          <figure className="home-core-shot">
-            <img
-              src={shotWebp('crew-099-150.png', 800)}
-              srcSet={shotWebpSet('crew-099-150.png')}
-              sizes="(max-width: 900px) calc(100vw - 40px), 560px"
-              alt="OPS ROOM Crew page in the app with Iris, Miles, Sana and Rex"
-              width={1600}
-              height={1000}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>First officer crew in OPS ROOM 0.99.</figcaption>
-          </figure>
+
+          <div className="home-highlights">
+            <article className="home-highlight">
+              <h3>Talk about anything</h3>
+              <p>Ask about the flight or anything else. Your first officer answers on push to talk, in their own voice, with their own personality.</p>
+            </article>
+            <article className="home-highlight">
+              <h3>Runs checklists and callouts</h3>
+              <p>Reads normal and non-normal checklists, makes the callouts from taxi to shutdown and sets gear, flaps, heading, speed, altitude, autopilot and lights.</p>
+            </article>
+          </div>
+
+          <div className="home-crew-head">
+            <div>
+              <h3>Meet the four.</h3>
+              <p>Real clips from the app. Play an intro or a short radio call for each first officer.</p>
+            </div>
+            <span className="home-crew-count">4 first officers · 8 clips</span>
+          </div>
+          <HearTheCrew />
+        </div>
+      </section>
+
+      <section className="section home-cabin" id="cabin" aria-labelledby="cabin-title">
+        <div className="container home-cabin-grid">
+          <div className="home-cabin-visual">
+            <HomeCabinDeck />
+          </div>
+          <div className="home-cabin-copy">
+            <div className="home-pro-heading">
+              <h2 id="cabin-title">Cabin and ground crew.</h2>
+              <span className="home-pro-badge">Pro</span>
+            </div>
+            <p className="home-section-lead">Cabin crew, passengers, announcements and service move with your flight. Ground crew handles the turn on the apron.</p>
+            <ul className="home-cabin-facts">
+              <li>Cabin crew greet, walk the aisle and run the service.</li>
+              <li>Passengers board, find their seats and leave.</li>
+              <li>PA announcements, seatbelt sign and cabin score follow the flight.</li>
+              <li>Ground services, fuel, catering and water run from Ground Control.</li>
+            </ul>
+            <div className="home-cabin-examples" aria-label="Two separate cabin controls">
+              <div className="home-pa-pill">
+                <span className="home-pa-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 8v4h3l4 3V5L7 8H4Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M14 7.5c1 .8 1 4.2 0 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+                </span>
+                <span><b>Cabin announcement</b><small>Plays a PA in the flight</small></span>
+              </div>
+              <div className="home-open-cabin">
+                <span><b>Open cabin</b><small>Opens the cabin deck</small></span>
+                <span className="home-open-arrow" aria-hidden="true">&#8250;</span>
+              </div>
+            </div>
+            <p className="home-cabin-note">Two separate controls in the app: one plays an announcement, the other opens the live cabin view.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section home-packs" id="airline-packs" aria-labelledby="packs-title">
+        <div className="container home-packs-grid">
+          <div className="home-packs-copy">
+            <h2 id="packs-title">Airline packs.</h2>
+            <p className="home-packs-number"><strong>{PACK_COUNT}</strong> packs in the library. <strong>{FREE_PACKS.length}</strong> are free. <strong>{PRO_PACK_COUNT}</strong> come with Pro.</p>
+            <p className="home-section-lead">Real airline announcements and backgrounds. Press a row to hear a clip from the airline packs.</p>
+            <div className="home-pack-chips" aria-label="Free airline packs">
+              {FREE_PACKS.map((code) => <span key={code} className="home-pack-chip">{code}</span>)}
+            </div>
+          </div>
+          <div className="home-packs-player">
+            <AnnouncementPlayer />
+          </div>
+        </div>
+      </section>
+
+      <section className="section home-modules" id="modules" aria-labelledby="modules-title">
+        <div className="container">
+          <div className="home-section-head">
+            <div>
+              <p className="home-kicker">Modules</p>
+              <h2 id="modules-title">Every part of the flight in one place.</h2>
+              <p className="home-section-lead">Open a module from the home grid or the rail. All of them share one flight.</p>
+            </div>
+          </div>
+          <div className="home-module-grid">
+            {MODULES.map((mod) => (
+              <article key={mod.name} className="home-module">
+                <div className="home-module-head">
+                  <h3>{mod.name}</h3>
+                  {mod.pro ? <span className="home-pro-tag">Pro</span> : null}
+                </div>
+                <p>{mod.line}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section home-career" id="career" aria-labelledby="career-title">
+        <div className="container home-career-grid">
+          <div className="home-career-copy">
+            <div className="home-pro-heading">
+              <h2 id="career-title">Career and logbook.</h2>
+              <span className="home-pro-badge">Pro</span>
+            </div>
+            <p className="home-section-lead">Build a pilot, pick an airline and rank, dispatch a route that the airline really flies, then load it in SimBrief. Every sector goes into your logbook.</p>
+            <p className="home-career-line">Cabin and crew are Pro too. The free app keeps the EFB, charts, Status Board, map, VATSIM FIDS and first officer basics.</p>
+          </div>
+          <div className="home-career-panel">
+            <ol className="home-career-steps">
+              {CAREER_STEPS.map((step, index) => (
+                <li key={step.name}>
+                  <span className="home-career-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <b>{step.name}</b>
+                    <p>{step.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       <section className="section home-pro" id="pro" aria-labelledby="pro-title">
-        <div className="container home-grid">
+        <div className="container home-pro-grid">
           <div className="home-pro-copy">
+            <p className="home-kicker">Ops Room Pro</p>
             <h2 id="pro-title">The complete cockpit.</h2>
-            <p className="home-pro-lead">
-              Free gives you a working EFB, a first officer, the cabin announcer and the whole
-              VATSIM side. Pro adds the voices, the airline packs, the cabin crew and passengers,
-              and the full career and logbook.
-            </p>
-            <div className="home-price-block">
-              <p className="home-price"><span className="home-price-cur">€</span>{PRICE_EUR}</p>
-              <p className="home-price-line">Including VAT. Paid once, not a subscription.</p>
-              <p className="home-price-small">Up to 6 PCs.</p>
+            <p className="home-section-lead">The voices, airline packs, cabin simulation, career and cloud logbook for the flights you fly most.</p>
+            <div className="home-pro-price-block">
+              <p className="home-pro-price"><span className="home-pro-cur">€</span>{PRICE_EUR} <em>paid once</em></p>
+              <p className="home-pro-tax">Including VAT. Not a subscription.</p>
             </div>
-            <p className="home-pro-state">
-              <span className="home-soon">Coming soon</span>
-              Checkout is not open yet. Nothing is charged today.
-            </p>
-            <div className="btn-row">
-              <a href={NOTIFY_HREF} className="btn btn-secondary">Email me when Pro opens</a>
-              <Link to="/pro" className="text-link">See everything in Pro</Link>
+            <div className="home-pro-actions">
+              <button type="button" className="btn btn-primary" disabled aria-disabled="true">Coming soon</button>
+              <Link to="/pro" className="text-link">See the Pro page</Link>
             </div>
+            <p className="home-pro-state">Checkout is not open yet. Nothing is charged today.</p>
           </div>
-          <div className="home-pro-list">
+          <div className="home-pro-features">
             <ul>
-              {PRO_LEADS.map((line) => <li key={line}>{line}</li>)}
+              {PRO_FEATURES.map((feature) => (
+                <li key={feature.name}>
+                  <b>{feature.name}</b>
+                  <p>{feature.line}</p>
+                </li>
+              ))}
             </ul>
-            <p className="home-note">{FREE_PACKS_LINE}</p>
-          </div>
-          <div className="home-compare">
-            <FreeProTable ariaLabel="Free and Pro features on the home page" />
+            <p className="home-pro-foot">Use on up to 6 PCs.</p>
           </div>
         </div>
       </section>
 
-      <section className="section home-download" id="download" aria-labelledby="download-title">
-        <div className="container home-grid">
-          <div className="home-download-copy">
-            <h2 id="download-title">Start with the free app.</h2>
-            <p>
-              Download for Windows, install, and load a SimBrief flight. MSFS 2020, 2024 and
-              X-Plane 12 are supported. No account is needed.
-            </p>
-            <div className="btn-row">
-              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <Link to="/pro" className="text-link">See what Pro adds</Link>
-            </div>
+      <section className="section home-cta" aria-labelledby="cta-title">
+        <div className="container home-cta-inner">
+          <div>
+            <h2 id="cta-title">Start with the free app.</h2>
+            <p>Download for Windows, install and load a SimBrief flight. MSFS 2020, MSFS 2024 and X-Plane 12 are supported.</p>
           </div>
-          <div className="home-setup">
-            <div className="home-setup-col">
-              <h3>MSFS 2020 and 2024</h3>
-              <p>
-                Install FSUIPC 7 or 8 before your first flight. SimConnect works as a fallback.
-                GSX Pro, the EFB app and the in-sim panel are MSFS only.
-              </p>
-              <Link to="/getting-started" className="text-link">MSFS setup guide</Link>
-            </div>
-            <div className="home-setup-col">
-              <h3>X-Plane 12</h3>
-              <p>
-                Uses the X-Plane local API and needs no FSUIPC. Telemetry, Flight Watch, Black Box,
-                logbook and radio tuning all work.
-              </p>
-              <Link to="/getting-started" className="text-link">X-Plane 12 setup</Link>
-            </div>
+          <div className="btn-row">
+            <Link to="/download" className="btn btn-primary">Download for Windows</Link>
+            <Link to="/getting-started" className="text-link">Setup guide</Link>
           </div>
         </div>
       </section>

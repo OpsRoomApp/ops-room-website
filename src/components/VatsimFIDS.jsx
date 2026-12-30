@@ -26,7 +26,7 @@ function acShort(ac) {
   return ac.length <= 4 ? ac : ac.slice(0, 5);
 }
 
-export default function VatsimFIDS({ defaultAirport = 'EGLL', compact = false }) {
+export default function VatsimFIDS({ defaultAirport = 'EGLL', compact = false, maxRows = 0 }) {
   const [airport, setAirport] = useState(defaultAirport);
   const [tab, setTab] = useState('departures');
   const [clock, setClock] = useState(zuluNow());
@@ -92,7 +92,8 @@ export default function VatsimFIDS({ defaultAirport = 'EGLL', compact = false })
     const list = tab === 'departures' ? feed.departures
               : tab === 'arrivals'   ? feed.arrivals
               : feed.prefiles;
-    return list.map((p) => {
+    const rows = maxRows > 0 ? list.slice(0, maxRows) : list;
+    return rows.map((p) => {
       const fp = p.flight_plan || {};
       const ac = acShort(fp.aircraft || p.planned_aircraft || '');
       const dest = fp.arrival || p.planned_destairport || '----';
@@ -128,7 +129,7 @@ export default function VatsimFIDS({ defaultAirport = 'EGLL', compact = false })
         spd: speedStr(p.groundspeed),
       };
     });
-  }, [feed, tab]);
+  }, [feed, tab, maxRows]);
 
   const counts = {
     departures: feed.departures.length,

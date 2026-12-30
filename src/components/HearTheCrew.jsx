@@ -2,49 +2,57 @@ import { useEffect, useRef, useState } from 'react';
 import './crew-studio.css';
 
 /*
- * Real first officer audio on the home page. Each first officer has two
- * recordings taken from the app sample folder: an introduction and a short
- * radio call. No synthetic lines and no invented transcripts. One shared
- * audio element with preload="none" means nothing loads until a play button
- * is pressed.
+ * Four first officer cards with their real app portraits and real listening
+ * clips. Intro and radio call are the matching app sample files. The radio
+ * call is the existing listening-page departure line, not the old seventy
+ * knots sample. No synthetic lines, no invented transcripts. One shared
+ * audio element with preload="none" means nothing loads until play is pressed.
  */
-const CLIP_VERSION = '2026-12-30e';
+const CLIP_VERSION = '2026-12-30f';
 
 const CREW = [
   {
     id: 'iris',
     name: 'Iris',
+    nationality: 'Spanish',
+    flag: 'es',
     meta: 'Bubbly, cheerful and friendly, with the occasional cute roast.',
     clips: [
-      { key: 'iris-intro', label: 'Introduction', src: `/audio/crew/iris-intro.mp3?v=${CLIP_VERSION}`, seconds: 13.9 },
-      { key: 'iris-sample', label: 'Radio call', src: `/audio/crew/iris-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.4 },
+      { key: 'iris-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/iris-intro.mp3?v=${CLIP_VERSION}`, seconds: 13.9 },
+      { key: 'iris-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/iris-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.4 },
     ],
   },
   {
     id: 'miles',
     name: 'Miles',
+    nationality: 'British',
+    flag: 'gb',
     meta: 'Relaxed veteran with a dry sense of humour who stays calm.',
     clips: [
-      { key: 'miles-intro', label: 'Introduction', src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`, seconds: 11.0 },
-      { key: 'miles-sample', label: 'Radio call', src: `/audio/crew/miles-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.6 },
+      { key: 'miles-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`, seconds: 11.0 },
+      { key: 'miles-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/miles-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.6 },
     ],
   },
   {
     id: 'sana',
     name: 'Sana',
+    nationality: 'Indian',
+    flag: 'in',
     meta: 'Warm, calm and reassuring, precise with every callout.',
     clips: [
-      { key: 'sana-intro', label: 'Introduction', src: `/audio/crew/sana-intro.mp3?v=${CLIP_VERSION}`, seconds: 12.9 },
-      { key: 'sana-sample', label: 'Radio call', src: `/audio/crew/sana-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.5 },
+      { key: 'sana-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/sana-intro.mp3?v=${CLIP_VERSION}`, seconds: 12.9 },
+      { key: 'sana-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/sana-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.5 },
     ],
   },
   {
     id: 'rex',
     name: 'Rex',
+    nationality: 'American',
+    flag: 'us',
     meta: 'Stern, by-the-book and no-nonsense, short and direct.',
     clips: [
-      { key: 'rex-intro', label: 'Introduction', src: `/audio/crew/rex-intro.mp3?v=${CLIP_VERSION}`, seconds: 13.1 },
-      { key: 'rex-sample', label: 'Radio call', src: `/audio/crew/rex-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.8 },
+      { key: 'rex-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/rex-intro.mp3?v=${CLIP_VERSION}`, seconds: 13.1 },
+      { key: 'rex-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/rex-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.8 },
     ],
   },
 ];
@@ -71,6 +79,52 @@ function PauseIcon() {
   );
 }
 
+function Flag({ code, label }) {
+  const title = `${label} flag`;
+  if (code === 'es') {
+    return (
+      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
+        <rect width="22" height="15" rx="2" fill="#c60b1e" />
+        <rect y="4" width="22" height="7" fill="#ffc400" />
+      </svg>
+    );
+  }
+  if (code === 'gb') {
+    return (
+      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
+        <rect width="22" height="15" rx="2" fill="#012169" />
+        <path d="M0 0 22 15M22 0 0 15" stroke="#fff" strokeWidth="3" />
+        <path d="M0 0 22 15M22 0 0 15" stroke="#c8102e" strokeWidth="1.4" />
+        <path d="M11 0v15M0 7.5h22" stroke="#fff" strokeWidth="5" />
+        <path d="M11 0v15M0 7.5h22" stroke="#c8102e" strokeWidth="3" />
+      </svg>
+    );
+  }
+  if (code === 'in') {
+    return (
+      <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
+        <rect width="22" height="5" rx="2" fill="#ff9933" />
+        <rect y="5" width="22" height="5" fill="#f7f7f7" />
+        <rect y="10" width="22" height="5" fill="#138808" />
+        <circle cx="11" cy="7.5" r="1.8" fill="none" stroke="#000080" strokeWidth="0.8" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="fo-flag" viewBox="0 0 22 15" role="img" aria-label={title}>
+      <rect width="22" height="15" rx="2" fill="#fff" />
+      {[1.5, 4.5, 7.5, 10.5, 13.5].map((y) => (
+        <rect key={y} y={y} width="22" height="1.5" fill="#b22234" />
+      ))}
+      <rect width="10" height="8" fill="#3c3b6e" />
+      <circle cx="3" cy="2.5" r="0.7" fill="#fff" />
+      <circle cx="6" cy="2.5" r="0.7" fill="#fff" />
+      <circle cx="4.5" cy="5" r="0.7" fill="#fff" />
+      <circle cx="7.5" cy="5" r="0.7" fill="#fff" />
+    </svg>
+  );
+}
+
 export default function HearTheCrew() {
   const audioRef = useRef(null);
   const [activeKey, setActiveKey] = useState(null);
@@ -79,8 +133,6 @@ export default function HearTheCrew() {
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
   const [announce, setAnnounce] = useState('');
-
-  const allClips = CREW.flatMap((c) => c.clips.map((clip) => ({ ...clip, name: c.name })));
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -166,13 +218,27 @@ export default function HearTheCrew() {
 
   return (
     <div className="crew-studio">
-      <ul className="crew-list" aria-label="First officers and their audio clips">
+      <ul className="crew-grid" aria-label="First officers and their audio clips">
         {CREW.map((person) => (
-          <li key={person.id} className="crew-item">
+          <li key={person.id} className="crew-card">
             <div className="crew-person">
-              <span className="crew-name">{person.name}</span>
-              <span className="crew-meta">{person.meta}</span>
+              <div className="crew-portrait">
+                <img
+                  src={`/crew/${person.id}.jpg`}
+                  alt={`${person.name}, OPS ROOM first officer`}
+                  width="360"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <Flag code={person.flag} label={person.nationality} />
+              </div>
+              <div className="crew-id">
+                <h3 className="crew-name">{person.name}</h3>
+                <p className="crew-role">{person.nationality} first officer</p>
+              </div>
             </div>
+            <p className="crew-meta">{person.meta}</p>
             <div className="crew-clips">
               {person.clips.map((clip) => {
                 const isActive = activeKey === clip.key;
@@ -185,9 +251,9 @@ export default function HearTheCrew() {
                   <button
                     key={clip.key}
                     type="button"
-                    className={`crew-clip${isActive ? ' is-active' : ''}${isPlaying ? ' is-playing' : ''}`}
+                    className={`crew-clip crew-clip--${clip.kind}${isActive ? ' is-active' : ''}${isPlaying ? ' is-playing' : ''}`}
                     onClick={() => toggle({ ...clip, name: person.name })}
-                    aria-label={`${isPlaying ? 'Pause' : 'Play'} ${person.name} ${clip.label.toLowerCase()}`}
+                    aria-label={`${isPlaying ? 'Pause' : 'Play'} ${person.name} ${clip.kind === 'intro' ? 'introduction' : 'radio call'}`}
                   >
                     <span className="crew-clip-icon" aria-hidden="true">
                       {isPlaying ? <PauseIcon /> : <PlayIcon />}
@@ -207,7 +273,6 @@ export default function HearTheCrew() {
       {error && <p className="crew-error" role="status">{error}</p>}
       <audio ref={audioRef} preload="none" aria-hidden="true" />
       <span className="sr-only" aria-live="polite">{announce}</span>
-      <span className="sr-only">{allClips.length} clips available.</span>
     </div>
   );
 }

@@ -137,8 +137,10 @@ function installRouteLayer(map, initialData) {
  * are reconciled in place on each feed poll; only the selected flight's route
  * is drawn so a busy network remains readable.
  */
-export default function CommunityMap() {
+export default function CommunityMap({ sampleFlights = null }) {
   const { flights, loading } = useCommunityLive();
+  const usingSample = !loading && flights.length === 0 && Array.isArray(sampleFlights) && sampleFlights.length > 0;
+  const shownFlights = usingSample ? sampleFlights : flights;
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const maplibreRef = useRef(null);
@@ -258,7 +260,7 @@ export default function CommunityMap() {
     if (!map || !maplibregl || !mapReady) return;
     const live = new Set();
 
-    for (const flight of flights) {
+    for (const flight of shownFlights) {
       const lat = Number(flight.latitude);
       const lon = Number(flight.longitude);
       if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
@@ -325,7 +327,7 @@ export default function CommunityMap() {
       if (!selectedEntry.popup.isOpen()) selectedEntry.popup.addTo(map);
     }
 
-    const selectedFlight = flights.find((flight) => String(flight.discord_id) === selectedId);
+    const selectedFlight = shownFlights.find((flight) => String(flight.discord_id) === selectedId);
     routeDataRef.current = selectedFlight ? routeData(selectedFlight) : EMPTY_ROUTE;
     const source = map.getSource(ROUTE_SOURCE_ID);
     if (source) source.setData(routeDataRef.current);
@@ -338,7 +340,7 @@ export default function CommunityMap() {
         fittedRef.current = true;
       }
     }
-  }, [flights, selectedId, mapReady]);
+  }, [shownFlights, selectedId, mapReady]);
 
   return (
     <div className="community-live community-map-panel">
@@ -348,7 +350,7 @@ export default function CommunityMap() {
         </div>
         <div className="fids-clock">
           <span className="clock-label">
-            {loading ? 'LOADING' : `${flights.length} AIRBORNE`}
+            {usingSample ? 'RECORDED SAMPLE · 30 DEC 2026' : loading ? 'LOADING' : `${shownFlights.length} AIRBORNE`}
           </span>
         </div>
       </div>
@@ -362,8 +364,8 @@ export default function CommunityMap() {
         ) : null}
       </div>
       <div className="fids-footer">
-        <span><span className="tag-dot" /> OPT-IN COMMUNITY FEED</span>
-        <span className="muted">SOURCE · OPS ROOM</span>
+        <span><span className="tag-dot" /> {usingSample ? 'RECORDED APP SAMPLE' : 'OPT-IN COMMUNITY FEED'}</span>
+        <span className="muted">{usingSample ? '30 DEC 2026' : 'SOURCE · OPS ROOM'}</span>
       </div>
     </div>
   );

@@ -2,14 +2,13 @@
    All selectors are scoped under .sb-mini. */
 
 .sb-mini {
-  --sb-acc-text: #7ee3f0;
+  --sb-acc-text: #9ad4ff;
   position: relative;
   min-width: 0;
   padding: 0.72rem 0.95rem 0.68rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
   background:
-    linear-gradient(180deg, rgba(0, 188, 212, 0.05), rgba(0, 188, 212, 0) 46%),
     var(--bg-elev);
   box-shadow: var(--shadow-md);
   color: var(--text);
@@ -76,7 +75,7 @@
 }
 
 .sb-mini-tab[aria-selected='true'] {
-  background: rgba(0, 188, 212, 0.14);
+  background: rgba(88, 183, 255, 0.14);
   color: var(--sb-acc-text);
 }
 
@@ -207,7 +206,7 @@
 }
 
 .sb-mini-fill {
-  background: linear-gradient(90deg, rgba(0, 188, 212, 0.45), var(--acc));
+  background: linear-gradient(90deg, rgba(88, 183, 255, 0.45), var(--acc));
   transition: width 1.25s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
@@ -228,7 +227,7 @@
 }
 
 .sb-mini-tick.is-past {
-  background: rgba(0, 188, 212, 0.6);
+  background: rgba(88, 183, 255, 0.62);
 }
 
 .sb-mini-plane {
@@ -239,7 +238,7 @@
   transform: translate(-50%, -50%);
   color: var(--sb-acc-text);
   transition: left 1.25s cubic-bezier(0.22, 0.8, 0.24, 1);
-  filter: drop-shadow(0 0 5px rgba(0, 188, 212, 0.45));
+  filter: drop-shadow(0 0 5px rgba(88, 183, 255, 0.45));
 }
 
 .sb-mini:not(.is-paused) .sb-mini-plane svg {
@@ -350,7 +349,7 @@
 }
 
 .sb-mini-step.is-current {
-  border-color: rgba(0, 188, 212, 0.28);
+  border-color: rgba(88, 183, 255, 0.3);
   background: var(--acc-soft);
   color: var(--text);
 }
@@ -358,7 +357,7 @@
 .sb-mini-step.is-current .sb-mini-step-dot {
   border-color: transparent;
   background: var(--acc);
-  box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.16);
+  box-shadow: 0 0 0 3px rgba(88, 183, 255, 0.16);
 }
 
 /* ---------- Motion ---------- */
