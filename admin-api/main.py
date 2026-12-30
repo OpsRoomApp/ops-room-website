@@ -6,6 +6,8 @@ GitHub OAuth JWT session.  Read endpoints are also authenticated.
 
 from __future__ import annotations
 
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -100,17 +102,23 @@ async def _startup() -> None:
     except Exception:
         pass
 
-# CORS: allow admin frontend, main website, and desktop app (localhost).
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://admin.opsroom.live",
-        "https://opsroom.live",
+# CORS (security round 2): production allows only our own domains. Local dev
+# origins are added only when ADMIN_DEV_CORS is explicitly enabled.
+_CORS_ORIGINS = [
+    "https://admin.opsroom.live",
+    "https://opsroom.live",
+    "https://www.opsroom.live",
+]
+if os.getenv("ADMIN_DEV_CORS", "").strip().lower() in ("1", "true", "yes"):
+    _CORS_ORIGINS += [
         "http://localhost:8080",
         "http://127.0.0.1:8080",
         "http://127.0.0.1:5173",
         "http://localhost:5173",
-    ],
+    ]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
