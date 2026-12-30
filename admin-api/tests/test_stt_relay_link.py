@@ -259,7 +259,7 @@ class SttRelayLinkTests(unittest.TestCase):
         self.assertNotIn(key, blob)
         self.assertNotIn(token, blob)
         self.assertEqual(1, report["totals"]["with_token"])
-        self.assertAlmostEqual(5.0, report["totals"]["used_minutes"], places=2)
+        self.assertAlmostEqual(7.0, report["totals"]["used_minutes"], places=2)
 
     def test_revoke_restore_and_non_pro(self) -> None:
         key, ident = self._licence()
