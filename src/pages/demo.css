@@ -124,3 +124,27 @@
   .demo-caption-nav { width: 100%; }
   .demo-caption-nav .btn { flex: 1 1 0; }
 }
+
+@media (max-width: 620px) {
+  /* Phone: all five tour stops stack in one static column, so none sits
+     in a hidden horizontal scroller. */
+  .demo-tour {
+    position: static;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+  .demo-step {
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    white-space: normal;
+  }
+}

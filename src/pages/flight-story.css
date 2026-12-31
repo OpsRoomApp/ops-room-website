@@ -143,6 +143,28 @@
 }
 
 @media (max-width: 620px) {
+  /* Phone: the rail is a static vertical stack, so every phase link is
+     visible without a hidden horizontal scroller. */
+  .fs-rail {
+    position: static;
+    overflow: visible;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+  .fs-rail ol { flex-direction: column; gap: 0.35rem; width: auto; }
+  .fs-rail-link {
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    white-space: normal;
+    background: var(--surface);
+  }
+  .fs-phase { scroll-margin-top: 12px; }
   .fs-p { font-size: 1rem; }
   .fs-phase h2 { max-width: none; }
   .fs-next { align-items: flex-start; gap: 1.25rem 3rem; }
