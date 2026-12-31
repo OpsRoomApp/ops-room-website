@@ -92,8 +92,8 @@
 }
 .fs-next h2 { margin-bottom: 0; }
 
-@media (max-width: 960px) {
-  /* Block flow, not grid rows: the sticky rail must travel with the whole story. */
+@media (max-width: 1023px) {
+  /* Block flow below 1024: the phase stack sits above the story. */
   .fs-layout { display: block; }
   .fs-body { margin-top: 1.25rem; }
   .fs-rail {
@@ -142,9 +142,9 @@
   .fs-shot { margin-top: 0; }
 }
 
-@media (max-width: 620px) {
-  /* Phone: the rail is a static vertical stack, so every phase link is
-     visible without a hidden horizontal scroller. */
+/* Below 1024: the rail is a static vertical stack, so every phase link is
+   visible without a hidden horizontal scroller. */
+@media (max-width: 1023px) {
   .fs-rail {
     position: static;
     overflow: visible;
@@ -158,6 +158,7 @@
   .fs-rail ol { flex-direction: column; gap: 0.35rem; width: auto; }
   .fs-rail-link {
     align-items: center;
+    min-height: 44px;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.5rem 0.85rem;
@@ -165,6 +166,9 @@
     background: var(--surface);
   }
   .fs-phase { scroll-margin-top: 12px; }
+}
+
+@media (max-width: 620px) {
   .fs-p { font-size: 1rem; }
   .fs-phase h2 { max-width: none; }
   .fs-next { align-items: flex-start; gap: 1.25rem 3rem; }

@@ -125,9 +125,9 @@
   .demo-caption-nav .btn { flex: 1 1 0; }
 }
 
-@media (max-width: 620px) {
-  /* Phone: all five tour stops stack in one static column, so none sits
-     in a hidden horizontal scroller. */
+/* Below 1024: all five tour stops stack in one static column, so none sits
+   in a hidden horizontal scroller. */
+@media (max-width: 1023px) {
   .demo-tour {
     position: static;
     flex-direction: column;
@@ -143,6 +143,7 @@
   .demo-step {
     justify-content: flex-start;
     width: 100%;
+    min-height: 44px;
     border-radius: 8px;
     padding: 0.5rem 0.85rem;
     white-space: normal;
