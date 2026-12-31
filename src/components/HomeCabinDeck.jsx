@@ -44,38 +44,37 @@ export function buildModel(code) {
   const nB = bands.length;
   const noseRows = 6;
   const tailRows = 9;
-  const cols = noseRows + L.rows + tailRows;
-  const W = 960;
-  const padX = 34;
-  const sx = (W - padX * 2) / cols;
-  const xOf = (c) => padX + (c + 0.5) * sx;
-  const colOfRow = (row) => noseRows - 1 + row;
-  // Owner reference a320-outline.svg: viewBox 0 0 2000 700, centreline y=350,
-  // straight sides x=200..1560 at y=290/410, nose tip x=20, tail end x=1908,
-  // stub tips y=120/580. One uniform scale maps the straight hull onto the
-  // cabin rows, so the outline keeps the exact reference shape.
-  const rowLeft = xOf(noseRows - 1) - sx / 2;
-  const rowRight = xOf(noseRows + L.rows - 1) + sx / 2;
-  const k = (rowRight - rowLeft) / 1360;
-  const fusH = 120 * k;
-  const half = fusH / 2;
-  const bandH = Math.max(2.6, (fusH - 8) / nB);
+  const padX = 24;
+  // The seat map sets the size: real 3-3 row pitch, seat cells and aisle in
+  // viewBox units. The hull is drawn around this width with a small wall margin.
+  const sx = 36;
+  const bandH = 22;
+  const rowLeft = padX + (noseRows - 1) * sx;
+  const rowRight = rowLeft + L.rows * sx;
+  const kx = (rowRight - rowLeft) / 1360;
   const bayH = nB * bandH;
-  const cy = Math.ceil(230 * k + 16);
+  const wallMargin = 8;
+  const fusH = bayH + wallMargin * 2;
+  const half = fusH / 2;
+  const sy = half / 60;
+  const cy = Math.ceil(230 * sy + 20);
   const H = cy * 2;
-  const y0 = cy - bayH / 2;
-  const yOf = (b) => y0 + (b + 0.5) * bandH;
+  const W = Math.ceil(rowRight + 348 * kx + padX + 1);
   const x0 = padX;
   const x1 = W - padX;
+  const y0 = cy - bayH / 2;
+  const xOf = (c) => padX + (c + 0.5) * sx;
+  const yOf = (b) => y0 + (b + 0.5) * bandH;
+  const colOfRow = (row) => noseRows - 1 + row;
   const top = cy - half;
   const bot = cy + half;
-  const noseX = x0 + sx * noseRows;
-  const tailX = x1 - sx * tailRows;
-  const tx = (x) => +(rowLeft + (x - 200) * k).toFixed(2);
-  const ty = (y) => +(cy + (y - 350) * k).toFixed(2);
+  const noseX = rowLeft;
+  const tailX = rowRight + sx;
+  const tx = (x) => +(rowLeft + (x - 200) * kx).toFixed(2);
+  const ty = (y) => +(cy + (y - 350) * sy).toFixed(2);
 
-  // Fuselage path from the owner's reference, straight sides x=200..1560,
-  // long elliptical nose to x=20, tapered tail cone to the blunt end x=1908.
+  // Fuselage path around the seat map: straight sides, long elliptical nose,
+  // tapered tail cone to the blunt end. Owner a320-outline.svg shape.
   const hull = [
     `M ${tx(200)},${ty(290)}`,
     `C ${tx(150)},${ty(292)} ${tx(90)},${ty(300)} ${tx(60)},${ty(320)}`,
@@ -94,9 +93,10 @@ export function buildModel(code) {
   const stubTop = [[760, 292], [880, 120], [1010, 120], [1010, 132], [940, 292]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
   const stubBot = [[760, 408], [880, 580], [1010, 580], [1010, 568], [940, 408]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
   const pods = [[890, 176], [890, 494]].map((q) => ({
-    x: tx(q[0]), y: ty(q[1]), w: +(86 * k).toFixed(2), h: +(30 * k).toFixed(2), rx: +(15 * k).toFixed(2),
+    x: tx(q[0]), y: ty(q[1]), w: +(86 * kx).toFixed(2), h: +(30 * sy).toFixed(2), rx: +(15 * sy).toFixed(2),
   }));
-  const stroke = +(6 * k).toFixed(2);
+  const stroke = +(4.6 * kx).toFixed(2);
+  const cockpit = `M ${tx(96)},${ty(350 - 17)} L ${tx(170)},${ty(350 - 26)} L ${tx(170)},${ty(350 + 26)} L ${tx(96)},${ty(350 + 17)} Z`;
 
   const seats = [];
   for (let row = 0; row < L.rows; row += 1) {
@@ -108,15 +108,39 @@ export function buildModel(code) {
     });
   }
 
-  const crossCol = code === 'A320' ? noseRows - 2 : noseRows - 2;
+  const classGroups = [];
+  let gr = 0;
+  [['first', 'FIRST'], ['business', 'BUSINESS'], ['premium', 'PREMIUM'], ['economy', 'ECONOMY']].forEach(([cls, label]) => {
+    const n = L.classes[cls] || 0;
+    if (!n) return;
+    classGroups.push({
+      cls, label, r0: gr, r1: gr + n - 1,
+      x0: xOf(colOfRow(gr)) - sx / 2,
+      x1: xOf(colOfRow(gr + n - 1)) + sx / 2,
+    });
+    gr += n;
+  });
+  const yourSeat = code === 'A320' ? '12A' : '14A';
+  const doorCol = noseRows - 1 - 0.6;
+
+  // Forward and aft galleys and lavatories, placed in the nose and tail cone
+  // clear of the seat map. Reference coordinates mapped with the hull.
   const galleys = [
-    { x: xOf(crossCol), y: top + 13 }, { x: xOf(noseRows + L.rows + 1), y: bot - 13 },
+    { x: tx(149), y: ty(318) }, { x: tx(1631), y: ty(344) },
+  ];
+  const stations = [
+    { kind: 'galley', label: 'GALLEY', x: tx(110), y: ty(306), w: +(78 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
+    { kind: 'lav', label: 'LAV', x: tx(112), y: ty(366), w: +(30 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
+    { kind: 'lav', label: 'LAV', x: tx(148), y: ty(366), w: +(30 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
+    { kind: 'lav', label: 'LAV', x: tx(1586), y: ty(306), w: +(30 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
+    { kind: 'lav', label: 'LAV', x: tx(1626), y: ty(306), w: +(30 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
+    { kind: 'galley', label: 'GALLEY', x: tx(1582), y: ty(332), w: +(84 * kx).toFixed(2), h: +(24 * sy).toFixed(2) },
   ];
 
   function paxPath(seat, index) {
     const pts = [];
     const aisleB = aisleBands[0];
-    const startCol = Math.min(noseRows - 1 + index * 2.2, seat.col);
+    const startCol = Math.min(doorCol + index * 2.2, seat.col);
     for (let c = Math.floor(startCol); c <= seat.col; c += 1) pts.push([c, aisleB]);
     const dir = seat.band > aisleB ? 1 : -1;
     for (let b = aisleB + dir; b !== seat.band + dir; b += dir) pts.push([seat.col, b]);
@@ -135,19 +159,34 @@ export function buildModel(code) {
   const cruiseEnd = boardEnd + 15;
 
   return {
-    L, W, H, cy, top, bot, fusH, hull, tailTop, tailBot, stubTop, stubBot, pods, stroke, k, galleys,
-    seats, bands, aisleBands, sx, bandH, xOf, yOf, noseX, tailX, boarders, boardEnd, cruiseEnd,
-    seatFill(cls) {
-      if (cls === 'first') return 'rgba(88,183,255,.34)';
-      if (cls === 'business') return 'rgba(88,183,255,.18)';
-      if (cls === 'premium') return 'rgba(160,190,225,.11)';
-      return 'rgba(160,190,225,.065)';
+    L, W, H, cy, top, bot, fusH, hull, tailTop, tailBot, stubTop, stubBot, pods, stroke, cockpit, galleys,
+    seats, bands, aisleBands, sx, bandH, bayH, rowLeft, rowRight, xOf, yOf, noseX, tailX, boarders, boardEnd, cruiseEnd, stations,
+    classGroups, yourSeat, doorCol,
+    seatFill(cls, state) {
+      if (state === 'yours') return 'rgba(88,183,255,.62)';
+      if (state === 'occupied') {
+        if (cls === 'first') return 'rgba(88,183,255,.46)';
+        if (cls === 'business') return 'rgba(88,183,255,.32)';
+        if (cls === 'premium') return 'rgba(150,190,235,.28)';
+        return 'rgba(118,158,198,.28)';
+      }
+      if (cls === 'first') return 'rgba(88,183,255,.13)';
+      if (cls === 'business') return 'rgba(88,183,255,.10)';
+      if (cls === 'premium') return 'rgba(160,190,225,.07)';
+      return 'rgba(120,150,185,.045)';
     },
-    seatStroke(cls) {
-      if (cls === 'first') return 'rgba(88,183,255,.8)';
-      if (cls === 'business') return 'rgba(88,183,255,.46)';
-      if (cls === 'premium') return 'rgba(160,190,225,.28)';
-      return 'rgba(160,190,225,.2)';
+    seatStroke(cls, state) {
+      if (state === 'yours') return '#d8ecff';
+      if (state === 'occupied') {
+        if (cls === 'first') return 'rgba(88,183,255,.88)';
+        if (cls === 'business') return 'rgba(88,183,255,.62)';
+        if (cls === 'premium') return 'rgba(170,205,240,.55)';
+        return 'rgba(150,185,220,.45)';
+      }
+      if (cls === 'first') return 'rgba(88,183,255,.38)';
+      if (cls === 'business') return 'rgba(88,183,255,.28)';
+      if (cls === 'premium') return 'rgba(160,190,225,.24)';
+      return 'rgba(140,170,200,.20)';
     },
   };
 }
@@ -181,7 +220,7 @@ function sceneAt(model, t) {
   let trolley = null;
   let phase = 'Boarding';
   if (boarding) {
-    crew.push({ id: 'c0', x: model.xOf(0.6), y: model.yOf(aisleB) + 7, task: 'door' });
+    crew.push({ id: 'c0', x: model.xOf(model.doorCol), y: model.yOf(aisleB) + 7, task: 'door' });
   } else {
     phase = 'Cruise service';
     const rowStart = 2;
@@ -234,9 +273,13 @@ export default function HomeCabinDeck() {
   const { pax, crew, trolley, phase } = frame;
   const seated = new Set(pax.filter((p) => p.state === 'seated').map((p) => `${p.seat.row}-${p.seat.letter}`));
   const cruiseOcc = !frame.boarding;
-  const seatW = Math.max(4, m.sx * 0.64);
-  const seatH = m.bandH * 0.62;
-  const personR = Math.max(2.2, Math.min(3.4, m.bandH * 0.24));
+  const seatW = m.sx * 0.66;
+  const seatH = m.bandH * 0.66;
+  const personR = Math.max(3.6, Math.min(7.2, m.bandH * 0.30));
+  const crewR = m.bandH * 0.36;
+  const crewRing = m.bandH * 0.60;
+  const walkR = m.bandH * 0.30;
+  const walkRing = m.bandH * 0.54;
 
   return (
     <div className="cabin-deck" role="img" aria-label={`Top-down ${m.L.code} cabin deck: ${m.L.rows} rows, ${m.L.capacity} seats, ${phase.toLowerCase()}`} ref={wrapRef}>
@@ -248,6 +291,7 @@ export default function HomeCabinDeck() {
           ))}
         </div>
       </div>
+      <div className="cabin-deck-scroll">
       <svg viewBox={`0 0 ${m.W} ${m.H}`} className="cabin-deck-svg" aria-hidden="true" focusable="false">
         <defs>
           <pattern id="deck-grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -271,40 +315,52 @@ export default function HomeCabinDeck() {
           <rect key={i} x={q.x} y={q.y} width={q.w} height={q.h} rx={q.rx} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 4 / 6).toFixed(2)} />
         ))}
         {/* cabin floor */}
-        <rect x={m.xOf(0.8)} y={m.yOf(0) - 8} width={m.xOf(m.L.rows + 5) - m.xOf(0.8)} height={m.bandH * m.bands.length + 16} rx="7" fill="#121a22" stroke="rgba(160,190,225,.08)" />
-        {m.galleys.map((g, i) => (
-          <g key={`g${i}`}>
-            <rect x={g.x - m.sx * 1.1} y={g.y - 7} width={m.sx * 2.2} height="14" rx="2" fill="rgba(160,190,225,.07)" stroke="rgba(160,190,225,.22)" />
-            <line x1={g.x - m.sx * 0.7} y1={g.y} x2={g.x + m.sx * 0.7} y2={g.y} stroke="rgba(160,190,225,.35)" strokeWidth="1" />
+        <rect x={m.rowLeft} y={m.cy - m.bayH / 2 + 1} width={m.rowRight - m.rowLeft} height={m.bayH - 2} rx="6" fill="#121a22" stroke="rgba(160,190,225,.10)" />
+        {m.stations.map((q, i) => (
+          <g key={`st${i}`}>
+            <rect x={q.x} y={q.y} width={q.w} height={q.h} rx="2.5" fill={q.kind === 'galley' ? 'rgba(160,190,225,.11)' : 'rgba(88,183,255,.09)'} stroke={q.kind === 'galley' ? 'rgba(170,200,232,.42)' : 'rgba(140,185,225,.40)'} strokeWidth="1.2" />
+            <text x={q.x + q.w / 2} y={q.y + q.h / 2} textAnchor="middle" dominantBaseline="central" fill="rgba(196,220,245,.88)" fontFamily="var(--font-mono), monospace" fontSize={q.kind === 'galley' ? +(q.h * 0.42).toFixed(1) : +Math.min(q.h * 0.42, q.w / 2.1).toFixed(1)} letterSpacing="0.5">{q.label}</text>
           </g>
+        ))}
+
+        {/* class bands, tinted and labelled in the aisle */}
+        {m.classGroups.map((q) => (
+          <rect key={`cb${q.cls}`} x={q.x0} y={m.cy - m.bayH / 2 + 1} width={q.x1 - q.x0} height={m.bayH - 2} fill={q.cls === 'first' ? 'rgba(88,183,255,.055)' : q.cls === 'business' ? 'rgba(88,183,255,.032)' : q.cls === 'premium' ? 'rgba(160,190,225,.030)' : 'rgba(160,190,225,.012)'} />
         ))}
 
         {/* aisles, with the used aisle clearly marked during service */}
         {m.aisleBands.map((ab, i) => (
           <g key={`a${i}`}>
-            <rect x={m.xOf(0.4)} y={m.yOf(ab) - m.bandH * 0.5} width={m.xOf(6 + m.L.rows + 1) - m.xOf(0.4)} height={m.bandH} fill={i === 0 ? 'rgba(88,183,255,.075)' : 'rgba(88,183,255,.035)'} />
-            <line x1={m.xOf(0.6)} y1={m.yOf(ab)} x2={m.xOf(6 + m.L.rows + 1)} y2={m.yOf(ab)} stroke="rgba(140,180,215,.28)" strokeWidth="1" strokeDasharray="5 7" />
+            <rect x={m.rowLeft} y={m.yOf(ab) - m.bandH * 0.5} width={m.rowRight - m.rowLeft} height={m.bandH} fill={i === 0 ? 'rgba(88,183,255,.08)' : 'rgba(88,183,255,.04)'} />
+            <line x1={m.rowLeft} y1={m.yOf(ab)} x2={m.rowRight} y2={m.yOf(ab)} stroke="rgba(140,180,215,.30)" strokeWidth="1" strokeDasharray="5 7" />
           </g>
+        ))}
+        {m.classGroups.map((q) => (
+          <text key={`cl${q.cls}`} x={q.x0 + m.bandH * 0.35} y={m.yOf(m.aisleBands[0]) + m.bandH * 0.18} fill="rgba(170,205,235,.82)" fontFamily="var(--font-mono), monospace" fontSize={m.bandH * 0.48} letterSpacing="0.8">{q.label}</text>
         ))}
 
         {/* doors */}
         {[m.noseX - m.sx * 0.6, m.tailX - m.sx * 1.2].map((x, i) => (
           <g key={`d${i}`}>
-            <rect x={x - 2.5} y={m.top - 2} width="5" height="11" rx="2" fill="#58b7ff" opacity=".75" />
-            <rect x={x - 2.5} y={m.bot - 9} width="5" height="11" rx="2" fill="#58b7ff" opacity=".75" />
+            <rect x={x - 3} y={m.top - 1} width="6" height="12" rx="2" fill="#58b7ff" opacity=".8" />
+            <rect x={x - 3} y={m.bot - 11} width="6" height="12" rx="2" fill="#58b7ff" opacity=".8" />
           </g>
         ))}
 
-        {/* seats and seated people */}
+        {/* seats with state colours: free dim, occupied bright with a person, your seat in light blue */}
         {m.seats.map((s) => {
+          const yours = s.id === m.yourSeat;
           const occ = seated.has(`${s.row}-${s.letter}`) || (cruiseOcc && (s.row + s.letter.charCodeAt(0)) % 3 !== 0);
+          const state = yours ? 'yours' : (occ ? 'occupied' : 'free');
           return (
             <g key={s.id}>
-              <rect x={s.x - seatW / 2} y={s.y - seatH / 2} width={seatW} height={seatH} rx="2" fill={m.seatFill(s.cls)} stroke={m.seatStroke(s.cls)} strokeWidth="0.7" />
-              {occ ? (
+              <rect x={s.x - seatW / 2} y={s.y - seatH / 2} width={seatW} height={seatH} rx="3" fill={m.seatFill(s.cls, state)} stroke={m.seatStroke(s.cls, state)} strokeWidth={yours ? 1.8 : 1} />
+              {yours ? (
+                <circle cx={s.x} cy={s.y - personR * 0.15} r={personR * 0.55} fill="#0b111a" stroke="#d8ecff" strokeWidth="1.4" />
+              ) : occ ? (
                 <g>
-                  <circle cx={s.x} cy={s.y - personR * 0.25} r={personR} fill="#e2ecf8" opacity=".9" />
-                  <path d={`M ${s.x - personR * 1.25} ${s.y + personR * 1.15} Q ${s.x} ${s.y + personR * 0.25} ${s.x + personR * 1.25} ${s.y + personR * 1.15}`} fill="none" stroke="#a9c2da" strokeWidth={Math.max(0.9, personR * 0.55)} strokeLinecap="round" />
+                  <circle cx={s.x} cy={s.y - personR * 0.28} r={personR} fill="#eef5fd" opacity=".96" />
+                  <path d={`M ${s.x - personR * 1.22} ${s.y + personR * 1.12} Q ${s.x} ${s.y + personR * 0.22} ${s.x + personR * 1.22} ${s.y + personR * 1.12}`} fill="none" stroke="#b9d0e6" strokeWidth={Math.max(1.1, personR * 0.55)} strokeLinecap="round" />
                 </g>
               ) : null}
             </g>
@@ -314,31 +370,33 @@ export default function HomeCabinDeck() {
         {/* service trolley in the active aisle */}
         {trolley ? (
           <g>
-            <rect x={trolley.x - m.sx * 1.35} y={trolley.y - m.bandH * 0.42} width={m.sx * 2.7} height={m.bandH * 0.84} rx="3.5" fill="#1e3244" stroke="#9fd0ff" strokeWidth="1.4" />
-            <line x1={trolley.x - m.sx * 1.05} y1={trolley.y - m.bandH * 0.16} x2={trolley.x + m.sx * 1.05} y2={trolley.y - m.bandH * 0.16} stroke="#9fd0ff" strokeWidth="0.9" />
-            <line x1={trolley.x - m.sx * 1.05} y1={trolley.y + m.bandH * 0.16} x2={trolley.x + m.sx * 1.05} y2={trolley.y + m.bandH * 0.16} stroke="#9fd0ff" strokeWidth="0.9" />
-            <circle cx={trolley.x - m.sx * 0.85} cy={trolley.y + m.bandH * 0.44} r="2" fill="#9fd0ff" />
-            <circle cx={trolley.x + m.sx * 0.85} cy={trolley.y + m.bandH * 0.44} r="2" fill="#9fd0ff" />
+            <rect x={trolley.x - m.sx * 1.3} y={trolley.y - m.bandH * 0.46} width={m.sx * 2.6} height={m.bandH * 0.92} rx="5" fill="#26536f" stroke="#cfeaff" strokeWidth="2.2" />
+            <line x1={trolley.x - m.sx * 1.02} y1={trolley.y - m.bandH * 0.18} x2={trolley.x + m.sx * 1.02} y2={trolley.y - m.bandH * 0.18} stroke="#cfeaff" strokeWidth="1.3" />
+            <line x1={trolley.x - m.sx * 1.02} y1={trolley.y + m.bandH * 0.18} x2={trolley.x + m.sx * 1.02} y2={trolley.y + m.bandH * 0.18} stroke="#cfeaff" strokeWidth="1.3" />
+            <line x1={trolley.x} y1={trolley.y - m.bandH * 0.36} x2={trolley.x} y2={trolley.y + m.bandH * 0.36} stroke="#cfeaff" strokeWidth="1" opacity=".7" />
+            <circle cx={trolley.x - m.sx * 0.82} cy={trolley.y + m.bandH * 0.46} r={m.bandH * 0.11} fill="#cfeaff" />
+            <circle cx={trolley.x + m.sx * 0.82} cy={trolley.y + m.bandH * 0.46} r={m.bandH * 0.11} fill="#cfeaff" />
           </g>
         ) : null}
 
         {crew.map((c) => (
           <g key={c.id}>
-            <circle cx={c.x} cy={c.y} r="5" fill="#58b7ff" stroke="#cfe8ff" strokeWidth="0.8" />
-            <circle cx={c.x} cy={c.y} r="8.4" fill="none" stroke="rgba(88,183,255,.45)" strokeWidth="1" />
+            <circle cx={c.x} cy={c.y} r={crewR} fill="#58b7ff" stroke="#e3f2ff" strokeWidth="1.3" />
+            <circle cx={c.x} cy={c.y} r={crewRing} fill="none" stroke="rgba(88,183,255,.55)" strokeWidth="1.2" />
           </g>
         ))}
 
         {pax.map((p) => (p.state === 'seated' ? null : (
           <g key={p.id}>
-            <circle cx={p.x} cy={p.y} r="4.3" fill={p.state === 'wait' ? '#a9c9e8' : '#e2ecf8'} />
-            {p.state === 'walk' ? <circle cx={p.x} cy={p.y} r="7" fill="none" stroke="rgba(215,227,244,.3)" strokeWidth="0.8" /> : null}
+            <circle cx={p.x} cy={p.y} r={walkR} fill={p.state === 'wait' ? '#a9c9e8' : '#eef5fd'} stroke="#0f1720" strokeWidth="0.8" />
+            {p.state === 'walk' ? <circle cx={p.x} cy={p.y} r={walkRing} fill="none" stroke="rgba(215,227,244,.45)" strokeWidth="1" /> : null}
           </g>
         )))}
 
         {/* cockpit glazing in the rounded nose */}
-        <path d={`M ${m.xOf(0.6)} ${m.cy - 6} L ${m.xOf(3.2)} ${m.cy - 9} L ${m.xOf(3.2)} ${m.cy + 9} L ${m.xOf(0.6)} ${m.cy + 6} Z`} fill="#1a252e" stroke="#3b4c5a" strokeWidth="0.9" />
+        <path d={m.cockpit} fill="#1a252e" stroke="#3b4c5a" strokeWidth="1.2" />
       </svg>
+      </div>
       <div className="cabin-deck-legend" aria-hidden="true">
         <span><i className="key key--pax" /> Passenger</span>
         <span><i className="key key--crew" /> Cabin crew</span>
