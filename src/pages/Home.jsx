@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
+import { shotWebp, shotWebpSet } from '../config/shots.js';
 import HearTheCrew from '../components/HearTheCrew.jsx';
 import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import HomeLivePanel from '../components/HomeLivePanel.jsx';
@@ -9,43 +10,57 @@ import { PRICE_EUR, FREE_PACKS, PRO_PACK_COUNT } from '../data/proOffer.js';
 import { PACK_COUNT } from '../data/packs.js';
 import './home.css';
 
-/* OPS ROOM home page, round r7 (2026-12-30).
+/* OPS ROOM home page, round r9 (2026-12-31).
    One static brand: near-black navy panels, ice-blue text, one cool blue
-   accent. No gold or amber, no airline colour switching. The page order is
-   hero with the live app panel, nine core rows, first officer, cabin and
-   ground crew, airline packs, modules, career, Pro, closing download. */
+   accent. The hero leads with the live app panel and a real Status Board
+   screenshot. Modules are grouped by where they sit in a flight. */
 
 const CORE_ROWS = [
   { name: 'First officer', line: 'Four voices who talk and answer PTT commands.' },
-  { name: 'Checklists and callouts', line: 'Normal and non-normal checklists. Callouts from taxi to shutdown.' },
+  { name: 'Checklists and callouts', line: 'Procedures for every phase, from taxi to shutdown.' },
   { name: 'Cabin PA', line: 'Plays boarding, safety, taxi, takeoff and arrival PAs.' },
   { name: 'Ground and GSX', line: 'GSX Pro boarding, fueling and pushback on MSFS. X-Plane 12 uses its own turnaround.' },
   { name: 'Briefing', line: 'Route, weather, METAR, TAF and SimBrief OFP.' },
   { name: 'Charts', line: 'ChartFox and Navigraph charts in the PDF viewer.' },
-  { name: 'Map and Flight Watch', line: 'VATSIM traffic, navaids and airspace, plus Flight Watch for phase and fuel.' },
+  { name: 'Map and Flight Watch', line: 'Online traffic, waypoints, airspace and fuel tracking.' },
   { name: 'Career and logbook', line: 'Seven ranks, Cadet to Check Captain. Every flight logged.' },
-  { name: 'Flights and status', line: 'Dispatch plans route and fuel. Status Board shows the flight.' },
+  { name: 'Flights and status', line: 'Plans the route and fuel. The board shows progress.' },
 ];
 
-const MODULES = [
-  { name: 'Status Board', line: 'Active flight, weather and services at a glance.' },
-  { name: 'VATSIM FIDS', line: 'Live departures, arrivals and ATIS for any airport.' },
-  { name: 'Dispatch', line: 'Plan the route, fuel and load before you fly.' },
-  { name: 'Briefing', line: 'OFP, weather, NOTAMs and charts in one view.' },
-  { name: 'Flight Watch', line: 'Watch phase, fuel and progress during the flight.' },
-  { name: 'Performance', line: 'Takeoff, landing and fuel numbers for your aircraft.' },
-  { name: 'Runway Awareness', line: 'Runway and taxiway callouts in the cockpit.' },
-  { name: 'Network', line: 'VATSIM pilots, controllers and radio traffic.' },
-  { name: 'Map', line: 'Live traffic, navaids, airspace and airport surfaces.' },
-  { name: 'Datalink', line: 'CPDLC and ACARS messages in one place.' },
-  { name: 'Ground Control', line: 'Services, gates and pushback from one panel.' },
-  { name: 'Announcer', line: 'Cabin and PA announcements with real voices.' },
-  { name: 'Procedures', line: 'Normal and non-normal checklists at your side.' },
-  { name: 'Logbook', line: 'Every flight logged with landings and totals.' },
-  { name: 'Black Box', line: 'Record, replay and export the flight data.' },
-  { name: 'Career', line: 'Ranks, contracts, pay and a flying career.' },
-  { name: 'Cabin', line: 'Top-down cabin view with crew and passengers.', pro: true },
-  { name: 'Crew', line: 'First officers with voices, callouts and chemistry.', pro: true },
+const MODULE_GROUPS = [
+  {
+    label: 'Flight deck',
+    items: [
+      { name: 'Status Board', line: 'Weather, services and the active phase on a single strip.' },
+      { name: 'Flight Watch', line: 'Phase, fuel and progress, tracked through the sector.' },
+      { name: 'Performance', line: 'Takeoff, landing and fuel numbers for your aircraft.' },
+      { name: 'Runway Awareness', line: 'Callouts for runways, taxiways and hold short.' },
+      { name: 'Network', line: 'VATSIM pilots, controllers and radio traffic.' },
+      { name: 'Map', line: 'Live traffic, navaids, airspace and airport surfaces.' },
+      { name: 'Datalink', line: 'CPDLC and ACARS messages, sent and received.' },
+      { name: 'Procedures', line: 'Normal and non-normal checklists at your side.' },
+    ],
+  },
+  {
+    label: 'Plan and review',
+    items: [
+      { name: 'Dispatch', line: 'Plan the route, fuel and load before you fly.' },
+      { name: 'Briefing', line: 'OFP, weather, NOTAMs and charts on one page.' },
+      { name: 'Logbook', line: 'Each sector logged with landings, times and totals.' },
+      { name: 'Black Box', line: 'Record, replay and export the flight data.' },
+      { name: 'Career', line: 'Ranks, contracts, pay and a flying career.' },
+    ],
+  },
+  {
+    label: 'On the ground',
+    items: [
+      { name: 'VATSIM FIDS', line: 'Live departures, arrivals and ATIS for any airport.' },
+      { name: 'Ground Control', line: 'Services, gates and pushback from one panel.' },
+      { name: 'Announcer', line: 'Cabin and PA announcements with real voices.' },
+      { name: 'Cabin', line: 'Top-down view with seats, galley and passengers.', pro: true },
+      { name: 'Crew', line: 'First officers with voices, callouts and chemistry.', pro: true },
+    ],
+  },
 ];
 
 const CAREER_STEPS = [
@@ -74,19 +89,34 @@ export default function Home() {
       />
 
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="container home-hero-grid">
-          <div className="home-hero-copy">
-            <h1 id="home-title">From cold and dark to shutdown, on one tablet.</h1>
-            <p className="lead">
-              Ops Room is your EFB, first officer, cabin and ground crew in MSFS 2020, 2024 and X-Plane 12.
-            </p>
-            <div className="btn-row home-hero-actions">
-              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <a href="#pro" className="btn btn-secondary">See Pro</a>
+        <div className="container">
+          <div className="home-hero-grid">
+            <div className="home-hero-copy">
+              <h1 id="home-title">Ops Room is your crew for every flight.</h1>
+              <p className="lead">
+                EFB, first officer, cabin and ground crew for MSFS 2020, 2024 and X-Plane 12.
+              </p>
+              <div className="btn-row home-hero-actions">
+                <Link to="/download" className="btn btn-primary">Download for Windows</Link>
+                <a href="#pro" className="btn btn-secondary">See Pro</a>
+              </div>
+              <p className="home-hero-note">Free for Windows 10 and 11. No account needed.</p>
             </div>
-            <p className="home-hero-note">Free for Windows 10 and 11. No account needed.</p>
+            <HomeLivePanel />
           </div>
-          <HomeLivePanel />
+          <figure className="home-hero-shot">
+            <img
+              src={shotWebp('status-board-099.png', 1600)}
+              srcSet={shotWebpSet('status-board-099.png')}
+              sizes="(max-width: 900px) calc(100vw - 40px), 1120px"
+              alt="OPS ROOM Status Board showing an active flight, weather and ground services"
+              width={1600}
+              height={1000}
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>Status Board in OPS ROOM 0.99.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -121,11 +151,11 @@ export default function Home() {
           <div className="home-highlights">
             <article className="home-highlight">
               <h3>Talk about anything</h3>
-              <p>Ask about the flight or anything else. They answer on push to talk.</p>
+              <p>Press push to talk and say what you need.</p>
             </article>
             <article className="home-highlight">
               <h3>Runs checklists and callouts</h3>
-              <p>Runs checklists, makes the callouts and sets gear, flaps, heading, speed, altitude, autopilot and lights.</p>
+              <p>Sets gear, flaps, heading, speed, altitude, autopilot and lights for you.</p>
             </article>
           </div>
 
@@ -147,10 +177,10 @@ export default function Home() {
           <div className="home-cabin-copy">
             <div className="home-pro-heading">
               <h2 id="cabin-title">Cabin and ground crew.</h2>
-              <span className="home-pro-badge">Pro</span>
+              <span className="home-pro-mark">Pro</span>
             </div>
             <ul className="home-cabin-facts">
-              <li>Cabin crew greet, walk the aisle and run the service.</li>
+              <li>They greet you, walk the aisle and run the service.</li>
               <li>Passengers board, find their seats and leave.</li>
               <li>PA announcements, seatbelt sign and cabin score follow the flight.</li>
               <li>Ground services, fuel, catering and water run from Ground Control.</li>
@@ -178,18 +208,25 @@ export default function Home() {
         <div className="container">
           <div className="home-section-head">
             <div>
-              <h2 id="modules-title">Every part of the flight in one place.</h2>
+              <h2 id="modules-title">Every module on one screen.</h2>
             </div>
           </div>
-          <div className="home-module-grid">
-            {MODULES.map((mod) => (
-              <article key={mod.name} className="home-module">
-                <div className="home-module-head">
-                  <h3>{mod.name}</h3>
-                  {mod.pro ? <span className="home-pro-tag">Pro</span> : null}
-                </div>
-                <p>{mod.line}</p>
-              </article>
+          <div className="home-module-groups">
+            {MODULE_GROUPS.map((group) => (
+              <div key={group.label} className="home-module-group">
+                <p className="home-module-group-title">{group.label}</p>
+                <ul className="home-module-list">
+                  {group.items.map((mod) => (
+                    <li key={mod.name} className={`home-module${mod.pro ? ' is-pro' : ''}`}>
+                      <div className="home-module-head">
+                        <h3>{mod.name}</h3>
+                        {mod.pro ? <span className="home-pro-tag">Pro</span> : null}
+                      </div>
+                      <p>{mod.line}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
@@ -200,9 +237,9 @@ export default function Home() {
           <div className="home-career-copy">
             <div className="home-pro-heading">
               <h2 id="career-title">Career and logbook.</h2>
-              <span className="home-pro-badge">Pro</span>
+              <span className="home-pro-mark">Pro</span>
             </div>
-            <p className="home-career-line">Cabin and crew are Pro. The free app keeps the EFB, charts, Status Board, map, VATSIM FIDS and first officer basics.</p>
+            <p className="home-career-line">Cabin and crew are Pro. The base app keeps the EFB, charts, map and FIDS.</p>
           </div>
           <div className="home-career-panel">
             <ol className="home-career-steps">
@@ -223,7 +260,7 @@ export default function Home() {
       <section className="section home-pro" id="pro" aria-labelledby="pro-title">
         <div className="container home-pro-grid">
           <div className="home-pro-copy">
-            <h2 id="pro-title">The complete cockpit.</h2>
+            <h2 id="pro-title">Pro adds the voices, cabin and career.</h2>
             <div className="home-pro-price-block">
               <p className="home-pro-price"><span className="home-pro-cur">€</span>{PRICE_EUR} <em>paid once</em></p>
               <p className="home-pro-tax">Including VAT. Not a subscription.</p>
@@ -243,7 +280,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <p className="home-pro-foot">Use on up to 6 PCs.</p>
+            <p className="home-pro-pcs">Use on up to 6 PCs.</p>
           </div>
         </div>
       </section>

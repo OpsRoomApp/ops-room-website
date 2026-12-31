@@ -6,7 +6,7 @@ function VatsimLive() {
   const stats = useVatsimStats();
   if (stats.error) return null;
   return (
-    <span className="footer-live">
+    <span className="site-vatsim">
       <span className="dot" style={{ color: 'var(--green)' }} />
       VATSIM live: {stats.loading ? '...' : stats.pilots.toLocaleString()} pilots, {stats.loading ? '...' : stats.controllers.toLocaleString()} ATC
     </span>
@@ -67,7 +67,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Build v{version} · {year} · opsroom.live</span>
-          <span className="footer-credit">made with &lt;3 by exzonom</span>
+          <span className="site-credit">made with &lt;3 by exzonom</span>
           <VatsimLive />
         </div>
       </div>

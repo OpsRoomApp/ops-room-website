@@ -20,7 +20,7 @@ export default function FreeProTable({ rows = COMPARE_ROWS, ariaLabel = 'Free an
         <tbody>
           {rows.map((row) => (
             <tr key={row.label}>
-              <th scope="row" className="fpt-label">{row.label}</th>
+              <th scope="row" className="fpt-rowhead">{row.label}</th>
               <td className="fpt-cell fpt-cell--free" data-col="Free">
                 <em className="fpt-tag" aria-hidden="true">Free</em>
                 <span className={row.free === 'Not included' ? 'fpt-none' : ''}>{row.free}</span>

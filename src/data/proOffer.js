@@ -74,12 +74,12 @@ export const COMPARE_ROWS = [
   {
     label: 'Ground, taxi and diversion',
     free: 'Live Map, airport layout, default ground announcements',
-    pro: 'GSX flows on MSFS with GSX Pro, X-Plane 12 native turnaround, live taxi guidance, diversion report',
+    pro: 'GSX flows with GSX Pro, X-Plane 12 turnaround, live taxi guidance, diversion reports.',
   },
   {
     label: 'Logbook and streaming',
     free: 'Local logbook. CSV, JSON and overview PDF',
-    pro: 'Cloud sync for logbook, career, scratchpad and bindings, A4 PDF, fleet hangar, OBS overlays, live flight page',
+    pro: 'Cloud sync, A4 PDF, fleet hangar, OBS overlays and the live flight page.',
   },
   {
     label: 'Voices and Black Box',
@@ -115,8 +115,8 @@ export const PRO_ITEMS = [
   },
   {
     id: 'cabin',
-    title: 'Cabin service and passengers',
-    line: 'Cabin service timeline, PA score, special passengers and SOP packs.',
+    title: 'Cabin crew and PA',
+    line: 'Service timeline, PA score, special passengers and SOP packs.',
     points: ['Cabin service timeline and PA score', 'Special passengers and purser intercom', 'SOP packs: DAL, JIA, PIA', 'Turbulence stow and medical advisory'],
     shot: 'announcer-099.png',
     alt: 'OPS ROOM 0.99 Announcer page with the Cabin crew and passengers and Cabin service timeline Pro sections',
@@ -125,7 +125,7 @@ export const PRO_ITEMS = [
   {
     id: 'career',
     title: 'Career from Cadet to Check Captain',
-    line: 'Pro adds First Officer to Check Captain, up to 8 profiles, contracts, type ratings and duty lines.',
+    line: 'Ranks above Second Officer, eight profiles, contracts, duty lines and type ratings.',
     points: ['7 ranks, Cadet to Check Captain', '1 profile free, up to 8 with Pro', 'Duty lines from real schedules', 'Pay, reputation and type ratings'],
     shot: 'career-099.png',
     alt: 'OPS ROOM 0.99 Career page with the Cadet rank, career record, contract and type ratings',
@@ -134,7 +134,7 @@ export const PRO_ITEMS = [
   {
     id: 'fleet',
     title: 'Fleet hangar and wear',
-    line: 'Completed flights build your hangar, with per-airframe wear and service costs.',
+    line: 'Completed flights add aircraft, with wear and service costs per airframe.',
     points: ['Per-airframe wear', 'Service costs from your career balance', 'Built from completed flights'],
     shot: 'logbook-debrief-099.png',
     alt: 'OPS ROOM 0.99 Logbook page with flight records, flight debrief and the Fleet Hangar Pro section',

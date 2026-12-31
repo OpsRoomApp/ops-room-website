@@ -52,27 +52,21 @@
   height: 19px;
   object-fit: contain;
   border-radius: 2px;
+  border: 1px solid var(--border-strong);
   background: #0b1118;
-  box-shadow: 0 0 0 1px rgba(6, 10, 17, 0.8);
 }
 .crew-studio .crew-id { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .crew-studio .crew-name {
   margin: 0;
   color: var(--text);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
-}
-.crew-studio .crew-role {
-  margin: 0;
-  color: var(--text-faint);
-  font-size: 0.75rem;
-  line-height: 1.35;
 }
 .crew-studio .crew-meta {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.855rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   min-height: 2.55em;
 }
@@ -94,6 +88,7 @@
   border-radius: 8px;
   background: transparent;
   color: var(--text);
+  font-size: 0.875rem;
   text-align: left;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
@@ -110,12 +105,12 @@
   color: var(--text-dim);
 }
 .crew-studio .crew-clip.is-active .crew-clip-icon { color: var(--acc); }
-.crew-studio .crew-clip-label { font-size: 0.83rem; font-weight: 600; white-space: nowrap; }
+.crew-studio .crew-clip-kind { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 .crew-studio .crew-clip-time {
   justify-self: end;
   color: var(--text-faint);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -141,8 +136,8 @@
 .crew-studio .crew-error {
   margin: 0;
   padding-top: 12px;
-  color: #ff9aa4;
-  font-size: 0.8125rem;
+  color: var(--text-dim);
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 

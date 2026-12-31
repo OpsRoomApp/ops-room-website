@@ -11,7 +11,7 @@
   margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 .mx-hero-copy { max-width: 720px; }
-.mx-hero-copy h1 { margin-bottom: 1rem; }
+.mx-hero-copy h1 { margin-bottom: 0; }
 .mx-sims { margin: 0 0 0.35rem; }
 
 /* ---------- Group filter chips ---------- */
@@ -30,7 +30,7 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-dim);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
   transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
@@ -38,43 +38,45 @@
 .mx-filter:hover { color: var(--text); border-color: var(--border-strong); }
 .mx-filter.is-active {
   color: var(--text);
-  border-color: rgba(0, 188, 212, 0.5);
+  border-color: var(--acc);
   background: var(--acc-soft);
 }
 .mx-filter-count {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-faint);
+  font-size: 0.75rem;
+  color: var(--text-dim);
 }
-.mx-filter.is-active .mx-filter-count { color: var(--acc); }
+.mx-filter.is-active .mx-filter-count { color: var(--text); }
 
-/* ---------- Explorer: card grid + detail panel ---------- */
+/* ---------- Explorer: module index + detail panel ---------- */
 .mx-explorer { display: flex; flex-direction: column; gap: 1.5rem; }
 
 .mx-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.25rem;
   border-top: 1px solid var(--border);
 }
 .mx-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.35rem;
-  padding: 0.9rem 0.65rem;
+  gap: 0.3rem;
+  padding: 0.9rem 0.75rem 0.95rem;
   text-align: left;
+  font-size: 0.875rem;
   border: 0;
   border-bottom: 1px solid var(--border);
+  border-left: 2px solid transparent;
   border-radius: 0;
   background: transparent;
-  min-height: 104px;
-  transition: background-color 0.14s ease;
+  min-width: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 .mx-card:hover { background: var(--surface); }
 .mx-card.is-active {
   background: var(--acc-soft);
-  box-shadow: inset 2px 0 0 var(--acc);
+  border-left-color: var(--acc);
 }
 .mx-card:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
 .mx-card-top {
@@ -83,20 +85,29 @@
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
 }
 .mx-card-code {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  color: var(--acc);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
 }
-.mx-card-title { color: var(--text); font-size: 0.9875rem; font-weight: 600; line-height: 1.3; }
-.mx-card-brief { color: var(--text-dim); font-size: 0.8125rem; line-height: 1.45; }
+.mx-card-title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.mx-card-brief {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
 
 .mx-detail {
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: 8px;
   background: var(--bg-elev);
   padding: clamp(1.25rem, 2.5vw, 2rem);
   scroll-margin-top: 84px;
@@ -107,9 +118,22 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
-.mx-detail-head h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.1; }
+.mx-detail-head h2 { font-size: 1.75rem; line-height: 1.15; margin: 0; }
+.mx-sim {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
 
 .mx-detail-body {
   display: grid;
@@ -121,8 +145,8 @@
 .mx-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .mx-detail-body--no-shot .mx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mx-facts h3 {
-  color: var(--text-faint);
-  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 0.6rem;
 }
@@ -131,7 +155,7 @@
   position: relative;
   padding-left: 1rem;
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .mx-facts li::before {
@@ -147,7 +171,7 @@
 .mx-figure {
   margin: 0;
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: 8px;
   overflow: hidden;
   background: var(--surface);
 }
@@ -163,19 +187,23 @@
   gap: 1.5rem 2rem;
 }
 .mx-close-grid > div:first-child { max-width: 620px; }
-.mx-close-note { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; margin-top: 0.8rem; max-width: 56ch; }
+.mx-close-note {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-top: 0.8rem;
+  max-width: 58ch;
+}
 .mx-close-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 
 @media (max-width: 1100px) {
-  .mx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mx-detail-body { grid-template-columns: minmax(0, 1fr); }
   .mx-facts { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 }
 @media (max-width: 520px) {
   .mx-grid { grid-template-columns: minmax(0, 1fr); }
-  .mx-card { min-height: 0; }
   .mx-filter { min-height: 40px; }
 }

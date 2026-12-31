@@ -29,7 +29,7 @@ const PRO_POINTS = [
   'Cabin crew and passengers with a service timeline, PA score and special passengers',
   'Seven career ranks, up to 8 profiles, contracts, duty lines and a fleet hangar',
   '140 more airline packs, cloud logbook and sync, OBS overlays and streamer kit',
-  'GSX automation on MSFS with GSX Pro, X-Plane 12 native turnaround, live taxi guidance and diversion report',
+  'GSX automation (GSX Pro), X-Plane 12 turnaround, live taxi guidance and diversion reports.',
 ];
 
 const NOTIFY_HREF = 'mailto:support@opsroom.live?subject=Tell%20me%20when%20Ops%20Room%20Pro%20opens&body=Please%20tell%20me%20when%20Ops%20Room%20Pro%20opens.';
@@ -123,16 +123,15 @@ export default function Pro() {
             <div className="pro-hero-copy">
               <h1>A first officer, a working cabin and a career.</h1>
               <p className="lead">
-                Free gives you the EFB, first officer and VATSIM modules. Pro adds the voices,
-                packs, cabin, career and logbook.
+                The base app covers the EFB, FIDS and a crew preview. Pro opens the rest.
               </p>
             </div>
 
             <aside className="pro-price-card" id="pro-price" aria-label="Pro price and availability">
-              <p className="pro-price-label">One-time licence</p>
+              <p className="pro-price-kind">One-time licence</p>
               <p className="pro-price"><span className="pro-price-cur">€</span>{PRICE_EUR}</p>
               <p className="pro-price-tax">Including VAT. Paid once, not a subscription.</p>
-              <p className="pro-price-small">Up to 6 PCs.</p>
+              <p className="pro-price-pcs">Up to 6 PCs.</p>
               <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
             </aside>
           </div>
@@ -158,7 +157,7 @@ export default function Pro() {
           <section className="pro-block" aria-labelledby="pro-items-title">
             <div className="section-head">
               <h2 id="pro-items-title">Real screens from the app.</h2>
-              <p>Captures from the installed OPS ROOM build. On a free install the Pro sections show a preview and a Pro label.</p>
+              <p>Captures from the installed OPS ROOM build. Rows show a preview until you activate Pro.</p>
             </div>
             <div className="pro-shots">
               {PRO_ITEMS.slice(0, 4).map((item, index) => (
@@ -192,7 +191,6 @@ export default function Pro() {
             <div className="pro-split">
               <div>
                 <h2 id="free-title">{VATSIM_LINE}</h2>
-                <p className="pro-free-line">The free app is not a trial.</p>
                 <Link to="/download" className="text-link">Download the free app</Link>
               </div>
               <ul className="pro-free-list">

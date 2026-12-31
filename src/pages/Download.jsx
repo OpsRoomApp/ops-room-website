@@ -78,7 +78,7 @@ export default function Download() {
         <div className="container">
           <div className="page-head">
             <h1>OPS ROOM for Windows.</h1>
-            <p className="lead">Free for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.</p>
+            <p className="lead">For MSFS 2020, MSFS 2024 and X-Plane 12 on Windows 10 and 11.</p>
           </div>
 
           {error && (
@@ -96,8 +96,7 @@ export default function Download() {
                 <div className="surface surface-pad dl-card">
                   <div className="dl-card-top">
                     <div>
-                      <p className="dl-ver">OPS ROOM v{version}</p>
-                      <p className="muted small">Windows 10 or 11</p>
+                      <p className="dl-ver">Version {version}</p>
                     </div>
                   </div>
 
@@ -169,9 +168,10 @@ export default function Download() {
 
               <div className="dl-side">
                 <h3>Need help?</h3>
-                <p className="muted small">
-                  See <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
-                </p>
+                <ul className="dl-links">
+                  <li><Link to="/support">Support</Link></li>
+                  <li><Link to="/discord">Discord</Link></li>
+                </ul>
               </div>
             </div>
           </div>

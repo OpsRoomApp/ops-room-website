@@ -27,7 +27,7 @@ const CREW = [
     name: 'Miles',
     nationality: 'British',
     flag: 'gb',
-    meta: 'Unflappable younger first officer with a dry sense of humour.',
+    meta: 'Unflappable and younger, with a dry sense of humour.',
     clips: [
       { key: 'miles-intro', label: 'Intro', kind: 'intro', src: `/audio/crew/miles-intro.mp3?v=${CLIP_VERSION}`, seconds: 11.0 },
       { key: 'miles-sample', label: 'Radio call', kind: 'radio', src: `/audio/crew/miles-sample.mp3?v=${CLIP_VERSION}`, seconds: 3.6 },
@@ -193,7 +193,6 @@ export default function HearTheCrew() {
               </div>
               <div className="crew-id">
                 <h3 className="crew-name">{person.name}</h3>
-                <p className="crew-role">{person.nationality} first officer</p>
               </div>
             </div>
             <p className="crew-meta">{person.meta}</p>
@@ -216,7 +215,7 @@ export default function HearTheCrew() {
                     <span className="crew-clip-icon" aria-hidden="true">
                       {isPlaying ? <PauseIcon /> : <PlayIcon />}
                     </span>
-                    <span className="crew-clip-label">{clip.label}</span>
+                    <span className="crew-clip-kind">{clip.label}</span>
                     <span className="crew-clip-time" aria-hidden="true">{timeText}</span>
                     <span className="crew-progress" aria-hidden="true">
                       <span className="crew-progress-fill" style={{ width: `${pct}%` }} />

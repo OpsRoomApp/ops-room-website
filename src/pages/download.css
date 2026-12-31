@@ -11,9 +11,9 @@
 }
 .dl-card { display: flex; flex-direction: column; gap: 1.4rem; }
 .dl-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.dl-ver { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.dl-ver { font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
 .dl-actions { align-items: center; }
-.dl-main-btn { height: 48px; padding: 0 26px; font-size: 1rem; }
+.dl-main-btn { height: 48px; padding: 0 26px; }
 
 /* Loading state: quiet skeleton with the same shape as the release card */
 .dl-card--loading { pointer-events: none; }
@@ -31,13 +31,19 @@
   border-top: 1px solid var(--border); padding-top: 1.1rem;
 }
 .dl-meta div { display: flex; flex-direction: column; gap: 0.15rem; }
-.dl-meta dt { color: var(--text-faint); font-size: 0.75rem; }
+.dl-meta dt { color: var(--text-dim); font-size: 0.75rem; }
 .dl-meta dd { color: var(--text); font-size: 0.875rem; font-weight: 500; }
 .dl-notes { margin-top: 2.5rem; }
-.dl-notes h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.dl-notes h2 { font-size: 1rem; margin-bottom: 1rem; }
+.dl-notes .prose { font-size: 0.875rem; }
+.dl-notes .prose h2,
+.dl-notes .prose h3 { font-size: 1rem; margin-top: 1.75rem; letter-spacing: 0; }
+.dl-notes .prose h4 { font-size: 0.875rem; margin-top: 1.25rem; }
+.dl-notes .prose p,
+.dl-notes .prose li { font-size: 0.875rem; }
 .dl-aside { display: flex; flex-direction: column; gap: 2rem; }
-.dl-side h3 { font-size: 0.9375rem; margin-bottom: 0.75rem; }
-.dl-side p { line-height: 1.6; }
+.dl-side h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+.dl-side p { font-size: 0.875rem; line-height: 1.6; }
 .dl-side .check-list li { font-size: 0.875rem; }
 
 @media (max-width: 900px) {
@@ -52,7 +58,7 @@
 
 /* Short link list in the Download aside */
 .dl-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-.dl-links a { font-size: 0.9rem; font-weight: 500; }
+.dl-links a { font-size: 0.875rem; font-weight: 500; }
 
 /* Page lead: 51ch keeps rendered lines at about 65 characters at 1440. */
 .page-head .lead { max-width: 51ch; }

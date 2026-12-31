@@ -22,7 +22,7 @@ const MODULES = [
     reads: ['VATSIM network feed'],
     shows: [
       'Departures, arrivals and prefiles for any ICAO',
-      'ATIS and METAR in one view',
+      'ATIS and METAR on one screen',
       'Updates as the VATSIM feed refreshes',
     ],
   },
@@ -246,7 +246,6 @@ export default function Features() {
           <div className="mx-hero">
             <div className="mx-hero-copy">
               <h1>Every module in Ops Room.</h1>
-              <p className="lead">Every module reads the same live flight.</p>
             </div>
             <ul className="sim-row mx-sims" aria-label="Supported simulators">
               {SIMS.map((sim) => (
@@ -309,7 +308,7 @@ export default function Features() {
                 <div>
                   <h2>{mod.title}</h2>
                 </div>
-                {mod.sim && <span className="pill pill--warn">{mod.sim}</span>}
+                {mod.sim && <span className="mx-sim">{mod.sim}</span>}
               </div>
 
               <div className={mod.shot ? 'mx-detail-body' : 'mx-detail-body mx-detail-body--no-shot'}>
@@ -349,7 +348,7 @@ export default function Features() {
           <div className="mx-close-grid">
             <div>
               <h2>Every VATSIM module is free.</h2>
-              <p className="mx-close-note">GSX Pro, the EFB app and the toolbar panel are MSFS only. X-Plane 12 uses its own API and ground turnaround.</p>
+              <p className="mx-close-note">GSX Pro and the EFB panel are MSFS only. X-Plane 12 has a native turnaround.</p>
             </div>
             <div className="mx-close-links">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
