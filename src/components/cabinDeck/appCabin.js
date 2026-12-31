@@ -72,6 +72,12 @@ export function createAppCabin(options) {
     kitchen: '#262626', toilet: '#2e2e2e', plate: '#1b1b1b', plateLine: '#444444',
     door: '#1c1c1c', doorLine: '#454545', exitBg: '#1b3a2c', exitLine: '#559e77',
   };
+  // Site option: Round 2 dim airframe (hull, wings, tailplane, pods) so the seat
+  // plan and class bands stay the brightest layer. App palette is the default.
+  var DIM_AIR = {
+    hull: '#0c131b', hullLine: '#384c62', part: '#0e1620', partLine: '#2c3f55', podLine: '#324861',
+    cockpit: '#121b24', cockpitLine: '#2b3a48', glare: '#3f566c',
+  };
   var SANS = '"Segoe UI","Inter","Helvetica Neue",Arial,sans-serif';
   var MONO = '"Cascadia Mono","Consolas","SFMono-Regular",monospace';
 
@@ -326,6 +332,7 @@ export function createAppCabin(options) {
     if (!geometry || !proj) return;
     drawHull(c);
     drawFloor(c);
+    drawFloorGrid(c);
     drawClassBands(c);
     drawCells(c);
     drawDoors(c);
@@ -374,9 +381,11 @@ export function createAppCabin(options) {
   function drawHull(c) {
     var h = hullGeom(), gh = proj.gh, cw = proj.cw, ch = proj.ch;
     var k = Math.min(h.sx, h.sy);
-    var lwHull = Math.max(1.4, Math.min(3.0, 6 * k));
-    var lwMid = Math.max(1.1, Math.min(2.6, 5 * k));
-    var lwPod = Math.max(1.0, Math.min(2.2, 4 * k));
+    var dim = !!opts.dimAirframe;
+    var air = dim ? DIM_AIR : { hull: INK.hull, hullLine: INK.hullLine, part: '#16222f', partLine: INK.hullLine, podLine: INK.hullLine, cockpit: '#1a252e', cockpitLine: '#3b4c5a', glare: '#668096' };
+    var lwHull = dim ? Math.max(1.2, Math.min(2.5, 5 * k)) : Math.max(1.4, Math.min(3.0, 6 * k));
+    var lwMid = dim ? Math.max(1.0, Math.min(2.2, 4 * k)) : Math.max(1.1, Math.min(2.6, 5 * k));
+    var lwPod = dim ? Math.max(0.9, Math.min(1.9, 3.4 * k)) : Math.max(1.0, Math.min(2.2, 4 * k));
     function RP(x, y) { return pt((x - 200) * h.sx, h.mid + (y - 350) * h.sy); }
     function polyRef(pts, fill, stroke, lw) {
       c.beginPath();
@@ -385,12 +394,12 @@ export function createAppCabin(options) {
       if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
     }
     var sh2 = proj.shape || currentShape();
-    var partFill = '#16222f', partLine = INK.hullLine;
+    var partFill = air.part, partLine = air.partLine;
     // Fuselage: parallel sides, long elliptical nose, tapered tail, blunt end.
     c.save();
     hullPath(c);
-    c.fillStyle = INK.hull; c.fill();
-    c.lineWidth = lwHull; c.strokeStyle = INK.hullLine; c.stroke();
+    c.fillStyle = air.hull; c.fill();
+    c.lineWidth = lwHull; c.strokeStyle = air.hullLine; c.stroke();
     // Tailplane: two trapezoids crossing the tail cone, attached on the centreline.
     polyRef([[1660, 350], [1800, 238], [1870, 238], [1790, 350]], partFill, partLine, lwMid);
     polyRef([[1660, 350], [1800, 462], [1870, 462], [1790, 350]], partFill, partLine, lwMid);
@@ -410,7 +419,7 @@ export function createAppCabin(options) {
       c.beginPath();
       roundRect(c, rx0, ry0, rw, rh, Math.min(rw, rh) / 2);
       c.fillStyle = partFill; c.fill();
-      c.strokeStyle = partLine; c.lineWidth = lwPod; c.stroke();
+      c.strokeStyle = air.podLine; c.lineWidth = lwPod; c.stroke();
     });
     // Nose flight deck and windscreen inside the tapered nose.
     c.save();
@@ -419,9 +428,9 @@ export function createAppCabin(options) {
       var f0 = pt(-hg.nose * 0.58, gh * 0.5 - cw * 0.30), f1 = pt(-hg.nose * 0.58, gh * 0.5 + cw * 0.30);
       var f2 = pt(ch * 0.04, gh * 0.5 + cw * 0.86), f3 = pt(ch * 0.04, gh * 0.5 - cw * 0.86);
       c.beginPath(); c.moveTo(f0[0], f0[1]); c.lineTo(f1[0], f1[1]); c.lineTo(f2[0], f2[1]); c.lineTo(f3[0], f3[1]); c.closePath();
-      c.fillStyle = '#1a252e'; c.fill(); c.strokeStyle = '#3b4c5a'; c.lineWidth = 1; c.stroke();
+      c.fillStyle = air.cockpit; c.fill(); c.strokeStyle = air.cockpitLine; c.lineWidth = 1; c.stroke();
       var w0 = pt(-hg.nose * 0.42, gh * 0.5 - cw * 0.42), w1 = pt(-hg.nose * 0.42, gh * 0.5 + cw * 0.42);
-      c.beginPath(); c.moveTo(w0[0], w0[1]); c.lineTo(w1[0], w1[1]); c.strokeStyle = '#668096'; c.lineWidth = 1.6; c.stroke();
+      c.beginPath(); c.moveTo(w0[0], w0[1]); c.lineTo(w1[0], w1[1]); c.strokeStyle = air.glare; c.lineWidth = 1.6; c.stroke();
     }
     // soft inner shade along the hull edge
     c.restore();
@@ -435,6 +444,25 @@ export function createAppCabin(options) {
     c.strokeStyle = INK.rail; c.lineWidth = 1.2;
     var a0 = pt(0, wall), a1 = pt(proj.gw, wall), b0 = pt(0, proj.gh - wall), b1 = pt(proj.gw, proj.gh - wall);
     c.beginPath(); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.stroke();
+    c.restore();
+  }
+
+  // Site option: very faint airframe grid over the cabin floor (Round 2 look).
+  function drawFloorGrid(c) {
+    if (!opts.dimAirframe || !proj) return;
+    var top = proj.cw * 0.74, bot = proj.gh - proj.cw * 0.74;
+    c.save();
+    var fr = uvRect(0, top, proj.gw, bot);
+    c.beginPath(); c.rect(fr.x, fr.y, fr.w, fr.h); c.clip();
+    c.strokeStyle = 'rgba(160,190,225,.03)'; c.lineWidth = 1;
+    for (var u = 0; u <= proj.gw + 0.5; u += proj.ch) {
+      var a = pt(u, top), b = pt(u, bot);
+      c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+    }
+    for (var v = top; v <= bot + 0.5; v += proj.cw) {
+      var a2 = pt(0, v), b2 = pt(proj.gw, v);
+      c.beginPath(); c.moveTo(a2[0], a2[1]); c.lineTo(b2[0], b2[1]); c.stroke();
+    }
     c.restore();
   }
 
@@ -1312,8 +1340,36 @@ export function createAppCabin(options) {
   }
 
   // ---------- sizing ----------------------------------------------------------
+  // Site option fitDeck: on wide screens the stage height follows the deck plus
+  // the inner margin, so the stage has no tall dead field above and below.
+  function fittedStageHeight(W) {
+    if (!geometry || W < 640) return 0;
+    var bands = geometry.bands, cols = geometry.cols;
+    var sidePad = 24, topPad = 24, botPad = 24;
+    var lenF = 1888 / 1360, acrossF = 460 / 120;
+    var refCw = (120 / 1360) * cols / (bands + 0.48);
+    var availW = W - sidePad * 2;
+    var ch = Math.max(10, Math.min(46, availW / (cols * lenF)));
+    var cw = Math.min(ch * 0.55, ch * refCw, availW / ((bands + 0.48) * acrossF * 1.02), 30);
+    cw = Math.max(8, cw);
+    var gh = bands * cw;
+    var half = gh / 2 + cw * 0.24;
+    var deckH = 460 * (half / 60);
+    return Math.ceil(deckH + topPad + botPad + 4);
+  }
+  function fitStage() {
+    if (!opts.fitDeck || !host) return;
+    var W = Math.max(10, Math.round(host.getBoundingClientRect().width));
+    var want = fittedStageHeight(W);
+    if (want) {
+      if (Math.abs(host.getBoundingClientRect().height - want) > 0.6) host.style.height = want + 'px';
+    } else if (host.style.height) {
+      host.style.height = '';
+    }
+  }
   function sizeCanvas() {
     if (!host) return;
+    fitStage();
     var rect = host.getBoundingClientRect();
     var dpr = Math.min(2.5, window.devicePixelRatio || 1);
     var w = Math.max(10, Math.round(rect.width)), h = Math.max(10, Math.round(rect.height));
@@ -1332,7 +1388,7 @@ export function createAppCabin(options) {
     requestAnimationFrame(frame);
   }
 
-  if (window.ResizeObserver) new ResizeObserver(sizeCanvas).observe(host);
+  if (window.ResizeObserver) new ResizeObserver(function () { fitStage(); sizeCanvas(); }).observe(host);
   window.addEventListener('resize', sizeCanvas);
   sizeCanvas();
   requestAnimationFrame(frame);

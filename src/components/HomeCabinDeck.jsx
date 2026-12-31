@@ -12,7 +12,9 @@ import {
  * Home cabin deck. The deck itself is the app's cabin module
  * (cabinDeck/appCabin.js, ported from app static/cabin.js). This component is
  * only the site wrapper: panel size, theme colours, the A320/B777 switch, the
- * legend and the live phase label.
+ * legend and the live phase label. Site options: fitDeck sizes the stage to the
+ * deck plus its inner margin, dimAirframe dims hull, wings, tailplane and pods
+ * so the seat plan and class bands stay the brightest layer.
  */
 
 const DECK_INFO = {
@@ -39,6 +41,8 @@ export default function HomeCabinDeck() {
       canvas,
       host,
       classBands: true,
+      dimAirframe: true,
+      fitDeck: true,
       theme: THEME,
       onPhase: (label) => { if (label && label !== 'empty') setPhaseLabel(label); },
     });
