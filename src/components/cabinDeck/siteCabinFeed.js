@@ -437,10 +437,10 @@ export function buildSiteMotion(code, geometry, t) {
   seats.forEach((s) => { byId[s.id] = s; });
 
   if (def.key === 'boarding') {
-    const walkers = pickAisleWalkers(g, g.family === 'wide' ? 26 : 22, Math.max(8, g.rows - (g.family === 'wide' ? 12 : 6)));
+    const walkers = pickAisleWalkers(g, g.family === 'wide' ? 26 : 22, Math.max(8, g.rows - (g.family === 'wide' ? 16 : 8)));
     const walkerBySeat = {};
     walkers.forEach((w, i) => {
-      walkerBySeat[w.seat.id] = { index: i, delay: i * 0.12, path: pathOf(info.doorStands['1L'], [w.seat.band, w.seat.col], g, info) };
+      walkerBySeat[w.seat.id] = { index: i, delay: i * 0.07, path: pathOf(info.doorStands['1L'], [w.seat.band, w.seat.col], g, info) };
     });
     let walking = 0;
     let seated = 0;
