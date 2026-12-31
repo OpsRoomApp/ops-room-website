@@ -91,8 +91,8 @@ function buildChart(p) {
 
   // walls: doors and emergency exit plates
   for (const r of [0, nBands - 1]) {
-    put(r, 2, 'Door', r === 0 ? '1L' : '1R');
-    put(r, cols - 3, 'Door', r === 0 ? '2L' : '2R');
+    put(r, 2, 'Door', r === 0 ? '1R' : '1L');
+    put(r, cols - 3, 'Door', r === 0 ? '2R' : '2L');
   }
   const exitCols = [...new Set(p.exits.map((c) => c + 3))].sort((a, b) => a - b);
   for (const col of exitCols) {
@@ -145,11 +145,13 @@ export function buildSiteGeometry(code) {
     }
   }
 
+  // Band 0 is the top wall (aircraft right side), the last band is the bottom
+  // wall (aircraft left side), so bottom doors are 1L and 2L, top doors 1R and 2R.
   const doors = [
-    { id: '1L', at: [0, 2] },
-    { id: '1R', at: [chart.nBands - 1, 2] },
-    { id: '2L', at: [0, chart.cols - 3] },
-    { id: '2R', at: [chart.nBands - 1, chart.cols - 3] },
+    { id: '1R', at: [0, 2] },
+    { id: '1L', at: [chart.nBands - 1, 2] },
+    { id: '2R', at: [0, chart.cols - 3] },
+    { id: '2L', at: [chart.nBands - 1, chart.cols - 3] },
   ];
   const toilet = chart.cells
     .filter((c) => c.t === 'Toilet')
@@ -174,12 +176,14 @@ function geoInfo(geometry) {
   });
   const nBands = geometry.bands;
   const cols = geometry.cols;
-  const doorStands = {
-    '1L': [1, 2],
-    '1R': [Math.max(1, nBands - 2), 2],
-    '2L': [1, cols - 3],
-    '2R': [Math.max(1, nBands - 2), Math.max(2, cols - 3)],
-  };
+  // Stand cell: one band inboard of each door cell, in the aisle entry column.
+  const standOf = (r, c) => [r >= nBands - 1 ? Math.max(1, nBands - 2) : Math.min(nBands - 2, 1), c];
+  const doorStands = {};
+  Object.keys(doorCells).forEach((id) => { doorStands[id] = standOf(doorCells[id][0], doorCells[id][1]); });
+  if (!doorStands['1L']) doorStands['1L'] = [Math.max(1, nBands - 2), 2];
+  if (!doorStands['1R']) doorStands['1R'] = [1, 2];
+  if (!doorStands['2L']) doorStands['2L'] = [Math.max(1, nBands - 2), Math.max(2, cols - 3)];
+  if (!doorStands['2R']) doorStands['2R'] = [1, Math.max(2, cols - 3)];
   const nearestAisle = (band) => {
     let best = aisleBands[0];
     let gap = Math.abs(band - best);
@@ -393,11 +397,30 @@ function restPositions(info, crews) {
   });
 }
 
-function doorPayload(open, welcome, farewell) {
+function doorPayload(g, open, welcome, farewell) {
+  const bottom = g.bands - 1;
   return {
     id: '1L', open, welcome, farewell,
-    at: [0, 2], stand: [1, 2], dir: [1, 0],
+    at: [bottom, 2], stand: [Math.max(1, bottom - 1), 2], dir: [-1, 0],
   };
+}
+
+// Small deterministic hash so each passenger keeps their own pace and delay.
+function seedHash(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i += 1) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+// Own walking pace per passenger: 0.78 to 1.00 seconds per cabin cell.
+function paxStep(id) {
+  return 0.78 + ((seedHash('step|' + id) % 1000) / 1000) * 0.22;
+}
+function jitter(id, span) {
+  return ((seedHash('delay|' + id) % 1000) / 1000) * span;
+}
+// Deboarding pace: a brisk walk out, 0.52 to 0.62 seconds per cell.
+function deboardStep(id) {
+  return 0.52 + ((seedHash('dstep|' + id) % 1000) / 1000) * 0.10;
 }
 
 function phaseFor(t) {
@@ -437,10 +460,20 @@ export function buildSiteMotion(code, geometry, t) {
   seats.forEach((s) => { byId[s.id] = s; });
 
   if (def.key === 'boarding') {
-    const walkers = pickAisleWalkers(g, g.family === 'wide' ? 26 : 22, Math.max(8, g.rows - (g.family === 'wide' ? 16 : 8)));
+    const stand = [Math.max(1, g.bands - 2), 2];
+    // Row range kept front to mid cabin so every walker is seated inside the
+    // 34 s Boarding phase with margin for their own pace and pauses.
+    // Start delays about one second apart: each new passenger reaches the door
+    // after the one ahead has moved on, so nobody appears on top of anybody.
+    const walkers = pickAisleWalkers(g, 9, Math.max(10, g.rows - (g.family === 'wide' ? 32 : 16)));
     const walkerBySeat = {};
     walkers.forEach((w, i) => {
-      walkerBySeat[w.seat.id] = { index: i, delay: i * 0.07, path: pathOf(info.doorStands['1L'], [w.seat.band, w.seat.col], g, info) };
+      walkerBySeat[w.seat.id] = {
+        index: i,
+        delay: 0.15 + i * 1.35 + jitter(w.seat.id, 0.12),
+        stepS: paxStep(w.seat.id),
+        path: pathOf(stand, [w.seat.band, w.seat.col], g, info),
+      };
     });
     let walking = 0;
     let seated = 0;
@@ -452,27 +485,24 @@ export function buildSiteMotion(code, geometry, t) {
         return;
       }
       const age = local - w.delay;
-      if (age < 0) {
-        seated += 1;
-        base.entities.push(makePax(seat, i, 'sit', [seat.band, seat.col], { activity: seatActivity(i) }));
-        return;
-      }
-      const step = Math.floor(age / PAX_STEP);
+      // Not yet started: still airside, so no entity is shown at all.
+      if (age < 0) return;
+      const step = Math.floor(age / w.stepS);
       if (step >= w.path.length) {
         seated += 1;
         base.entities.push(makePax(seat, i, 'sit', [seat.band, seat.col], { activity: seatActivity(i) }));
         return;
       }
       walking += 1;
-      base.entities.push(makePax(seat, i, 'walk', [1, 2], {
-        mode: 'boarding', start: [1, 2], path: w.path, index: step, total: w.path.length,
-        step_s: PAX_STEP, luggage: w.index % 3 === 0 ? 'carry-on' : '', state: 'boarding',
+      base.entities.push(makePax(seat, i, 'walk', [stand[0], stand[1]], {
+        mode: 'boarding', start: [stand[0], stand[1]], path: w.path, index: step, total: w.path.length,
+        step_s: w.stepS, luggage: w.index % 3 === 0 ? 'carry-on' : '', state: 'boarding',
       }));
     });
     crews.forEach((c) => {
       if (c.stationIndex === 0) {
-        base.entities.push(makeCrew(c, 'welcome', [1, 2], [1, 0], {
-          task: 'boarding', task_label: 'Welcome at door', door: '1L', mode: 'boarding', target: [1, 2],
+        base.entities.push(makeCrew(c, 'welcome', [stand[0], stand[1]], [1, 0], {
+          task: 'boarding', task_label: 'Welcome at door', door: '1L', mode: 'boarding', target: [stand[0], stand[1]],
         }));
       } else {
         const rest = rests[c.stationIndex];
@@ -481,9 +511,9 @@ export function buildSiteMotion(code, geometry, t) {
         }));
       }
     });
-    base.door = doorPayload(true, true, false);
+    base.door = doorPayload(g, true, true, false);
     base.phase_detail = `Welcome at door 1L · ${walking} walking to seats · ${g.seats.length - walking} aboard`;
-    base.counts = { ...count(seated + walking), seated, walking };
+    base.counts = { ...count(g.seats.length - walking), seated, walking };
   } else if (def.key === 'seated' || def.key === 'cruise') {
     base.entities = sittingPax(g);
     const cruise = def.key === 'cruise';
@@ -497,7 +527,7 @@ export function buildSiteMotion(code, geometry, t) {
         base.entities.push(makeCrew(c, 'stand', rest, [0, -1], { task: 'monitoring', task_label: 'Cabin secure', mode: 'monitoring', target: rest }));
       }
     });
-    base.door = doorPayload(false, false, false);
+    base.door = doorPayload(g, false, false, false);
     base.phase_detail = cruise ? 'Crew monitoring the cabin · cruise' : `${g.seats.length} of ${g.seats.length} aboard · all seated`;
     base.counts = count(g.seats.length);
   } else if (def.key === 'service') {
@@ -537,7 +567,7 @@ export function buildSiteMotion(code, geometry, t) {
       progress: Math.min(1, local / def.duration), served: Math.max(0, rowNow - 1), total: g.rows,
       hold: false, crew: leadCrew.id, second: trayCrew.id, at: [leadBand, leadCol],
     };
-    base.door = doorPayload(false, false, false);
+    base.door = doorPayload(g, false, false, false);
     base.phase_detail = `Meal service · row ${rowNow} of ${g.rows}, trolley along the aisle`;
     base.counts = { ...count(g.seats.length), walking: 2 };
   } else if (def.key === 'landing') {
@@ -561,16 +591,22 @@ export function buildSiteMotion(code, geometry, t) {
         }));
       }
     });
-    base.door = doorPayload(false, false, false);
+    base.door = doorPayload(g, false, false, false);
     base.phase_detail = 'Cabin crew walking the aisle · Landing secure';
     base.counts = { ...count(g.seats.length), walking: 1 };
   } else if (def.key === 'deboarding') {
-    const walkers = pickAisleWalkers(g, g.family === 'wide' ? 24 : 20, Math.max(8, g.rows - (g.family === 'wide' ? 20 : 14)));
+    const stand = [Math.max(1, g.bands - 2), 2];
+    const exitCell = info.doorCells['1L'] || [g.bands - 1, 2];
+    // Front rows only and a brisk pace, so every deboarder is out inside the
+    // 14 s Deboarding phase.
+    const walkers = pickAisleWalkers(g, 10, Math.max(4, g.family === 'wide' ? 6 : 10));
     const walkerBySeat = {};
     walkers.forEach((w, i) => {
       walkerBySeat[w.seat.id] = {
-        index: i, delay: i * 0.25,
-        path: pathOf([w.seat.band, w.seat.col], info.doorCells['1L'], g, info),
+        index: i,
+        delay: i * 0.25 + jitter(w.seat.id, 0.12),
+        stepS: deboardStep(w.seat.id),
+        path: pathOf([w.seat.band, w.seat.col], exitCell, g, info),
       };
     });
     let walking = 0;
@@ -582,21 +618,24 @@ export function buildSiteMotion(code, geometry, t) {
         return;
       }
       const age = local - w.delay;
+      // Before their turn they stay in their seat: the walk starts at the seat
+      // cell, so nobody pops from seat to aisle.
       if (age < 0) {
         base.entities.push(makePax(seat, i, 'sit', [seat.band, seat.col], { activity: seatActivity(i) }));
         return;
       }
-      const step = Math.floor(age / PAX_STEP);
-      if (step >= w.path.length) { gone += 1; return; }
+      // Small grace window so the view can finish the last steps out of the door.
+      if (age >= (w.path.length + 2.5) * w.stepS) { gone += 1; return; }
+      const step = Math.min(w.path.length - 1, Math.floor(age / w.stepS));
       walking += 1;
       base.entities.push(makePax(seat, i, 'walk', [seat.band, seat.col], {
         mode: 'deboarding', start: [seat.band, seat.col], path: w.path, index: step, total: w.path.length,
-        step_s: PAX_STEP, luggage: '', state: 'deboarding', activity: 'Deboarding', belted: false,
+        step_s: w.stepS, luggage: '', state: 'deboarding', activity: 'Deboarding', belted: false,
       }));
     });
     crews.forEach((c) => {
       if (c.stationIndex === 0) {
-        base.entities.push(makeCrew(c, 'farewell', [1, 2], [1, 0], {
+        base.entities.push(makeCrew(c, 'farewell', [stand[0], stand[1]], [1, 0], {
           task: 'farewell', task_label: 'Farewell at door', door: '1L', mode: 'deboarding',
         }));
       } else {
@@ -606,7 +645,7 @@ export function buildSiteMotion(code, geometry, t) {
         }));
       }
     });
-    base.door = doorPayload(true, false, true);
+    base.door = doorPayload(g, true, false, true);
     const still = g.seats.length - walking - gone;
     base.phase_detail = `Leaving at door 1L · ${walking > 0 ? `${walking} walking out · ` : ''}${still} still aboard`;
     base.counts = { ...count(still), walking };

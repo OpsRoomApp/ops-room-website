@@ -53,14 +53,16 @@ export function createAppCabin(options) {
   // ---------- palette (OPS ROOM cabin plan) ----------------------------------
   // Seat tile tones: rim = outer frame edge, body = cushion, bar = backrest,
   // glint = thin light line along the leading edge of the cushion.
-  // Cool app accent for first class; other classes use graduated neutral
-  // graphite so the plan stays readable without a gold fill.
+  // All classes share one neutral graphite tile so seat colour never competes
+  // with passenger colour. Class is shown only by the subtle band tint.
+  var SEAT_TILE = { rim: '#4d5359', body: '#2f3337', bar: '#1f2225', glint: '#8d959d' };
   var SEAT = {
-    first:    { rim: '#5d7b9d', body: '#2f4258', bar: '#1e2c3c', glint: '#9cc9f9' },
-    business: { rim: '#77736a', body: '#45423c', bar: '#2a2824', glint: '#c9c3b6' },
-    premium:  { rim: '#62676b', body: '#3c4043', bar: '#26292b', glint: '#aab0b4' },
-    economy:  { rim: '#4a4e52', body: '#2f3235', bar: '#1e2022', glint: '#7f868b' },
+    first: SEAT_TILE, business: SEAT_TILE, premium: SEAT_TILE, economy: SEAT_TILE,
   };
+  var CLASS_TINT = '#58b7ff';
+  function classTintAlpha(cls) {
+    return cls === 'first' ? 0.20 : cls === 'business' ? 0.14 : cls === 'premium' ? 0.09 : 0.04;
+  }
   var CLASS_ORDER = ['first', 'business', 'premium', 'economy'];
   var CLASS_LABEL = { first: 'FIRST', business: 'BUSINESS', premium: 'PREMIUM', economy: 'ECONOMY' };
   var INK = {
@@ -84,9 +86,8 @@ export function createAppCabin(options) {
   // People: restrained, low-saturation clothing; natural skin and hair tones.
   var SKIN = ['#e3bd9b', '#d4a983', '#bd8d68', '#a1714f', '#7f5a41', '#ecd0b6'];
   var HAIR = ['#17130f', '#221a14', '#31231a', '#40301f', '#5b4128', '#7a5c3a', '#96876f', '#b9b3a8', '#2a2228', '#4a3527'];
-  var CLOTHES = ['#4f4b45', '#5a5650', '#474b46', '#5c534c', '#4a4d52', '#55504a', '#484848', '#4f5247',
-    '#5a4f48', '#444a50', '#534c52', '#4d5155'];
-  var FORMAL = ['#3d3a36', '#45413a', '#4a4038', '#36393d', '#4a423c'];
+  // Passengers wear neutral cool greys only, never a class colour.
+  var CLOTHES = ['#5d636b', '#6a7078', '#565c64', '#737a82', '#4d535b', '#626870', '#585f66', '#7a8088'];
   var TROUSERS = ['#242424', '#2b2b2b', '#323232', '#2e2b28', '#26282b'];
   var CREW_CLOTH = '#223449', CREW_BAR = '#9cc9f9';
   // Airline crew uniforms: the jacket takes the calm airline accent sampled from
@@ -143,8 +144,6 @@ export function createAppCabin(options) {
     if (e.kind === 'crew') {
       look.cloth = crewColours.cloth; look.trousers = '#1f1c17';
       look.hair = HAIR[(h >>> 5) % 4]; look.longHair = ((h >>> 9) % 100) < 20;
-    } else if (e.cls === 'first') {
-      look.cloth = FORMAL[(h >>> 12) % FORMAL.length];
     }
     look.clothLite = shade(look.cloth, 1.20);
     look.clothDark = shade(look.cloth, 0.62);
@@ -192,9 +191,9 @@ export function createAppCabin(options) {
   // Wide screens: fuselage runs left to right (nose left, port side up).
   // Narrow screens: fuselage runs top to bottom (nose up, port side left).
   function figMetrics(p) {
-    var sw = clamp(p.cw * 0.70, 15, 25);                 // shoulder width (px), reads as a person from above
-    var d = clamp(p.ch * 0.38, 7.0, 15.0);               // chest depth, front to back
-    var hr = clamp(sw * 0.21, 3.0, 4.8);                 // head radius
+    var sw = clamp(p.ch * 0.55, 12, 18);                 // shoulder width (px), slimmer top-down body
+    var d = clamp(p.ch * 0.34, 7, 13);                   // chest depth, front to back
+    var hr = clamp(sw * 0.21, 2.8, 4.4);                 // head radius
     return { sw: sw, d: d, hr: hr };
   }
   // Round 8 cabin fix: per-type airliner deck shape. Nose and tail cone lengths,
@@ -247,27 +246,23 @@ export function createAppCabin(options) {
       // A long chart strip: cells run along the fuselage and stay slightly wider
       // along than across. The stage is sized to the plan so no huge dead field
       // opens around the cabin.
-      p.topPad = 24; p.botPad = 24; p.sidePad = 24;
-      // Round 8 cabin fix: real airliner plan proportions. Row pitch 0.76 m,
-      // seat band 0.42 m -> cw/ch = 0.55 (not 0.86, which read as a bus bench).
-      // Nose cone 6.5 rows, tail cone 9.5 rows. Wings reach 11 rows out each
-      // side, so the height limit leaves room for the span.
+      p.topPad = 16; p.botPad = 16; p.sidePad = 12;
+      // Round 5: tight framing and true plan proportions. Row pitch 0.76 m,
+      // seat band 0.42 m -> cw/ch = 0.52.
       var sh = shapeFor((motion && motion.type) || (geometry && geometry.type) || '', bands);
       p.shape = sh;
       // Owner outline: fuselage length 1888 ref units over the 1360 straight
-      // section, stub span 460 over hull width 120 (see a320-outline.svg).
-      var lenF = 1888 / 1360, acrossF = 460 / 120;
+      // section. Only the short wing root is drawn, 210 ref units across
+      // (hull 120 wide), so the deck no longer reserves height for a full span.
+      var lenF = 1888 / 1360, acrossF = 210 / 120;
       var availW = W - p.sidePad * 2, availH = H - p.topPad - p.botPad;
-      var hBudget = (bands + 0.48) * 0.55 * acrossF;
-      // cw follows the owner reference aspect so the outline is uniform in both
-      // axes for every type (hull 120 wide, straight length 1360).
-      var refCw = (120 / 1360) * cols / (bands + 0.48);
-      p.ch = Math.min(46, availW / (cols * lenF), availH / (hBudget * 1.02));
-      p.cw = Math.min(p.ch * 0.55, p.ch * refCw, availW / ((bands + 0.48) * acrossF * 1.02), 30);
+      var hBudget = (bands + 0.48) * 0.52 * acrossF;
+      p.ch = Math.min(46, availW / (cols * lenF), availH / hBudget);
+      p.cw = Math.min(p.ch * 0.55, p.ch * 0.52, availW / ((bands + 0.48) * acrossF), 30);
       p.ch = Math.max(10, p.ch); p.cw = Math.max(8, p.cw);
     } else {
       p.topPad = 34; p.botPad = 20; p.sidePad = 12;
-      var lenFv = 1888 / 1360, acrossFv = 460 / 120;
+      var lenFv = 1888 / 1360, acrossFv = 210 / 120;
       var refCwv = (120 / 1360) * cols / (bands + 0.48);
       p.ch = Math.min(26, (H - p.topPad - p.botPad) / (cols * lenFv * 1.02));
       p.cw = Math.min(30, p.ch * 0.55, p.ch * refCwv, (W - p.sidePad * 2) / ((bands + 0.48) * acrossFv * 1.02));
@@ -287,12 +282,13 @@ export function createAppCabin(options) {
     return p;
   }
   function ctr(b, c) {
+    // Vertical layout is mirrored so port (left) stays on screen left when the nose points up.
     return proj.vertical
-      ? [proj.gx + (b + 0.5) * proj.cw, proj.gy + (c + 0.5) * proj.ch]
+      ? [proj.gx + proj.gh - (b + 0.5) * proj.cw, proj.gy + (c + 0.5) * proj.ch]
       : [proj.gx + (c + 0.5) * proj.ch, proj.gy + (b + 0.5) * proj.cw];
   }
   function vec(db, dc) {
-    return proj.vertical ? [db * proj.cw, dc * proj.ch] : [dc * proj.ch, db * proj.cw];
+    return proj.vertical ? [-db * proj.cw, dc * proj.ch] : [dc * proj.ch, db * proj.cw];
   }
   function nearestAisle(band) {
     var list = (proj && proj.aisles && proj.aisles.length) ? proj.aisles : [proj.aisle];
@@ -305,11 +301,11 @@ export function createAppCabin(options) {
   }
   // Point in (along, across) pixels -> screen pixels.
   function pt(u, v) {
-    return proj.vertical ? [proj.gx + v, proj.gy + u] : [proj.gx + u, proj.gy + v];
+    return proj.vertical ? [proj.gx + proj.gh - v, proj.gy + u] : [proj.gx + u, proj.gy + v];
   }
   function cellRect(b, c) {
     return proj.vertical
-      ? { x: proj.gx + b * proj.cw, y: proj.gy + c * proj.ch, w: proj.cw, h: proj.ch }
+      ? { x: proj.gx + proj.gh - (b + 1) * proj.cw, y: proj.gy + c * proj.ch, w: proj.cw, h: proj.ch }
       : { x: proj.gx + c * proj.ch, y: proj.gy + b * proj.cw, w: proj.ch, h: proj.cw };
   }
   function forwardAngle() {
@@ -385,7 +381,6 @@ export function createAppCabin(options) {
     var air = dim ? DIM_AIR : { hull: INK.hull, hullLine: INK.hullLine, part: '#16222f', partLine: INK.hullLine, podLine: INK.hullLine, cockpit: '#1a252e', cockpitLine: '#3b4c5a', glare: '#668096' };
     var lwHull = dim ? Math.max(1.2, Math.min(2.5, 5 * k)) : Math.max(1.4, Math.min(3.0, 6 * k));
     var lwMid = dim ? Math.max(1.0, Math.min(2.2, 4 * k)) : Math.max(1.1, Math.min(2.6, 5 * k));
-    var lwPod = dim ? Math.max(0.9, Math.min(1.9, 3.4 * k)) : Math.max(1.0, Math.min(2.2, 4 * k));
     function RP(x, y) { return pt((x - 200) * h.sx, h.mid + (y - 350) * h.sy); }
     function polyRef(pts, fill, stroke, lw) {
       c.beginPath();
@@ -400,27 +395,20 @@ export function createAppCabin(options) {
     hullPath(c);
     c.fillStyle = air.hull; c.fill();
     c.lineWidth = lwHull; c.strokeStyle = air.hullLine; c.stroke();
-    // Tailplane: two trapezoids crossing the tail cone, attached on the centreline.
-    polyRef([[1660, 350], [1800, 238], [1870, 238], [1790, 350]], partFill, partLine, lwMid);
-    polyRef([[1660, 350], [1800, 462], [1870, 462], [1790, 350]], partFill, partLine, lwMid);
-    // Wing root stubs attached on the hull line. ATR: high wing, short and square.
+    // Tailplane: a small pair of trapezoids on the tail cone, in proportion to
+    // the short wing root (outboard about 46 ref units).
+    polyRef([[1670, 350], [1795, 304], [1860, 304], [1800, 350]], partFill, partLine, lwMid);
+    polyRef([[1670, 350], [1795, 396], [1860, 396], [1800, 350]], partFill, partLine, lwMid);
+    // Round 5: only the wing root attached to the fuselage. Root chord about
+    // 160 ref units along the fuselage, outboard about 40 ref units each side
+    // (hull half width is 60). The full wing is not drawn.
     if (sh2.key === 'ATR' || sh2.high) {
-      polyRef([[760, 290], [760, 155], [900, 155], [900, 290]], partFill, partLine, lwMid);
-      polyRef([[760, 410], [760, 545], [900, 545], [900, 410]], partFill, partLine, lwMid);
+      polyRef([[770, 291], [770, 250], [930, 250], [930, 291]], partFill, partLine, lwMid);
+      polyRef([[770, 409], [770, 450], [930, 450], [930, 409]], partFill, partLine, lwMid);
     } else {
-      polyRef([[760, 292], [880, 120], [1010, 120], [1010, 132], [940, 292]], partFill, partLine, lwMid);
-      polyRef([[760, 408], [880, 580], [1010, 580], [1010, 568], [940, 408]], partFill, partLine, lwMid);
+      polyRef([[770, 291], [812, 250], [930, 250], [930, 260], [900, 291]], partFill, partLine, lwMid);
+      polyRef([[770, 409], [812, 450], [930, 450], [930, 440], [900, 409]], partFill, partLine, lwMid);
     }
-    // One small rounded engine pod inside each stub.
-    [[890, 176, 86, 30], [890, 494, 86, 30]].forEach(function (r) {
-      var a = RP(r[0], r[1]), b = RP(r[0] + r[2], r[1] + r[3]);
-      var rx0 = Math.min(a[0], b[0]), ry0 = Math.min(a[1], b[1]);
-      var rw = Math.abs(b[0] - a[0]), rh = Math.abs(b[1] - a[1]);
-      c.beginPath();
-      roundRect(c, rx0, ry0, rw, rh, Math.min(rw, rh) / 2);
-      c.fillStyle = partFill; c.fill();
-      c.strokeStyle = air.podLine; c.lineWidth = lwPod; c.stroke();
-    });
     // Nose flight deck and windscreen inside the tapered nose.
     c.save();
     if (!proj.vertical) {
@@ -478,7 +466,6 @@ export function createAppCabin(options) {
     while (start < rows) {
       var cls = clsByRow[start] || 'economy', end = start;
       while (end + 1 < rows && (clsByRow[end + 1] || 'economy') === cls) end++;
-      var pal = SEAT[cls] || SEAT.economy;
       var u0 = (3 + start) * proj.ch, u1 = (3 + end + 1) * proj.ch;
       var blocks = [], prevEdge = topRail;
       aisles.forEach(function (aisleBand) {
@@ -487,8 +474,8 @@ export function createAppCabin(options) {
       });
       blocks.push([prevEdge, botRail]);
       c.save();
-      c.fillStyle = pal.body;
-      c.globalAlpha = cls === 'first' ? 0.22 : cls === 'business' ? 0.18 : cls === 'premium' ? 0.14 : 0.09;
+      c.fillStyle = CLASS_TINT;
+      c.globalAlpha = classTintAlpha(cls);
       blocks.forEach(function (bl) {
         if (bl[1] <= bl[0]) return;
         var r = uvRect(u0, bl[0], u1, bl[1]);
@@ -505,11 +492,16 @@ export function createAppCabin(options) {
     return CLASS_ORDER.filter(function (k) { return seen[k]; });
   }
   function drawSeatSwatch(c, x, y, cls, w, h) {
-    var pal = SEAT[cls] || SEAT.economy;
+    var pal = SEAT.economy;
     var top = y - h / 2;
     roundRect(c, x, top, w, h, 1.6); c.fillStyle = pal.rim; c.fill();
     roundRect(c, x + 1.2, top + 1.2, w - 1.2 - Math.max(2.6, w * 0.24), h - 2.4, 1.0); c.fillStyle = pal.body; c.fill();
     roundRect(c, x + w - Math.max(2.6, w * 0.24), top + 1.0, Math.max(2.6, w * 0.24) - 0.6, h - 2.0, 1.0); c.fillStyle = pal.bar; c.fill();
+    // same accent tint as the class band, so the key matches the plan
+    c.save();
+    c.globalAlpha = classTintAlpha(cls);
+    roundRect(c, x, top, w, h, 1.6); c.fillStyle = CLASS_TINT; c.fill();
+    c.restore();
   }
 
   function drawFloor(c) {
@@ -790,7 +782,8 @@ export function createAppCabin(options) {
       c.font = '600 9px ' + MONO; c.textAlign = 'center';
       (geometry.doors || []).forEach(function (d) {
         var cy = proj.gy + (d.at[1] + 0.5) * proj.ch;
-        var left = isTopWall(d.at[0]);
+        // Vertical layout is mirrored: the top wall (band 0) sits on the right.
+        var left = !isTopWall(d.at[0]);
         c.save();
         c.translate(left ? 9 : proj.W - 9, cy);
         c.rotate(left ? -Math.PI / 2 : Math.PI / 2);
@@ -812,7 +805,7 @@ export function createAppCabin(options) {
   // with thighs forward under the tray and hands on their lap. Forward is +x.
   function drawPerson(c, x, y, ang, o) {
     var look = o.look, m = proj.fig, sit = !!o.sit, sc = o.scale || 1;
-    var sw = m.sw * sc, d = (sit ? m.d * 0.88 : m.d) * sc, hr = m.hr * sc;
+    var sw = (sit ? m.sw * 0.88 : m.sw) * sc, d = (sit ? m.d * 0.88 : m.d) * sc, hr = m.hr * sc;
     var walking = typeof o.walk === 'number';
     var swing = walking ? Math.sin(o.walk) : 0;
 
@@ -948,7 +941,8 @@ export function createAppCabin(options) {
       seat: e.seat, role: e.role, at: e.at, start: e.start, face: e.face, luggage: e.luggage, activity: e.activity,
       cls: e.cls, lead: !!e.lead, tray: !!e.tray, door: e.door,
       wp: [[e.at[0], e.at[1]]], s: 0, total: 0, speed: 1 / WALK_PAX_SECONDS,
-      x: 0, y: 0, cx: 0, cy: 0, init: false, ang: 0, moving: false, walkPhase: 0, poseAt: -1, look: lookOf(e),
+      x: 0, y: 0, cx: 0, cy: 0, init: false, ang: 0, moving: false, walkPhase: (hash32('walk|' + e.id) % 628) / 100,
+      poseAt: -1, look: lookOf(e), lastCell: -1, pauseUntil: 0,
       glide: null, glideAt: -1, glideMs: SIT_GLIDE_MS, finishing: false,
       lane: e.kind === 'pax' ? (((hash32('lane|' + e.id) % 3) - 1) * 0.085) : 0,
     };
@@ -998,6 +992,7 @@ export function createAppCabin(options) {
           st.wp = wp; st.total = wp.length - 1;
           st.s = e.kind === 'pax' ? clamp(e.index || 0, 0, st.total) : 0;
           st.pose = 'walk'; st.poseAt = now; st.finishing = false;
+          st.pauseUntil = 0; st.lastCell = -1;
         } else if (!wpEqual(st.wp, wp)) {
           var k = e.kind === 'crew' ? suffixIndex(st.wp, wp) : -1;
           st.wp = wp; st.total = wp.length - 1;
@@ -1049,43 +1044,114 @@ export function createAppCabin(options) {
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
   }
 
+  function walkDir(st) {
+    if (!st.wp || st.wp.length < 2) return [0, 0];
+    var i = Math.min(st.wp.length - 2, Math.max(0, Math.floor(st.s || 0)));
+    var dv = vec(st.wp[i + 1][0] - st.wp[i][0], st.wp[i + 1][1] - st.wp[i][1]);
+    var l = Math.sqrt(dv[0] * dv[0] + dv[1] * dv[1]) || 1;
+    return [dv[0] / l, dv[1] / l];
+  }
+
   function stepEntity(st, dt, now) {
     if (st.pose === 'walk') {
-      var adv = dt * st.speed;
+      var paused = st.pauseUntil > now;
+      if (!paused && st.pauseUntil) st.pauseUntil = 0;
+      // A newly arrived passenger waits outside the door while another walker
+      // still stands on the door cell, so two never appear on the same spot.
+      st.atDoorQueued = false;
+      if (st.kind === 'pax' && st.s <= 0.001 && st.wp && st.wp.length > 1) {
+        var doorGap = Math.max(proj.fig.d * 1.45, proj.fig.sw * 0.85);
+        var dp = ctr(st.wp[0][0], st.wp[0][1]);
+        for (var qid in ents) {
+          var qo = ents[qid];
+          if (!qo || qo === st || qo.pose !== 'walk' || !qo.wp || qo.wp.length < 2) continue;
+          var qp0 = posAlong(qo.wp, qo.s || 0);
+          var qp = ctr(qp0[0], qp0[1]);
+          var qx = qp[0] - dp[0], qy = qp[1] - dp[1];
+          if (qx * qx + qy * qy < doorGap * doorGap) { st.atDoorQueued = true; break; }
+        }
+      }
+      var adv = paused ? 0 : dt * st.speed;
       var proposed = Math.min(st.total, st.s + adv);
-      // Round 0.78.0: walkers never enter a cell another walker is still in. If the next cell
-      // on the path is occupied, stop just before it (the queue moves up when it clears).
-      if (st.wp && st.wp.length > 1) {
-        var oldIdx = Math.min(st.wp.length - 1, Math.max(0, Math.round(st.s)));
-        if (proposed >= oldIdx + 0.5 && oldIdx + 1 < st.wp.length) {
-          var nextCell = st.wp[oldIdx + 1];
-          var blockedBy = false;
-          // Body radius on the aisle grid: a walker never enters a cell held by
-          // standing crew, a seated passenger, or the service trolley. It waits.
-          var intoOwnSeat = st.kind === 'pax' && st.at && nextCell[0] === st.at[0] && nextCell[1] === st.at[1];
-          if (!intoOwnSeat) {
-            if (motion && motion.trolley && motion.trolley.at && motion.trolley.at[0] === nextCell[0] && motion.trolley.at[1] === nextCell[1]) blockedBy = true;
-            if (!blockedBy) {
-              for (var sid in ents) {
-                var so = ents[sid];
-                if (!so || so === st || so.pose === 'walk' || !so.at) continue;
-                if ((so.kind === 'crew' || so.kind === 'pax') && so.at[0] === nextCell[0] && so.at[1] === nextCell[1]) { blockedBy = true; break; }
+      var rem = st.total - st.s;
+      // Pax only: the last step leaves the aisle and enters the seat row.
+      var steppingIn = st.kind === 'pax' && st.total > 1 && rem <= 1.0;
+      // Natural small pause now and then when a passenger enters a new cell.
+      if (!paused && adv > 0 && st.kind === 'pax' && !steppingIn) {
+        var crossed = Math.floor(proposed);
+        if (crossed > Math.floor(st.s) && crossed > st.lastCell) {
+          st.lastCell = crossed;
+          if (crossed < st.total) {
+            var ph = hash32('pause|' + st.id + '|' + crossed);
+            if ((ph % 100) < 14) st.pauseUntil = now + 0.22 + (((ph >>> 8) % 100) / 100) * 0.20;
+          }
+        }
+      }
+      // Round 5: nobody walks through anybody. A walker holds the cell they are
+      // in and the cell they are entering while partway between the two, so a
+      // passenger stepping out of the aisle keeps the aisle blocked until clear.
+      // Followers wait, then move on when the cell is free.
+      if (st.wp && st.wp.length > 1 && proposed > st.s) {
+        var waitingAt = Math.min(st.wp.length - 2, Math.max(0, Math.floor(st.s)));
+        var nextCell = st.wp[waitingAt + 1];
+        var blockedBy = null;
+        var intoOwnSeat = st.kind === 'pax' && st.at && nextCell[0] === st.at[0] && nextCell[1] === st.at[1];
+        if (!intoOwnSeat) {
+          if (motion && motion.trolley && motion.trolley.at && motion.trolley.at[0] === nextCell[0] && motion.trolley.at[1] === nextCell[1]) blockedBy = 'trolley';
+          if (!blockedBy) {
+            for (var sid in ents) {
+              var so = ents[sid];
+              if (!so || so === st) continue;
+              if (so.pose === 'walk' && so.wp && so.wp.length > 1) {
+                var oi = Math.min(so.wp.length - 1, Math.max(0, Math.floor(so.s || 0)));
+                var fr = (so.s || 0) - oi;
+                var holdsCur = fr < 0.70 && oi < so.wp.length && sameCell(so.wp[oi], nextCell);
+                var holdsNext = fr >= 0.70 && oi + 1 < so.wp.length && sameCell(so.wp[oi + 1], nextCell);
+                if (holdsCur || holdsNext) { blockedBy = so; break; }
+              } else if (so.at && so.pose !== 'walk' && sameCell(so.at, nextCell)) {
+                if (so.kind === 'crew' || so.kind === 'pax') { blockedBy = so; break; }
               }
             }
           }
-          if (blockedBy) proposed = Math.min(proposed, oldIdx + 0.499);
-          for (var oid in ents) {
-            var o = ents[oid];
-            if (blockedBy) break;
-            if (!o || o === st || o.pose !== 'walk' || !o.wp || o.wp.length < 2) continue;
-            var oi = Math.min(o.wp.length - 1, Math.max(0, Math.round(o.s || 0)));
-            var oc = o.wp[oi];
-            // Yield rule: the walker with the lower id has right of way. Only the
-            // other one waits, so two walkers facing each other never deadlock.
-            if (oc && oc[0] === nextCell[0] && oc[1] === nextCell[1]) { if (String(oid) < String(st.id)) blockedBy = true; break; }
+          if (blockedBy) {
+            // Head-on walkers yield by id so two never deadlock. A follower in the
+            // same direction always waits for the cell ahead to clear.
+            var yieldTo = true;
+            if (blockedBy !== 'trolley' && blockedBy.pose === 'walk') {
+              var da = walkDir(st), db = walkDir(blockedBy);
+              if (da[0] * db[0] + da[1] * db[1] < -0.3 && String(st.id) < String(blockedBy.id)) yieldTo = false;
+            }
+            if (yieldTo) proposed = Math.min(proposed, Math.max(st.s, waitingAt + 0.499));
           }
-          if (blockedBy) proposed = Math.min(proposed, oldIdx + 0.499);
         }
+      }
+      // Small gap to the figure ahead, in real pixels on the path. This keeps
+      // a queue spaced out and stops anyone closing in on a walker who slows,
+      // pauses, or steps out of the aisle into a seat.
+      if (proposed > st.s && st.wp && st.wp.length > 1) {
+        var gapPx = Math.max(proj.fig.d * 1.45, proj.fig.sw * 0.85);
+        var g2 = gapPx * gapPx;
+        var curPos = posAlong(st.wp, st.s);
+        var curP = ctr(curPos[0], curPos[1]);
+        var clear = false;
+        for (var git = 0; git < 4 && proposed > st.s; git++) {
+          var tryPos = posAlong(st.wp, proposed);
+          var tryP = ctr(tryPos[0], tryPos[1]);
+          clear = true;
+          for (var gid in ents) {
+            var go = ents[gid];
+            if (!go || go === st || go.pose !== 'walk' || !go.wp || go.wp.length < 2) continue;
+            var oPos = posAlong(go.wp, go.s || 0);
+            var oP = ctr(oPos[0], oPos[1]);
+            var moveX = tryP[0] - curP[0], moveY = tryP[1] - curP[1];
+            if ((oP[0] - curP[0]) * moveX + (oP[1] - curP[1]) * moveY <= 0) continue;
+            var gx = oP[0] - tryP[0], gy = oP[1] - tryP[1];
+            if (gx * gx + gy * gy < g2) { clear = false; break; }
+          }
+          if (clear) break;
+          proposed = (st.s + proposed) / 2;
+        }
+        if (!clear) proposed = st.s;
       }
       st.s = proposed;
       var cell = posAlong(st.wp, st.s);
@@ -1094,9 +1160,10 @@ export function createAppCabin(options) {
       var dx = p[0] - st.cx, dy = p[1] - st.cy;
       var dist = Math.sqrt(dx * dx + dy * dy);
       if (dist > 0.02) {
-        var des = Math.atan2(dy, dx);
+        // On the final step into the seat the body turns to face forward.
+        var des = steppingIn ? forwardAngle() : Math.atan2(dy, dx);
         // smooth body turn toward the direction of travel, never an instant flip
-        st.ang = st.init ? lerpAngle(st.ang, des, 1 - Math.exp(-dt * 6.5)) : des;
+        st.ang = st.init ? lerpAngle(st.ang, des, 1 - Math.exp(-dt * (steppingIn ? 12 : 6.5))) : des;
         st.moving = !st.init || dist / Math.max(dt, 0.001) > 1.2;
       } else if (!st.init) {
         if (st.wp.length > 1) {
@@ -1105,14 +1172,19 @@ export function createAppCabin(options) {
         }
         st.moving = true;
       } else st.moving = false;
+      if (paused) st.moving = false;
       st.cx = p[0]; st.cy = p[1]; st.init = true;
       // Passengers walking together fan out a little inside the aisle and glide
       // back to the centre line before they step into their row.
-      var fade = Math.min(1, st.s / 0.7) * clamp((st.total - st.s) / 1.5, 0, 1);
+      var fade = Math.min(1, st.s / 0.7) * clamp((st.total - st.s) / 1.5, 0, 1) * (steppingIn ? 0 : 1);
       var off = st.lane * proj.cw * fade;
       st.x = p[0] - Math.sin(st.ang) * off;
       st.y = p[1] + Math.cos(st.ang) * off;
-      if (st.moving) st.walkPhase += dt * 5.2;   // about 1.7 steps a second at normal walking pace
+      if (st.moving) {
+        // Step rhythm follows the person's own pace, so nobody marches in time.
+        var rate = clamp(WALK_PAX_SECONDS / (st.stepS || WALK_PAX_SECONDS), 0.7, 1.3);
+        st.walkPhase += dt * 5.2 * rate;
+      }
       // A passenger finishes the walk into the seat before sitting down.
       if (st.finishing && st.s >= st.total - 0.001) {
         var q = ctr(st.at[0], st.at[1]);
@@ -1246,17 +1318,23 @@ export function createAppCabin(options) {
     ordered.forEach(function (id) {
       var st = ents[id];
       if (!st || st.pose === 'sit' && st.kind === 'pax') return;
+      // A newly arrived passenger waits just outside the door until there is
+      // room to step in, so two never appear on the same spot at the door.
+      if (st.atDoorQueued) return;
       var pop = 1.0;
       if (st.poseAt >= 0) {
         var age = (performance.now() - st.poseAt) / 1000;
         if (age < 0.4) pop = 1 - 0.12 * Math.exp(-age * 14);
       }
       var isSitter = st.pose === 'sit' || st.pose === 'lav';
+      // A pax on the last step (aisle to seat) tucks into the seated pose so
+      // the body never sprawls across the seat next door.
+      var intoSeat = st.kind === 'pax' && st.pose === 'walk' && st.total > 0 && (st.total - st.s) <= 1.0;
       var o = {
-        look: st.look, crew: st.kind === 'crew', pose: st.pose, sit: isSitter,
-        walk: st.moving && st.pose === 'walk' ? st.walkPhase : null,
+        look: st.look, crew: st.kind === 'crew', pose: st.pose, sit: isSitter || intoSeat,
+        walk: st.moving && st.pose === 'walk' && !intoSeat ? st.walkPhase : null,
         lead: st.kind === 'crew' && st.task === 'service' && st.lead,
-        baggage: st.kind === 'pax' && st.luggage === 'carry-on' && (st.mode === 'boarding' || st.mode === 'deboarding') && st.pose === 'walk',
+        baggage: st.kind === 'pax' && !intoSeat && st.luggage === 'carry-on' && (st.mode === 'boarding' || st.mode === 'deboarding') && st.pose === 'walk',
         scale: pop,
       };
       if (isSitter) {
@@ -1345,16 +1423,15 @@ export function createAppCabin(options) {
   function fittedStageHeight(W) {
     if (!geometry || W < 640) return 0;
     var bands = geometry.bands, cols = geometry.cols;
-    var sidePad = 24, topPad = 24, botPad = 24;
-    var lenF = 1888 / 1360, acrossF = 460 / 120;
-    var refCw = (120 / 1360) * cols / (bands + 0.48);
+    var sidePad = 12, topPad = 16, botPad = 16;
+    var lenF = 1888 / 1360, acrossF = 210 / 120;
     var availW = W - sidePad * 2;
     var ch = Math.max(10, Math.min(46, availW / (cols * lenF)));
-    var cw = Math.min(ch * 0.55, ch * refCw, availW / ((bands + 0.48) * acrossF * 1.02), 30);
+    var cw = Math.min(ch * 0.55, ch * 0.52, availW / ((bands + 0.48) * acrossF), 30);
     cw = Math.max(8, cw);
     var gh = bands * cw;
     var half = gh / 2 + cw * 0.24;
-    var deckH = 460 * (half / 60);
+    var deckH = 210 * (half / 60);
     return Math.ceil(deckH + topPad + botPad + 4);
   }
   function fitStage() {

@@ -170,19 +170,6 @@ export default function Home() {
               <li>PA announcements, seatbelt sign and cabin score follow the flight.</li>
               <li>Ground services, fuel, catering and water run from Ground Control.</li>
             </ul>
-            <div className="home-cabin-examples" aria-label="Two separate cabin controls">
-              <div className="home-pa-pill">
-                <span className="home-pa-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 8v4h3l4 3V5L7 8H4Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M14 7.5c1 .8 1 4.2 0 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
-                </span>
-                <span><b>Cabin announcement</b><small>Plays a PA in the flight</small></span>
-              </div>
-              <div className="home-open-cabin">
-                <span><b>Open cabin</b><small>Opens the cabin deck</small></span>
-                <span className="home-open-arrow" aria-hidden="true">&#8250;</span>
-              </div>
-            </div>
-            <p className="home-cabin-note">Two separate controls in the app: one plays an announcement, the other opens the live cabin view.</p>
           </div>
         </div>
       </section>
