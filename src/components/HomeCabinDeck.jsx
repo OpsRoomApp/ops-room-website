@@ -57,7 +57,7 @@ export function buildModel(code) {
   const fusH = bayH + wallMargin * 2;
   const half = fusH / 2;
   const sy = half / 60;
-  const cy = Math.ceil(230 * sy + 20);
+  const cy = Math.ceil(146 * sy + 20);
   const H = cy * 2;
   const W = Math.ceil(rowRight + 348 * kx + padX + 1);
   const x0 = padX;
@@ -90,12 +90,23 @@ export function buildModel(code) {
   ].join(' ');
   const tailTop = [[1660, 350], [1800, 238], [1870, 238], [1790, 350]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
   const tailBot = [[1660, 350], [1800, 462], [1870, 462], [1790, 350]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
-  const stubTop = [[760, 292], [880, 120], [1010, 120], [1010, 132], [940, 292]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
-  const stubBot = [[760, 408], [880, 580], [1010, 580], [1010, 568], [940, 408]].map((q) => `${tx(q[0])},${ty(q[1])}`).join(' ');
-  const pods = [[890, 176], [890, 494]].map((q) => ({
-    x: tx(q[0]), y: ty(q[1]), w: +(86 * kx).toFixed(2), h: +(30 * sy).toFixed(2), rx: +(15 * sy).toFixed(2),
+  // Wing stubs and pods scaled by one factor about the hull wall so the stub
+  // reaches 1.43 x half hull height (reference: 172 out from 120 hull edge).
+  // Same small tip taper, pod pill stays inside the stub. Tailplane keeps its
+  // reference proportion to the hull.
+  const wingF = (1.43 * 60) / 170;
+  const wy = (y) => (y <= 290 ? 290 - (290 - y) * wingF : y >= 410 ? 410 + (y - 410) * wingF : y);
+  const stubTop = [[760, 292], [880, 120], [1010, 120], [1010, 132], [940, 292]].map((q) => `${tx(q[0])},${ty(wy(q[1]))}`).join(' ');
+  const stubBot = [[760, 408], [880, 580], [1010, 580], [1010, 568], [940, 408]].map((q) => `${tx(q[0])},${ty(wy(q[1]))}`).join(' ');
+  const podW = 86 * wingF;
+  const podH = 30 * wingF;
+  const podCX = 933;
+  const podOut = 99 * wingF;
+  const pods = [[290 - podOut, 410 + podOut]].flat().map((cyPod) => ({
+    x: tx(podCX - podW / 2), y: ty(cyPod - podH / 2),
+    w: +(podW * kx).toFixed(2), h: +(podH * sy).toFixed(2), rx: +(podH * sy / 2).toFixed(2),
   }));
-  const stroke = +(4.6 * kx).toFixed(2);
+  const stroke = +(3.6 * kx).toFixed(2);
   const cockpit = `M ${tx(96)},${ty(350 - 17)} L ${tx(170)},${ty(350 - 26)} L ${tx(170)},${ty(350 + 26)} L ${tx(96)},${ty(350 + 17)} Z`;
 
   const seats = [];
@@ -161,7 +172,7 @@ export function buildModel(code) {
   return {
     L, W, H, cy, top, bot, fusH, hull, tailTop, tailBot, stubTop, stubBot, pods, stroke, cockpit, galleys,
     seats, bands, aisleBands, sx, bandH, bayH, rowLeft, rowRight, xOf, yOf, noseX, tailX, boarders, boardEnd, cruiseEnd, stations,
-    classGroups, yourSeat, doorCol,
+    classGroups, yourSeat, doorCol, wingF, podW, podH, wingReach: +(146 * sy).toFixed(2), halfHull: half,
     seatFill(cls, state) {
       if (state === 'yours') return 'rgba(88,183,255,.62)';
       if (state === 'occupied') {
@@ -295,24 +306,24 @@ export default function HomeCabinDeck() {
       <svg viewBox={`0 0 ${m.W} ${m.H}`} className="cabin-deck-svg" aria-hidden="true" focusable="false">
         <defs>
           <pattern id="deck-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M24 0H0V24" fill="none" stroke="rgba(160,190,225,.05)" strokeWidth="1" />
+            <path d="M24 0H0V24" fill="none" stroke="rgba(160,190,225,.026)" strokeWidth="1" />
           </pattern>
           <linearGradient id="hull-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#18232e" />
-            <stop offset="0.5" stopColor="#0f1720" />
-            <stop offset="1" stopColor="#18232e" />
+            <stop offset="0" stopColor="#121a24" />
+            <stop offset="0.5" stopColor="#0c131b" />
+            <stop offset="1" stopColor="#121a24" />
           </linearGradient>
         </defs>
         <rect x="0" y="0" width={m.W} height={m.H} fill="url(#deck-grid)" />
 
         {/* fuselage, tailplane crossing the tail cone, slanted wing root stubs and pods (owner reference geometry) */}
-        <path d={m.hull} fill="url(#hull-fill)" stroke="#5D7FA8" strokeWidth={m.stroke} />
-        <polygon points={m.tailTop} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
-        <polygon points={m.tailBot} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
-        <polygon points={m.stubTop} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
-        <polygon points={m.stubBot} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <path d={m.hull} fill="url(#hull-fill)" stroke="#384c62" strokeWidth={m.stroke} />
+        <polygon points={m.tailTop} fill="#0e1620" stroke="#30435a" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.tailBot} fill="#0e1620" stroke="#30435a" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.stubTop} fill="#0e1620" stroke="#30435a" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
+        <polygon points={m.stubBot} fill="#0e1620" stroke="#30435a" strokeWidth={+(m.stroke * 5 / 6).toFixed(2)} />
         {m.pods.map((q, i) => (
-          <rect key={i} x={q.x} y={q.y} width={q.w} height={q.h} rx={q.rx} fill="#16222F" stroke="#5D7FA8" strokeWidth={+(m.stroke * 4 / 6).toFixed(2)} />
+          <rect key={i} x={q.x} y={q.y} width={q.w} height={q.h} rx={q.rx} fill="#0e1620" stroke="#354b63" strokeWidth={+(m.stroke * 4 / 6).toFixed(2)} />
         ))}
         {/* cabin floor */}
         <rect x={m.rowLeft} y={m.cy - m.bayH / 2 + 1} width={m.rowRight - m.rowLeft} height={m.bayH - 2} rx="6" fill="#121a22" stroke="rgba(160,190,225,.10)" />
@@ -325,7 +336,7 @@ export default function HomeCabinDeck() {
 
         {/* class bands, tinted and labelled in the aisle */}
         {m.classGroups.map((q) => (
-          <rect key={`cb${q.cls}`} x={q.x0} y={m.cy - m.bayH / 2 + 1} width={q.x1 - q.x0} height={m.bayH - 2} fill={q.cls === 'first' ? 'rgba(88,183,255,.055)' : q.cls === 'business' ? 'rgba(88,183,255,.032)' : q.cls === 'premium' ? 'rgba(160,190,225,.030)' : 'rgba(160,190,225,.012)'} />
+          <rect key={`cb${q.cls}`} x={q.x0} y={m.cy - m.bayH / 2 + 1} width={q.x1 - q.x0} height={m.bayH - 2} fill={q.cls === 'first' ? 'rgba(88,183,255,.07)' : q.cls === 'business' ? 'rgba(88,183,255,.042)' : q.cls === 'premium' ? 'rgba(160,190,225,.035)' : 'rgba(160,190,225,.016)'} />
         ))}
 
         {/* aisles, with the used aisle clearly marked during service */}
