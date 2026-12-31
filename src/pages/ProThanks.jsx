@@ -155,7 +155,7 @@ function ThanksPage() {
               </p>
 
               <ol className="steps thanks-steps">
-                <li>Keep this key safe. You need it to activate Pro.</li>
+                <li>Keep this key safe.</li>
                 <li>Open OPS ROOM and go to Licence &amp; Pro.</li>
                 <li>Paste the key and press ACTIVATE.</li>
               </ol>
@@ -207,7 +207,7 @@ function ThanksPage() {
               <p className="thanks-text">
                 {loading ? 'Checking your payment…' : 'Payment received. Preparing your licence key…'}
               </p>
-              <p className="thanks-small">Do not close this page. Your key will appear here in a few seconds.</p>
+              <p className="thanks-small">Keep this page open.</p>
             </div>
           )}
 

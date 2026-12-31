@@ -140,7 +140,7 @@ export default function Demo() {
               <p>{step.caption}</p>
               {step.id === 'voices' && proOn && (
                 <p className="demo-pro-line">
-                  The realistic first officer and cabin voices are part of <Link to="/pro">Pro</Link>.
+                  Realistic voices are part of <Link to="/pro">Pro</Link>.
                 </p>
               )}
             </div>
@@ -149,7 +149,7 @@ export default function Demo() {
                 Back
               </button>
               <button type="button" className="btn btn-primary btn-sm" onClick={() => go(index + 1)} disabled={index === STEPS.length - 1}>
-                Next stop
+                Next
               </button>
             </div>
           </div>

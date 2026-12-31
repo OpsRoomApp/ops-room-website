@@ -350,7 +350,7 @@ export default function CommunityMap({ sampleFlights = null }) {
         </div>
         <div className="fids-clock">
           <span className="clock-label">
-            {usingSample ? 'RECORDED SAMPLE · 30 DEC 2026' : loading ? 'LOADING' : `${shownFlights.length} AIRBORNE`}
+            {usingSample ? 'RECORDED SAMPLE' : loading ? 'LOADING' : `${shownFlights.length} AIRBORNE`}
           </span>
         </div>
       </div>

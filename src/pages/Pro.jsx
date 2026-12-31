@@ -5,7 +5,6 @@ import FreeProTable from '../components/FreeProTable.jsx';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import {
   PRICE_EUR,
-  FREE_PACKS_LINE,
   FREE_ITEMS,
   VATSIM_LINE,
   PRO_ITEMS,
@@ -22,7 +21,7 @@ const ACTIVATION_STEPS = [
   'When Pro opens, press Buy Pro. Stripe handles the card payment on its secure checkout page.',
   'Your licence key appears on the thank-you page and arrives by email.',
   'Open OPS ROOM, open Licence and Pro, paste the key and press ACTIVATE.',
-  'To move Pro to a new PC, press DEACTIVATE THIS PC on the old PC first, then activate on the new one.',
+  'Moving PC: press DEACTIVATE THIS PC on the old PC first, then activate the new PC.',
 ];
 
 const PRO_POINTS = [
@@ -44,7 +43,6 @@ function BuyButton({ status, buyState, buyError, onBuy }) {
       <div className="pro-state" role="status">
         <p className="pro-soon">Coming soon</p>
         <p className="pro-state-line">Checkout is not open yet. Nothing is charged today.</p>
-        <p className="pro-state-note">Leave your email and you will hear when Pro opens.</p>
         <a href={NOTIFY_HREF} className="btn btn-secondary pro-notify">Email me when Pro opens</a>
       </div>
     );
@@ -123,14 +121,11 @@ export default function Pro() {
 
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <p className="pro-label">OPS ROOM Pro</p>
               <h1>A first officer, a working cabin and a career.</h1>
               <p className="lead">
-                Free gives you the EFB, a first officer, the cabin announcer and every VATSIM
-                module. Pro adds the voices, the airline packs, cabin crew and passengers, and the
-                full career and logbook.
+                Free gives you the EFB, first officer and VATSIM modules. Pro adds the voices,
+                packs, cabin, career and logbook.
               </p>
-              <p className="pro-coming-line">Pro is coming soon. Nothing can be bought yet.</p>
             </div>
 
             <aside className="pro-price-card" id="pro-price" aria-label="Pro price and availability">
@@ -139,9 +134,6 @@ export default function Pro() {
               <p className="pro-price-tax">Including VAT. Paid once, not a subscription.</p>
               <p className="pro-price-small">Up to 6 PCs.</p>
               <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
-              <p className="pro-price-after">
-                When checkout opens, the key appears on the thank-you page and arrives by email.
-              </p>
             </aside>
           </div>
 
@@ -149,7 +141,6 @@ export default function Pro() {
             <div className="pro-split">
               <div className="section-head">
                 <h2 id="pro-adds-title">What Pro adds.</h2>
-                <p>Voices first, then the packs, the cabin, the career and the tools that go with them.</p>
               </div>
               <ul className="pro-points">
                 {PRO_POINTS.map((line) => <li key={line}>{line}</li>)}
@@ -160,16 +151,14 @@ export default function Pro() {
           <section className="pro-block pro-compare" aria-labelledby="pro-compare-title">
             <div className="section-head">
               <h2 id="pro-compare-title">Free and Pro, side by side.</h2>
-              <p>Free is not a trial. Here is exactly what changes when Pro opens.</p>
             </div>
             <FreeProTable ariaLabel="Free and Pro features on the Pro page" />
-            <p className="pro-pack-note">{FREE_PACKS_LINE}</p>
           </section>
 
           <section className="pro-block" aria-labelledby="pro-items-title">
             <div className="section-head">
               <h2 id="pro-items-title">Real screens from the app.</h2>
-              <p>These captures come from the installed OPS ROOM build. On a free install the Pro sections show a preview and a Pro label.</p>
+              <p>Captures from the installed OPS ROOM build. On a free install the Pro sections show a preview and a Pro label.</p>
             </div>
             <div className="pro-shots">
               {PRO_ITEMS.slice(0, 4).map((item, index) => (
@@ -203,7 +192,7 @@ export default function Pro() {
             <div className="pro-split">
               <div>
                 <h2 id="free-title">{VATSIM_LINE}</h2>
-                <p className="pro-free-line">The free app is not a trial. Pro is optional.</p>
+                <p className="pro-free-line">The free app is not a trial.</p>
                 <Link to="/download" className="text-link">Download the free app</Link>
               </div>
               <ul className="pro-free-list">
@@ -225,7 +214,6 @@ export default function Pro() {
               </div>
               <aside className="pro-cta" aria-label="Pro availability">
                 <p className="pro-cta-line">Pro is coming soon.</p>
-                <p className="pro-cta-note">Checkout and activation are not open yet. Nothing is charged.</p>
                 <div className="btn-row">
                   <Link to="/download" className="btn btn-primary">Download for Windows</Link>
                   <a href={NOTIFY_HREF} className="btn btn-secondary">Email me when Pro opens</a>

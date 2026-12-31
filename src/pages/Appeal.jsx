@@ -65,7 +65,7 @@ export default function Appeal() {
           <div className="page-head">
             <h1>Appeal a moderation action</h1>
             <p className="lead">
-              If a warning, timeout, mute or ban was applied in error, submit an appeal here. Staff review every submission.
+              If a warning, timeout, mute or ban was applied in error, submit an appeal. Staff review every submission.
             </p>
           </div>
 
@@ -92,7 +92,7 @@ export default function Appeal() {
               </div>
 
               <div className="field">
-                <label htmlFor="appeal-action">Action being appealed (if known)</label>
+                <label htmlFor="appeal-action">Action appealed</label>
                 <select
                   id="appeal-action"
                   value={form.action_type}
@@ -108,7 +108,7 @@ export default function Appeal() {
                   id="appeal-statement"
                   value={form.statement}
                   onChange={(e) => setForm({ ...form, statement: e.target.value })}
-                  placeholder="Explain what happened and why you believe the action was incorrect..."
+                  placeholder="What happened, and why it was wrong."
                 />
                 {errors.statement && <span className="field-error">{errors.statement}</span>}
               </div>

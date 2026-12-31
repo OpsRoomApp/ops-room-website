@@ -169,9 +169,7 @@ export default function TryFirstOfficer() {
         const url = URL.createObjectURL(blob);
         blobUrlRef.current = url;
         const hit = (res.headers.get('x-voice-cache') || '').toLowerCase() === 'hit';
-        setStatus(hit
-          ? `Saved from cache. Playing in ${persona.name} (ElevenLabs ${persona.voice}).`
-          : `Playing in ${persona.name} (ElevenLabs ${persona.voice}).`);
+        setStatus(`Playing in ${persona.name}.`);
         setStatusKind('');
         playSource(url, seq, () => {
           if (seq !== seqRef.current) return;
@@ -217,7 +215,6 @@ export default function TryFirstOfficer() {
   return (
     <div className="crew-studio crew-studio--try home-proof-col">
       <h3 id="try-the-first-officer-title">Type a line and hear it</h3>
-      <p className="home-proof-sub">Pick a voice and type up to 120 characters. The live relay speaks it; a saved clip plays if the relay is busy.</p>
       <div className="crew-panel crew-try" aria-labelledby="try-the-first-officer-title">
           <form className="crew-try-grid" onSubmit={onSubmit}>
             <div className="crew-voice-col">

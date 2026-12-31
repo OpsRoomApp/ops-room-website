@@ -116,7 +116,6 @@ export default function HomeLivePanel() {
         ) : null}
         {tab === 'status' ? (
           <div className="home-live-status">
-            <p className="home-live-caption">Recorded sample flights · 30 Dec 2026 · live UTC clock</p>
             <StatusBoardMini />
           </div>
         ) : null}
@@ -128,8 +127,7 @@ export default function HomeLivePanel() {
       </div>
 
       <div className="home-live-foot">
-        <span>Real app screens · live feeds where available</span>
-        <span className="home-live-foot-tag">MSFS 2020 · MSFS 2024 · X-Plane 12</span>
+        <span>Real app screens. Sample data is marked.</span>
       </div>
     </section>
   );

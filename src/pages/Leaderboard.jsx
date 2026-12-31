@@ -85,7 +85,7 @@ export default function Leaderboard() {
           <div className="page-head">
             <h1>Community flight leaderboard.</h1>
             <p className="lead">
-              Opt-in only. Landing rate is the softest touchdown, and a rate closer to zero is better.
+              Opt-in only. A landing rate closer to zero is better.
             </p>
           </div>
 

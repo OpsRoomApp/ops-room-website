@@ -126,7 +126,7 @@ export default function Screenshots() {
           <div className="page-head">
             <h1>Inside OPS ROOM.</h1>
             <p className="lead">
-              Real captures from the current build. Click any image to open it at full size.
+              Real captures from the current build.
             </p>
           </div>
 

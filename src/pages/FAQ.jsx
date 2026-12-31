@@ -6,11 +6,11 @@ import './secondary-a.css';
 const FAQS = [
   {
     q: 'Which simulators does OPS ROOM support?',
-    a: 'Microsoft Flight Simulator 2020 and 2024, and X-Plane 12 (12.1.1 or later). Pick your simulator in Settings › Simulator. MSFS uses FSUIPC 7 or 8, with SimConnect as a fallback. X-Plane 12 connects through its local API: load a flight and allow local traffic in the X-Plane Network settings.'
+    a: 'Microsoft Flight Simulator 2020 and 2024, and X-Plane 12 (12.1.1 or later).'
   },
   {
     q: 'How do I connect X-Plane 12?',
-    a: 'Install OPS ROOM on the same PC as X-Plane 12 and open Settings › Simulator. Pick X-Plane 12, load a flight in X-Plane, and allow local traffic in the X-Plane Network settings. No FSUIPC is needed. Telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning work on X-Plane 12.'
+    a: 'Install OPS ROOM on the same PC as X-Plane 12 and open Settings › Simulator. Pick X-Plane 12, load a flight in X-Plane, and allow local traffic in the X-Plane Network settings. No FSUIPC is needed.'
   },
   {
     q: 'Which features are MSFS only?',
@@ -18,7 +18,7 @@ const FAQS = [
   },
   {
     q: 'Do I need FSUIPC to run OPS ROOM?',
-    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data in Microsoft Flight Simulator. SimConnect works as a fallback for basic MSFS data, but FSUIPC provides the full feature set including Fenix, PMDG, iniBuilds and FBW aircraft bindings. X-Plane 12 needs no FSUIPC: it uses the X-Plane local API.'
+    a: 'FSUIPC 7 or 8 is required for telemetry and aircraft data in MSFS. X-Plane 12 needs no FSUIPC.'
   },
   {
     q: 'Which aircraft are supported?',
@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: 'Why does Windows Defender flag the installer?',
-    a: 'Security tools sometimes warn about new or unsigned apps. Before you run the installer, check that its hash matches the SHA-256 shown on the Downloads page. The source code is published at github.com/OpsRoomApp. The portable ZIP needs no installation.'
+    a: 'Security tools sometimes warn about new or unsigned apps. Before you run the installer, check that its hash matches the SHA-256 shown on the Downloads page. The source code is published at github.com/OpsRoomApp.'
   },
   {
     q: 'How do I connect SimBrief?',
@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: 'Is there a free MSFS flight tracker?',
-    a: 'Yes. OPS ROOM is free during public beta and tracks every flight automatically through the Black Box recorder. Your flights appear on the community Live Map and leaderboard if you opt into public visibility, with flight hours, landing rate and best landing tracked across pilots.'
+    a: 'Yes. OPS ROOM is free and tracks every flight automatically through the Black Box recorder. Your flights appear on the community Live Map and leaderboard if you opt into public visibility, with flight hours, landing rate and best landing tracked across pilots.'
   },
   {
     q: 'How do I get a dispatch OFP in Microsoft Flight Simulator?',
@@ -74,7 +74,7 @@ const FAQS = [
   },
   {
     q: 'What is the best MSFS 2024 EFB app?',
-    a: 'For a full cockpit ops suite, OPS ROOM runs as a native app inside the MSFS 2024 EFB and as a toolbar panel in both MSFS 2020 and 2024. It covers dispatch, FIDS, Black Box, RAAS, announcements and GSX automation. The EFB app and the toolbar panel are MSFS only. On X-Plane 12, OPS ROOM runs in the desktop app, a browser or a tablet. See the best MSFS 2024 EFB apps guide on this site for a comparison with Navigraph, Sky4Sim and the others.'
+    a: 'For a full cockpit ops suite, OPS ROOM runs as a native app inside the MSFS 2024 EFB and as a toolbar panel in both MSFS 2020 and 2024. It covers dispatch, FIDS, Black Box, RAAS, announcements and GSX automation. The EFB app and the toolbar panel are MSFS only. On X-Plane 12, OPS ROOM runs in the desktop app, a browser or a tablet.'
   },
   {
     q: 'Is OPS ROOM free?',

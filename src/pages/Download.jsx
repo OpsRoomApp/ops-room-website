@@ -97,7 +97,7 @@ export default function Download() {
                   <div className="dl-card-top">
                     <div>
                       <p className="dl-ver">OPS ROOM v{version}</p>
-                      <p className="muted small">Windows 10 or 11 · Free</p>
+                      <p className="muted small">Windows 10 or 11</p>
                     </div>
                   </div>
 
@@ -158,11 +158,6 @@ export default function Download() {
             </div>
 
             <div className="dl-aside">
-              <div className="callout">
-                <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> covers
-                install, first flight and the fixes.
-              </div>
-
               <div className="dl-side">
                 <h3>After the download</h3>
                 <ul className="dl-links">

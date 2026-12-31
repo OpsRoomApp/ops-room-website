@@ -25,9 +25,6 @@ export default function Footer() {
               <img src="/opsroom-mark-64.png?v=2" alt="" width="28" height="28" />
               <span>OPS ROOM</span>
             </div>
-            <p className="footer-about">
-              A free flight operations suite for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
-            </p>
             <ul className="footer-sims" aria-label="Supported simulators">
               <li>MSFS 2020</li>
               <li>MSFS 2024</li>

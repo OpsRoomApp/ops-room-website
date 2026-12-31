@@ -261,12 +261,14 @@ export function createAppCabin(options) {
       p.cw = Math.min(p.ch * 0.55, p.ch * 0.52, availW / ((bands + 0.48) * acrossF), 30);
       p.ch = Math.max(10, p.ch); p.cw = Math.max(8, p.cw);
     } else {
-      p.topPad = 34; p.botPad = 20; p.sidePad = 12;
-      var lenFv = 1888 / 1360, acrossFv = 210 / 120;
+      // Header band holds the title and class key; the straight cabin fits
+      // below it to the row cell, with compact nose and tail caps.
+      p.topPad = 46; p.botPad = 10; p.sidePad = 12;
+      var acrossFv = 210 / 120;
       var refCwv = (120 / 1360) * cols / (bands + 0.48);
-      p.ch = Math.min(26, (H - p.topPad - p.botPad) / (cols * lenFv * 1.02));
+      p.ch = Math.min(26, (H - p.topPad - p.botPad) / cols);
       p.cw = Math.min(30, p.ch * 0.55, p.ch * refCwv, (W - p.sidePad * 2) / ((bands + 0.48) * acrossFv * 1.02));
-      p.ch = Math.max(8, p.ch); p.cw = Math.max(8, p.cw);
+      p.ch = Math.max(4.5, p.ch); p.cw = Math.max(8, p.cw);
     }
     // gw is the cabin length along the fuselage, gh the width across the bands.
     p.gw = cols * p.ch; p.gh = bands * p.cw;
@@ -347,15 +349,25 @@ export function createAppCabin(options) {
     var half = gh / 2 + padV;
     var sy = half / REF_HALF;
     return {
-      sx: sx, sy: sy, half: half, mid: gh / 2,
+      sx: sx, sy: sy, half: half, mid: gh / 2, gw: gw,
       u0: -180 * sx, u1: gw + 348 * sx,
       nose: 180 * sx, tail: 348 * sx,
+      noseV: 7, tailV: 8,
       v0: -padV, v1: gh + padV
     };
   }
   function hullPath(c) {
     var h = hullGeom();
-    function P(x, y) { return pt((x - 200) * h.sx, h.mid + (y - 350) * h.sy); }
+    function P(x, y) {
+      var u = (x - 200) * h.sx;
+      // Vertical layout: compact nose and tail caps so the whole hull sits
+      // between the label header and the bottom of the stage.
+      if (proj.vertical) {
+        if (x < 200) u = -h.noseV * ((200 - x) / 180);
+        else if (x > 1560) u = h.gw + h.tailV * ((x - 1560) / 348);
+      }
+      return pt(u, h.mid + (y - 350) * h.sy);
+    }
     function move(x, y) { var p = P(x, y); c.moveTo(p[0], p[1]); }
     function line(x, y) { var p = P(x, y); c.lineTo(p[0], p[1]); }
     function curve(x1, y1, x2, y2, x, y) {

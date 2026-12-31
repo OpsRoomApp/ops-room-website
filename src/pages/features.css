@@ -26,7 +26,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.8rem;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-dim);
@@ -54,28 +54,29 @@
 .mx-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0 1rem;
+  border-top: 1px solid var(--border);
 }
 .mx-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
-  padding: 1rem 1.05rem;
+  padding: 0.9rem 0.65rem;
   text-align: left;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  min-height: 122px;
-  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  min-height: 104px;
+  transition: background-color 0.14s ease;
 }
-.mx-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
-.mx-card:active { transform: translateY(1px); }
+.mx-card:hover { background: var(--surface); }
 .mx-card.is-active {
-  border-color: rgba(0, 188, 212, 0.55);
-  background: linear-gradient(180deg, rgba(0, 188, 212, 0.09), rgba(0, 188, 212, 0.02)), var(--surface);
+  background: var(--acc-soft);
+  box-shadow: inset 2px 0 0 var(--acc);
 }
-.mx-card:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.mx-card:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
 .mx-card-top {
   display: flex;
   align-items: center;
@@ -86,16 +87,9 @@
 }
 .mx-card-code {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   color: var(--acc);
-}
-.mx-card-group {
-  color: var(--text-faint);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .mx-card-title { color: var(--text); font-size: 0.9875rem; font-weight: 600; line-height: 1.3; }
 .mx-card-brief { color: var(--text-dim); font-size: 0.8125rem; line-height: 1.45; }
@@ -115,17 +109,7 @@
   gap: 1rem;
   margin-bottom: 0.5rem;
 }
-.mx-detail-kicker {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--text-faint);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 .mx-detail-head h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.1; }
-.mx-brief { color: var(--text); font-size: 1.0625rem; line-height: 1.5; margin-bottom: 1.35rem; max-width: 60ch; }
 
 .mx-detail-body {
   display: grid;
@@ -138,10 +122,8 @@
 .mx-detail-body--no-shot .mx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mx-facts h3 {
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 0.6rem;
 }
 .mx-facts ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
@@ -168,15 +150,8 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow-md);
 }
 .mx-figure img { width: 100%; height: auto; display: block; }
-.mx-figure figcaption {
-  padding: 0.55rem 0.85rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-faint);
-  font-size: 0.78rem;
-}
 
 /* ---------- Closing ---------- */
 .mx-close { border-top: 1px solid var(--border); }

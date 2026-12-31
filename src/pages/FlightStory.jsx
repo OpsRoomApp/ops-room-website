@@ -30,12 +30,11 @@ const PHASES = [
     rail: 'Cold and dark',
     title: 'OPS ROOM wakes up with the simulator.',
     paras: [
-      'Before Microsoft Flight Simulator loads, Flight Watch shows a waiting state. There is nothing to start by hand.',
+      'Before Microsoft Flight Simulator loads, Flight Watch shows a waiting state.',
       'Load into a flight and OPS ROOM connects on its own. The Status Board fills in, and Black Box starts recording.',
     ],
-    hear: null,
     images: [
-      { file: 'flight-watch-098.png', caption: 'Flight Watch before the simulator connects.' },
+      { file: 'flight-watch-098.png', caption: 'Flight Watch' },
     ],
   },
   {
@@ -46,10 +45,9 @@ const PHASES = [
       'Dispatch pulls your latest SimBrief OFP and scores routes against your aircraft type and ATC.',
       'Briefing puts charts, the weather pack, route, METAR and TAF in one view. Sign it and the plan locks for every module after this.',
     ],
-    hear: null,
     images: [
-      { file: 'dispatch-098.png', caption: 'Dispatch: SimBrief route search and suggested flights.' },
-      { file: 'briefing-098.png', caption: 'Briefing: route, weather, NOTAMs and the SimBrief OFP in one signed view.' },
+      { file: 'dispatch-098.png', caption: 'Dispatch' },
+      { file: 'briefing-098.png', caption: 'Briefing' },
     ],
   },
   {
@@ -58,11 +56,10 @@ const PHASES = [
     title: 'Ground work runs from one panel.',
     paras: [
       'Ground Control runs the GSX Pro menu from OPS ROOM: boarding, fueling and pushback. Each time is logged against your ETD, and the OFP ETD is updated with the real ground time.',
-      'Announcer plays cabin PA cues for boarding and safety. The free app ships with default announcements and local voices. Pro adds cabin crew voice packs and airline packs.',
+      'Announcer plays cabin PA cues for boarding and safety. The free app has default announcements and local voices. Pro adds cabin crew voice packs.',
     ],
-    hear: 'You hear boarding and safety announcements from the Announcer.',
     images: [
-      { file: 'announcer-098.png', caption: 'Announcer: cabin announcements, automation and volume controls.' },
+      { file: 'announcer-098.png', caption: 'Announcer' },
     ],
   },
   {
@@ -73,9 +70,8 @@ const PHASES = [
       'Live Map shows ownship, your route, VATSIM traffic and the airport surface. Network / Comms mirrors the in-sim frequency panel and swaps frequency in one click.',
       'Runway Awareness plays aural cues for hold short, on runway, approaching and opposite-direction traffic.',
     ],
-    hear: 'You hear RAAS cues from Runway Awareness.',
     images: [
-      { file: 'live-map-098.png', caption: 'Live Map: VATSIM traffic, your route and ground guidance on one map.' },
+      { file: 'live-map-098.png', caption: 'Live Map' },
     ],
   },
   {
@@ -86,9 +82,8 @@ const PHASES = [
       'Flight Watch compares planned and actual fuel. CPDLC Datalink exchanges ACARS messages over Hoppie and shows the upstream return code when a message fails.',
       'Kneeboard keeps ATIS letters, gate, altimeter and transponder in one scratchpad. Black Box records 60+ parameters every cycle, with hard-landing and overspeed markers on the timeline.',
     ],
-    hear: null,
     images: [
-      { file: 'black-box-098.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
+      { file: 'black-box-098.png', caption: 'Black Box' },
     ],
   },
   {
@@ -99,10 +94,9 @@ const PHASES = [
       'Announcer plays descent and arrival cues. Flight Watch flags unstable approaches on the same tick.',
       'Procedures shows the checklist for the active aircraft, with QRH items and step tracking. Runway Awareness gives approach and runway cues.',
     ],
-    hear: 'You hear the descent announcement and RAAS approach cues.',
     images: [
-      { file: 'announcer-098.png', caption: 'Announcer: cabin crew and cabin service sections.' },
-      { file: 'performance-098.png', caption: 'Performance: takeoff and landing calculator with live weather.' },
+      { file: 'announcer-098.png', caption: 'Announcer' },
+      { file: 'performance-098.png', caption: 'Performance' },
     ],
   },
   {
@@ -113,9 +107,8 @@ const PHASES = [
       'Flight Analysis grades vertical speed, G-force, centreline and the stabilised gate at 1000 ft.',
       'Hard-landing and overspeed markers land on the Black Box timeline. Logbook finalises the flight entry automatically.',
     ],
-    hear: null,
     images: [
-      { file: 'logbook-098.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
+      { file: 'logbook-098.png', caption: 'Logbook' },
     ],
   },
   {
@@ -125,10 +118,9 @@ const PHASES = [
     paras: [
       'At the gate, the logbook entry gets its route, aircraft, times, fuel and landings. The Black Box recording is complete and ready to replay.',
     ],
-    hear: null,
     images: [
-      { file: 'logbook-098.png', caption: 'Logbook: flights, landing rate, career totals and current flight progress.' },
-      { file: 'black-box-098.png', caption: 'Black Box: recorder controls and recorded flight graphs.' },
+      { file: 'logbook-098.png', caption: 'Logbook' },
+      { file: 'black-box-098.png', caption: 'Black Box' },
     ],
   },
   {
@@ -139,9 +131,8 @@ const PHASES = [
       'Open Black Box replay and scrub the flight. Export the portable .opsroom bundle, or CSV, GPX and KML.',
       'Logbook stats roll up per type, per month and per destination, with per-flight PDF and CSV export. Flight Analysis builds a PIREP and submits it to VATSIM.',
     ],
-    hear: null,
     images: [
-      { file: 'career-098.png', caption: 'Career and finances: rank, pay, reputation, contract and type ratings.' },
+      { file: 'career-098.png', caption: 'Career' },
     ],
   },
 ];
@@ -242,7 +233,6 @@ export default function FlightStory() {
                     {p.paras.map((text) => (
                       <p key={text} className="fs-p">{text}</p>
                     ))}
-                    {p.hear && <p className="fs-p fs-hear">{p.hear}</p>}
                   </Reveal>
 
                   {/* Right cell: real screens. Never hidden. */}

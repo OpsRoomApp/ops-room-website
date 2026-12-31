@@ -75,9 +75,6 @@
 }
 .fs-p + .fs-p { margin-top: 0.85rem; }
 
-/* A line the pilot hears at this phase. */
-.fs-hear { margin-top: 1.1rem; color: var(--text); }
-
 .fs-shot { margin-top: 0; }
 .fs-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .fs-media .fs-shot + .fs-shot { margin-top: 0; }

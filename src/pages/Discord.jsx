@@ -34,7 +34,7 @@ export default function Discord() {
                 </a>
               </div>
               <p className="faint small dc-alt">
-                For private topics, use <Link to="/support">Support</Link> or write to{' '}
+                Private topic? Use <Link to="/support">Support</Link> or email{' '}
                 <a href="mailto:support@opsroom.live">support@opsroom.live</a>.
               </p>
             </div>

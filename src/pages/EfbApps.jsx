@@ -62,7 +62,7 @@ export default function EfbApps() {
           <div className="page-head">
             <h1>Best MSFS 2024 EFB apps in 2026.</h1>
             <p className="lead">
-              Apps that run in the MSFS 2024 EFB, compared. OPS ROOM is on the list too.
+              Apps that run in the MSFS 2024 EFB, compared.
             </p>
           </div>
 

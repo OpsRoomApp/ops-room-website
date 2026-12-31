@@ -92,24 +92,7 @@
   font-size: 0.85rem;
 }
 .gs-step-main { min-width: 0; max-width: 860px; }
-.gs-step-kicker {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--text-faint);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-.gs-step h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.85rem; max-width: 26ch; }
-.gs-intro {
-  color: var(--text-dim);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  max-width: 60ch;
-  margin-bottom: 1.6rem;
-  text-wrap: pretty;
-}
+.gs-step h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1.25rem; max-width: 26ch; }
 
 .gs-figure { margin: 0 0 1.5rem; max-width: 760px; }
 .gs-figure--narrow { max-width: 500px; }

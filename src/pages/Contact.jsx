@@ -27,7 +27,7 @@ export default function Support() {
       if (!resp.ok || data.ok !== true) {
         setStatus({ ok: false, message: data?.error || `Request failed (HTTP ${resp.status}).` });
       } else {
-        setStatus({ ok: true, message: 'Message sent. We will get back to you at the email you provided.' });
+        setStatus({ ok: true, message: 'Message sent.' });
         setForm({ name: '', email: '', subject: '', message: '' });
       }
     } catch (err) {
@@ -65,7 +65,6 @@ export default function Support() {
           <div className="sup-form-wrap">
             <div className="sup-form-intro">
               <h2>Send us a message</h2>
-              <p className="faint small">Replies usually arrive within 24 hours.</p>
             </div>
 
             <form className="sup-form" onSubmit={submit} noValidate={false}>
@@ -99,7 +98,6 @@ export default function Support() {
                 <label htmlFor="sup-subject">Subject</label>
                 <input
                   id="sup-subject" type="text" value={form.subject} onChange={update('subject')} required
-                  placeholder="Brief summary of your issue"
                 />
               </div>
 
@@ -107,7 +105,7 @@ export default function Support() {
                 <label htmlFor="sup-message">Message</label>
                 <textarea
                   id="sup-message" rows={6} value={form.message} onChange={update('message')} required
-                  placeholder="Describe the issue, what you expected, and what you tried."
+                  placeholder="What happened, and what you tried."
                 />
               </div>
 

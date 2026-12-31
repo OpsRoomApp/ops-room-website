@@ -4,7 +4,7 @@ import SEO from '../components/SEO.jsx';
 import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { PACK_COUNT } from '../data/packs.js';
-import { EVERY_AIRLINE_LINE } from '../data/proOffer.js';
+import { FREE_PACKS, PRO_PACK_COUNT } from '../data/proOffer.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './packs.css';
 
@@ -12,17 +12,13 @@ import './packs.css';
  * Airline packs page (round 0.69.0).
  * Only real content: four real clips, the pack count from src/data/packs.js,
  * one real screenshot. No airline names beyond the four with audio.
- * The one Pro sentence on this page is the hero lead (EVERY_AIRLINE_LINE).
+ * The one Pro sentence on this page is the hero lead.
  */
 
 const HOW_FACTS = [
   {
     lead: 'One pack for each airline in the library.',
     rest: 'The app reads the airline in your SimBrief plan and fetches the matching pack.',
-  },
-  {
-    lead: 'Packs update on their own.',
-    rest: 'A new pack does not need a new installer.',
   },
   {
     lead: 'Each pack also brings the airline background for the tablet.',
@@ -60,7 +56,9 @@ export default function Packs() {
         <div className="container pk-hero-grid">
           <div className="pk-hero-copy">
             <h1 id="pk-title">Every airline, its own crew.</h1>
-            <p className="lead">{EVERY_AIRLINE_LINE}</p>
+            <p className="lead">
+              {`Airline announcement recordings and backgrounds. ${PRO_PACK_COUNT} of the ${PACK_COUNT} packs come with Pro. The ${FREE_PACKS.length} free packs: ${FREE_PACKS.join(', ')}.`}
+            </p>
 
             <div className="pk-count">
               <p className="pk-count-main">
@@ -72,7 +70,6 @@ export default function Packs() {
 
           <div className="pk-listen">
             <AnnouncementPlayer />
-            <p className="pk-listen-note">Real recordings from the airline packs.</p>
           </div>
         </div>
       </section>
@@ -113,13 +110,13 @@ export default function Packs() {
           <Reveal className="pk-close-copy">
             <h2 id="pk-close-title">The full library lives in the app.</h2>
             <div className="btn-row">
-              <Link to="/download" className="btn btn-primary">Download free</Link>
-              {proOn && (
-                <Link to="/pro" className="btn btn-secondary">See what Pro includes</Link>
-              )}
+              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
             </div>
           </Reveal>
           <div className="pk-close-links">
+            {proOn && (
+              <Link to="/pro" className="text-link">See what Pro includes</Link>
+            )}
             <Link to="/features" className="text-link">See the modules</Link>
             <Link to="/flight" className="text-link">Read the flight story</Link>
           </div>

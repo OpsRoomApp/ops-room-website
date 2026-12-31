@@ -80,7 +80,7 @@ export default function PilotProfile() {
               {flights.length === 0 ? (
                 <div className="surface">
                   <div className="pf-empty">
-                    No public flights yet. Fly with OPS ROOM and choose Public visibility in the app to build this log.
+                    No public flights yet. Set visibility to Public in OPS ROOM to appear here.
                     <div>
                       <Link to="/download" className="btn btn-primary">Get OPS ROOM</Link>
                     </div>

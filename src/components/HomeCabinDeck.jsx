@@ -95,7 +95,7 @@ export default function HomeCabinDeck() {
       aria-label={`Top-down ${type} cabin deck: ${info.rows} rows, ${info.seats} seats, ${phaseLabel.toLowerCase()}`}
     >
       <div className="cabin-deck-bar">
-        <span className="cabin-deck-type">{type} · {info.rows} rows · {info.seats} seats</span>
+        <span className="cabin-deck-type">{type}</span>
         <div className="cabin-deck-switch" role="group" aria-label="Aircraft type">
           {SITE_CABIN_TYPES.map((t) => (
             <button key={t} type="button" className={t === type ? 'is-on' : ''} aria-pressed={t === type} onClick={() => setType(t)}>{t}</button>

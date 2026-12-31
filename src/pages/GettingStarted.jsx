@@ -14,9 +14,8 @@ import './getting-started.css';
 const SIM_CARDS = [
   {
     id: 'msfs',
-    tag: 'Microsoft Flight Simulator',
     title: 'MSFS 2020 and 2024',
-    body: 'Install FSUIPC 7 or 8 before your first flight. SimConnect works as a fallback for basic data. GSX Pro, Ground Control, the EFB app and the in-sim toolbar panel are MSFS only.',
+    body: 'GSX Pro, Ground Control, the EFB app and the in-sim toolbar panel are MSFS only.',
     points: ['FSUIPC 7 or 8', 'SimConnect fallback', 'All 16 modules'],
     shot: 'status-board-098.png',
     w: 1600,
@@ -24,9 +23,8 @@ const SIM_CARDS = [
   },
   {
     id: 'xplane',
-    tag: 'X-Plane 12',
     title: 'X-Plane 12',
-    body: 'No FSUIPC needed. X-Plane 12 connects through its local API. Load a flight, allow local traffic in the X-Plane Network settings, and pick X-Plane 12 in Settings › Simulator.',
+    body: 'Load a flight, allow local traffic in the X-Plane Network settings, and pick X-Plane 12 in Settings › Simulator.',
     points: ['X-Plane local API', 'No FSUIPC', 'Telemetry, Flight Watch, Black Box, logbook, dispatch, announcements and radio tuning'],
     shot: 'live-map-098.png',
     w: 1600,
@@ -39,8 +37,6 @@ const STEPS = [
     id: 'check',
     rail: 'Check the PC',
     title: 'Check the PC first.',
-    intro:
-      'OPS ROOM runs on Windows and connects to Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, on the same PC. A standard user account is enough. No administrator rights needed.',
     card: {
       heading: 'What you need',
       rows: [
@@ -66,7 +62,6 @@ const STEPS = [
     id: 'download',
     rail: 'Download and verify',
     title: 'Download and verify.',
-    intro: 'Get the installer from the Downloads page. A portable ZIP is there for PCs that cannot run an installer.',
     actionsLabel: 'What to click',
     actions: [
       <><Link to="/download">Open the Downloads page</Link> and download the installer.</>,
@@ -81,10 +76,9 @@ const STEPS = [
     id: 'install',
     rail: 'Run the installer',
     title: 'Run the installer.',
-    intro: 'Run the EXE as a standard user. No admin prompt appears. OPS ROOM installs into your user profile and adds the shortcuts.',
     actionsLabel: 'What to click',
     actions: [
-      <>Double-click <strong>OPS_ROOM_Setup_&lt;version&gt;.exe</strong>.</>,
+      <>Double-click <strong>OPS_ROOM_Setup_&lt;version&gt;.exe</strong> as a standard user. No admin prompt appears.</>,
       <>Press <strong>Install</strong> and wait for it to finish.</>,
       <>Press <strong>Launch OPS ROOM</strong>, or use the new OPS ROOM shortcut.</>,
     ],
@@ -92,7 +86,7 @@ const STEPS = [
       heading: 'Where files go',
       items: [
         { path: '%LOCALAPPDATA%\\Programs\\OPS ROOM', note: 'The installed app.' },
-        { path: 'Desktop and Start Menu', note: 'Shortcuts named OPS ROOM. They start OpsRoom.Launcher.exe.' },
+        { path: 'Desktop and Start Menu', note: 'OPS ROOM shortcuts.' },
         { path: '%LOCALAPPDATA%\\Ops Room', note: 'Your settings.json, logs and WebView2 data.' },
       ],
     },
@@ -105,7 +99,6 @@ const STEPS = [
     id: 'first-run',
     rail: 'First-run setup',
     title: 'First run: choose how OPS ROOM starts.',
-    intro: 'A fresh install always opens the first-run setup. Choose how OPS ROOM starts, save, and open the app.',
     figure: { src: '/screenshots/setup-first-run-098.png', alt: 'OPS ROOM first-run setup: How should OPS ROOM start?', w: 1600, h: 1000 },
     actionsLabel: 'What to click',
     actions: [
@@ -116,7 +109,7 @@ const STEPS = [
     figure2: {
       src: '/screenshots/setup-startup-windows.png',
       alt: 'OPS ROOM Settings, Startup and windows section with the start mode and simulator toggle',
-      caption: 'Settings › Startup & windows. Change the start mode or the simulator toggle here later.',
+      caption: 'Settings › Startup & windows.',
       w: 1500,
       h: 1000,
     },
@@ -129,7 +122,6 @@ const STEPS = [
     id: 'connect',
     rail: 'Connect apps',
     title: 'Connect apps and the host console.',
-    intro: 'The Host status console reports the local service and every connection. Accounts and integrations are set in Settings.',
     figure: { src: '/screenshots/setup-host-console.png', alt: 'OPS ROOM Host status console with system connections and tablet and LAN access', w: 1400, h: 900 },
     actionsLabel: 'What to click',
     actions: [
@@ -149,7 +141,6 @@ const STEPS = [
     id: 'fly',
     rail: 'Start the simulator',
     title: 'Start the simulator and check telemetry.',
-    intro: 'Start Microsoft Flight Simulator 2020 or 2024, or X-Plane 12, and load into a flight. OPS ROOM connects on its own and the Status Board fills in. Until the simulator is ready, Flight Watch stays in a waiting state.',
     figure: {
       src: '/screenshots/status-board-098.png',
       alt: 'OPS ROOM Status Board with an active flight, aircraft position and advisories',
@@ -162,7 +153,7 @@ const STEPS = [
       <>Open <strong>Status Board</strong> for the aircraft, airport and phase, or <strong>Flight Watch</strong> for live telemetry.</>,
     ],
     fixes: [
-      { p: 'Simulator not detected.', f: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Start OPS ROOM after the simulator is in a flight.' },
+      { p: 'Simulator not detected.', f: 'Check FSUIPC 7 or 8 for MSFS and the X-Plane local API port in Settings › Simulator, then restart OPS ROOM.' },
       { p: 'Telemetry rate is low.', f: 'OPS ROOM prefers exclusive FSUIPC access. Close other tools that share the offset table.' },
       { p: 'Fenix adapter is silent.', f: 'Turn telemetry export on in the Fenix settings, then restart OPS ROOM.' },
       { p: 'PMDG 777 adapter is silent.', f: 'Accept the 777 SDK EULA once.' },
@@ -203,10 +194,9 @@ export default function GettingStarted() {
       <section className="page">
         <div className="container">
           <div className="page-head gs-head">
-            <p className="hero-eyebrow">Setup guide</p>
             <h1>Set up OPS ROOM.</h1>
             <p className="lead">
-              Six steps from download to a live Status Board on Windows 10 or 11. Works with MSFS 2020, MSFS 2024 and X-Plane 12.
+              Six steps from download to a live Status Board on Windows 10 or 11.
             </p>
             <ol className="gs-jump" aria-label="Setup steps">
               {STEPS.map((s, i) => (
@@ -239,7 +229,6 @@ export default function GettingStarted() {
                     />
                   </div>
                   <div className="gs-sim-body">
-                    <span className={`pill${card.id === 'xplane' ? ' pill--acc' : ''}`}>{card.tag}</span>
                     <h3>{card.title}</h3>
                     <p>{card.body}</p>
                     <ul className="gs-sim-points">
@@ -259,9 +248,7 @@ export default function GettingStarted() {
                   <span className="gs-step-num">{String(idx + 1).padStart(2, '0')}</span>
                 </div>
                 <div className="gs-step-main">
-                  <span className="gs-step-kicker">Step {idx + 1} of {STEPS.length} · {step.rail}</span>
                   <h2 id={`gs-${step.id}-title`}>{step.title}</h2>
-                  <p className="gs-intro">{step.intro}</p>
 
                   {step.figure && <Figure {...step.figure} />}
 
@@ -322,7 +309,7 @@ export default function GettingStarted() {
                         <Link to="/flight" className="text-link">One flight, start to finish</Link>
                         <Link to="/features" className="text-link">All 16 modules</Link>
                       </div>
-                      <Link to="/download" className="btn btn-primary">Download free</Link>
+                      <Link to="/download" className="btn btn-primary">Download for Windows</Link>
                     </div>
                   )}
                 </div>

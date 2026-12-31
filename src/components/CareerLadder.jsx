@@ -53,7 +53,7 @@ export default function CareerLadder() {
       <div className="container">
         <div className="cl-head">
           <h2 id="career-title">Climb the career ladder.</h2>
-          <p>Seven ranks, from Cadet to Check Captain. Every gate is a real app value.</p>
+          <p>Seven ranks, from Cadet to Check Captain.</p>
         </div>
 
         <div className="cl-panel">
@@ -130,7 +130,6 @@ export default function CareerLadder() {
               </dl>
               <p className="cl-formula">
                 Sector pay = block hours x rank rate x aircraft factor (0.90 to 1.20) x airline factor (0.95 to 1.15).
-                Annual equivalent at 800 block hours.
               </p>
             </div>
 
@@ -164,7 +163,7 @@ export default function CareerLadder() {
                 <span>{MAX_HOURS} h</span>
               </div>
               <p className="cl-status" aria-live="polite">{statusLine}</p>
-              <p className="cl-small">Hours gate only. Sectors and landing quality are checked in the app.</p>
+              <p className="cl-small">Hours gate only.</p>
             </div>
           </div>
         </div>

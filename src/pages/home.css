@@ -15,16 +15,6 @@
 .home .section { padding: clamp(60px, 7vw, 100px) 0; border-top: 1px solid var(--border); }
 .home .home-nowrap { white-space: nowrap; }
 
-.home-kicker {
-  margin: 0 0 12px;
-  color: var(--acc);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .home-section-head {
   display: flex;
   align-items: flex-end;
@@ -32,13 +22,11 @@
   gap: 24px;
   margin-bottom: 32px;
 }
-.home-section-head h2 { max-width: 22ch; margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; }
-.home-section-lead { margin-top: 14px; max-width: 56ch; color: var(--text-dim); font-size: 1.02rem; line-height: 1.6; }
+.home-section-head h2 { max-width: 22ch; margin: 0; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
 
 /* ---------- Hero ---------- */
 .home-hero {
   padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 6.5vw, 92px);
-  background: radial-gradient(880px 440px at 82% 6%, rgba(88, 183, 255, 0.07), transparent 68%);
 }
 .home-hero-grid {
   display: grid;
@@ -56,9 +44,6 @@
   letter-spacing: -0.04em;
 }
 .home-hero-copy .lead { margin: 0 0 24px; max-width: 48ch; color: var(--text-dim); font-size: 1.06rem; line-height: 1.6; }
-.home-hero-points { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 9px; max-width: 50ch; }
-.home-hero-points li { position: relative; padding-left: 18px; color: var(--text); font-size: 0.96rem; line-height: 1.5; }
-.home-hero-points li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 7px; height: 1px; background: var(--acc); }
 .home-hero-actions { gap: 12px; }
 .home-hero-note { margin-top: 18px; color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; }
 
@@ -74,7 +59,6 @@
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   background: var(--bg-elev);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
 }
 .home-live-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 2px 4px 10px; }
 .home-live-brand { display: inline-flex; align-items: center; gap: 7px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; }
@@ -86,9 +70,7 @@
 .home-live-tab.is-active { background: var(--acc-soft); color: var(--acc); }
 .home-live-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 .home-live-stage { min-width: 0; min-height: 382px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); overflow: hidden; }
-.home-live-caption { padding: 10px 12px 0; color: var(--text-faint); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .home-live-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 10px 4px 2px; color: var(--text-faint); font-size: 0.72rem; line-height: 1.4; }
-.home-live-foot-tag { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.03em; }
 
 /* VATSIM FIDS inside the hero panel */
 .home-live .home-live-fids { height: 100%; }
@@ -181,7 +163,6 @@
 .home-crew-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .home-crew-head h3 { margin: 0 0 4px; font-size: 1.12rem; }
 .home-crew-head p { color: var(--text-dim); font-size: 0.9rem; }
-.home-crew-count { flex: none; color: var(--text-faint); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; }
 
 /* ---------- Cabin and ground crew ---------- */
 .home-cabin-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 30px); align-items: start; }
@@ -228,8 +209,8 @@
 .home-packs-player .ann-error { color: #ff9aa4; }
 
 /* ---------- Modules ---------- */
-.home-module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.home-module { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); }
+.home-module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.home-module { min-width: 0; padding: 13px 0; border-top: 1px solid var(--border); }
 .home-module-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
 .home-module h3 { margin: 0; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
 .home-module p { color: var(--text-dim); font-size: 0.8rem; line-height: 1.48; }
@@ -249,7 +230,7 @@
 /* ---------- Pro ---------- */
 .home-pro { background: var(--bg-elev); }
 .home-pro-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
-.home-pro-copy h2 { margin: 0; font-size: clamp(2.2rem, 3.8vw, 3.2rem); line-height: 1.04; letter-spacing: -0.03em; }
+.home-pro-copy h2 { margin: 0; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
 .home-pro-price-block { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
 .home-pro-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; color: var(--text); font-size: clamp(2.3rem, 3.8vw, 3.1rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .home-pro-cur { color: var(--text-dim); font-size: 0.56em; font-weight: 500; }
@@ -267,7 +248,7 @@
 /* ---------- Closing CTA ---------- */
 .home-cta { padding: clamp(48px, 6vw, 76px) 0; border-top: 1px solid var(--border); }
 .home-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.home-cta-inner h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; }
+.home-cta-inner h2 { margin: 0 0 8px; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
 .home-cta-inner p { max-width: 52ch; color: var(--text-dim); font-size: 0.96rem; line-height: 1.55; }
 .home-cta-inner .btn-row { flex: none; }
 

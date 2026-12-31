@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
-import { SIMS, XPLANE_LINE } from '../data/proOffer.js';
+import { SIMS } from '../data/proOffer.js';
 import { useProPage } from '../hooks/useProPage.js';
 import './features.css';
 
@@ -43,7 +43,6 @@ const MODULES = [
     shot: { file: 'briefing-098.png', w: 1600, h: 1000 },
     reads: ['SimBrief OFP', 'ChartFox and Navigraph charts'],
     shows: [
-      'Charts, weather, route, METAR and TAF in one view',
       'Charts open in the local PDF viewer',
       'Status shows when the briefing is signed',
     ],
@@ -246,11 +245,8 @@ export default function Features() {
         <div className="container container--wide">
           <div className="mx-hero">
             <div className="mx-hero-copy">
-              <p className="hero-eyebrow">Modules</p>
-              <h1>16 modules. One app on your PC.</h1>
-              <p className="lead">
-                Every module shares one live data source, so dispatch, briefing, flight watch and the logbook all see the same flight.
-              </p>
+              <h1>Every module in Ops Room.</h1>
+              <p className="lead">Every module reads the same live flight.</p>
             </div>
             <ul className="sim-row mx-sims" aria-label="Supported simulators">
               {SIMS.map((sim) => (
@@ -295,7 +291,6 @@ export default function Features() {
                 >
                   <span className="mx-card-top">
                     <span className="mx-card-code">{m.code}</span>
-                    <span className="mx-card-group">{m.group}</span>
                   </span>
                   <span className="mx-card-title">{m.title}</span>
                   <span className="mx-card-brief">{m.brief}</span>
@@ -312,12 +307,10 @@ export default function Features() {
             >
               <div className="mx-detail-head">
                 <div>
-                  <span className="mx-detail-kicker">{mod.group} module</span>
                   <h2>{mod.title}</h2>
                 </div>
                 {mod.sim && <span className="pill pill--warn">{mod.sim}</span>}
               </div>
-              <p className="mx-brief">{mod.brief}</p>
 
               <div className={mod.shot ? 'mx-detail-body' : 'mx-detail-body mx-detail-body--no-shot'}>
                 <div className="mx-facts">
@@ -343,7 +336,6 @@ export default function Features() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <figcaption>Real OPS ROOM screen.</figcaption>
                   </figure>
                 )}
               </div>
@@ -357,10 +349,10 @@ export default function Features() {
           <div className="mx-close-grid">
             <div>
               <h2>Every VATSIM module is free.</h2>
-              <p className="mx-close-note">{XPLANE_LINE} GSX Pro, the EFB app and the in-sim toolbar panel are MSFS only. X-Plane 12 has its own ground turnaround.</p>
+              <p className="mx-close-note">GSX Pro, the EFB app and the toolbar panel are MSFS only. X-Plane 12 uses its own API and ground turnaround.</p>
             </div>
             <div className="mx-close-links">
-              <Link to="/download" className="btn btn-primary">Download free</Link>
+              <Link to="/download" className="btn btn-primary">Download for Windows</Link>
               <Link to={proEnabled ? '/pro' : '/#pro'} className="btn btn-secondary">{proEnabled ? 'Pro' : 'What Pro adds'}</Link>
               <Link to="/flight" className="text-link">Follow one flight <Arrow /></Link>
             </div>

@@ -15,13 +15,6 @@
   align-items: start;
   padding-bottom: clamp(40px, 5vw, 64px);
 }
-.pro-label {
-  margin-bottom: 12px;
-  color: var(--acc);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
 .pro-hero-copy h1 {
   margin: 0 0 16px;
   font-size: clamp(2.4rem, 4.8vw, 3.9rem);
@@ -31,12 +24,6 @@
   max-width: 14ch;
 }
 .pro-hero-copy .lead { max-width: 50ch; color: var(--text-dim); font-size: 1.08rem; line-height: 1.6; }
-.pro-coming-line {
-  margin-top: 16px;
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
 
 .pro-price-card {
   align-self: start;
@@ -82,14 +69,6 @@
 .buy-btn { width: 100%; height: 48px; font-size: 1rem; }
 .buy-note { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; }
 .buy-note--error { color: var(--amber); }
-.pro-price-after {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  color: var(--text-faint);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
 
 .pro-block {
   padding: clamp(40px, 5vw, 64px) 0;
@@ -131,7 +110,6 @@
 }
 
 .pro-compare { max-width: 100%; }
-.pro-pack-note { margin-top: 16px; color: var(--text-faint); font-size: 0.85rem; line-height: 1.55; }
 
 .pro-shots { display: flex; flex-direction: column; gap: 48px; }
 .pro-row {
@@ -224,7 +202,6 @@
   background: var(--bg-elev);
 }
 .pro-cta-line { color: var(--text); font-size: 1.1rem; font-weight: 600; }
-.pro-cta-note { margin-top: 8px; color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; }
 .pro-cta .btn-row { margin-top: 20px; }
 
 @media (max-width: 920px) {

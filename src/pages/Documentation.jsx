@@ -46,7 +46,7 @@ const GUIDES = [
       },
       {
         h: 'SimBrief',
-        body: 'Put your Pilot ID in Settings. The Dispatch module fetches the latest OFP. Briefing parses both HTML and text OFP variants.',
+        body: 'Put your Pilot ID in Settings. The Dispatch module fetches the latest OFP.',
       },
       {
         h: 'GSX Pro',
@@ -58,7 +58,7 @@ const GUIDES = [
       },
       {
         h: 'ChartFox',
-        body: 'Opt in from Briefing → Charts → CONNECT. The OAuth dialog uses PKCE on a public client; the refresh token stays in your local profile. The Diagnostics endpoint in Settings shows connection state for debugging.',
+        body: 'Opt in from Briefing → Charts → CONNECT. Diagnostics in Settings shows connection state.',
       },
       {
         h: 'Navigraph',
@@ -88,7 +88,7 @@ const GUIDES = [
     steps: [
       {
         h: 'Simulator not detected',
-        body: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your Sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Run OPS ROOM after the simulator is in a flight; the Status Board module tells you which telemetry layer is alive.',
+        body: 'For MSFS, confirm FSUIPC 7 or 8 is installed and recognised in your Sim folder. For X-Plane 12, check the local API port in Settings › Simulator and allow local traffic in the X-Plane Network settings. Start OPS ROOM after the simulator is in a flight.',
       },
       {
         h: 'Telemetry at single-digit Hz',
@@ -100,7 +100,7 @@ const GUIDES = [
       },
       {
         h: 'ChartFox charts missing',
-        body: 'Open Briefing → Charts and confirm the integration is connected. If a sub-scope is missing under Settings → Diagnostics / ChartFox, reconnect with the missing scope. The affected charts sync again on the next request.',
+        body: 'Open Briefing → Charts and confirm the integration is connected. If a sub-scope is missing under Settings → Diagnostics / ChartFox, reconnect with the missing scope.',
       },
       {
         h: 'CPDLC logon failing',
@@ -123,8 +123,8 @@ export default function Documentation() {
         <div className="page-head">
           <h1>Reference guides.</h1>
           <p className="lead">
-            New here? Start with the <Link to="/getting-started">Setup Guide</Link>. For how the
-            modules work together, read the <Link to="/flight">flight story</Link>.
+            New here? Start with the <Link to="/getting-started">Setup Guide</Link>. The{' '}
+            <Link to="/flight">flight story</Link> shows the modules in use.
           </p>
         </div>
 
