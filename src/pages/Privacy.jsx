@@ -100,7 +100,7 @@ export default function Privacy() {
               </ul>
               <h3 style={{ marginTop: '1rem' }}>4.5 Licences, Pro and payments</h3>
               <p>
-                When you buy Pro, Stripe handles the payment. We store your email address, your name
+                When you purchase Pro, Stripe handles the payment. We store your email address, your name
                 if Stripe sends it, the Stripe order and payment identifiers, the amount and currency,
                 your licence key, its licence ID and the dates. We use these to deliver your key,
                 answer support requests, and handle refunds or chargebacks. We never see your full

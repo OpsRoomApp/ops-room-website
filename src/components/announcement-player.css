@@ -34,7 +34,7 @@
 .ann-row:active { background: rgba(255, 255, 255, 0.06); }
 .ann-row:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; border-radius: 0; }
 .ann-row.is-active { background: var(--acc-soft); }
-.ann-row.is-active:hover { background: rgba(88, 183, 255, 0.17); }
+.ann-row.is-active:hover { background: rgba(79, 163, 227, 0.17); }
 
 .ann-icon {
   grid-area: icon;
@@ -52,7 +52,7 @@
 .ann-row:hover .ann-icon { border-color: rgba(255, 255, 255, 0.24); }
 .ann-row.is-active .ann-icon {
   color: var(--acc);
-  border-color: rgba(88, 183, 255, 0.5);
+  border-color: rgba(79, 163, 227, 0.5);
   background: rgba(6, 10, 17, 0.38);
 }
 
@@ -132,7 +132,7 @@
 
 .ann-error {
   margin-top: 0.6rem;
-  color: var(--amber);
+  color: var(--acc);
   font-size: 0.8125rem;
 }
 

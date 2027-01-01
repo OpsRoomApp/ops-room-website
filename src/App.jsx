@@ -18,7 +18,7 @@ import Transcript from './pages/Transcript.jsx';
 import Appeal from './pages/Appeal.jsx';
 import Leaderboard from './pages/Leaderboard.jsx';
 import PilotProfile from './pages/PilotProfile.jsx';
-import EfbApps from './pages/EfbApps.jsx';
+import { Navigate } from 'react-router-dom';
 import PressRelease from './pages/PressRelease.jsx';
 import LandingCard from './pages/LandingCard.jsx';
 import Pro from './pages/Pro.jsx';
@@ -53,7 +53,7 @@ export function AppRoutes() {
         <Route path="appeal" element={<Appeal />} />
         <Route path="leaderboard" element={<Leaderboard />} />
         <Route path="profile/:username" element={<PilotProfile />} />
-        <Route path="efb-apps" element={<EfbApps />} />
+        <Route path="efb-apps" element={<Navigate to="/features" replace />} />
         <Route path="press" element={<PressRelease />} />
         <Route path="f/:id" element={<LandingCard />} />
         {/* Pro page is public with the Coming soon state. Checkout still comes from /api/stripe/status. */}

@@ -123,7 +123,7 @@ function installRouteLayer(map, initialData) {
     source: ROUTE_SOURCE_ID,
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: {
-      'line-color': '#4dc3ff',
+      'line-color': '#4fa3e3',
       'line-width': 2,
       'line-opacity': 0.85,
       'line-dasharray': [2.5, 4.5],

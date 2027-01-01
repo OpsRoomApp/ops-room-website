@@ -6,7 +6,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
  * button. The mobile drawer holds the same links and groups.
  */
 const NAV_LINKS = [
-  { to: '/#features', label: 'What it does', hash: true },
+  { to: '/features', label: 'Inside the app' },
   { to: '/#first-officer', label: 'First officer', hash: true },
   { to: '/pro', label: 'Pro' },
 ];
@@ -15,7 +15,7 @@ const MORE_GROUPS = [
   {
     label: 'Explore',
     links: [
-      { to: '/features', label: 'All modules' },
+      { to: '/features', label: 'Inside the app' },
       { to: '/screenshots', label: 'Screenshots' },
       { to: '/airline-packs', label: 'Airline packs' },
       { to: '/flight', label: 'Flight story' },

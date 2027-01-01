@@ -84,9 +84,7 @@ export default function Leaderboard() {
         <div className="container">
           <div className="page-head">
             <h1>Community flight leaderboard.</h1>
-            <p className="lead">
-              Opt-in only. A landing rate closer to zero is better.
-            </p>
+            <p className="lead">Opt-in only. A landing rate closer to zero is better.</p>
           </div>
 
           <div className="lb-tabs" role="tablist" aria-label="Leaderboard period">
@@ -163,7 +161,7 @@ export default function Leaderboard() {
           </div>
 
           <p className="lb-foot">
-            <Link to="/download">Get OPS ROOM and join the leaderboard</Link>.
+            <Link to="/download">Get Ops Room</Link>
           </p>
         </div>
       </section>

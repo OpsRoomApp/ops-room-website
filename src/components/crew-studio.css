@@ -1,6 +1,6 @@
 /* First officer cards on the landing page. Four cards with the real app
    portraits, flags and two audio controls each. Navy surfaces, one cool blue
-   accent, ice-blue text. No warm amber. */
+   accent, cool text. */
 
 .crew-studio { min-width: 0; }
 .crew-studio .crew-grid {
@@ -92,7 +92,7 @@
   text-align: left;
   transition: border-color 0.14s ease, background-color 0.14s ease;
 }
-.crew-studio .crew-clip--radio { background: rgba(88, 183, 255, 0.035); }
+.crew-studio .crew-clip--radio { background: rgba(79, 163, 227, 0.035); }
 .crew-studio .crew-clip:hover { border-color: var(--border-strong); background: var(--surface); }
 .crew-studio .crew-clip:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .crew-studio .crew-clip.is-active { border-color: var(--acc); background: var(--acc-soft); }

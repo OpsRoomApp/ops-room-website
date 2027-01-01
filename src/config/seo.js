@@ -33,7 +33,6 @@ export const PAGE_KEYWORDS = {
   demo: 'OPS ROOM demo, MSFS flight recorder online demo, try MSFS EFB app, flight operations suite demo',
   efbApps: 'best MSFS 2024 EFB apps, MSFS EFB apps, MSFS 2024 tablet apps, Navigraph MSFS, Sky4Sim MSFS, free MSFS EFB',
   pro: 'OPS ROOM Pro, flight sim first officer voices, airline announcement packs, pilot career, cloud logbook, streamer kit, X-Plane 12, MSFS 2024',
-  'efb-apps': 'best MSFS 2024 EFB apps, MSFS EFB apps, MSFS 2024 tablet apps, Navigraph MSFS, Sky4Sim MSFS, free MSFS EFB',
 };
 
 export const PAGE_TITLES = {

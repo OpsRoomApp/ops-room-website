@@ -67,7 +67,7 @@
   height: 7px;
   margin-left: 1px;
   border-radius: 1px;
-  background: var(--amber);
+  background: var(--acc);
   transform: rotate(45deg);
   flex: 0 0 auto;
 }
@@ -100,7 +100,7 @@
   font-variant-numeric: tabular-nums;
 }
 .career-ladder .cl-badge--met { color: var(--green); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.09); }
-.career-ladder .cl-badge--next { color: var(--amber); border-color: rgba(88, 183, 255, 0.4); background: rgba(88, 183, 255, 0.09); }
+.career-ladder .cl-badge--next { color: var(--acc); border-color: rgba(79, 163, 227, 0.4); background: rgba(79, 163, 227, 0.09); }
 
 /* ---------- Side: detail + climb ---------- */
 .career-ladder .cl-side { display: flex; flex-direction: column; gap: clamp(0.85rem, 1.8vw, 1.1rem); min-width: 0; }

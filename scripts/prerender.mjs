@@ -47,7 +47,6 @@ const ROUTES = [
   '/privacy',
   '/appeal',
   '/leaderboard',
-  '/efb-apps',
   '/press',
 ];
 

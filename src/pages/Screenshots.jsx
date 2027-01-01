@@ -5,25 +5,19 @@ import { shotWebp, shotWebpSet, shotRaw } from '../config/shots.js';
 import './secondary-a.css';
 
 const SHOTS = [
-  { file: 'status-board-098.png', label: 'Status Board' },
-  { file: 'crew-098.png',         label: 'Crew' },
-  { file: 'career-ranks-098.png', label: 'Career ranks' },
-  { file: 'career-098.png',       label: 'Career' },
-  { file: 'briefing-098.png',     label: 'Briefing' },
-  { file: 'dispatch-098.png',     label: 'Dispatch' },
-  { file: 'flight-watch-098.png', label: 'Flight Watch' },
-  { file: 'live-map-098.png',     label: 'Live Map' },
-  { file: 'raas-098.png',         label: 'Runway Awareness' },
-  { file: 'ground-098.png',       label: 'Ground Control' },
-  { file: 'announcer-098.png',    label: 'Announcer and cabin' },
-  { file: 'logbook-098.png',      label: 'Logbook' },
-  { file: 'fleet-098.png',        label: 'Fleet hangar' },
-  { file: 'black-box-098.png',    label: 'Black Box' },
-  { file: 'packs-098.png',        label: 'Airline packs' },
-  { file: 'settings-098.png',     label: 'Settings' },
-  { file: 'audio-098.png',        label: 'Audio and voice' },
-  { file: 'fids-098.png',         label: 'VATSIM FIDS' },
-  { file: 'streamer-098.png',     label: 'Streamer kit' },
+  { file: 'status-board-099.png', label: 'Status Board' },
+  { file: 'live-map-099.png',     label: 'Live Map' },
+  { file: 'crew-099.png',         label: 'First officer crew' },
+  { file: 'cabin-sim.png',        label: 'Cabin deck' },
+  { file: 'career-099.png',       label: 'Career' },
+  { file: 'announcer-099.png',    label: 'Announcer and cabin' },
+  { file: 'packs-099.png',        label: 'Airline packs' },
+  { file: 'logbook-099.png',      label: 'Logbook' },
+  { file: 'logbook-debrief-099.png', label: 'Flight debrief' },
+  { file: 'black-box-099.png',    label: 'Black Box' },
+  { file: 'obs-tools-099.png',    label: 'OBS Tools' },
+  { file: 'audio-099.png',        label: 'Audio and voice' },
+  { file: 'ground-099.png',       label: 'Ground Control' },
 ];
 
 function Chevron({ dir }) {
@@ -117,16 +111,16 @@ export default function Screenshots() {
     <>
       <SEO
         title={PAGE_TITLES.screenshots}
-        description="Real OPS ROOM 0.98 screenshots: Status Board, crew roster, career ranks, career, Briefing, Dispatch, Flight Watch, Live Map with taxi guidance, Runway Awareness, Ground Control, Announcer and cabin, Logbook, fleet hangar, Black Box, airline packs, Settings and Audio and voice."
+        description="Real OPS ROOM 0.99 screenshots: Status Board, Live Map, crew, cabin, career, airline packs, logbook, Black Box, OBS Tools, Audio and Ground Control."
         path="/screenshots"
       />
 
       <section className="page">
         <div className="container">
           <div className="page-head">
-            <h1>Inside OPS ROOM.</h1>
+            <h1>Inside Ops Room.</h1>
             <p className="lead">
-              Real captures from the current build.
+              Real captures from the current build. Tap any screen to open it full size.
             </p>
           </div>
 

@@ -1,98 +1,17 @@
-/* Airline packs page (round 0.69.0). Tokens come from src/index.css. */
-
-/* ---------- Hero: copy left, real clips right ---------- */
-.pk-hero { padding: clamp(2.5rem, 5.5vw, 4.5rem) 0 clamp(2.75rem, 5.5vw, 4.5rem); }
-.pk-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
-}
-.pk-hero-copy { min-width: 0; }
-.pk-hero-copy h1 { margin-bottom: 1.25rem; max-width: 13ch; }
-.pk-hero-copy .lead { max-width: 42ch; }
-
-/* Count: small label beside the figure, then the quiet clip line */
-.pk-count {
-  margin-top: clamp(1.75rem, 3vw, 2.25rem);
-  padding-top: clamp(1.25rem, 2.5vw, 1.6rem);
-  border-top: 1px solid var(--border);
-  max-width: 32rem;
-}
-.pk-count-main { display: flex; align-items: baseline; gap: 0.6rem; }
-.pk-count-num {
-  color: var(--text);
-  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
-}
-.pk-count-label { color: var(--text); font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
-
-/* Player column */
-.pk-listen { min-width: 0; }
-.pk-listen .ann-player { max-width: none; }
-
-/* ---------- How packs work ---------- */
-.pk-how-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
-}
-.pk-how-copy { min-width: 0; }
-.pk-how-copy h2 { margin-bottom: 0.75rem; max-width: 13ch; }
-.pk-facts { list-style: none; border-top: 1px solid var(--border); }
-.pk-facts li {
-  padding: 1.05rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.pk-facts p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
-.pk-facts strong { color: var(--text); font-weight: 500; }
-.pk-shot { margin: 0; min-width: 0; align-self: center; }
-.pk-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-
-/* ---------- Closing call to action ---------- */
-.pk-close-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: end;
-}
-.pk-close-copy { min-width: 0; }
-.pk-close-copy h2 { margin-bottom: 0; max-width: 18ch; }
-.pk-close-copy .btn-row { margin-top: 1.5rem; }
-.pk-close-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem 1.5rem;
-  padding-bottom: 0.35rem;
-}
-
-@media (max-width: 1060px) {
-  .pk-hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 2.25rem); }
-  .pk-hero-copy h1 { max-width: none; }
-  .pk-hero-copy .lead { max-width: 56ch; }
-}
-
-@media (max-width: 900px) {
-  .pk-how-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 2rem); }
-  .pk-how-copy h2 { max-width: none; }
-}
-
-@media (max-width: 760px) {
-  .pk-close-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-  .pk-close-copy h2 { max-width: none; }
-  .pk-close-links { padding-bottom: 0; }
-}
-
-@media (max-width: 620px) {
-  .pk-hero { padding-top: 2rem; }
-  .pk-count-main { flex-wrap: wrap; gap: 0.35rem 0.6rem; }
-  /* One button per row, so a second button (Pro flag on) never squeezes the
-     long label into a fixed half width. */
-  .pk-close-copy .btn-row { flex-direction: column; align-items: stretch; }
-  .pk-close-copy .btn-row .btn { width: 100%; }
-}
+/* Airline packs page, round 18. Clips first, one real screen. */
+.pk-hero { padding-bottom: clamp(72px, 9vw, 120px); }
+.pk-hero .page-head { margin-bottom: 40px; }
+.pk-count { display: flex; align-items: baseline; gap: 14px; margin-bottom: 40px; }
+.pk-count-num { margin: 0; color: var(--acc); font-size: clamp(3.4rem, 8vw, 6rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; }
+.pk-count-label { margin: 0; color: var(--text-dim); font-size: 1rem; }
+.pk-listen { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.pk-listen .ann-player { max-width: 100%; }
+.pk-how { border-top: 1px solid var(--line-soft); background: var(--bg-elev); }
+.pk-how-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 40px; }
+.pk-how-head h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.pk-how-head p { margin: 0; color: var(--text-dim); font-size: 0.9375rem; }
+.pk-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.pk-shot img { display: block; width: 100%; height: auto; }
+.pk-close { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line-soft); }
+.pk-close-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.pk-close h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.8rem); }

@@ -1,276 +1,106 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
-import Reveal from '../components/Reveal.jsx';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './flight-story.css';
-
-/*
- * Flight story: one flight from cold and dark to shutdown.
- * Facts come from the verified site copy (Features, Documentation, Screenshots).
- * No invented times, flight numbers or sounds: only Announcer and Runway
- * Awareness have real audio in these phases.
- */
-
-const SHOT = {
-  'flight-watch-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Flight Watch with live aircraft telemetry' },
-  'dispatch-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Dispatch with a SimBrief route list' },
-  'briefing-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Briefing with route, weather and the SimBrief OFP' },
-  'announcer-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Announcer settings for cabin announcements and voice' },
-  'live-map-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Live Map with ownship, route and ground layout' },
-  'black-box-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Black Box recorder controls and recorded flight graphs' },
-  'logbook-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Logbook with flights, landing rate and totals' },
-  'career-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Career with rank, pay and contract' },
-  'performance-098.png': { w: 1600, h: 1000, alt: 'OPS ROOM Performance takeoff and landing calculator with live weather' },
-};
 
 const PHASES = [
   {
     n: 1,
-    rail: 'Cold and dark',
-    title: 'OPS ROOM wakes up with the simulator.',
-    paras: [
-      'Before Microsoft Flight Simulator loads, Flight Watch shows a waiting state.',
-      'Load into a flight and OPS ROOM connects on its own. The Status Board fills in, and Black Box starts recording.',
-    ],
-    images: [
-      { file: 'flight-watch-098.png', caption: 'Flight Watch' },
-    ],
+    label: 'Plan',
+    title: 'The flight starts on the Status Board.',
+    line: 'Load a SimBrief plan and the route, fuel and aircraft are ready for the flight.',
+    file: 'status-board-099.png',
+    alt: 'OPS ROOM Status Board with a Lufthansa A320 flight from Frankfurt to Munich',
   },
   {
     n: 2,
-    rail: 'At the gate',
-    title: 'The plan comes from SimBrief.',
-    paras: [
-      'Dispatch pulls your latest SimBrief OFP and scores routes against your aircraft type and ATC.',
-      'Briefing puts charts, the weather pack, route, METAR and TAF in one view. Sign it and the plan locks for every module after this.',
-    ],
-    images: [
-      { file: 'dispatch-098.png', caption: 'Dispatch' },
-      { file: 'briefing-098.png', caption: 'Briefing' },
-    ],
+    label: 'Board',
+    title: 'The cabin fills before pushback.',
+    line: 'Passengers board, crew work the aisle and the service follows the flight stage.',
+    file: 'cabin-sim.png',
+    alt: 'OPS ROOM cabin deck with the A20N seat plan and boarding stage',
   },
   {
     n: 3,
-    rail: 'Boarding',
-    title: 'Ground work runs from one panel.',
-    paras: [
-      'Ground Control runs the GSX Pro menu from OPS ROOM: boarding, fueling and pushback. Each time is logged against your ETD, and the OFP ETD is updated with the real ground time.',
-      'Announcer plays cabin PA cues for boarding and safety. The free app has default announcements and local voices. Pro adds cabin crew voice packs.',
-    ],
-    images: [
-      { file: 'announcer-098.png', caption: 'Announcer' },
-    ],
+    label: 'Fly',
+    title: 'The map and the board keep pace.',
+    line: 'Live Map shows ownship, traffic and the airport. Status Board keeps the active flight in view.',
+    file: 'live-map-099.png',
+    alt: 'OPS ROOM Live Map with VATSIM layers and the ground route panel',
   },
   {
     n: 4,
-    rail: 'Taxi and takeoff',
-    title: 'Eyes on the taxiway, ears on the runway.',
-    paras: [
-      'Live Map shows ownship, your route, VATSIM traffic and the airport surface. Network / Comms mirrors the in-sim frequency panel and swaps frequency in one click.',
-      'Runway Awareness plays aural cues for hold short, on runway, approaching and opposite-direction traffic.',
-    ],
-    images: [
-      { file: 'live-map-098.png', caption: 'Live Map' },
-    ],
+    label: 'Talk',
+    title: 'Your first officer is on the radio.',
+    line: 'Ask about the weather or the fuel. They answer on push to talk and remember the flight.',
+    file: 'crew-099.png',
+    alt: 'OPS ROOM Crew page with Iris, Miles, Rex and Sana',
   },
   {
     n: 5,
-    rail: 'Climb and cruise',
-    title: 'The recorder never blinks.',
-    paras: [
-      'Flight Watch compares planned and actual fuel. CPDLC Datalink exchanges ACARS messages over Hoppie and shows the upstream return code when a message fails.',
-      'Kneeboard keeps ATIS letters, gate, altimeter and transponder in one scratchpad. Black Box records 60+ parameters every cycle, with hard-landing and overspeed markers on the timeline.',
-    ],
-    images: [
-      { file: 'black-box-098.png', caption: 'Black Box' },
-    ],
+    label: 'Land',
+    title: 'Every landing goes into the recorder.',
+    line: 'Black Box records the flight data and keeps it ready to scrub and export.',
+    file: 'black-box-099.png',
+    alt: 'OPS ROOM Black Box flight data recorder page',
   },
   {
     n: 6,
-    rail: 'Descent and approach',
-    title: 'The cabin gets ready before you do.',
-    paras: [
-      'Announcer plays descent and arrival cues. Flight Watch flags unstable approaches on the same tick.',
-      'Procedures shows the checklist for the active aircraft, with QRH items and step tracking. Runway Awareness gives approach and runway cues.',
-    ],
-    images: [
-      { file: 'announcer-098.png', caption: 'Announcer' },
-      { file: 'performance-098.png', caption: 'Performance' },
-    ],
-  },
-  {
-    n: 7,
-    rail: 'Landing',
-    title: 'Touchdown gets a grade.',
-    paras: [
-      'Flight Analysis grades vertical speed, G-force, centreline and the stabilised gate at 1000 ft.',
-      'Hard-landing and overspeed markers land on the Black Box timeline. Logbook finalises the flight entry automatically.',
-    ],
-    images: [
-      { file: 'logbook-098.png', caption: 'Logbook' },
-    ],
-  },
-  {
-    n: 8,
-    rail: 'Shutdown',
+    label: 'Log',
     title: 'The flight closes itself out.',
-    paras: [
-      'At the gate, the logbook entry gets its route, aircraft, times, fuel and landings. The Black Box recording is complete and ready to replay.',
-    ],
-    images: [
-      { file: 'logbook-098.png', caption: 'Logbook' },
-      { file: 'black-box-098.png', caption: 'Black Box' },
-    ],
-  },
-  {
-    n: 9,
-    rail: 'Debrief',
-    title: 'Scrub it, export it, file it.',
-    paras: [
-      'Open Black Box replay and scrub the flight. Export the portable .opsroom bundle, or CSV, GPX and KML.',
-      'Logbook stats roll up per type, per month and per destination, with per-flight PDF and CSV export. Flight Analysis builds a PIREP and submits it to VATSIM.',
-    ],
-    images: [
-      { file: 'career-098.png', caption: 'Career' },
-    ],
+    line: 'The logbook gets the route, aircraft, times, landings and totals for the next sector.',
+    file: 'logbook-099.png',
+    alt: 'OPS ROOM Logbook page with flight records and totals',
   },
 ];
 
 export default function FlightStory() {
-  const [active, setActive] = useState(1);
-  const bodyRef = useRef(null);
-  const railRef = useRef(null);
-
-  useEffect(() => {
-    const root = bodyRef.current;
-    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
-    const els = Array.from(root.querySelectorAll('[data-phase]'));
-    if (!els.length) return undefined;
-    const visible = new Map();
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const n = Number(e.target.getAttribute('data-phase'));
-          if (e.isIntersecting) visible.set(n, e.boundingClientRect.top);
-          else visible.delete(n);
-        });
-        if (visible.size) {
-          const top = Array.from(visible.entries()).sort((a, b) => a[1] - b[1])[0][0];
-          setActive(top);
-        }
-      },
-      { rootMargin: '-18% 0px -62% 0px', threshold: 0 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  // Phone: keep the active chip in view in the sticky strip. The rail scrolls
-  // by itself: an element scrollIntoView here would also cancel the smooth
-  // page scroll of a chip tap in Chromium, and the tap would stop short.
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia('(max-width: 960px)').matches) return;
-    const rail = railRef.current;
-    const link = rail?.querySelector('.fs-rail-link.active');
-    if (!rail || !link) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const r = link.getBoundingClientRect();
-    const rr = rail.getBoundingClientRect();
-    const max = rail.scrollWidth - rail.clientWidth;
-    const left = rail.scrollLeft + (r.left - rr.left) + r.width / 2 - rail.clientWidth / 2;
-    rail.scrollTo({ left: Math.max(0, Math.min(max, left)), behavior: reduce ? 'auto' : 'smooth' });
-  }, [active]);
-
   return (
     <div className="fs">
       <SEO
-        title="One flight, from cold and dark to shutdown | OPS ROOM"
-        description="Follow one flight through OPS ROOM, from cold and dark to shutdown: which module acts at each phase, and what the pilot sees or hears."
+        title="One flight, from first plan to landing | OPS ROOM"
+        description="Follow one flight through OPS ROOM, from the plan to the logbook, with real screens from the current build."
         path="/flight"
       />
 
       <section className="page fs-page">
         <div className="container">
           <div className="page-head">
-            <h1>One flight, from cold and dark to shutdown.</h1>
+            <h1>One flight, start to finish.</h1>
+            <p className="lead">Six real screens from the current build.</p>
           </div>
 
-          <div className="fs-layout">
-            <nav className="fs-rail" aria-label="Flight phases" ref={railRef}>
-              <ol>
-                {PHASES.map((p) => (
-                  <li key={p.n}>
-                    <a
-                      href={`#phase-${p.n}`}
-                      className={`fs-rail-link${active === p.n ? ' active' : ''}`}
-                      aria-current={active === p.n ? 'true' : undefined}
-                      onClick={() => setActive(p.n)}
-                    >
-                      <span className="fs-rail-num" aria-hidden="true">{String(p.n).padStart(2, '0')}</span>
-                      <span>{p.rail}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-
-            <div className="fs-body" ref={bodyRef}>
-              {PHASES.map((p) => (
-                <section
-                  key={p.n}
-                  id={`phase-${p.n}`}
-                  data-phase={p.n}
-                  className="fs-phase"
-                  aria-labelledby={`phase-${p.n}-title`}
-                >
-                  {/* Left cell: the copy. Reveal sits on this short block only. */}
-                  <Reveal className="fs-copy">
-                    <div className="fs-meta">
-                      <span className="fs-num" aria-hidden="true">{String(p.n).padStart(2, '0')}</span>
-                    </div>
-                    <h2 id={`phase-${p.n}-title`}>{p.title}</h2>
-                    {p.paras.map((text) => (
-                      <p key={text} className="fs-p">{text}</p>
-                    ))}
-                  </Reveal>
-
-                  {/* Right cell: real screens. Never hidden. */}
-                  <div className="fs-media">
-                    {p.images.map((img, i) => {
-                      const meta = SHOT[img.file];
-                      return (
-                        <figure key={img.file} className="feature-shot fs-shot">
-                          <img
-                            src={shotWebp(img.file, 800)}
-                            srcSet={shotWebpSet(img.file)}
-                            sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 960px) calc(100vw - 74px), (max-width: 1100px) 406px, (max-width: 1280px) 452px, 448px"
-                            alt={meta.alt}
-                            width={meta.w}
-                            height={meta.h}
-                            loading={p.n === 1 && i === 0 ? 'eager' : 'lazy'}
-                            decoding="async"
-                          />
-                          <figcaption>{img.caption}</figcaption>
-                        </figure>
-                      );
-                    })}
-                  </div>
-                </section>
-              ))}
-            </div>
+          <div className="fs-list">
+            {PHASES.map((phase, index) => (
+              <article className={`fs-phase${index % 2 === 1 ? ' fs-phase--flip' : ''}`} key={phase.n} id={`phase-${phase.n}`}>
+                <div className="fs-copy">
+                  <p className="fs-num">{String(phase.n).padStart(2, '0')} <span>{phase.label}</span></p>
+                  <h2>{phase.title}</h2>
+                  <p>{phase.line}</p>
+                </div>
+                <figure className="fs-shot">
+                  <img
+                    src={shotWebp(phase.file, 800)}
+                    srcSet={shotWebpSet(phase.file)}
+                    sizes="(max-width: 900px) calc(100vw - 40px), 560px"
+                    alt={phase.alt}
+                    width={1600}
+                    height={1000}
+                    loading={phase.n === 1 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </figure>
+              </article>
+            ))}
           </div>
 
-          <section className="fs-next" aria-labelledby="fs-next-title">
-            <Reveal>
-              <h2 id="fs-next-title">Fly it yourself.</h2>
-            </Reveal>
+          <div className="fs-next">
+            <h2>Fly it yourself.</h2>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-              <Link to="/features" className="btn btn-secondary">See the modules</Link>
-              <Link to="/airline-packs" className="btn btn-ghost">Hear the airline packs</Link>
+              <Link to="/features" className="text-link">Inside the app</Link>
             </div>
-          </section>
+          </div>
         </div>
       </section>
     </div>

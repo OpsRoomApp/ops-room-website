@@ -37,7 +37,7 @@ export default function Footer() {
           <div className="footer-col">
             <h2>Product</h2>
             <ul>
-              <li><Link to="/features">Modules</Link></li>
+              <li><Link to="/features">Inside the app</Link></li>
               <li><Link to="/getting-started">Setup guide</Link></li>
               <li><Link to="/pro">Pro</Link></li>
               <li><Link to="/flight">Flight story</Link></li>
@@ -53,7 +53,6 @@ export default function Footer() {
               <li><Link to="/screenshots">Screenshots</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/changelog">Changelog</Link></li>
-              <li><Link to="/efb-apps">EFB apps guide</Link></li>
               <li><Link to="/privacy">Privacy</Link></li>
               <li><Link to="/press">Press</Link></li>
             </ul>

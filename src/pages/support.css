@@ -8,7 +8,7 @@
 }
 .sup-channel h2 { font-size: 1rem; margin-bottom: 0.45rem; }
 .sup-channel a { font-size: 0.9rem; font-weight: 500; transition: color 0.15s ease; }
-.sup-channel a:hover { color: #4fd6e8; text-decoration: underline; text-underline-offset: 3px; }
+.sup-channel a:hover { color: #4fa3e3; text-decoration: underline; text-underline-offset: 3px; }
 
 .sup-form-wrap {
   display: grid;
@@ -53,7 +53,7 @@
   line-height: 1.5;
 }
 .sup-status--ok { color: var(--green); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.07); }
-.sup-status--err { color: var(--red); border-color: rgba(255, 77, 106, 0.35); background: rgba(255, 77, 106, 0.07); }
+.sup-status--err { color: var(--red); border-color: rgba(224, 108, 176, 0.35); background: rgba(224, 108, 176, 0.07); }
 
 .sup-actions { display: flex; align-items: center; gap: 1rem; padding-top: 0.25rem; }
 

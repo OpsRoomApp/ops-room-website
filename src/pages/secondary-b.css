@@ -61,7 +61,7 @@
 .efb-table tr:last-child td { border-bottom: 0; }
 .efb-table td.efb-name { color: var(--text); font-weight: 500; white-space: nowrap; }
 .efb-table td.efb-name a { color: var(--acc); }
-.efb-table td.efb-name a:hover { color: #4fd6e8; text-decoration: underline; text-underline-offset: 3px; }
+.efb-table td.efb-name a:hover { color: #4fa3e3; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Forms: Appeal and Support-style fields ---------- */
 .form-stack { display: flex; flex-direction: column; gap: 1.25rem; max-width: 640px; }
@@ -85,8 +85,8 @@
 .field-error { font-size: 0.8125rem; color: var(--red); }
 .form-error {
   padding: 0.8rem 1rem; border-radius: var(--r-sm);
-  border: 1px solid rgba(255, 77, 106, 0.35); background: rgba(255, 77, 106, 0.08);
-  color: #ff9aa9; font-size: 0.875rem;
+  border: 1px solid rgba(224, 108, 176, 0.35); background: rgba(224, 108, 176, 0.08);
+  color: #e06cb0; font-size: 0.875rem;
 }
 .form-done { border: 1px solid rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.06); border-radius: var(--r-md); padding: 1.5rem; max-width: 640px; }
 .form-done h2 { font-size: 1.0625rem; margin-bottom: 0.4rem; }

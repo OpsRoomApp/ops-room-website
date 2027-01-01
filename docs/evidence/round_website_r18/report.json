@@ -1,0 +1,892 @@
+{
+  "1440/home": {
+    "url": "http://127.0.0.1:5177/",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\home.png",
+    "h1": [
+      "Fly the whole flight."
+    ],
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 17,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 1,
+    "pc_hits": 1,
+    "coming_soon": true,
+    "console_errors": []
+  },
+  "1440/inside-the-app": {
+    "url": "http://127.0.0.1:5177/features",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\inside-the-app.png",
+    "h1": [
+      "Inside the app."
+    ],
+    "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 10,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/live-demo": {
+    "url": "http://127.0.0.1:5177/demo",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\live-demo.png",
+    "h1": [
+      "See Ops Room before you install."
+    ],
+    "title": "Live demo: OPS ROOM",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 5,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/pro": {
+    "url": "http://127.0.0.1:5177/pro",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\pro.png",
+    "h1": [
+      "A crew, a cabin and a career."
+    ],
+    "title": "OPS ROOM Pro: Coming Soon",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 7,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 1,
+    "pc_hits": 1,
+    "coming_soon": true,
+    "console_errors": []
+  },
+  "1440/airline-packs": {
+    "url": "http://127.0.0.1:5177/airline-packs",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\airline-packs.png",
+    "h1": [
+      "Every airline has its own voice."
+    ],
+    "title": "Airline announcement packs: hear real clips | OPS ROOM",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 3,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/download": {
+    "url": "http://127.0.0.1:5177/download",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\download.png",
+    "h1": [
+      "Download Ops Room."
+    ],
+    "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 3,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/setup": {
+    "url": "http://127.0.0.1:5177/getting-started",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\setup.png",
+    "h1": [
+      "Set up Ops Room."
+    ],
+    "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 5,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/screenshots": {
+    "url": "http://127.0.0.1:5177/screenshots",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\screenshots.png",
+    "h1": [
+      "Inside Ops Room."
+    ],
+    "title": "OPS ROOM Screenshots: Real Panels from the App",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 15,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/flight-story": {
+    "url": "http://127.0.0.1:5177/flight",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\flight-story.png",
+    "h1": [
+      "One flight, start to finish."
+    ],
+    "title": "One flight, from first plan to landing | OPS ROOM",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 8,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/faq": {
+    "url": "http://127.0.0.1:5177/faq",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\faq.png",
+    "h1": [
+      "Frequently asked questions."
+    ],
+    "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/changelog": {
+    "url": "http://127.0.0.1:5177/changelog",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\changelog.png",
+    "h1": [
+      "What's new."
+    ],
+    "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/documentation": {
+    "url": "http://127.0.0.1:5177/documentation",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\documentation.png",
+    "h1": [
+      "Reference guides."
+    ],
+    "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/support": {
+    "url": "http://127.0.0.1:5177/support",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\support.png",
+    "h1": [
+      "Get help with OPS ROOM."
+    ],
+    "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/discord": {
+    "url": "http://127.0.0.1:5177/discord",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\discord.png",
+    "h1": [
+      "OPS ROOM on Discord."
+    ],
+    "title": "OPS ROOM Discord: Community Help and Feedback",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/press": {
+    "url": "http://127.0.0.1:5177/press",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\press.png",
+    "h1": [
+      "Press release."
+    ],
+    "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/privacy": {
+    "url": "http://127.0.0.1:5177/privacy",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\privacy.png",
+    "h1": [
+      "Privacy Policy"
+    ],
+    "title": "Privacy Policy: OPS ROOM",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 1,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "1440/leaderboard": {
+    "url": "http://127.0.0.1:5177/leaderboard",
+    "viewport": "1440",
+    "screenshot": "docs\\evidence\\round_website_r18\\1440\\leaderboard.png",
+    "h1": [
+      "Community flight leaderboard."
+    ],
+    "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/home": {
+    "url": "http://127.0.0.1:5177/",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\home.png",
+    "h1": [
+      "Fly the whole flight."
+    ],
+    "title": "OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 17,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 1,
+    "pc_hits": 1,
+    "coming_soon": true,
+    "console_errors": []
+  },
+  "390/inside-the-app": {
+    "url": "http://127.0.0.1:5177/features",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\inside-the-app.png",
+    "h1": [
+      "Inside the app."
+    ],
+    "title": "OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 10,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/live-demo": {
+    "url": "http://127.0.0.1:5177/demo",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\live-demo.png",
+    "h1": [
+      "See Ops Room before you install."
+    ],
+    "title": "Live demo: OPS ROOM",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 5,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/pro": {
+    "url": "http://127.0.0.1:5177/pro",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\pro.png",
+    "h1": [
+      "A crew, a cabin and a career."
+    ],
+    "title": "OPS ROOM Pro: Coming Soon",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 7,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 1,
+    "pc_hits": 1,
+    "coming_soon": true,
+    "console_errors": []
+  },
+  "390/airline-packs": {
+    "url": "http://127.0.0.1:5177/airline-packs",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\airline-packs.png",
+    "h1": [
+      "Every airline has its own voice."
+    ],
+    "title": "Airline announcement packs: hear real clips | OPS ROOM",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 3,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/download": {
+    "url": "http://127.0.0.1:5177/download",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\download.png",
+    "h1": [
+      "Download Ops Room."
+    ],
+    "title": "Download OPS ROOM: Free Ops Suite for MSFS 2020, 2024 & X-Plane 12 (Windows)",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 3,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/setup": {
+    "url": "http://127.0.0.1:5177/getting-started",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\setup.png",
+    "h1": [
+      "Set up Ops Room."
+    ],
+    "title": "Install & Setup OPS ROOM: MSFS 2020, 2024 & X-Plane 12",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 5,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/screenshots": {
+    "url": "http://127.0.0.1:5177/screenshots",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\screenshots.png",
+    "h1": [
+      "Inside Ops Room."
+    ],
+    "title": "OPS ROOM Screenshots: Real Panels from the App",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 15,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/flight-story": {
+    "url": "http://127.0.0.1:5177/flight",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\flight-story.png",
+    "h1": [
+      "One flight, start to finish."
+    ],
+    "title": "One flight, from first plan to landing | OPS ROOM",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 8,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/faq": {
+    "url": "http://127.0.0.1:5177/faq",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\faq.png",
+    "h1": [
+      "Frequently asked questions."
+    ],
+    "title": "OPS ROOM FAQ: Free MSFS & X-Plane Cockpit Ops Suite",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/changelog": {
+    "url": "http://127.0.0.1:5177/changelog",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\changelog.png",
+    "h1": [
+      "What's new."
+    ],
+    "title": "OPS ROOM Changelog: Free MSFS & X-Plane Ops Suite Updates",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/documentation": {
+    "url": "http://127.0.0.1:5177/documentation",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\documentation.png",
+    "h1": [
+      "Reference guides."
+    ],
+    "title": "OPS ROOM Documentation: Modules, Settings & Integration",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/support": {
+    "url": "http://127.0.0.1:5177/support",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\support.png",
+    "h1": [
+      "Get help with OPS ROOM."
+    ],
+    "title": "Support: OPS ROOM Free MSFS & X-Plane Ops Suite",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/discord": {
+    "url": "http://127.0.0.1:5177/discord",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\discord.png",
+    "h1": [
+      "OPS ROOM on Discord."
+    ],
+    "title": "OPS ROOM Discord: Community Help and Feedback",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/press": {
+    "url": "http://127.0.0.1:5177/press",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\press.png",
+    "h1": [
+      "Press release."
+    ],
+    "title": "Press Release: OPS ROOM Brings an Airline Operations Center to MSFS, Free",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/privacy": {
+    "url": "http://127.0.0.1:5177/privacy",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\privacy.png",
+    "h1": [
+      "Privacy Policy"
+    ],
+    "title": "Privacy Policy: OPS ROOM",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 1,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "390/leaderboard": {
+    "url": "http://127.0.0.1:5177/leaderboard",
+    "viewport": "390",
+    "screenshot": "docs\\evidence\\round_website_r18\\390\\leaderboard.png",
+    "h1": [
+      "Community flight leaderboard."
+    ],
+    "title": "OPS ROOM Community Leaderboard: Flight Hours & Landings",
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "images": {
+      "total": 2,
+      "broken": []
+    },
+    "em_dash": 0,
+    "en_dash": 0,
+    "buy_hits": 0,
+    "price_hits": 0,
+    "pc_hits": 0,
+    "coming_soon": false,
+    "console_errors": []
+  },
+  "redirect/efb-apps": {
+    "final_url": "http://127.0.0.1:5177/features",
+    "h1": [
+      "Inside the app."
+    ]
+  }
+}
