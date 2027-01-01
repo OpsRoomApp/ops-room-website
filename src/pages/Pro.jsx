@@ -13,6 +13,7 @@ const PRO_ROWS = [
     line: 'Four voices for push to talk, callouts and checklists.',
     file: 'audio-099.png',
     alt: 'OPS ROOM Audio and voice settings with outputs, volumes and callout settings',
+    label: 'Audio settings',
   },
   {
     id: 'cabin',
@@ -20,6 +21,7 @@ const PRO_ROWS = [
     line: 'Cabin crew, passengers, a service timeline and a PA score.',
     file: 'announcer-099.png',
     alt: 'OPS ROOM Announcer page with Cabin crew and passengers and Cabin service timeline',
+    label: 'Announcer',
   },
   {
     id: 'career',
@@ -27,6 +29,7 @@ const PRO_ROWS = [
     line: 'Seven ranks, eight profiles, contracts, type ratings and pay.',
     file: 'career-099.png',
     alt: 'OPS ROOM Career page with Cadet rank, contract and type ratings',
+    label: 'Career page',
   },
   {
     id: 'packs',
@@ -34,6 +37,7 @@ const PRO_ROWS = [
     line: '140 more packs, extra themes and airline backgrounds.',
     file: 'packs-099.png',
     alt: 'OPS ROOM Theme and airline packs page',
+    label: 'Theme packs',
   },
 ];
 
@@ -90,7 +94,7 @@ export default function Pro() {
           <div className="pro-hero">
             <div className="pro-hero-copy">
               <p className="pro-label">OPS ROOM Pro</p>
-              <h1>A crew, a cabin and a career.</h1>
+              <h1>A crew, a cabin <span className="tone-acc">and a career.</span></h1>
               <p className="lead">Four first officers, a working cabin, a career and 140 more airline packs. Pro is coming soon. The free app is ready now.</p>
               <div className="pro-hero-actions">
                 <Link to="/download" className="btn btn-primary">Download for Windows</Link>
@@ -107,37 +111,46 @@ export default function Pro() {
             </aside>
           </div>
 
-          <figure className="pro-hero-shot">
-            <img
-              src={shotWebp('crew-099.png', 800)}
-              srcSet={shotWebpSet('crew-099.png')}
-              sizes="(max-width: 1280px) calc(100vw - 40px), 1180px"
-              alt="OPS ROOM Crew page with Iris, Miles, Rex and Sana and the Pro crew features"
-              width={1600}
-              height={1000}
-              loading="eager"
-              decoding="async"
-            />
+          <figure className="shot-visual pro-hero-shot">
+            <div className="shot-visual-frame">
+              <img
+                src={shotWebp('crew-099.png', 800)}
+                srcSet={shotWebpSet('crew-099.png')}
+                sizes="(max-width: 1280px) calc(100vw - 40px), 1180px"
+                alt="OPS ROOM Crew page with Iris, Miles, Rex and Sana and the Pro crew features"
+                width={1600}
+                height={1000}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div className="shot-visual-detail" aria-hidden="true" style={{ '--crop': '25% 24%' }}>
+              <img src={shotWebp('crew-099.png', 400)} alt="" width={400} height={250} loading="eager" decoding="async" />
+            </div>
+            <figcaption className="shot-visual-chip"><span className="shot-visual-chip-dot" aria-hidden="true" />Crew page</figcaption>
           </figure>
 
           <section className="pro-block pro-what" id="what-pro-adds" aria-labelledby="pro-adds-title">
             <div className="page-head">
-              <h2 id="pro-adds-title">What Pro adds.</h2>
+              <h2 id="pro-adds-title">What Pro <span className="tone-acc">adds.</span></h2>
             </div>
             <div className="pro-rows">
               {PRO_ROWS.map((row) => (
                 <article className="pro-row" key={row.id}>
-                  <figure className="pro-shot">
-                    <img
-                      src={shotWebp(row.file, 800)}
-                      srcSet={shotWebpSet(row.file)}
-                      sizes="(max-width: 900px) calc(100vw - 40px), 590px"
-                      alt={row.alt}
-                      width={1600}
-                      height={1000}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <figure className="shot-visual shot-visual--tight pro-shot">
+                    <div className="shot-visual-frame">
+                      <img
+                        src={shotWebp(row.file, 800)}
+                        srcSet={shotWebpSet(row.file)}
+                        sizes="(max-width: 900px) calc(100vw - 40px), 590px"
+                        alt={row.alt}
+                        width={1600}
+                        height={1000}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <figcaption className="shot-visual-chip"><span className="shot-visual-chip-dot" aria-hidden="true" />{row.label}</figcaption>
                   </figure>
                   <div className="pro-row-body">
                     <h3>{row.name}</h3>
@@ -150,14 +163,14 @@ export default function Pro() {
 
           <section className="pro-block pro-compare" aria-labelledby="pro-compare-title">
             <div className="page-head">
-              <h2 id="pro-compare-title">Free and Pro, side by side.</h2>
+              <h2 id="pro-compare-title">Free and Pro, <span className="tone-acc">side by side.</span></h2>
               <p className="lead">Free is a full EFB, not a trial.</p>
             </div>
             <FreeProTable rows={COMPARE_ROWS} ariaLabel="Free and Pro features on the Pro page" />
           </section>
 
           <section className="pro-block pro-close" aria-labelledby="pro-close-title">
-            <h2 id="pro-close-title">Start with the free app.</h2>
+            <h2 id="pro-close-title">Start with <span className="tone-acc">the free app.</span></h2>
             <div className="btn-row">
               <Link to="/download" className="btn btn-primary">Download for Windows</Link>
               <Link to="/features" className="text-link">Inside the app</Link>

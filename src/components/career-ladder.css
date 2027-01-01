@@ -40,7 +40,7 @@
 .career-ladder .cl-step:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .career-ladder .cl-step.is-selected {
   border-color: var(--acc);
-  background: linear-gradient(180deg, rgba(0, 188, 212, 0.1), rgba(0, 188, 212, 0.03)), var(--surface);
+  background: var(--acc-soft);
   box-shadow: inset 3px 0 0 var(--acc);
 }
 .career-ladder .cl-step.is-met:not(.is-selected) { border-color: rgba(255, 255, 255, 0.14); }
@@ -91,7 +91,7 @@
 
 .career-ladder .cl-badge {
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   font-size: 0.72rem;
   font-weight: 600;

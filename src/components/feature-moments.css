@@ -28,7 +28,7 @@
 
 .fm-meter {
   height: 4px;
-  border-radius: 99px;
+  border-radius: 2px;
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -115,7 +115,7 @@
   min-height: 32px;
   padding: 0 11px;
   border: 1px solid var(--line-bright);
-  border-radius: 99px;
+  border-radius: 5px;
   background: transparent;
   color: var(--text-dim);
   font-size: 0.76rem;
@@ -151,7 +151,7 @@
   padding: 26px 28px 30px;
   border: 1px solid var(--line-bright);
   border-radius: 80px 80px 38px 38px;
-  background: linear-gradient(180deg, var(--bg-elev), var(--panel-deep));
+  background: var(--bg-elev);
 }
 .fm-cabin-fuselage::before,
 .fm-cabin-fuselage::after {
@@ -312,7 +312,7 @@
 .fm-career-stripes { display: inline-flex; gap: 3px; flex: none; padding: 8px 10px; border: 1px solid var(--line-bright); border-radius: 9px; background: var(--bg); }
 .fm-career-stripes i { width: 5px; height: 18px; border-radius: 2px; background: var(--acc); }
 .fm-career-rank { margin: 0; font-size: 1.05rem; font-weight: 600; }
-.fm-career-pill { margin-left: auto; padding: 3px 9px; border: 1px solid var(--line-bright); border-radius: 99px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.68rem; white-space: nowrap; }
+.fm-career-pill { margin-left: auto; padding: 3px 9px; border: 1px solid var(--line-bright); border-radius: 4px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.68rem; white-space: nowrap; }
 .fm-rank-list { list-style: none; display: grid; gap: 5px; margin: 0; padding: 0; }
 .fm-rank-row {
   display: grid;

@@ -1,0 +1,278 @@
+{
+  "pill_definition": "border-radius with any px value >= 99px (old 99px / 999px pills)",
+  "source": {
+    "files": [
+      "src/App.css",
+      "src/components/announcement-player.css",
+      "src/components/career-ladder.css",
+      "src/components/crew-studio.css",
+      "src/components/feature-moments.css",
+      "src/components/free-pro-table.css",
+      "src/components/reveal.css",
+      "src/components/status-board-mini.css",
+      "src/index.css",
+      "src/pages/demo.css",
+      "src/pages/discord.css",
+      "src/pages/docs.css",
+      "src/pages/download.css",
+      "src/pages/features.css",
+      "src/pages/flight-story.css",
+      "src/pages/getting-started.css",
+      "src/pages/home.css",
+      "src/pages/packs.css",
+      "src/pages/pro.css",
+      "src/pages/secondary-a.css",
+      "src/pages/secondary-b.css",
+      "src/pages/support.css"
+    ],
+    "pill_radii": 0,
+    "pill_items": [],
+    "gradients": 0,
+    "gradient_items": [],
+    "circle_radii_50pct": 14,
+    "circle_items": [
+      {
+        "file": "src/components/announcement-player.css",
+        "line": 39,
+        "selector": ".ann-icon",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/career-ladder.css",
+        "line": 207,
+        "selector": ".career-ladder .cl-range::-webkit-slider-thumb",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/career-ladder.css",
+        "line": 218,
+        "selector": ".career-ladder .cl-range::-moz-range-thumb",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/feature-moments.css",
+        "line": 109,
+        "selector": ".fm-dots i",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/feature-moments.css",
+        "line": 169,
+        "selector": ".fm-cabin-nose",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/feature-moments.css",
+        "line": 271,
+        "selector": ".fm-radio-play",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/status-board-mini.css",
+        "line": 39,
+        "selector": ".sb-mini-dot",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/status-board-mini.css",
+        "line": 286,
+        "selector": ".sb-mini-state-dot",
+        "value": "50%"
+      },
+      {
+        "file": "src/components/status-board-mini.css",
+        "line": 332,
+        "selector": ".sb-mini-step-dot",
+        "value": "50%"
+      },
+      {
+        "file": "src/index.css",
+        "line": 198,
+        "selector": ".dot",
+        "value": "50%"
+      },
+      {
+        "file": "src/index.css",
+        "line": 325,
+        "selector": ".shot-visual-chip-dot",
+        "value": "50%"
+      },
+      {
+        "file": "src/index.css",
+        "line": 351,
+        "selector": ".check-list li::before",
+        "value": "50%"
+      },
+      {
+        "file": "src/pages/home.css",
+        "line": 69,
+        "selector": ".home-live-pulse",
+        "value": "50%"
+      },
+      {
+        "file": "src/pages/home.css",
+        "line": 83,
+        "selector": ".home-live .tag-dot",
+        "value": "50%"
+      }
+    ],
+    "radius_values": {
+      "var(--r-sm)": 16,
+      "var(--r-md)": 15,
+      "6px": 15,
+      "50%": 14,
+      "2px": 11,
+      "8px": 11,
+      "14px": 11,
+      "4px": 8,
+      "10px": 7,
+      "var(--r-lg)": 6,
+      "9px": 5,
+      "1px": 4,
+      "5px": 4,
+      "0": 3,
+      "12px": 3,
+      "inherit": 2,
+      "12px 12px 12px 4px": 1,
+      "12px 12px 4px 12px": 1,
+      "7px": 1,
+      "80px 80px 38px 38px": 1,
+      "34px 0 0 34px": 1,
+      "0 34px 34px 0": 1,
+      "7px 4px 4px 7px": 1,
+      "3px": 1,
+      "28px": 1,
+      "20px": 1,
+      "16px": 1
+    }
+  },
+  "dist": {
+    "files": [
+      "dist/assets/index-CcvDG5ek.css"
+    ],
+    "pill_radii": 0,
+    "pill_items": [],
+    "gradients": 0,
+    "gradient_items": [],
+    "circle_radii_50pct": 14,
+    "circle_items": [
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".dot",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".shot-visual-chip-dot",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".check-list li:before",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".ann-icon",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".sb-mini-dot",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".sb-mini-state-dot",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".sb-mini-step-dot",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".maplibregl-user-location-dot,.maplibregl-user-location-dot:before",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".maplibregl-user-location-dot:after",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".fm-dots i",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".fm-cabin-nose",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".fm-radio-play",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".home-live-pulse",
+        "value": "50%"
+      },
+      {
+        "file": "dist/assets/index-CcvDG5ek.css",
+        "line": 1,
+        "selector": ".home-live .tag-dot",
+        "value": "50%"
+      }
+    ],
+    "radius_values": {
+      "var(--r-sm)": 15,
+      "50%": 14,
+      "6px": 13,
+      "var(--r-md)": 13,
+      "14px": 11,
+      "8px": 10,
+      "4px": 8,
+      "2px": 7,
+      "10px": 6,
+      "var(--r-lg)": 5,
+      "12px": 5,
+      "9px": 5,
+      "5px": 4,
+      "0": 3,
+      "inherit": 2,
+      "3px": 2,
+      "1px": 1,
+      "4px 4px 0 0": 1,
+      "0 0 4px 4px": 1,
+      "0 3px 0 0": 1,
+      "100%": 1,
+      "12px 12px 12px 4px": 1,
+      "12px 12px 4px": 1,
+      "7px": 1,
+      "80px 80px 38px 38px": 1,
+      "34px 0 0 34px": 1,
+      "0 34px 34px 0": 1,
+      "7px 4px 4px 7px": 1,
+      "20px": 1,
+      "16px": 1,
+      "28px": 1
+    }
+  }
+}

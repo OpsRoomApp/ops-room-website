@@ -11,18 +11,10 @@
 .hp-actions .btn { width: auto; }
 .hp-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 42ch; color: var(--text-faint); font-size: 0.875rem; line-height: 1.5; }
 
-.hp-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
-.hp-shot img { display: block; width: 100%; height: auto; }
-.hp-hero .hp-shot {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  border-left: 0;
-  border-right: 0;
-  border-radius: 0;
-  aspect-ratio: 16 / 9;
-}
-.hp-hero .hp-shot img { height: 100%; object-fit: cover; object-position: top; }
+.hp-hero .shot-visual { margin: 0; }
+.hp-section .shot-visual { max-width: 1120px; margin-left: auto; margin-right: auto; }
+.hp-alt .shot-visual::before { inset: 20px 6px 4px 16px; transform: rotate(-1.1deg); }
+.hp-alt .shot-visual-frame { transform: rotate(0.7deg); }
 
 .hp-section { padding: clamp(96px, 12vw, 160px) 0; border-top: 1px solid var(--line-soft); }
 .hp-section.hp-alt { background: var(--bg-elev); }
@@ -58,6 +50,8 @@
   .hp-pro-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .hp-alt .shot-visual::before { inset: 14px 4px 2px 10px; }
+  .hp-alt .shot-visual-frame { transform: rotate(0.35deg); }
   .hp-hero { padding: 56px 0 72px; }
   .hp-hero h1 { font-size: clamp(2.7rem, 14vw, 4rem); }
   .hp-section, .hp-close { padding: 72px 0; }
