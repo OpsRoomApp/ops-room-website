@@ -1,0 +1,99 @@
+{
+  "routes": {
+    "/": 200,
+    "/features": 200,
+    "/pro": 200,
+    "/flight": 200,
+    "/airline-packs": 200,
+    "/screenshots": 200,
+    "/documentation": 200,
+    "/download": 200,
+    "/changelog": 200,
+    "/support": 200,
+    "/contact": 200,
+    "/discord": 200,
+    "/faq": 200,
+    "/privacy": 200,
+    "/appeal": 200,
+    "/leaderboard": 200,
+    "/press": 200,
+    "/getting-started": 200,
+    "/demo": 200
+  },
+  "routes_ok": 19,
+  "http": {
+    "home": 200,
+    "features": 200,
+    "pro": 200
+  },
+  "css_links": [
+    "/assets/index-fLdYaMvU.css"
+  ],
+  "css": {
+    "len": 166222,
+    "pill_radii_99plus": 0,
+    "gradient_tokens": 0,
+    "tone_acc": true,
+    "gold_amber_hex": 0
+  },
+  "content": {
+    "home_old_099_imgs": 0,
+    "features_old_099_imgs": 0,
+    "pro_old_099_imgs": 0,
+    "loupe_home": 0,
+    "loupe_features": 0,
+    "loupe_pro": 0,
+    "logo_strip_home": false,
+    "old_chat_home": false,
+    "fake_cabin_home": false,
+    "preset_questions_home": 5,
+    "preset_questions_features": 5,
+    "r22_imgs_home": 10,
+    "r22_imgs_features": 9,
+    "r22_imgs_pro": 8,
+    "stale_099_text_home": false,
+    "pro_coming_soon": false,
+    "pro_price_2499": 1,
+    "pro_6pcs": 1,
+    "pro_140": true,
+    "home_heading_tones": 9,
+    "features_heading_tones": 9,
+    "pro_heading_tones": 5,
+    "home_en_em_dash": 0,
+    "features_en_em_dash": 0,
+    "pro_en_em_dash": 0,
+    "old_maker_present": false
+  },
+  "fo_audio": {
+    "iris-weather": 200,
+    "iris-fuel": 200,
+    "iris-landing": 200,
+    "iris-how-are-you": 200,
+    "iris-thanks": 200
+  },
+  "r22_cabin_asset": 200,
+  "update_latest": "0.25.1",
+  "checked_utc": "2027-01-01T15:40:12Z",
+  "pro_rendered": {
+    "coming_soon": true,
+    "checkout_closed_line": true,
+    "buy_word": false,
+    "price_2499": 1,
+    "up_to_6_pcs": 1,
+    "console_errors": [],
+    "broken_images": [],
+    "loupes": 0,
+    "h1_count": 1,
+    "heading_splits_total": 5,
+    "headings_total": 5,
+    "images_total": 10,
+    "images_loaded": 10
+  },
+  "stripe_status_live": {
+    "ok": true,
+    "enabled": false,
+    "sales_open": false,
+    "mode": "live",
+    "price": "24.99 EUR"
+  }
+}
