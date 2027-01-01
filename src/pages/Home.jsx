@@ -2,28 +2,59 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
-import HearTheCrew from '../components/HearTheCrew.jsx';
+import { AIRLINE_LOGOS } from '../data/airlines.js';
 import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import HomeLivePanel from '../components/HomeLivePanel.jsx';
+import FirstOfficerChat from '../components/FirstOfficerChat.jsx';
+import CabinBoard from '../components/CabinBoard.jsx';
+import ChecklistDemo from '../components/ChecklistDemo.jsx';
+import CockpitRadio from '../components/CockpitRadio.jsx';
+import AirlineSwitcher from '../components/AirlineSwitcher.jsx';
+import CareerRanks from '../components/CareerRanks.jsx';
 import './home.css';
 
 const NOTIFY_HREF = 'mailto:support@opsroom.live?subject=Tell%20me%20when%20Ops%20Room%20Pro%20opens&body=Please%20tell%20me%20when%20Ops%20Room%20Pro%20opens.';
 
-function Shot({ file, alt, hero = false, className = '' }) {
+function Shot({ file, alt, className = '' }) {
   return (
     <figure className={`hp-shot ${className}`}>
       <img
-        src={shotWebp(file, hero ? 1600 : 800)}
+        src={shotWebp(file, 800)}
         srcSet={shotWebpSet(file)}
-        sizes="(max-width: 1280px) calc(100vw - 40px), 1180px"
+        sizes="(max-width: 1280px) calc(100vw - 40px), 1120px"
         alt={alt}
         width={1600}
         height={1000}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  );
+}
+
+function DirectShot({ src, alt, hero = false, className = '' }) {
+  return (
+    <figure className={`hp-shot ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        width={1440}
+        height={900}
         loading={hero ? 'eager' : 'lazy'}
         fetchPriority={hero ? 'high' : undefined}
         decoding="async"
       />
     </figure>
+  );
+}
+
+function SectionHead({ tag, pro = false, title, line, id }) {
+  return (
+    <div className="hp-head">
+      <p className="hp-tag">{tag}{pro && <span>Pro</span>}</p>
+      <h2 id={id}>{title}</h2>
+      <p>{line}</p>
+    </div>
   );
 }
 
@@ -47,84 +78,145 @@ export default function Home() {
             </div>
             <p className="hp-note">Free on Windows 10 and 11. No account needed.</p>
           </div>
-          <Shot
+          <DirectShot
             hero
-            file="status-board-099.png"
-            alt="OPS ROOM Status Board with a Lufthansa A320 flight loaded from Frankfurt to Munich"
+            src="/screenshots/no-airline-status-board.webp"
+            alt="OPS ROOM Status Board in its default graphite theme"
+            className="hp-hero-shot"
           />
+        </div>
+      </section>
+
+      <section className="hp-logo-strip" aria-label="Airline liveries in OPS ROOM">
+        <div className="container">
+          <p className="hp-strip-label">Airline liveries in the app</p>
+          <div className="hp-logo-row">
+            {AIRLINE_LOGOS.map((airline) => (
+              <span className="hp-logo" key={airline.code} title={airline.name}>
+                <img src={`/logos/airlines/${airline.code}.png`} alt={`${airline.name} logo`} loading="lazy" decoding="async" />
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="hp-section" id="first-officer" aria-labelledby="fo-title">
         <div className="container">
-          <div className="hp-head">
-            <p className="hp-tag">Talking first officer <span>Pro</span></p>
-            <h2 id="fo-title">Your first officer talks back.</h2>
-            <p>Ask about the weather, the fuel or your landing. Iris, Miles, Sana and Rex answer on push to talk and remember your flights.</p>
-          </div>
-          <Shot
-            file="crew-099.png"
-            alt="OPS ROOM Crew page with Iris, Miles, Rex and Sana, their portraits and the Pro crew features"
+          <SectionHead
+            id="fo-title"
+            tag="Talking first officer on board"
+            pro
+            title="Ask. Your first officer answers."
+            line="Iris, Miles, Sana and Rex answer on push to talk and remember your flights. Type a question and try the chat."
           />
-          <div className="hp-audio">
-            <HearTheCrew />
+          <DirectShot
+            src="/screenshots/lufthansa-crew.webp"
+            alt="OPS ROOM Crew page with Iris, Miles, Sana and Rex and the crew settings panel"
+          />
+          <div className="hp-moment">
+            <FirstOfficerChat />
           </div>
         </div>
       </section>
 
       <section className="hp-section hp-alt" id="cabin" aria-labelledby="cabin-title">
         <div className="container">
-          <div className="hp-head">
-            <p className="hp-tag">Cabin that moves <span>Pro</span></p>
-            <h2 id="cabin-title">The cabin moves while you fly.</h2>
-            <p>Passengers board and leave while crew work the aisle. The cabin follows the flight from cold and dark to shutdown.</p>
-          </div>
-          <Shot
-            file="cabin-sim.png"
-            alt="OPS ROOM cabin deck with the A20N seat plan, exits, cabin crew and boarding stage during boarding"
+          <SectionHead
+            id="cabin-title"
+            tag="A cabin that moves with you"
+            pro
+            title="The cabin boards, serves and lands with you."
+            line="Passengers fill the seats while cabin crew work the aisle. Tap a seat or board the cabin to watch the stage move."
           />
+          <DirectShot
+            src="/screenshots/lufthansa-cabin.webp"
+            alt="OPS ROOM cabin deck with the A320 seat plan, exits, cabin crew and boarding stage"
+          />
+          <div className="hp-moment">
+            <CabinBoard />
+          </div>
         </div>
       </section>
 
-      <section className="hp-section" id="career" aria-labelledby="career-title">
+      <section className="hp-section" id="radio" aria-labelledby="radio-title">
         <div className="container">
-          <div className="hp-head">
-            <p className="hp-tag">Career that follows <span>Pro</span></p>
-            <h2 id="career-title">A career that follows the sector.</h2>
-            <p>Pick an airline and a rank, then fly its routes. Pay, contracts and type ratings update after every landing.</p>
-          </div>
-          <Shot
-            file="career-099.png"
-            alt="OPS ROOM Career page with Cadet rank, airline contract, type ratings and payslip totals"
+          <SectionHead
+            id="radio-title"
+            tag="Cockpit radio and cabin audio"
+            title="Real voices from the flight deck."
+            line="Play a real departure call from the app, then hear a real airline cabin announcement."
           />
+          <Shot
+            file="announcer-099.png"
+            alt="OPS ROOM Announcer page with cabin crew, passengers and cabin service controls"
+          />
+          <div className="hp-moment">
+            <CockpitRadio />
+            <div className="hp-audio">
+              <AnnouncementPlayer />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="hp-section hp-alt" id="live-panel" aria-labelledby="live-title">
+      <section className="hp-section hp-alt" id="airline-theme" aria-labelledby="theme-title">
         <div className="container">
-          <div className="hp-head">
-            <p className="hp-tag">Live board and FIDS</p>
-            <h2 id="live-title">The board is live.</h2>
-            <p>Search any airport for VATSIM departures and arrivals. The FIDS, live map and VATSIM tools are free forever.</p>
+          <SectionHead
+            id="theme-title"
+            tag="Airline themes and liveries"
+            title="One app, four liveries."
+            line="Switch from Lufthansa to easyJet or Austrian and watch the accent, background and logo repaint the app. Pick a look and a screen to see the real capture change."
+          />
+          <AirlineSwitcher />
+        </div>
+      </section>
+
+      <section className="hp-section" id="checklist" aria-labelledby="checklist-title">
+        <div className="container">
+          <SectionHead
+            id="checklist-title"
+            tag="Checklists, flows and procedures"
+            title="Checks that tick with the flight."
+            line="Tick each item yourself or run the flow. The next step stays ready for departure."
+          />
+          <Shot
+            file="briefing-098.png"
+            alt="OPS ROOM Briefing page with weather, NOTAMs, fuel and operational briefing sections"
+          />
+          <div className="hp-moment">
+            <ChecklistDemo />
           </div>
+        </div>
+      </section>
+
+      <section className="hp-section hp-alt" id="career" aria-labelledby="career-title">
+        <div className="container">
+          <SectionHead
+            id="career-title"
+            tag="Career, ranks and pay"
+            pro
+            title="A career that follows every sector."
+            line="Seven ranks, eight profiles and pay that grows with every landing. Move the hours slider to see the next gate."
+          />
+          <DirectShot
+            src="/screenshots/lufthansa-career.webp"
+            alt="OPS ROOM Career page with rank progress, pay totals and passenger experience"
+          />
+          <div className="hp-moment">
+            <CareerRanks />
+          </div>
+        </div>
+      </section>
+
+      <section className="hp-section" id="live-panel" aria-labelledby="live-title">
+        <div className="container">
+          <SectionHead
+            id="live-title"
+            tag="Live board and FIDS"
+            title="The board is live."
+            line="Search any airport for live VATSIM departures and arrivals. The FIDS and live map are free forever."
+          />
           <HomeLivePanel />
-        </div>
-      </section>
-
-      <section className="hp-section" id="airline-packs" aria-labelledby="packs-title">
-        <div className="container">
-          <div className="hp-head">
-            <p className="hp-tag">Airline cabin announcement packs</p>
-            <h2 id="packs-title">Every airline has its own voice.</h2>
-            <p>Pick an airline code and hear a real cabin announcement. Six packs are free and 140 more come with Pro.</p>
-          </div>
-          <Shot
-            file="packs-099.png"
-            alt="OPS ROOM Theme and airline packs page with the theme pack list and licence box"
-          />
-          <div className="hp-audio hp-audio--packs">
-            <AnnouncementPlayer />
-          </div>
         </div>
       </section>
 
@@ -148,9 +240,23 @@ export default function Home() {
             </aside>
           </div>
           <Shot
-            file="announcer-099.png"
-            alt="OPS ROOM Announcer page with Cabin crew and passengers, Cabin service timeline and announcement controls"
+            file="packs-099.png"
+            alt="OPS ROOM Theme and airline packs page with theme packs, licence panel and airline background library"
           />
+        </div>
+      </section>
+
+      <section className="hp-maker" aria-labelledby="maker-title">
+        <div className="container hp-maker-inner">
+          <img src="/opsroom-mark-256.png?v=2" alt="" width="64" height="64" loading="lazy" />
+          <div>
+            <p className="hp-tag">From the maker</p>
+            <h2 id="maker-title">Built by Exzonom.</h2>
+            <p>I built OPS ROOM for the flights I wanted to fly. Tell me what breaks or what you want next on Discord.</p>
+            <div className="hp-actions">
+              <Link to="/discord" className="text-link">Join the Discord</Link>
+            </div>
+          </div>
         </div>
       </section>
 
