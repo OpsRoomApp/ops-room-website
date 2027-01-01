@@ -1,4 +1,4 @@
-/* Free vs Pro table, round 9. Flat rows, hairline borders, no shadows. */
+/* Free vs Pro table, round 17. Flat rows, warm hairlines, no shadow. */
 
 .fpt-wrap {
   border-top: 1px solid var(--border);
@@ -10,22 +10,21 @@
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 .fpt th,
 .fpt td {
   text-align: left;
   vertical-align: top;
-  padding: 12px 16px 12px 0;
+  padding: 12px 18px 12px 0;
   border-top: 1px solid var(--border);
 }
 .fpt thead th {
   border-top: 0;
-  color: var(--text-dim);
-  font-size: 0.75rem;
+  color: var(--text-faint);
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
   padding-top: 12px;
   padding-bottom: 12px;
 }
@@ -34,11 +33,11 @@
 .fpt thead th:first-child { width: 21%; }
 .fpt thead th:nth-child(2) { width: 37%; }
 .fpt thead th:nth-child(3) { width: 42%; }
-.fpt-pro-col { color: var(--text) !important; }
-.fpt-rowhead { color: var(--text); font-size: 0.875rem; font-weight: 600; padding-right: 16px; }
+.fpt-pro-col { color: var(--acc) !important; }
+.fpt-label { color: var(--text); font-weight: 600; padding-right: 16px; }
 .fpt-cell { color: var(--text-dim); padding-right: 20px; }
 .fpt-cell--pro { color: var(--text); }
-.fpt-none { color: var(--text-dim); }
+.fpt-none { color: var(--text-faint); }
 .fpt-tag { display: none; font-style: normal; }
 
 @media (max-width: 760px) {
@@ -50,7 +49,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 12px 0;
+    padding: 14px 0;
     border-top: 1px solid var(--border);
   }
   .fpt tbody tr:first-child { border-top: 1px solid var(--border); }
@@ -64,13 +63,13 @@
     border: 0;
     width: auto;
   }
-  .fpt th.fpt-rowhead {
+  .fpt th.fpt-label {
     display: block;
     width: auto;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 600;
     margin-bottom: 2px;
   }
-  .fpt-tag { display: inline; color: var(--text-dim); font-size: 0.75rem; font-weight: 500; }
-  .fpt-cell--pro .fpt-tag { color: var(--text); }
+  .fpt-tag { display: inline; color: var(--text-faint); font-size: 0.72rem; font-weight: 500; }
+  .fpt-cell--pro .fpt-tag { color: var(--acc); }
 }

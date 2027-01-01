@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
 /*
- * Short primary nav (5 links) + one "More" menu + one Download button.
- * The mobile drawer holds the same links plus the More links, grouped.
+ * Round 17 header. A short primary nav, one More menu and one Download
+ * button. The mobile drawer holds the same links and groups.
  */
 const NAV_LINKS = [
   { to: '/#features', label: 'What it does', hash: true },
@@ -13,21 +13,22 @@ const NAV_LINKS = [
 
 const MORE_GROUPS = [
   {
-    label: 'Resources',
+    label: 'Explore',
     links: [
       { to: '/features', label: 'All modules' },
-      { to: '/getting-started', label: 'Setup' },
-      { to: '/flight', label: 'Flight story' },
-      { to: '/airline-packs', label: 'Airline packs' },
-      { to: '/documentation', label: 'Documentation' },
       { to: '/screenshots', label: 'Screenshots' },
-      { to: '/faq', label: 'FAQ' },
+      { to: '/airline-packs', label: 'Airline packs' },
+      { to: '/flight', label: 'Flight story' },
+      { to: '/demo', label: 'Live demo' },
+      { to: '/getting-started', label: 'Setup' },
+      { to: '/documentation', label: 'Documentation' },
       { to: '/changelog', label: 'Changelog' },
     ],
   },
   {
     label: 'Help',
     links: [
+      { to: '/faq', label: 'FAQ' },
       { to: '/support', label: 'Support' },
       { to: '/discord', label: 'Discord' },
       { to: '/leaderboard', label: 'Leaderboard' },
@@ -54,7 +55,7 @@ export default function Header() {
   const moreRef = useRef(null);
   const moreBtnRef = useRef(null);
 
-  useEffect(() => { setOpen(false); setMoreOpen(false); }, [location.pathname]);
+  useEffect(() => { setOpen(false); setMoreOpen(false); }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!open && !moreOpen) return undefined;
@@ -99,7 +100,7 @@ export default function Header() {
         </Link>
         <nav id="primary-nav" className={`site-links ${open ? 'open' : ''}`} aria-label="Primary">
           {NAV_LINKS.map((l) => (l.hash ? (
-            <Link key={l.to} to={l.to} className="site-link">
+            <Link key={l.to} to={l.to} className="site-link" onClick={() => setOpen(false)}>
               {l.label}
             </Link>
           ) : (
@@ -107,17 +108,18 @@ export default function Header() {
               key={l.to}
               to={l.to}
               className={({ isActive }) => (isActive ? 'site-link active' : 'site-link')}
+              onClick={() => setOpen(false)}
             >
               {l.label}
             </NavLink>
           )))}
-          <Link to="/download" className="site-link site-link--mobile">Download</Link>
+          <Link to="/download" className="site-link site-link--mobile" onClick={() => setOpen(false)}>Download</Link>
           <div className="site-mobile-more">
             {MORE_GROUPS.map((g) => (
               <div key={g.label}>
                 <span className="site-mlinks-label">{g.label}</span>
                 {g.links.map((l) => (
-                  <Link key={l.to} to={l.to} className="site-link">{l.label}</Link>
+                  <Link key={l.to} to={l.to} className="site-link" onClick={() => setOpen(false)}>{l.label}</Link>
                 ))}
               </div>
             ))}
@@ -141,7 +143,7 @@ export default function Header() {
                   <div key={g.label} className="more-col">
                     <span className="more-col-label">{g.label}</span>
                     {g.links.map((l) => (
-                      <Link key={l.to} to={l.to} className="more-link">{l.label}</Link>
+                      <Link key={l.to} to={l.to} className="more-link" onClick={() => setMoreOpen(false)}>{l.label}</Link>
                     ))}
                   </div>
                 ))}

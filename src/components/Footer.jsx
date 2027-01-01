@@ -6,7 +6,7 @@ function VatsimLive() {
   const stats = useVatsimStats();
   if (stats.error) return null;
   return (
-    <span className="site-vatsim">
+    <span className="footer-live">
       <span className="dot" style={{ color: 'var(--green)' }} />
       VATSIM live: {stats.loading ? '...' : stats.pilots.toLocaleString()} pilots, {stats.loading ? '...' : stats.controllers.toLocaleString()} ATC
     </span>
@@ -25,6 +25,9 @@ export default function Footer() {
               <img src="/opsroom-mark-64.png?v=2" alt="" width="28" height="28" />
               <span>OPS ROOM</span>
             </div>
+            <p className="footer-about">
+              A free EFB, talking first officer and cabin announcer for Microsoft Flight Simulator 2020 and 2024, and X-Plane 12.
+            </p>
             <ul className="footer-sims" aria-label="Supported simulators">
               <li>MSFS 2020</li>
               <li>MSFS 2024</li>
@@ -35,12 +38,12 @@ export default function Footer() {
             <h2>Product</h2>
             <ul>
               <li><Link to="/features">Modules</Link></li>
-              <li><Link to="/getting-started">Setup Guide</Link></li>
+              <li><Link to="/getting-started">Setup guide</Link></li>
               <li><Link to="/pro">Pro</Link></li>
               <li><Link to="/flight">Flight story</Link></li>
               <li><Link to="/airline-packs">Airline packs</Link></li>
-              <li><Link to="/demo">Live Demo</Link></li>
-              <li><Link to="/download">Downloads</Link></li>
+              <li><Link to="/demo">Live demo</Link></li>
+              <li><Link to="/download">Download</Link></li>
             </ul>
           </div>
           <div className="footer-col">
@@ -50,7 +53,7 @@ export default function Footer() {
               <li><Link to="/screenshots">Screenshots</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/changelog">Changelog</Link></li>
-              <li><Link to="/efb-apps">EFB Apps Guide</Link></li>
+              <li><Link to="/efb-apps">EFB apps guide</Link></li>
               <li><Link to="/privacy">Privacy</Link></li>
               <li><Link to="/press">Press</Link></li>
             </ul>
@@ -67,7 +70,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Build v{version} · {year} · opsroom.live</span>
-          <span className="site-credit">made with &lt;3 by exzonom</span>
+          <span className="footer-credit">made with &lt;3 by exzonom</span>
           <VatsimLive />
         </div>
       </div>

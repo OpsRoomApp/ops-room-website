@@ -74,11 +74,11 @@ export default function Download() {
         path="/download"
       />
 
-      <section className="page">
+      <section className="page dl-page">
         <div className="container">
           <div className="page-head">
             <h1>OPS ROOM for Windows.</h1>
-            <p className="lead">For MSFS 2020, MSFS 2024 and X-Plane 12 on Windows 10 and 11.</p>
+            <p className="lead">Free for MSFS 2020, MSFS 2024 and X-Plane 12. No account needed.</p>
           </div>
 
           {error && (
@@ -96,7 +96,8 @@ export default function Download() {
                 <div className="surface surface-pad dl-card">
                   <div className="dl-card-top">
                     <div>
-                      <p className="dl-ver">Version {version}</p>
+                      <p className="dl-ver">OPS ROOM v{version}</p>
+                      <p className="muted small">Windows 10 or 11 · Free</p>
                     </div>
                   </div>
 
@@ -157,8 +158,13 @@ export default function Download() {
             </div>
 
             <div className="dl-aside">
+              <div className="callout">
+                <strong>New here?</strong> The <Link to="/getting-started">Setup Guide</Link> covers
+                install, your first flight and common fixes.
+              </div>
+
               <div className="dl-side">
-                <h3>After the download</h3>
+                <h3>Next steps</h3>
                 <ul className="dl-links">
                   <li><Link to="/getting-started">Setup Guide</Link></li>
                   <li><Link to="/flight">Flight story</Link></li>
@@ -168,10 +174,9 @@ export default function Download() {
 
               <div className="dl-side">
                 <h3>Need help?</h3>
-                <ul className="dl-links">
-                  <li><Link to="/support">Support</Link></li>
-                  <li><Link to="/discord">Discord</Link></li>
-                </ul>
+                <p className="muted small">
+                  See <Link to="/support">Support</Link> or ask on <Link to="/discord">Discord</Link>.
+                </p>
               </div>
             </div>
           </div>

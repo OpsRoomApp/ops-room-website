@@ -5,33 +5,91 @@ import FreeProTable from '../components/FreeProTable.jsx';
 import { shotWebp, shotWebpSet } from '../config/shots.js';
 import {
   PRICE_EUR,
+  FREE_PACKS_LINE,
   FREE_ITEMS,
   VATSIM_LINE,
   PRO_ITEMS,
+  PRO_EXTRAS,
 } from '../data/proOffer.js';
 import './pro.css';
 
 /*
- * OPS ROOM Pro page, round r6 (2026-12-30).
- * The page is always public and always shows the Coming soon state while
- * /api/stripe/status says sales are closed. The Buy button only appears if
- * that endpoint reports enabled true. Price: EUR 24.99 including VAT, once.
+ * OPS ROOM Pro page, round 17.
+ * Purchase is off, so the page reads Coming soon and points to the free
+ * download. If /api/stripe/status reports enabled true, the Buy button
+ * opens the existing checkout flow.
  */
+
 const ACTIVATION_STEPS = [
-  'When Pro opens, press Buy Pro. Stripe handles the card payment on its secure checkout page.',
+  'When Pro opens, press the Pro button. Stripe handles the card payment on its checkout page.',
   'Your licence key appears on the thank-you page and arrives by email.',
-  'Open OPS ROOM, open Licence and Pro, paste the key and press ACTIVATE.',
-  'Moving PC: press DEACTIVATE THIS PC on the old PC first, then activate the new PC.',
+  'Open OPS ROOM, open Settings, then Activate License. Paste the key and press Activate.',
+  'To move Pro to another PC, deactivate this PC first, then activate the new one.',
 ];
 
-const PRO_POINTS = [
-  'Four first officers: Iris, Miles, Sana and Rex, each with their own voice and lines',
-  'Cabin crew and passengers with a service timeline, PA score and special passengers',
-  'Seven career ranks, up to 8 profiles, contracts, duty lines and a fleet hangar',
-  '140 more airline packs, cloud logbook and sync, OBS overlays and streamer kit',
-  'GSX automation (GSX Pro), X-Plane 12 turnaround, live taxi guidance and diversion reports.',
+const PRO_ADDITIONS = [
+  {
+    name: 'Voices',
+    line: 'Iris, Miles, Sana and Rex. Four first officers, four voices, PTT commands and callouts from taxi to shutdown.',
+  },
+  {
+    name: 'Airline packs',
+    line: '146 packs in total. 6 are free. Pro adds the other 140, with airline backgrounds and extra theme packs.',
+  },
+  {
+    name: 'Cabin',
+    line: 'Cabin crew and passengers move with the flight. Service timeline, PA score, special passengers and purser intercom.',
+  },
+  {
+    name: 'Career and logbook',
+    line: 'Seven ranks from Cadet to Check Captain, up to 8 profiles, contracts, type ratings, cloud sync and an A4 PDF logbook.',
+  },
 ];
 
+const PRO_ROWS = [
+  {
+    label: 'First officer',
+    free: 'Crew preview: one sample character, no PTT commands',
+    pro: 'All four voices, PTT commands, callouts, Hush, favourite per airline',
+  },
+  {
+    label: 'Airline packs',
+    free: '6 packs: DLH, BAW, UAE, BWA, QXE, VOZ',
+    pro: 'All 146 packs, 140 more than free, plus themes and backgrounds',
+  },
+  {
+    label: 'Cabin',
+    free: 'Local announcer voices and default announcements',
+    pro: 'Cabin crew, passengers, service timeline, PA score, purser intercom',
+  },
+  {
+    label: 'Career and logbook',
+    free: 'One profile, Cadet and Second Officer, local logbook, CSV and JSON export',
+    pro: 'Up to 8 profiles, First Officer to Check Captain, contracts, type ratings, cloud sync, A4 PDF',
+  },
+  {
+    label: 'Ground, taxi and diversion',
+    free: 'Live Map, airport layout, default ground announcements',
+    pro: 'GSX flows on MSFS with GSX Pro, X-Plane 12 turnaround, live taxi guidance, diversion report',
+  },
+  {
+    label: 'Voices and Black Box',
+    free: 'Local Phonon announcer, Black Box with CSV, GPX, KML and .opsbb',
+    pro: 'Cloud neural voices, speech training, Black Box MP4 clips up to 5 minutes',
+  },
+  {
+    label: 'Streaming and fleet',
+    free: 'OBS Tools and local data',
+    pro: 'Streamer kit overlays, live flight page, fleet hangar with wear and service costs',
+  },
+  {
+    label: 'VATSIM features',
+    free: 'FIDS, Network / Comms, Live Map, Datalink, Ground Control, Runway Awareness',
+    pro: 'Free forever. No VATSIM feature is behind Pro',
+  },
+];
+
+const SHOT_IDS = ['crew', 'cabin', 'career', 'fleet'];
 const NOTIFY_HREF = 'mailto:support@opsroom.live?subject=Tell%20me%20when%20Ops%20Room%20Pro%20opens&body=Please%20tell%20me%20when%20Ops%20Room%20Pro%20opens.';
 
 function BuyButton({ status, buyState, buyError, onBuy }) {
@@ -107,11 +165,14 @@ export default function Pro() {
     setBuyState('idle');
   };
 
+  const shots = SHOT_IDS.map((id) => PRO_ITEMS.find((item) => item.id === id)).filter(Boolean);
+  const extras = PRO_EXTRAS.filter((line) => !line.toLowerCase().includes('6 pcs'));
+
   return (
     <>
       <SEO
         title="OPS ROOM Pro: Coming Soon"
-        description="OPS ROOM Pro adds four first officers, cabin crew and passengers, seven career ranks, more airline packs, cloud logbook and GSX automation. €24.99 including VAT, once. Coming soon."
+        description="OPS ROOM Pro adds four first officers, cabin crew and passengers, seven career ranks, 140 more airline packs, cloud logbook and GSX automation. €24.99 including VAT, once. Coming soon."
         path="/pro"
         keywords="OPS ROOM Pro, flight sim first officer, cabin service, pilot career, airline packs, GSX automation, cloud logbook"
       />
@@ -121,46 +182,73 @@ export default function Pro() {
 
           <div className="pro-hero">
             <div className="pro-hero-copy">
-              <h1>A first officer, a working cabin and a career.</h1>
+              <p className="pro-label">OPS ROOM Pro</p>
+              <h1>A crew, a cabin and a career.</h1>
               <p className="lead">
-                The base app covers the EFB, FIDS and a crew preview. Pro opens the rest.
+                Ops Room is an EFB, a talking first officer, cabin and ground crew, charts and a
+                logbook for MSFS 2020, MSFS 2024 and X-Plane 12. Free gives you the EFB, the
+                announcer and every VATSIM tool. Pro adds the full crew, the cabin and the career.
               </p>
+              <p className="pro-coming-line">Pro is coming soon. The free app is ready now.</p>
+              <div className="btn-row pro-hero-actions">
+                <Link to="/download" className="btn btn-primary">Download for Windows</Link>
+                <a href="#what-pro-adds" className="text-link">What Pro adds</a>
+              </div>
             </div>
 
             <aside className="pro-price-card" id="pro-price" aria-label="Pro price and availability">
-              <p className="pro-price-kind">One-time licence</p>
+              <p className="pro-price-label">One-time licence</p>
               <p className="pro-price"><span className="pro-price-cur">€</span>{PRICE_EUR}</p>
               <p className="pro-price-tax">Including VAT. Paid once, not a subscription.</p>
-              <p className="pro-price-pcs">Up to 6 PCs.</p>
+              <p className="pro-price-small">6 PCs. Works offline for 14 days.</p>
               <BuyButton status={status} buyState={buyState} buyError={buyError} onBuy={handleBuy} />
+              <p className="pro-price-after">
+                When checkout opens, the key appears on the thank-you page and arrives by email.
+              </p>
             </aside>
           </div>
 
-          <section className="pro-block" aria-labelledby="pro-adds-title">
+          <section className="pro-block pro-what" id="what-pro-adds" aria-labelledby="pro-adds-title">
             <div className="pro-split">
               <div className="section-head">
                 <h2 id="pro-adds-title">What Pro adds.</h2>
+                <p>Voices, packs, cabin and career. In that order.</p>
               </div>
-              <ul className="pro-points">
-                {PRO_POINTS.map((line) => <li key={line}>{line}</li>)}
-              </ul>
+              <div>
+                <ol className="pro-additions">
+                  {PRO_ADDITIONS.map((item) => (
+                    <li key={item.name}>
+                      <b>{item.name}</b>
+                      <p>{item.line}</p>
+                    </li>
+                  ))}
+                </ol>
+                <ul className="pro-extra" aria-label="Also in Pro">
+                  {extras.map((line) => <li key={line}>{line}</li>)}
+                </ul>
+              </div>
             </div>
           </section>
 
           <section className="pro-block pro-compare" aria-labelledby="pro-compare-title">
-            <div className="section-head">
-              <h2 id="pro-compare-title">Free and Pro, side by side.</h2>
+            <div className="pro-split pro-compare-head">
+              <div className="section-head">
+                <h2 id="pro-compare-title">Free and Pro, side by side.</h2>
+                <p>Free is a full EFB, not a trial.</p>
+              </div>
+              <p className="pro-compare-note">{VATSIM_LINE}</p>
             </div>
-            <FreeProTable ariaLabel="Free and Pro features on the Pro page" />
+            <FreeProTable rows={PRO_ROWS} ariaLabel="Free and Pro features on the Pro page" />
+            <p className="pro-pack-note">{FREE_PACKS_LINE}</p>
           </section>
 
-          <section className="pro-block" aria-labelledby="pro-items-title">
+          <section className="pro-block" aria-labelledby="pro-shots-title">
             <div className="section-head">
-              <h2 id="pro-items-title">Real screens from the app.</h2>
-              <p>Captures from the installed OPS ROOM build. Rows show a preview until you activate Pro.</p>
+              <h2 id="pro-shots-title">Screens from the app.</h2>
+              <p>Captured from the installed build. On a free install the Pro sections show a preview.</p>
             </div>
             <div className="pro-shots">
-              {PRO_ITEMS.slice(0, 4).map((item, index) => (
+              {shots.map((item, index) => (
                 <article className={`pro-row${index % 2 === 1 ? ' pro-row--flip' : ''}`} key={item.id} id={item.id}>
                   <figure className="pro-shot">
                     <img
@@ -190,8 +278,9 @@ export default function Pro() {
           <section className="pro-block pro-free" aria-labelledby="free-title">
             <div className="pro-split">
               <div>
-                <h2 id="free-title">{VATSIM_LINE}</h2>
-                <Link to="/download" className="text-link">Download the free app</Link>
+                <h2 id="free-title">The free app is ready now.</h2>
+                <p className="pro-free-line">Download it, load a SimBrief flight and fly. No account needed.</p>
+                <Link to="/download" className="btn btn-primary">Download for Windows</Link>
               </div>
               <ul className="pro-free-list">
                 {FREE_ITEMS.map((line) => <li key={line}>{line}</li>)}
@@ -211,10 +300,11 @@ export default function Pro() {
                 </p>
               </div>
               <aside className="pro-cta" aria-label="Pro availability">
-                <p className="pro-cta-line">Pro is coming soon.</p>
+                <p className="pro-cta-line">Pro is not on sale yet.</p>
+                <p className="pro-cta-note">Leave your email and we will tell you when checkout opens.</p>
                 <div className="btn-row">
-                  <Link to="/download" className="btn btn-primary">Download for Windows</Link>
-                  <a href={NOTIFY_HREF} className="btn btn-secondary">Email me when Pro opens</a>
+                  <a href={NOTIFY_HREF} className="btn btn-primary">Email me when Pro opens</a>
+                  <Link to="/download" className="btn btn-secondary">Download the free app</Link>
                 </div>
               </aside>
             </div>
