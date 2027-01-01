@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './download.css';
 
 export default function Download() {
@@ -86,10 +85,9 @@ export default function Download() {
 
           <figure className="dl-shot">
             <img
-              src={shotWebp('status-board-099.png', 800)}
-              srcSet={shotWebpSet('status-board-099.png')}
+              src="/screenshots/r22-status-board.webp"
               sizes="(max-width: 1280px) calc(100vw - 40px), 1120px"
-              alt="OPS ROOM Status Board with a Lufthansa A320 flight loaded"
+              alt="OPS ROOM Status Board in the default graphite look"
               width={1600}
               height={1000}
               loading="lazy"

@@ -4,7 +4,7 @@
   min-width: 0;
   padding: clamp(16px, 2.2vw, 24px);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--panel);
   color: var(--text);
 }
@@ -20,7 +20,7 @@
 }
 
 .fm-hint {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: var(--text-faint);
   font-size: 0.78rem;
   line-height: 1.5;
@@ -50,165 +50,199 @@
   border: 1px solid var(--line-bright);
 }
 
-/* First officer chat */
+/* First officer: five real preset exchanges with real voice clips */
 .fm-chat { display: grid; gap: 14px; }
-.fm-crew-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.fm-person {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
+
+.fm-chat-head {
+  display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   min-width: 0;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-elev);
-  text-align: left;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
-.fm-person:hover { border-color: var(--line-bright); background: var(--surface-2); }
-.fm-person.is-active { border-color: var(--acc); background: var(--acc-soft); }
-.fm-person > img:first-child { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; object-position: 50% 20%; }
-.fm-person span { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.fm-person b { font-size: 0.82rem; font-weight: 600; line-height: 1.25; }
-.fm-person small { overflow: hidden; color: var(--text-faint); font-size: 0.64rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.fm-chat-avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-bright);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.fm-chat-who { min-width: 0; display: grid; gap: 3px; }
+.fm-chat-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.fm-chat-role {
+  color: var(--text-faint);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+.fm-chat-sub {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
 
 .fm-chat-log {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 214px;
-  max-height: 280px;
+  min-height: 132px;
   padding: 14px;
   border: 1px solid var(--line-soft);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--bg);
-  overflow-y: auto;
 }
-.fm-bubble { display: flex; align-items: flex-end; gap: 8px; max-width: 82%; }
-.fm-bubble span:not(.fm-dots) {
+.fm-bubble { display: flex; align-items: flex-end; gap: 8px; max-width: 86%; }
+.fm-bubble span {
   display: block;
   padding: 9px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px 12px 12px 4px;
+  border-radius: 6px;
   background: var(--bg-elev);
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   line-height: 1.45;
 }
 .fm-bubble--you { align-self: flex-end; flex-direction: row-reverse; }
-.fm-bubble--you span:not(.fm-dots) {
+.fm-bubble--you span {
   border-color: rgba(79, 163, 227, 0.4);
-  border-radius: 12px 12px 4px 12px;
   background: var(--acc-soft);
-  color: #d9ecfb;
+  color: var(--text);
 }
-.fm-bubble-avatar { flex: none; width: 28px; height: 28px; border-radius: 7px; object-fit: cover; object-position: 50% 20%; }
-.fm-bubble--typing span { min-width: 48px; }
-.fm-dots { display: inline-flex; align-items: center; gap: 4px; height: 18px; }
-.fm-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); animation: fmDot 1s infinite ease-in-out; }
-.fm-dots i:nth-child(2) { animation-delay: 0.15s; }
-.fm-dots i:nth-child(3) { animation-delay: 0.3s; }
+.fm-bubble-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
 
-.fm-prompt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.fm-chat-audio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+.fm-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--acc);
+  border-radius: 4px;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fm-audio-btn:hover { background: var(--acc); color: var(--on-accent); }
+.fm-audio-track {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.fm-audio-fill {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transition: width 0.14s linear;
+}
+.fm-audio-time {
+  flex: none;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.fm-prompt-row { display: grid; gap: 7px; }
 .fm-chip {
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--line-bright);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: transparent;
   color: var(--text-dim);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: left;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
-.fm-chip:hover { border-color: var(--acc); background: var(--acc-soft); color: var(--text); }
-.fm-chat-form { display: flex; gap: 8px; }
-.fm-chat-form input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 38px;
-  padding: 0 12px;
+.fm-chip:hover { border-color: var(--line-bright); background: var(--bg-elev); color: var(--text); }
+.fm-chip.is-active { border-color: var(--acc); background: var(--acc-soft); color: var(--text); }
+.fm-chip-kind {
+  flex: none;
+  width: 54px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fm-chip.is-active .fm-chip-kind { color: var(--acc); }
+
+/* Four real airline-theme screens */
+.fm-airline-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.fm-airline-card { margin: 0; min-width: 0; }
+.fm-airline-card:nth-child(even) { margin-top: clamp(0px, 2.4vw, 32px); }
+.fm-airline-frame {
   border: 1px solid var(--line-bright);
   border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 0.86rem;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32), 0 3px 8px rgba(0, 0, 0, 0.24);
 }
-.fm-chat-form input::placeholder { color: var(--text-faint); }
-.fm-chat-form input:focus { border-color: var(--acc); }
-
-/* Cabin boarding demo */
-.fm-cabin { display: grid; gap: 12px; }
-.fm-cabin-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.fm-cabin-stage { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
-.fm-cabin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.fm-cabin-count { margin: 0; color: var(--text-dim); font-size: 0.82rem; line-height: 1.45; }
-.fm-cabin-wrap { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--bg); }
-.fm-cabin-fuselage {
-  position: relative;
-  width: min(100%, 440px);
-  margin: 0 auto;
-  padding: 26px 28px 30px;
-  border: 1px solid var(--line-bright);
-  border-radius: 80px 80px 38px 38px;
-  background: var(--bg-elev);
+.fm-airline-card:nth-child(odd) .fm-airline-frame { transform: rotate(-0.35deg); }
+.fm-airline-card:nth-child(even) .fm-airline-frame { transform: rotate(0.35deg); }
+.fm-airline-frame img { display: block; width: 100%; height: auto; }
+.fm-airline-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 11px 2px 0;
 }
-.fm-cabin-fuselage::before,
-.fm-cabin-fuselage::after {
-  content: "";
-  position: absolute;
-  top: 44%;
-  width: 34px;
-  height: 98px;
-  border: 1px solid var(--line-bright);
-  background: var(--bg-elev);
-  z-index: 0;
+.fm-airline-no {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
 }
-.fm-cabin-fuselage::before { left: -26px; border-radius: 34px 0 0 34px; transform: skewY(-16deg); }
-.fm-cabin-fuselage::after { right: -26px; border-radius: 0 34px 34px 0; transform: skewY(16deg); }
-.fm-cabin-nose {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  width: 46px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--acc-soft);
-  border: 1px solid var(--acc);
-  transform: translateX(-50%);
+.fm-airline-name { color: var(--text); font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.fm-airline-code {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
 }
-.fm-cabin-tail {
-  position: absolute;
-  right: 24px;
-  bottom: 7px;
-  width: 26px;
-  height: 6px;
-  border-radius: 4px;
-  background: var(--surface-2);
-}
-.fm-cabin-grid { position: relative; z-index: 1; display: grid; gap: 5px; }
-.fm-cabin-row { display: grid; grid-template-columns: 16px repeat(3, minmax(0, 1fr)) 10px repeat(3, minmax(0, 1fr)) 16px; align-items: center; gap: 4px; }
-.fm-cabin-rowlabel { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.55rem; text-align: center; }
-.fm-cabin-rowlabel::after { content: attr(data-row); }
-.fm-aisle-gap { pointer-events: none; }
-.fm-seat {
-  display: block;
-  width: 100%;
-  height: clamp(12px, 2.4vw, 17px);
-  padding: 0;
-  border: 1px solid var(--line-bright);
-  border-radius: 4px;
-  background: var(--surface-2);
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-}
-.fm-seat:hover { border-color: var(--acc); transform: scale(1.06); }
-.fm-seat.is-window { border-radius: 7px 4px 4px 7px; }
-.fm-seat.is-filled { border-color: var(--acc); background: var(--acc); }
-.fm-cabin-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; color: var(--text-faint); font-size: 0.72rem; }
-.fm-cabin-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.fm-dot { width: 8px; height: 8px; border-radius: 3px; border: 1px solid var(--line-bright); background: var(--surface-2); }
-.fm-dot--filled { border-color: var(--acc); background: var(--acc); }
-.fm-dot--crew { border-color: #9ccbf0; background: #9ccbf0; }
 
 /* Checklist demo */
 .fm-checklist { display: grid; gap: 12px; }
@@ -223,7 +257,7 @@
   min-height: 44px;
   padding: 7px 12px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 6px;
   background: var(--bg);
   color: var(--text-dim);
   font-size: 0.86rem;
@@ -257,7 +291,7 @@
   min-width: 0;
   padding: 9px 10px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--bg-elev);
   text-align: left;
   transition: border-color 0.16s ease, background-color 0.16s ease;
@@ -267,7 +301,7 @@
 .fm-radio-name { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
 .fm-radio-role { grid-column: 1 / 2; overflow: hidden; color: var(--text-faint); font-size: 0.64rem; line-height: 1.35; text-overflow: ellipsis; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .fm-radio-person .fm-flag { grid-row: 1 / 3; grid-column: 2; align-self: center; }
-.fm-radio-player { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--bg); }
+.fm-radio-player { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--bg); }
 .fm-radio-play { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--acc); background: var(--acc-soft); color: var(--acc); transition: background-color 0.16s ease, color 0.16s ease; }
 .fm-radio-play:hover { background: var(--acc); color: var(--on-accent); }
 .fm-radio-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 7px; }
@@ -276,40 +310,10 @@
 .fm-radio-wave { display: flex; align-items: center; gap: 2px; height: 30px; }
 .fm-radio-wave i { flex: 1 1 0; min-width: 2px; border-radius: 2px; background: var(--acc); transition: height 0.18s ease, opacity 0.18s ease; }
 
-/* Airline switcher */
-.fm-airline { display: grid; gap: 14px; }
-.fm-airline-controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 22px; }
-.fm-switch-group { display: grid; gap: 6px; min-width: 0; }
-.fm-switch-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.fm-look-btn, .fm-screen-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg-elev);
-  color: var(--text-dim);
-  font-size: 0.76rem;
-  font-weight: 500;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-.fm-look-btn:hover, .fm-screen-btn:hover { border-color: var(--line-bright); color: var(--text); }
-.fm-look-btn.is-active, .fm-screen-btn.is-active { border-color: var(--acc); background: var(--acc-soft); color: var(--text); }
-.fm-look-btn img { width: 22px; height: 22px; object-fit: contain; }
-.fm-airline-frame { border: 1px solid var(--line-bright); border-radius: 12px; overflow: hidden; background: var(--bg); }
-.fm-airline-frame-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--bg-elev); }
-.fm-airline-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; }
-.fm-airline-brand img { width: 22px; height: 22px; object-fit: contain; }
-.fm-airline-frame-tag { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.68rem; }
-.fm-airline-shot { margin: 0; aspect-ratio: 16 / 10; background: var(--bg); overflow: hidden; }
-.fm-airline-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: fmFade 0.25s ease; }
-
 /* Career ranks */
 .fm-career { display: grid; gap: 12px; }
 .fm-career-top { display: flex; align-items: center; gap: 12px; }
-.fm-career-stripes { display: inline-flex; gap: 3px; flex: none; padding: 8px 10px; border: 1px solid var(--line-bright); border-radius: 9px; background: var(--bg); }
+.fm-career-stripes { display: inline-flex; gap: 3px; flex: none; padding: 8px 10px; border: 1px solid var(--line-bright); border-radius: 6px; background: var(--bg); }
 .fm-career-stripes i { width: 5px; height: 18px; border-radius: 2px; background: var(--acc); }
 .fm-career-rank { margin: 0; font-size: 1.05rem; font-weight: 600; }
 .fm-career-pill { margin-left: auto; padding: 3px 9px; border: 1px solid var(--line-bright); border-radius: 4px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.68rem; white-space: nowrap; }
@@ -323,7 +327,7 @@
   min-height: 36px;
   padding: 6px 10px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
   color: var(--text-dim);
   text-align: left;
@@ -342,25 +346,23 @@
 .fm-career-slider input { width: 100%; accent-color: var(--acc); }
 .fm-career-detail { margin: 0; color: var(--text-dim); font-size: 0.8rem; line-height: 1.5; }
 
-@keyframes fmDot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
-@keyframes fmFade { from { opacity: 0.35; } to { opacity: 1; } }
-
 @media (max-width: 760px) {
-  .fm-crew-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fm-radio-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fm-rank-row { grid-template-columns: minmax(0, 1fr) auto; }
   .fm-rank-gate { grid-column: 1 / -1; grid-row: 2; }
   .fm-rank-state { grid-row: 1; grid-column: 2; }
+  .fm-airline-showcase { grid-template-columns: 1fr; gap: 24px; }
+  .fm-airline-card:nth-child(even) { margin-top: 0; }
 }
 @media (max-width: 480px) {
   .fm-card { padding: 14px; }
-  .fm-bubble { max-width: 94%; }
-  .fm-cabin-fuselage { padding: 24px 20px 26px; }
-  .fm-cabin-row { grid-template-columns: 12px repeat(3, minmax(0, 1fr)) 6px repeat(3, minmax(0, 1fr)) 12px; gap: 3px; }
-  .fm-airline-controls { align-items: stretch; flex-direction: column; }
+  .fm-bubble { max-width: 96%; }
+  .fm-chip-kind { width: 46px; }
   .fm-career-pill { display: none; }
+  .fm-airline-card:nth-child(odd) .fm-airline-frame,
+  .fm-airline-card:nth-child(even) .fm-airline-frame { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fm-dots i, .fm-airline-shot img { animation: none; }
-  .fm-seat, .fm-meter > span, .fm-radio-wave i { transition: none; }
+  .fm-meter > span, .fm-radio-wave i, .fm-audio-fill, .fm-chip, .fm-audio-btn { transition: none; }
+  .fm-airline-frame { transform: none !important; }
 }

@@ -4,7 +4,7 @@
 
 .rv--armed {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
 }
 
 /* Applied when a block reveals (the armed class is removed at the same time). */
@@ -12,8 +12,8 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 480ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms),
-    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms);
+    opacity 420ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms),
+    transform 460ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

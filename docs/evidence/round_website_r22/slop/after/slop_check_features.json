@@ -1,0 +1,13 @@
+{
+  "score": 100,
+  "deductions": [],
+  "word_count": 802,
+  "sentence_count": 132,
+  "banned_hits": [],
+  "caps_lines": [],
+  "price_hits": 1,
+  "pc_hits": 1,
+  "source": "http://127.0.0.1:5177/features",
+  "min_score": 90,
+  "passed": true
+}

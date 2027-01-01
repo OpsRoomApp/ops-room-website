@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './getting-started.css';
 
 const STEPS = [
@@ -17,7 +16,7 @@ const STEPS = [
     label: 'Connect',
     title: 'Connect your simulator.',
     line: 'For MSFS, install FSUIPC 7 or 8. For X-Plane 12, pick X-Plane 12 in Settings.',
-    file: 'live-map-099.png',
+    file: '/screenshots/r22-live-map.webp',
     alt: 'OPS ROOM Live Map with VATSIM layers and the ground route panel',
   },
   {
@@ -25,8 +24,8 @@ const STEPS = [
     label: 'Fly',
     title: 'Load a flight.',
     line: 'Start the simulator, load into a flight and open Status Board. The telemetry appears on its own.',
-    file: 'status-board-099.png',
-    alt: 'OPS ROOM Status Board with a Lufthansa A320 flight from Frankfurt to Munich',
+    file: '/screenshots/r22-status-board.webp',
+    alt: 'OPS ROOM Status Board in the default graphite look',
   },
 ];
 
@@ -62,8 +61,7 @@ export default function GettingStarted() {
                 ) : (
                   <figure className="gs-shot">
                     <img
-                      src={shotWebp(step.file, 800)}
-                      srcSet={shotWebpSet(step.file)}
+                      src={step.file}
                       sizes="(max-width: 900px) calc(100vw - 40px), 620px"
                       alt={step.alt}
                       width={1600}

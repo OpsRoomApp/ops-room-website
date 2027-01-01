@@ -1,0 +1,156 @@
+{
+  "started_utc": "2027-01-01T15:15:46.195408+00:00",
+  "source": "running app http://127.0.0.1:8080",
+  "captures": [
+    {
+      "file": "r22-home.webp",
+      "png": "r22-home.png",
+      "note": "Home page in the running app.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#home",
+        "active": "page-home",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:15:57 UTC SYSTEM NORMAL Pro adds full airline packs, cloud voice and career. \u20ac24.99 one-time See"
+      },
+      "captured_utc": "2027-01-01T15:15:58.288332+00:00"
+    },
+    {
+      "file": "r22-live-map.webp",
+      "png": "r22-live-map.png",
+      "note": "Live Map with VATSIM traffic, airports and layers.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#map",
+        "active": "page-map",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:04 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:04.693660+00:00"
+    },
+    {
+      "file": "r22-logbook.webp",
+      "png": "r22-logbook.png",
+      "note": "Logbook: current flight, totals and flight records.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#logbook",
+        "active": "page-logbook",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:07 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:07.482920+00:00"
+    },
+    {
+      "file": "r22-logbook-debrief.webp",
+      "png": "r22-logbook-debrief.png",
+      "note": "Logbook scrolled to debrief/fleet (FLEET HANGAR: PRO\nFirst officers, cabin, career and airline packs.\nGet Pro).",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#logbook",
+        "active": "page-logbook",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:08 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:09.093051+00:00"
+    },
+    {
+      "file": "r22-black-box.webp",
+      "png": "r22-black-box.png",
+      "note": "Black Box recorder and replay panel.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#blackbox",
+        "active": "page-blackbox",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:11 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:11.612727+00:00"
+    },
+    {
+      "file": "r22-obs-tools.webp",
+      "png": "r22-obs-tools.png",
+      "note": "OBS Tools overlay setup and browser source.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#obs",
+        "active": "page-obs",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:13 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:14.116079+00:00"
+    },
+    {
+      "file": "r22-ground.webp",
+      "png": "r22-ground.png",
+      "note": "Ground Control turnaround and service sequence.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#ground",
+        "active": "page-ground",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:16 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:16.780964+00:00"
+    },
+    {
+      "file": "r22-fids.webp",
+      "png": "r22-fids.png",
+      "note": "FIDS board.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#fids",
+        "active": "page-fids",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:19 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:20.074719+00:00"
+    },
+    {
+      "file": "r22-audio.webp",
+      "png": "r22-audio.png",
+      "note": "Settings > Audio and voice: outputs, radio character, cabin PA character, callout volume.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#system",
+        "active": "page-system",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20",
+        "textSample": "PRO First officers, cabin, career and airline packs. Get Pro MODULES 01 JAN 2027 15:16:23 UTC SYSTEM NORMAL Modules Status Board VATSIM FIDS Dispatch Briefing Scratchpad Flight Wat"
+      },
+      "captured_utc": "2027-01-01T15:16:23.325159+00:00"
+    }
+  ],
+  "errors": [],
+  "final": {
+    "active": "page-home",
+    "url": "/#home"
+  },
+  "finished_utc": "2027-01-01T15:16:25.609289+00:00"
+}

@@ -1,0 +1,222 @@
+OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12
+Skip to content
+Inside the app
+See each
+feature work.
+Real OPS ROOM screens with live moments you can try in the browser before you install.
+Talking first officer on board
+Pro
+Your first officer
+talks back.
+Four voices answer on push to talk and remember your flights. Type a question below and read the reply.
+Crew page
+Iris
+,
+Spanish first officer
+Miles
+,
+British first officer
+Sana
+,
+Indian first officer
+Rex
+,
+American first officer
+Ready when you are. Ask about weather, fuel or the landing.
+Check the weather at Munich
+How is the fuel today
+Review the landing briefly
+Message your first officer
+Send
+A cabin that moves with you
+Pro
+The cabin follows
+the flight.
+Passengers fill the seats while cabin crew work the aisle. Click a seat or board the whole cabin.
+Cabin deck
+Cabin boarding stage demo
+Boarding is in progress
+Board the whole cabin
+Reset all cabin seats
+Current stage is
+Boarding is in progress
+.
+10
+of
+72
+seats are occupied. Cabin is
+14
+% full.
+Open seat
+Passenger
+Cabin crew
+Cockpit radio and cabin audio
+Real voices from
+the flight deck.
+Play a real departure call from the app, then hear a real airline cabin announcement.
+Announcer
+Iris
+,
+Spanish first officer on radio
+Miles
+,
+British first officer on radio
+Sana
+,
+Indian first officer on radio
+Rex
+,
+American first officer on radio
+Iris
+departure radio call
+0:00
+/
+0:03
+Real departure radio call from the app. Press play to hear it.
+British Airways
+BAW
+Boarding welcome
+0:45
+Lufthansa
+DLH
+Descent announcement
+0:34
+Ryanair
+RYR
+Boarding welcome
+0:42
+Emirates
+UAE
+Fasten seat belt
+0:27
+Airline themes and liveries
+One app,
+four liveries.
+Switch from Lufthansa to easyJet or Austrian and watch the accent, background and logo repaint the app. Pick a look and a screen to see the real capture change.
+Choose an airline look
+No airline, default look
+Lufthansa, airline app theme
+easyJet, airline app theme
+Austrian, airline app theme
+Choose an app screen
+Status board
+Home
+Crew
+Cabin
+Career
+Packs
+Lufthansa, airline app theme
+Status board
+The same app, repainted by the active airline. Four looks from OPS ROOM 0.99.
+Checklists, flows and procedures
+Checks that tick
+with the flight.
+Tick each item yourself or run the flow. Every check updates the progress bar.
+Briefing
+Before departure checklist items
+1 of 5 checks complete.
+Run checks
+Seat belt sign on
+Doors armed and cross checked
+Flaps set for departure
+Trim set for takeoff
+Flight plan loaded in FMS
+Career, ranks and pay
+Pro
+A career that follows
+every sector.
+Seven ranks, eight profiles and pay that grows with every landing. Move the slider to see the next gate.
+Career page
+Current career rank level
+Senior First Officer
+Sector count
+60
+Cadet
+0
+h gate, EUR
+60
+per block hour
+Unlocked
+Second Officer
+10
+h gate, EUR
+110
+per block hour
+Unlocked
+First Officer
+40
+h gate, EUR
+160
+per block hour
+Unlocked
+Senior First Officer
+120
+h gate, EUR
+220
+per block hour
+Unlocked
+Captain
+300
+h gate, EUR
+300
+per block hour
+180 h to go
+Training Captain
+500
+h gate, EUR
+360
+per block hour
+380 h to go
+Check Captain
+700
+h gate, EUR
+420
+per block hour
+580 h to go
+Hours flown
+120
+h
+You are viewing
+First Officer
+. Hours gate is
+40
+hours. Sector gate is
+20
+sectors. Pay is EUR
+160
+per block hour.
+Live board and FIDS
+The VATSIM board
+is live.
+Search any airport for departures and arrivals from the real VATSIM feed. The FIDS and live map are free forever.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+12:53:01Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM 0.99
+MSFS 2020 · MSFS 2024 · X-Plane 12
+Try it
+in the app.
+Download for Windows
+See what Pro adds

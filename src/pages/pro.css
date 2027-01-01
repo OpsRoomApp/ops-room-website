@@ -1,46 +1,166 @@
-/* OPS ROOM Pro page, round 18. Visual first, Coming soon. */
-.pro-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: clamp(32px, 5vw, 64px); align-items: start; margin-bottom: clamp(40px, 5vw, 64px); }
-.pro-label { margin-bottom: 16px; color: var(--text-dim); font-size: 0.8125rem; font-weight: 600; }
-.pro-hero h1 { margin-bottom: 20px; max-width: 11ch; font-size: clamp(2.7rem, 5.6vw, 4.8rem); }
-.pro-hero .lead { margin-bottom: 32px; }
-.pro-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.pro-price-card { padding: 28px; border: 1px solid var(--line-bright); border-radius: 14px; background: var(--panel); }
-.pro-price-label { color: var(--text-faint); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
-.pro-price { margin-top: 10px; color: var(--text); font-size: 3.1rem; font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
-.pro-price span { color: var(--acc); font-size: 1.7rem; vertical-align: 12px; margin-right: 2px; }
-.pro-price-tax { margin-top: 12px; color: var(--text-dim); font-size: 0.9rem; }
-.pro-price-small { margin-top: 8px; color: var(--text-faint); font-size: 0.8125rem; line-height: 1.5; }
-.pro-state { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-.pro-soon { color: var(--acc); font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.pro-state-line { margin-top: 6px; color: var(--text-dim); font-size: 0.9rem; line-height: 1.5; }
-.pro-notify { margin-top: 18px; }
-.pro-state-note { margin-top: 20px; color: var(--text-dim); font-size: 0.9rem; }
-.pro-hero-shot { margin: 0 0 clamp(72px, 9vw, 120px); }
-.pro-hero-shot .shot-visual-detail { width: clamp(144px, 18vw, 232px); }
-.pro-block { padding-top: clamp(72px, 9vw, 120px); border-top: 1px solid var(--line-soft); }
-.pro-block + .pro-block { margin-top: clamp(72px, 9vw, 120px); }
-.pro-block .page-head { margin-bottom: clamp(32px, 4vw, 48px); }
-.pro-block .page-head h2 { margin-bottom: 0; }
-.pro-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px); }
-.pro-row { min-width: 0; }
-.pro-shot { margin: 0; }
-.pro-row:nth-child(even) .shot-visual::before { inset: 20px 6px 4px 16px; transform: rotate(-1.1deg); }
-.pro-row:nth-child(even) .shot-visual-frame { transform: rotate(0.7deg); }
-.pro-shot .shot-visual-chip { left: 16px; bottom: 0; }
-.pro-row-body { padding: 18px 2px 0; }
-.pro-row-body h3 { margin: 0 0 8px; font-size: 1.2rem; }
-.pro-row-body p { margin: 0; color: var(--text-dim); font-size: 0.9375rem; line-height: 1.5; max-width: 46ch; }
-.pro-compare .page-head .lead { margin-top: 20px; }
-.pro-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.pro-close h2 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
-@media (max-width: 900px) {
-  .pro-hero { grid-template-columns: 1fr; }
-  .pro-rows { grid-template-columns: 1fr; gap: 36px; }
+/* OPS ROOM Pro page, round r22. Editing layout, ledger rows, Coming soon. */
+
+.pro-page { padding-top: clamp(48px, 6vw, 76px); padding-bottom: clamp(64px, 8vw, 104px); }
+.pro-page .container { max-width: 1160px; }
+
+/* Hero: editorial copy and a quiet price rail. */
+.pro-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
+.pro-eyebrow,
+.pro-section-tag,
+.pro-price-label {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pro-eyebrow { margin-bottom: 14px; color: var(--acc); }
+.pro-hero h1 {
+  margin-bottom: 18px;
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+  line-height: 0.99;
+}
+.pro-hero .lead { max-width: 46ch; margin-bottom: 26px; }
+.pro-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+
+.pro-price-card {
+  padding: 24px;
+  border: 1px solid var(--line-bright);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.pro-price { margin-top: 8px; color: var(--text); font-size: clamp(2.5rem, 4vw, 3.1rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pro-price span { margin-right: 2px; color: var(--acc); font-size: 1.6rem; vertical-align: 11px; }
+.pro-price-tax { margin-top: 10px; color: var(--text-dim); font-size: 0.875rem; }
+.pro-price-small { margin-top: 6px; color: var(--text-faint); font-size: 0.78rem; line-height: 1.5; }
+.pro-state { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pro-soon { color: var(--acc); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.pro-state-line { margin-top: 4px; color: var(--text-dim); font-size: 0.86rem; line-height: 1.5; }
+.pro-notify { margin-top: 14px; }
+.pro-state-note { margin-top: 18px; color: var(--text-dim); font-size: 0.86rem; }
+
+/* Wide band under the hero. */
+.pro-band { margin: 0 0 clamp(44px, 6vw, 72px); }
+.pro-band .shot-visual-frame { max-height: 430px; }
+.pro-band .shot-visual-frame img { aspect-ratio: 16 / 6.4; object-fit: cover; object-position: 50% 26%; }
+
+/* Shared section spacing: compact, not empty. */
+.pro-block { padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
+.pro-block + .pro-block { margin-top: clamp(44px, 6vw, 72px); }
+
+.pro-ledger-head,
+.pro-compare-head,
+.pro-more-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: 20px 48px;
+  align-items: end;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.pro-ledger-head h2,
+.pro-more-head h2,
+.pro-compare-head h2 { margin-top: 8px; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.04; }
+.pro-ledger-head > p,
+.pro-compare-head > p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.55; max-width: 42ch; }
+
+/* Feature ledger: plain numbered rows with a screenshot. */
+.pro-rows { display: grid; gap: clamp(30px, 4vw, 48px); }
+.pro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pro-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.pro-row-copy { min-width: 0; }
+.pro-row-index {
+  margin-bottom: 8px;
+  color: var(--acc);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.pro-row h3 { margin: 0 0 10px; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.16; letter-spacing: -0.02em; }
+.pro-row-line { margin: 0; max-width: 46ch; color: var(--text-dim); font-size: 0.95rem; line-height: 1.58; }
+.pro-points { margin-top: 16px; }
+.pro-points li { font-size: 0.88rem; line-height: 1.5; }
+.pro-row-media { min-width: 0; }
+.pro-figure { margin: 0; }
+.pro-figure .shot-visual-frame { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26), 0 2px 6px rgba(0, 0, 0, 0.2); }
+
+/* Four airline looks in a compact 2 x 2 strip. */
+.pro-livery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pro-livery {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.pro-livery img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.pro-livery figcaption {
+  padding: 6px 8px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Also in Pro: three compact spec columns. */
+.pro-more-head { grid-template-columns: 1fr; }
+.pro-more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.pro-more-col { min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.pro-more-col h3 { margin: 0 0 12px; font-size: 1rem; }
+.pro-spec { margin: 0; display: grid; gap: 10px; }
+.pro-spec > div { display: grid; gap: 2px; }
+.pro-spec dt { color: var(--text-faint); font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.pro-spec dd { margin: 0; color: var(--text-dim); font-size: 0.86rem; line-height: 1.5; }
+
+/* Comparison and close. */
+.pro-compare .fpt-wrap { margin-top: 4px; }
+.pro-close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: clamp(44px, 6vw, 72px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.pro-close h2 { margin: 8px 0 8px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.pro-close p:not(.pro-section-tag) { margin: 0; max-width: 46ch; color: var(--text-dim); font-size: 0.92rem; line-height: 1.55; }
+
+@media (max-width: 920px) {
+  .pro-hero { grid-template-columns: 1fr; }
+  .pro-ledger-head,
+  .pro-compare-head { grid-template-columns: 1fr; align-items: start; }
+  .pro-row { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+  .pro-row-media { order: 2; }
+  .pro-row-copy { order: 1; }
+  .pro-more-grid { grid-template-columns: 1fr; gap: 22px; }
+  .pro-band .shot-visual-frame img { aspect-ratio: 16 / 9; }
+}
+
 @media (max-width: 640px) {
-  .pro-price-card { padding: 22px; }
-  .pro-row:nth-child(even) .shot-visual::before { inset: 14px 4px 2px 10px; }
-  .pro-row:nth-child(even) .shot-visual-frame { transform: rotate(0.35deg); }
-  .pro-hero-shot .shot-visual-detail { width: 104px; top: 0; right: 2px; }
-  .pro-shot .shot-visual-detail { width: 82px; }
+  .pro-price-card { padding: 20px; }
+  .pro-price-small { font-size: 0.76rem; }
+  .pro-livery-grid { gap: 8px; }
+  .pro-livery figcaption { font-size: 0.55rem; padding: 5px 6px; }
+  .pro-hero-actions .btn { width: auto; }
+  .pro-close .btn-row { width: 100%; }
 }

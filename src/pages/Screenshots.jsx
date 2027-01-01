@@ -1,23 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import SEO from '../components/SEO.jsx';
 import { PAGE_TITLES } from '../config/seo.js';
-import { shotWebp, shotWebpSet, shotRaw } from '../config/shots.js';
 import './secondary-a.css';
 
 const SHOTS = [
-  { file: 'status-board-099.png', label: 'Status Board' },
-  { file: 'live-map-099.png',     label: 'Live Map' },
-  { file: 'crew-099.png',         label: 'First officer crew' },
-  { file: 'cabin-sim.png',        label: 'Cabin deck' },
-  { file: 'career-099.png',       label: 'Career' },
-  { file: 'announcer-099.png',    label: 'Announcer and cabin' },
-  { file: 'packs-099.png',        label: 'Airline packs' },
-  { file: 'logbook-099.png',      label: 'Logbook' },
-  { file: 'logbook-debrief-099.png', label: 'Flight debrief' },
-  { file: 'black-box-099.png',    label: 'Black Box' },
-  { file: 'obs-tools-099.png',    label: 'OBS Tools' },
-  { file: 'audio-099.png',        label: 'Audio and voice' },
-  { file: 'ground-099.png',       label: 'Ground Control' },
+  { file: 'r22-status-board', label: 'Status Board' },
+  { file: 'r22-live-map',     label: 'Live Map' },
+  { file: 'r22-crew',         label: 'First officer crew' },
+  { file: 'r22-cabin',        label: 'Cabin deck' },
+  { file: 'r22-career',       label: 'Career' },
+  { file: 'r22-announcer',    label: 'Announcer and cabin' },
+  { file: 'r22-packs',        label: 'Airline packs' },
+  { file: 'r22-logbook',      label: 'Logbook' },
+  { file: 'r22-logbook-debrief', label: 'Flight debrief' },
+  { file: 'r22-black-box',    label: 'Black Box' },
+  { file: 'r22-obs-tools',    label: 'OBS Tools' },
+  { file: 'r22-audio',        label: 'Audio and voice' },
+  { file: 'r22-ground',       label: 'Ground Control' },
 ];
 
 function Chevron({ dir }) {
@@ -111,7 +110,7 @@ export default function Screenshots() {
     <>
       <SEO
         title={PAGE_TITLES.screenshots}
-        description="Real OPS ROOM 0.99 screenshots: Status Board, Live Map, crew, cabin, career, airline packs, logbook, Black Box, OBS Tools, Audio and Ground Control."
+        description="Real captures from the current OPS ROOM build: Status Board, Live Map, crew, cabin, career, airline packs, logbook, Black Box, OBS Tools, Audio and Ground Control."
         path="/screenshots"
       />
 
@@ -127,8 +126,7 @@ export default function Screenshots() {
           <figure className="shot-feature">
             <button type="button" className="shot-open" onClick={() => openAt(0)} aria-label={`Open ${featured.label} at full size`}>
               <img
-                src={shotWebp(featured.file, 800)}
-                srcSet={shotWebpSet(featured.file)}
+                src={`/screenshots/${featured.file}.webp`}
                 sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 82px), 1120px"
                 alt={`OPS ROOM ${featured.label}`}
               />
@@ -143,8 +141,7 @@ export default function Screenshots() {
               <figure key={s.file} className="shot-item">
                 <button type="button" className="shot-open" onClick={() => openAt(i + 1)} aria-label={`Open ${s.label} at full size`}>
                   <img
-                    src={shotWebp(s.file, 800)}
-                    srcSet={shotWebpSet(s.file)}
+                    src={`/screenshots/${s.file}.webp`}
                     sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 74px), (max-width: 1100px) calc(100vw - 84px), 546px"
                     alt={`OPS ROOM ${s.label}`}
                     loading="lazy"
@@ -172,8 +169,7 @@ export default function Screenshots() {
           <figure className="shot-lightbox-inner" onClick={(e) => e.stopPropagation()}>
             <img
               key={active.file}
-              src={shotWebp(active.file, 1600)}
-              srcSet={shotWebpSet(active.file, [800, 1600])}
+              src={`/screenshots/${active.file}.webp`}
               sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1400px) 93vw, 1278px"
               alt={`OPS ROOM ${active.label}`}
             />
@@ -191,7 +187,7 @@ export default function Screenshots() {
                 <button type="button" className="shot-nav" onClick={() => step(1)} aria-label="Next screenshot" title="Next screenshot">
                   <Chevron dir="next" />
                 </button>
-                <a href={shotRaw(active.file)} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
+                <a href={`/screenshots/${active.file}.png`} target="_blank" rel="noreferrer" className="shot-raw">Open full-resolution PNG</a>
               </span>
             </figcaption>
           </figure>

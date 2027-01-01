@@ -128,7 +128,7 @@ export default function HomeLivePanel() {
       </div>
 
       <div className="home-live-foot">
-        <span>Live feeds and recorded sample flights from OPS ROOM 0.99</span>
+        <span>Live feeds and recorded sample flights from OPS ROOM</span>
         <span className="home-live-foot-tag">MSFS 2020 · MSFS 2024 · X-Plane 12</span>
       </div>
     </section>

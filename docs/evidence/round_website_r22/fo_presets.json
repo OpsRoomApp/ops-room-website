@@ -1,0 +1,119 @@
+{
+  "source": "OPS ROOM 0.99.20 app data/first_officer_characters.json fallback replies for Iris, spoken via the app /api/speech/tts/test with local voice Phonon Marlowe",
+  "lines": [
+    {
+      "id": "weather",
+      "question": "How is the weather?",
+      "answer": "Weather is on the briefing page; I will call any change.",
+      "wav_seconds": 3.36,
+      "voice": "Marlowe",
+      "provider": "phonon"
+    },
+    {
+      "id": "fuel",
+      "question": "How is the fuel?",
+      "answer": "Fuel is on the flight page; I will keep an eye on it.",
+      "wav_seconds": 3.2,
+      "voice": "Marlowe",
+      "provider": "phonon"
+    },
+    {
+      "id": "landing",
+      "question": "What about the landing?",
+      "answer": "Landing brief is ready when you are.",
+      "wav_seconds": 2.32,
+      "voice": "Marlowe",
+      "provider": "phonon"
+    },
+    {
+      "id": "how-are-you",
+      "question": "How are you?",
+      "answer": "All good up here!",
+      "wav_seconds": 1.68,
+      "voice": "Marlowe",
+      "provider": "phonon"
+    },
+    {
+      "id": "thanks",
+      "question": "Thanks, Iris.",
+      "answer": "Any time, Captain!",
+      "wav_seconds": 2.16,
+      "voice": "Marlowe",
+      "provider": "phonon"
+    }
+  ],
+  "web_checks": [
+    {
+      "question": "How is the weather?",
+      "answer": "Weather is on the briefing page; I will call any change.",
+      "answer_shown": true,
+      "play_button": true,
+      "audio": {
+        "src": "http://127.0.0.1:5177/audio/fo/iris-weather.mp3",
+        "paused": false,
+        "currentTime": 0.516172,
+        "duration": 3.36,
+        "error": null
+      }
+    },
+    {
+      "question": "How is the fuel?",
+      "answer": "Fuel is on the flight page; I will keep an eye on it.",
+      "answer_shown": true,
+      "play_button": true,
+      "audio": {
+        "src": "http://127.0.0.1:5177/audio/fo/iris-fuel.mp3",
+        "paused": false,
+        "currentTime": 0.836436,
+        "duration": 3.2,
+        "error": null
+      }
+    },
+    {
+      "question": "What about the landing?",
+      "answer": "Landing brief is ready when you are.",
+      "answer_shown": true,
+      "play_button": true,
+      "audio": {
+        "src": "http://127.0.0.1:5177/audio/fo/iris-landing.mp3",
+        "paused": false,
+        "currentTime": 0.842394,
+        "duration": 2.32,
+        "error": null
+      }
+    },
+    {
+      "question": "How are you?",
+      "answer": "All good up here!",
+      "answer_shown": true,
+      "play_button": true,
+      "audio": {
+        "src": "http://127.0.0.1:5177/audio/fo/iris-how-are-you.mp3",
+        "paused": false,
+        "currentTime": 0.846678,
+        "duration": 1.68,
+        "error": null
+      }
+    },
+    {
+      "question": "Thanks, Iris.",
+      "answer": "Any time, Captain!",
+      "answer_shown": true,
+      "play_button": true,
+      "audio": {
+        "src": "http://127.0.0.1:5177/audio/fo/iris-thanks.mp3",
+        "paused": false,
+        "currentTime": 0.830873,
+        "duration": 2.16,
+        "error": null
+      }
+    }
+  ],
+  "app_clean_state": {
+    "active": "page-home",
+    "override": "",
+    "overrideState": "Automatic from flight plan",
+    "version": false
+  },
+  "note": "App two-way LLM relay returned relay_unavailable in the local app build, so the presets use the app real local fallback replies and the app real local Iris voice."
+}

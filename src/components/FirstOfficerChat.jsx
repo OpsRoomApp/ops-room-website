@@ -1,136 +1,207 @@
 import { useEffect, useRef, useState } from 'react';
+import { FO_CHARACTER, FO_PRESETS } from '../data/foPresets.js';
 import './feature-moments.css';
 
-const CREW = [
-  { id: 'iris', name: 'Iris', role: 'Spanish first officer', flag: 'es', img: '/crew/iris.jpg' },
-  { id: 'miles', name: 'Miles', role: 'British first officer', flag: 'gb', img: '/crew/miles.jpg' },
-  { id: 'sana', name: 'Sana', role: 'Indian first officer', flag: 'in', img: '/crew/sana.jpg' },
-  { id: 'rex', name: 'Rex', role: 'American first officer', flag: 'us', img: '/crew/rex.jpg' },
-];
-
-const OPENERS = {
-  iris: 'Ready when you are. Ask about weather, fuel or the landing.',
-  miles: 'Standing by. Give me a topic and I will keep it short.',
-  sana: 'I am here. Ask about the weather, fuel or the approach.',
-  rex: 'Go ahead. Ask a question and I will answer straight.',
-};
-
-const PROMPTS = ['Check the weather at Munich', 'How is the fuel today', 'Review the landing briefly'];
-
-const RULES = [
-  { match: /weather|metar|wind|rain|visibility/i, reply: 'Weather is clear. Wind 260 at 12 knots. Runway 26L is active.' },
-  { match: /fuel|burn|reserve|tank/i, reply: 'Fuel is 12 minutes above reserve. We have enough for the alternate.' },
-  { match: /landing|approach|runway|flap/i, reply: 'Runway in sight. Flaps full. Autobrake medium is set.' },
-  { match: /checklist|brief|departure|takeoff/i, reply: 'Checklist is ready. Departure brief is loaded and confirmed.' },
-  { match: /passenger|cabin|seat/i, reply: 'Cabin is secure. Seat belt sign is on and crew are seated.' },
-];
-
-function answerFor(text) {
-  const hit = RULES.find((rule) => rule.match.test(text));
-  return hit ? hit.reply : 'Understood. I have it noted and I will call out any change.';
+function fmt(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+function PlayIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M5.2 3.2 12.6 8l-7.4 4.8V3.2Z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <rect x="4" y="3" width="3" height="10" rx="0.8" />
+      <rect x="9" y="3" width="3" height="10" rx="0.8" />
+    </svg>
+  );
+}
+
+/*
+ * Five real first officer exchanges. Each preset shows Iris's real reply from
+ * the app and plays the real voice clip. No free text input, no canned loop.
+ */
 export default function FirstOfficerChat() {
-  const [crewId, setCrewId] = useState('iris');
-  const [messages, setMessages] = useState([{ from: 'fo', text: OPENERS.iris }]);
-  const [text, setText] = useState('');
-  const [thinking, setThinking] = useState(false);
-  const timerRef = useRef(null);
-  const listRef = useRef(null);
+  const [activeId, setActiveId] = useState(null);
+  const [playingId, setPlayingId] = useState(null);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+  const [announce, setAnnounce] = useState('');
+  const audioRef = useRef(null);
 
-  const crew = CREW.find((item) => item.id === crewId) || CREW[0];
+  const preset = FO_PRESETS.find((item) => item.id === activeId) || null;
 
-  useEffect(() => () => {
-    if (timerRef.current) window.clearTimeout(timerRef.current);
+  useEffect(() => {
+    const audio = new Audio();
+    audio.preload = 'none';
+    audioRef.current = audio;
+
+    const onEnded = () => {
+      setPlayingId(null);
+      setProgress(0);
+      setAnnounce('Answer finished.');
+    };
+    const onError = () => {
+      if (!audio.getAttribute('src')) return;
+      setError('This voice clip could not play. Try again.');
+      setPlayingId(null);
+      setProgress(0);
+    };
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
+    return () => {
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      audioRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
-    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, [messages, thinking]);
+    const audio = audioRef.current;
+    if (!audio || !playingId) return undefined;
+    const tick = () => {
+      const clip = FO_PRESETS.find((item) => item.id === playingId);
+      const total = Number.isFinite(audio.duration) && audio.duration > 0
+        ? audio.duration
+        : (clip?.seconds || 0);
+      setProgress(total ? Math.min(1, (audio.currentTime || 0) / total) : 0);
+    };
+    tick();
+    const timer = window.setInterval(tick, 120);
+    return () => window.clearInterval(timer);
+  }, [playingId]);
 
-  const pickCrew = (id) => {
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    setThinking(false);
-    setCrewId(id);
-    setMessages([{ from: 'fo', text: OPENERS[id] }]);
-    setText('');
+  const stopClip = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    setPlayingId(null);
+    setProgress(0);
   };
 
-  const send = (value) => {
-    const clean = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 180);
-    if (!clean || thinking) return;
-    setMessages((prev) => [...prev, { from: 'you', text: clean }]);
-    setText('');
-    setThinking(true);
-    timerRef.current = window.setTimeout(() => {
-      setMessages((prev) => [...prev, { from: 'fo', text: answerFor(clean) }]);
-      setThinking(false);
-    }, 480);
+  const choose = (item) => {
+    if (item.id === activeId) return;
+    stopClip();
+    setError('');
+    setActiveId(item.id);
+    setAnnounce(`Question: ${item.question} Answer: ${item.answer}`);
   };
+
+  const toggle = () => {
+    const audio = audioRef.current;
+    if (!audio || !preset) return;
+    setError('');
+    if (playingId === preset.id) {
+      audio.pause();
+      setPlayingId(null);
+      setAnnounce('Paused.');
+      return;
+    }
+    if (audio.getAttribute('src') !== preset.audio) {
+      audio.pause();
+      audio.src = preset.audio;
+      audio.preload = 'auto';
+      setProgress(0);
+    } else if (audio.ended) {
+      audio.currentTime = 0;
+    }
+    setPlayingId(preset.id);
+    setAnnounce(`Playing Iris: ${preset.answer}`);
+    const started = audio.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        setError('This voice clip could not play. Try again.');
+        setPlayingId(null);
+        setProgress(0);
+      });
+    }
+  };
+
+  const playing = !!preset && playingId === preset.id;
+  const pct = Math.round(progress * 100);
 
   return (
-    <div className="fm-card fm-chat" aria-label="First officer chat demo">
-      <div className="fm-crew-row" role="group" aria-label="Choose a first officer">
-        {CREW.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`fm-person${item.id === crewId ? ' is-active' : ''}`}
-            aria-pressed={item.id === crewId}
-            onClick={() => pickCrew(item.id)}
-          >
-            <img src={item.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
-            <span>
-              <b>{item.name},</b>
-              <small>{item.role}</small>
-            </span>
-            <img className="fm-flag" src={`/flags/${item.flag}.svg`} alt="" width="20" height="14" loading="lazy" />
-          </button>
-        ))}
+    <div className="fm-card fm-chat" aria-label="First officer preset questions">
+      <div className="fm-chat-head">
+        <img className="fm-chat-avatar" src={FO_CHARACTER.img} alt="" width="44" height="44" loading="lazy" decoding="async" />
+        <div className="fm-chat-who">
+          <p className="fm-chat-name">
+            {FO_CHARACTER.name}
+            <span className="fm-chat-role">{FO_CHARACTER.role}</span>
+            <img className="fm-flag" src={`/flags/${FO_CHARACTER.flag}.svg`} alt="" width="20" height="14" loading="lazy" />
+          </p>
+          <p className="fm-chat-sub">Pick one of the five questions. Iris answers in text and in her own voice.</p>
+        </div>
       </div>
 
-      <div className="fm-chat-log" ref={listRef} aria-live="polite">
-        {messages.map((message, index) => (
-          <div key={`${message.from}-${index}`} className={`fm-bubble fm-bubble--${message.from}`}>
-            {message.from === 'fo' && (
-              <img className="fm-bubble-avatar" src={crew.img} alt="" width="28" height="28" loading="lazy" />
-            )}
-            <span>{message.text}</span>
-          </div>
-        ))}
-        {thinking && (
-          <div className="fm-bubble fm-bubble--fo fm-bubble--typing" aria-label={`${crew.name} is replying`}>
-            <img className="fm-bubble-avatar" src={crew.img} alt="" width="28" height="28" />
-            <span className="fm-dots" aria-hidden="true"><i /><i /><i /></span>
+      <div className="fm-chat-log" aria-live="polite">
+        {preset ? (
+          <>
+            <div className="fm-bubble fm-bubble--you">
+              <span>{preset.question}</span>
+            </div>
+            <div className="fm-bubble fm-bubble--fo">
+              <img className="fm-bubble-avatar" src={FO_CHARACTER.img} alt="" width="28" height="28" loading="lazy" />
+              <span>{preset.answer}</span>
+            </div>
+          </>
+        ) : (
+          <div className="fm-bubble fm-bubble--fo">
+            <img className="fm-bubble-avatar" src={FO_CHARACTER.img} alt="" width="28" height="28" loading="lazy" />
+            <span>{FO_CHARACTER.greeting}</span>
           </div>
         )}
       </div>
 
-      <div className="fm-prompt-row" role="group" aria-label="Suggested questions">
-        {PROMPTS.map((prompt) => (
-          <button key={prompt} type="button" className="fm-chip" onClick={() => send(prompt)}>{prompt}</button>
+      {preset ? (
+        <div className="fm-chat-audio">
+          <button
+            type="button"
+            className="fm-audio-btn"
+            onClick={toggle}
+            aria-label={playing ? 'Pause Iris answer' : 'Play Iris answer'}
+          >
+            {playing ? <PauseIcon /> : <PlayIcon />}
+            <span>{playing ? 'Pause' : 'Play answer'}</span>
+          </button>
+          <div className="fm-audio-track" aria-hidden="true">
+            <span className="fm-audio-fill" style={{ width: `${pct}%` }} />
+          </div>
+          <span className="fm-audio-time">{playing || pct > 0 ? `${fmt((preset.seconds || 0) * progress)} / ${fmt(preset.seconds)}` : fmt(preset.seconds)}</span>
+        </div>
+      ) : null}
+
+      {error ? <p className="fm-hint" role="status">{error}</p> : null}
+
+      <div className="fm-prompt-row" role="group" aria-label="Preset questions">
+        {FO_PRESETS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`fm-chip${item.id === activeId ? ' is-active' : ''}`}
+            aria-pressed={item.id === activeId}
+            onClick={() => choose(item)}
+          >
+            <span className="fm-chip-kind">{item.kind}</span>
+            {item.question}
+          </button>
         ))}
       </div>
 
-      <form
-        className="fm-chat-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          send(text);
-        }}
-      >
-        <label className="sr-only" htmlFor="fm-chat-input">Message your first officer</label>
-        <input
-          id="fm-chat-input"
-          type="text"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder={`Message ${crew.name}`}
-          maxLength={180}
-          autoComplete="off"
-        />
-        <button type="submit" className="btn btn-primary btn-sm" disabled={thinking || !text.trim()}>Send</button>
-      </form>
+      <span className="sr-only" aria-live="polite">{announce}</span>
     </div>
   );
 }

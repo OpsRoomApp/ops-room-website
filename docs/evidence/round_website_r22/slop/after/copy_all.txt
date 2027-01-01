@@ -1,0 +1,499 @@
+OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12
+Skip to content
+OPS ROOM for MSFS and X-Plane 12
+Fly the
+whole flight.
+An EFB, a talking first officer and a cabin crew for MSFS 2020, MSFS 2024 and X-Plane 12.
+Download free
+See Pro
+Free on Windows 10 and 11. No account needed.
+Talking first officer
+Pro
+Ask. Your first officer
+answers.
+Iris, Miles, Sana and Rex work the radios, answer on push to talk and remember your flights. Five questions below play the real replies from the app.
+Iris
+Spanish first officer
+Pick one of the five questions. Iris answers in text and in her own voice.
+Welcome aboard. I'm Iris, your first officer.
+Flight
+How is the weather?
+Flight
+How is the fuel?
+Flight
+What about the landing?
+Personal
+How are you?
+Personal
+Thanks, Iris.
+4
+first officers, each with a voice and lines
+7
+aircraft systems on push to talk
+Memory
+real past flights in the replies
+Hush
+quiets the FO on the ground or on request
+Cabin simulation
+Pro
+The cabin boards, serves
+and lands with you.
+The Cabin screen is part of the app, not a web toy. The seat plan, exits and cabin crew sit beside the passenger panel and the current cabin state.
+Seat plan and exits.
+The real aircraft layout with doors and cabin crew positions.
+Passenger panel.
+Each seat has a passenger state, from boarding to seated and served.
+Cabin states.
+Boarding, seated, service and landing move as the flight moves.
+Cabin audio.
+The Announcer page plays the real cabin crew and PA calls.
+See the cabin on the features page
+Airline themes
+One app,
+four real looks.
+The app repaints its accent, background and logo to match the airline. Type an ICAO on the Announcer page to override the airline in the flight plan.
+01
+No airline
+Default
+02
+Lufthansa
+LH
+03
+easyJet
+U2
+04
+Austrian
+OS
+Applies from
+The airline in the flight plan, or an ICAO typed on the Announcer page
+What changes
+Accent colour, background and airline logo across the app
+Packs
+146 airline packs in the library. 6 are free, 140 come with Pro
+Live ATC and FIDS
+The board is
+live.
+Search any airport for live VATSIM departures and arrivals. The FIDS, live map and network view stay free.
+VATSIM FIDS.
+Live departures and arrivals for any airport.
+Live Map.
+Traffic, airport surface and ground route.
+Status Board.
+Flight plan, telemetry and phase on one board.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+15:30:19Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM
+MSFS 2020 · MSFS 2024 · X-Plane 12
+The rest of the EFB
+Everything else on board
+stays free.
+Checklists, briefing, dispatch, logbook and the flight watch are part of the free app. No account is needed.
+Checklists and flows
+Challenge and response items that follow the aircraft profile and phase.
+Briefing
+Weather, NOTAMs, fuel and operational notes on one page.
+Dispatch
+Loadsheet and NOTOC documents from the flight plan.
+Logbook
+Flight records, landing rate, debrief and CSV, JSON and PDF export.
+Career
+Seven ranks, contracts, type ratings and pay that follows each landing.
+Flight Watch
+Phase, altitude, speed and fuel as the flight moves.
+Ops Room Pro licence
+Free is the full EFB.
+Pro adds the crew.
+Four first officers, a working cabin, a career and 140 more airline packs. One licence, including VAT, paid once.
+One-time licence price
+€
+24.99
+Including VAT, paid once.
+Coming soon. Up to 6 PCs, works offline for 14 days.
+Email me when Pro opens
+See what Pro adds
+Free and Pro, side by side
+Feature
+Free
+Pro
+VATSIM features
+Free forever: FIDS, Network / Comms, Live Map, Datalink, Ground Control, Runway Awareness
+Same as Free
+First officer
+Crew preview: one sample character, no PTT commands
+All 4 characters, PTT commands for 7 aircraft systems, callouts, Hush, favourite per airline
+Cabin
+Local announcer voices and default announcements
+Cabin service timeline, PA score, special passengers, purser intercom, SOP packs
+Pilot career
+One profile. Cadet and Second Officer open
+Up to 8 profiles. First Officer through Check Captain. Contracts, duty lines, type ratings
+Airline packs
+6 packs: DLH, BAW, UAE, BWA, QXE, VOZ
+140 more packs, airline backgrounds, extra theme packs
+From the maker
+Built by
+exzonom.
+I fly in MSFS and X-Plane. I built OPS ROOM for my own flights: one place for the status board, briefing, cabin and radios. Every build gets tested in the sim before it ships. If something breaks, tell me on Discord and I will fix it.
+Join the Discord
+Start with
+the free app.
+Install on Windows 10 or 11 and load a SimBrief flight. MSFS 2020, MSFS 2024 and X-Plane 12 are supported.
+Download for Windows
+Setup guide
+
+OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12
+Skip to content
+OPS ROOM / features
+Inside each
+system.
+Real screens from the current app. The first officer, cabin, status board and airline themes come first. The rest of the EFB follows.
+Download for Windows
+See what Pro adds
+01
+Talking first officer
+Pro
+Your first officer
+talks back.
+Iris, Miles, Sana and Rex answer on push to talk, run callouts and remember your flights. Pick a question below to read the real reply and hear the real voice clip.
+Iris
+Spanish first officer
+Pick one of the five questions. Iris answers in text and in her own voice.
+Welcome aboard. I'm Iris, your first officer.
+Flight
+How is the weather?
+Flight
+How is the fuel?
+Flight
+What about the landing?
+Personal
+How are you?
+Personal
+Thanks, Iris.
+Voices
+Iris, Miles, Sana and Rex, each with their own lines
+Push to talk
+Answer calls, checklists and casual questions
+Memory
+Past flights stay in the replies
+Chemistry
+Grows with hours and landings, and opens more lines
+02
+Cabin simulation
+Pro
+The cabin moves
+with the flight.
+This is the real Cabin screen. The seat plan, exits and cabin crew sit beside the passenger panel and the current cabin state.
+Seat plan
+The aircraft layout with rows, seats and exits on one deck.
+Passenger panel
+Each passenger has a state, from boarding to seated and served.
+Cabin crew
+Crew positions and counts in the same view as the cabin.
+Cabin states
+Boarding, seated, service and landing follow the flight phase.
+03
+Live status board
+The board is
+live.
+One board for the flight plan, flight phase and live telemetry. It sits in the app and on the live panel, so the state of the flight stays in view.
+Flight plan
+Callsign, route, aircraft and scheduled times
+Telemetry
+Altitude, speed, heading, fuel and vertical speed
+Phase
+Taxi, climb, cruise, descent and approach
+Network
+VATSIM traffic on the map and FIDS views
+04
+Airline themes
+Four liveries,
+one app.
+Type an airline ICAO on the Announcer page to override the airline in the flight plan. The accent, background and logo repaint across the app.
+01
+No airline
+Default
+02
+Lufthansa
+LH
+03
+easyJet
+U2
+04
+Austrian
+OS
+The four captures show the same board in the default look, Lufthansa, easyJet and Austrian. Airline packs in the library add more looks.
+05
+The rest of the EFB
+The everyday
+tools.
+Checklists, briefing, dispatch, logbook, career and flight watch are part of the same app and the same flight.
+Modules and what each one does
+Module
+What it does
+Tier
+Checklists and flows
+Challenge and response items that follow the aircraft profile and flight phase.
+Free
+Briefing
+Weather, NOTAMs, fuel and operational notes on one page.
+Free
+Dispatch
+Loadsheet and NOTOC documents built from the flight plan.
+Free
+Logbook
+Flight records, landing rate, debrief and export files.
+Free, cloud sync on Pro
+Career
+Seven ranks, contracts, type ratings and pay that follows each landing.
+Pro
+Flight Watch
+Phase, altitude, speed and fuel as the flight moves.
+Free
+Live FIDS and map
+VATSIM departures, arrivals and traffic for any airport.
+Free
+06
+Try it in the browser
+Two real pieces you can
+operate here.
+Tick a real checklist profile, then play a real radio call and a cabin announcement from the app.
+Before departure checklist items
+1 of 5 checks complete.
+Run checks
+Seat belt sign on
+Doors armed and cross checked
+Flaps set for departure
+Trim set for takeoff
+Flight plan loaded in FMS
+Iris
+,
+Spanish first officer on radio
+Miles
+,
+British first officer on radio
+Sana
+,
+Indian first officer on radio
+Rex
+,
+American first officer on radio
+Iris
+departure radio call
+0:00
+/
+0:03
+Real departure radio call from the app. Press play to hear it.
+British Airways
+BAW
+Boarding welcome
+0:45
+Lufthansa
+DLH
+Descent announcement
+0:34
+Ryanair
+RYR
+Boarding welcome
+0:42
+Emirates
+UAE
+Fasten seat belt
+0:27
+07
+Live feeds
+Live boards
+and traffic.
+Search any airport for live VATSIM departures and arrivals. Open the map for traffic, airport surface and ground route. Both stay free.
+VATSIM FIDS.
+Live departures and arrivals for any airport.
+Live Map.
+Traffic, airport surface and ground route.
+Status Board.
+Flight plan, phase and telemetry on one board.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+15:30:19Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM
+MSFS 2020 · MSFS 2024 · X-Plane 12
+08
+Get the app
+Try it
+in the app.
+Install the free app on Windows 10 or 11 and load a SimBrief flight. MSFS 2020, MSFS 2024 and X-Plane 12 are supported.
+Download for Windows
+See what Pro adds
+
+OPS ROOM Pro: Coming Soon
+Skip to content
+OPS ROOM Pro
+A crew, a cabin
+and a career.
+Four first officers with cloud voices, a working cabin, a career and 140 more airline packs. Pro is coming soon. The free app is ready now.
+Download for Windows
+What Pro adds
+One-time licence
+€
+24.99
+Including VAT, paid once.
+Up to 6 PCs. Works offline for 14 days.
+Checking sales status.
+Announcer and cabin
+What Pro adds
+The crew, the cabin
+and the career.
+Free gives you the full EFB. Pro adds the voices, the airline library, the career and the cloud logbook.
+01
+First officer voices
+Four first officers with their own voice, face and manner. Cloud voices in Pro, local voices on Free.
+Iris, Miles, Sana and Rex, each with a different voice
+Push to talk commands for seven aircraft systems
+Callouts, checklists, Hush and a favourite officer per airline
+Crew page
+02
+Airline packs and themes
+146 airline packs in the library. Six are free. Pro adds the other 140, extra theme packs and the airline background library.
+Airline themes repaint the accent, background and logo
+Announcement packs and airline backgrounds
+Four looks in the app: default, Lufthansa, easyJet and Austrian
+No airline, default
+Lufthansa
+easyJet
+Austrian
+03
+Career and logbook
+A career that follows every sector, with a logbook that stays with you across PCs.
+Seven ranks from Cadet to Check Captain
+Up to eight profiles, contracts, duty lines and type ratings
+Cloud logbook sync, A4 PDF export and the fleet hangar
+Career page
+04
+Cabin crew and passengers
+The cabin runs with the flight. Crew work the aisle, passengers fill the seats and the service follows the stage.
+Cabin service timeline and PA score
+Special passengers and purser intercom
+SOP packs and cabin states through the flight
+Cabin page
+Also in Pro
+More of the flight
+in the licence.
+Ground and turnaround
+GSX
+Departure, arrival and turnaround flows on MSFS 2020 and 2024 with GSX Pro
+X-Plane 12
+Native nine-step turnaround
+Taxi
+Live taxi route and follow-me guidance on the Live Map
+Diversion
+Automatic detection and a post-flight report
+Logbook and streamer kit
+Sync
+Logbook, career, scratchpad and aircraft bindings across your PCs
+Export
+A4 PDF logbook and fleet hangar with per-airframe wear
+Stream
+OBS overlays and an opt-in live flight page
+Voices and Black Box
+Cloud voices
+Neural announcer and cabin crew voices, with local voice fallback
+Speech
+Recognition training with your own correction rules and hotwords
+Black Box
+MP4 clip export up to five minutes and 3000 frames
+Free and Pro
+Side by side,
+plain and open.
+Free is a full EFB, not a trial. Every VATSIM feature stays free forever.
+Feature
+Free, forever
+Pro adds
+VATSIM features
+Free
+Free forever: FIDS, Network / Comms, Live Map, Datalink, Ground Control, Runway Awareness
+Pro
+Same as Free
+First officer
+Free
+Crew preview: one sample character, no PTT commands
+Pro
+All 4 characters, PTT commands for 7 aircraft systems, callouts, Hush, favourite per airline
+Cabin
+Free
+Local announcer voices and default announcements
+Pro
+Cabin service timeline, PA score, special passengers, purser intercom, SOP packs
+Pilot career
+Free
+One profile. Cadet and Second Officer open
+Pro
+Up to 8 profiles. First Officer through Check Captain. Contracts, duty lines, type ratings
+Airline packs
+Free
+6 packs: DLH, BAW, UAE, BWA, QXE, VOZ
+Pro
+140 more packs, airline backgrounds, extra theme packs
+Ground, taxi and diversion
+Free
+Live Map, airport layout, default ground announcements
+Pro
+GSX flows with GSX Pro, X-Plane 12 turnaround, live taxi guidance, diversion reports.
+Logbook and streaming
+Free
+Local logbook. CSV, JSON and overview PDF
+Pro
+Cloud sync, A4 PDF, fleet hangar, OBS overlays and the live flight page.
+Voices and Black Box
+Free
+Local Phonon announcer. Black Box core with CSV, GPX, KML and .opsbb
+Pro
+Cloud neural voices, speech recognition training, Black Box MP4 clips up to 5 minutes
+Start today
+Start with
+the free app.
+Install on Windows 10 or 11 and load a SimBrief flight. Pro opens later.
+Download for Windows
+Inside the app

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './flight-story.css';
 
 const PHASES = [
@@ -9,23 +8,23 @@ const PHASES = [
     label: 'Plan',
     title: 'The flight starts on the Status Board.',
     line: 'Load a SimBrief plan and the route, fuel and aircraft are ready for the flight.',
-    file: 'status-board-099.png',
-    alt: 'OPS ROOM Status Board with a Lufthansa A320 flight from Frankfurt to Munich',
+    file: '/screenshots/r22-status-board.webp',
+    alt: 'OPS ROOM Status Board in the default graphite look',
   },
   {
     n: 2,
     label: 'Board',
     title: 'The cabin fills before pushback.',
     line: 'Passengers board, crew work the aisle and the service follows the flight stage.',
-    file: 'cabin-sim.png',
-    alt: 'OPS ROOM cabin deck with the A20N seat plan and boarding stage',
+    file: '/screenshots/r22-cabin.webp',
+    alt: 'OPS ROOM Cabin screen with the A320 seat plan, passenger panel and cabin crew',
   },
   {
     n: 3,
     label: 'Fly',
     title: 'The map and the board keep pace.',
     line: 'Live Map shows ownship, traffic and the airport. Status Board keeps the active flight in view.',
-    file: 'live-map-099.png',
+    file: '/screenshots/r22-live-map.webp',
     alt: 'OPS ROOM Live Map with VATSIM layers and the ground route panel',
   },
   {
@@ -33,7 +32,7 @@ const PHASES = [
     label: 'Talk',
     title: 'Your first officer is on the radio.',
     line: 'Ask about the weather or the fuel. They answer on push to talk and remember the flight.',
-    file: 'crew-099.png',
+    file: '/screenshots/r22-crew.webp',
     alt: 'OPS ROOM Crew page with Iris, Miles, Rex and Sana',
   },
   {
@@ -41,7 +40,7 @@ const PHASES = [
     label: 'Land',
     title: 'Every landing goes into the recorder.',
     line: 'Black Box records the flight data and keeps it ready to scrub and export.',
-    file: 'black-box-099.png',
+    file: '/screenshots/r22-black-box.webp',
     alt: 'OPS ROOM Black Box flight data recorder page',
   },
   {
@@ -49,7 +48,7 @@ const PHASES = [
     label: 'Log',
     title: 'The flight closes itself out.',
     line: 'The logbook gets the route, aircraft, times, landings and totals for the next sector.',
-    file: 'logbook-099.png',
+    file: '/screenshots/r22-logbook.webp',
     alt: 'OPS ROOM Logbook page with flight records and totals',
   },
 ];
@@ -80,8 +79,7 @@ export default function FlightStory() {
                 </div>
                 <figure className="fs-shot">
                   <img
-                    src={shotWebp(phase.file, 800)}
-                    srcSet={shotWebpSet(phase.file)}
+                    src={phase.file}
                     sizes="(max-width: 900px) calc(100vw - 40px), 560px"
                     alt={phase.alt}
                     width={1600}

@@ -3,7 +3,6 @@ import SEO from '../components/SEO.jsx';
 import AnnouncementPlayer from '../components/AnnouncementPlayer.jsx';
 import { PACK_COUNT } from '../data/packs.js';
 import { FREE_PACKS, PRO_PACK_COUNT } from '../data/proOffer.js';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './packs.css';
 
 export default function Packs() {
@@ -42,8 +41,7 @@ export default function Packs() {
           </div>
           <figure className="pk-shot">
             <img
-              src={shotWebp('packs-099.png', 800)}
-              srcSet={shotWebpSet('packs-099.png')}
+              src="/screenshots/r22-packs.webp"
               sizes="(max-width: 1280px) calc(100vw - 40px), 1180px"
               alt="OPS ROOM Theme and airline packs page with the pack list"
               width={1600}

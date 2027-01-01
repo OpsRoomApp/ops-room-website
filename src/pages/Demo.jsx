@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 import VatsimFIDS from '../components/VatsimFIDS.jsx';
-import { shotWebp, shotWebpSet } from '../config/shots.js';
 import './demo.css';
 import './home.css';
 
 const SHOTS = [
-  { file: 'status-board-099.png', title: 'Status Board', line: 'The active flight, aircraft position and advisories on one screen.' },
-  { file: 'live-map-099.png', title: 'Live Map', line: 'Ownship, VATSIM traffic, airports and airspace on one map.' },
-  { file: 'logbook-099.png', title: 'Logbook', line: 'Every flight recorded with landings, times and totals.' },
+  { src: '/screenshots/r22-status-board.webp', title: 'Status Board', line: 'The active flight, aircraft position and advisories on one screen.' },
+  { src: '/screenshots/r22-live-map.webp', title: 'Live Map', line: 'Ownship, VATSIM traffic, airports and airspace on one map.' },
+  { src: '/screenshots/r22-logbook.webp', title: 'Logbook', line: 'Every flight recorded with landings, times and totals.' },
 ];
 
 export default function Demo() {
@@ -43,10 +42,9 @@ export default function Demo() {
 
           <div className="demo-gallery" aria-label="Screens from the app">
             {SHOTS.map((shot) => (
-              <figure className="demo-shot" key={shot.file}>
+              <figure className="demo-shot" key={shot.src}>
                 <img
-                  src={shotWebp(shot.file, 800)}
-                  srcSet={shotWebpSet(shot.file)}
+                  src={shot.src}
                   sizes="(max-width: 900px) calc(100vw - 40px), 560px"
                   alt={`OPS ROOM ${shot.title}`}
                   width={1600}

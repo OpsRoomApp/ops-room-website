@@ -1,0 +1,704 @@
+{
+  "1440/home": {
+    "url": "http://127.0.0.1:5177/",
+    "viewport": "1440",
+    "http": 200,
+    "images": {
+      "total": 17,
+      "lazy": 14,
+      "lazyLoaded": 14,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Fly the whole flight.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Ask. Your first officer answers.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The cabin boards, serves and lands with you.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "One app, four real looks.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The board is live.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Everything else on board stays free.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Free is the full EFB. Pro adds the crew.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Built by exzonom.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Start with the free app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 5,
+      "audioCount": 0,
+      "audioSrcs": [],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "r22-home.webp",
+        "r22-crew.webp",
+        "iris.jpg",
+        "es.svg",
+        "iris.jpg",
+        "r22-cabin.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-briefing.webp",
+        "r22-career.webp",
+        "r22-packs.webp",
+        "opsroom-mark-256.png?v=2",
+        "opsroom-mark-256.png?v=2",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\1440\\home.png",
+    "console_errors": []
+  },
+  "1440/features": {
+    "url": "http://127.0.0.1:5177/features",
+    "viewport": "1440",
+    "http": 200,
+    "images": {
+      "total": 18,
+      "lazy": 16,
+      "lazyLoaded": 16,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Inside each system.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Your first officer talks back.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The cabin moves with the flight.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The board is live.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Four liveries, one app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The everyday tools.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Two real pieces you can operate here.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Live boards and traffic.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Try it in the app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 5,
+      "audioCount": 1,
+      "audioSrcs": [
+        ""
+      ],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "iris.jpg",
+        "es.svg",
+        "iris.jpg",
+        "r22-crew.webp",
+        "r22-cabin.webp",
+        "r22-status-board.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-briefing.webp",
+        "r22-career.webp",
+        "es.svg",
+        "gb.svg",
+        "in.svg",
+        "us.svg",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\1440\\features.png",
+    "console_errors": []
+  },
+  "1440/pro": {
+    "url": "http://127.0.0.1:5177/pro",
+    "viewport": "1440",
+    "http": 200,
+    "images": {
+      "total": 10,
+      "lazy": 7,
+      "lazyLoaded": 7,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "A crew, a cabin and a career.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The crew, the cabin and the career.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "More of the flight in the licence.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Side by side, plain and open.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Start with the free app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 0,
+      "audioCount": 0,
+      "audioSrcs": [],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "r22-announcer.webp",
+        "r22-crew.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-career.webp",
+        "r22-cabin.webp",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\1440\\pro.png",
+    "console_errors": []
+  },
+  "390/home": {
+    "url": "http://127.0.0.1:5177/",
+    "viewport": "390",
+    "http": 200,
+    "images": {
+      "total": 17,
+      "lazy": 14,
+      "lazyLoaded": 14,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Fly the whole flight.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Ask. Your first officer answers.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The cabin boards, serves and lands with you.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "One app, four real looks.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The board is live.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Everything else on board stays free.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Free is the full EFB. Pro adds the crew.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Built by exzonom.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Start with the free app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 5,
+      "audioCount": 0,
+      "audioSrcs": [],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "r22-home.webp",
+        "r22-crew.webp",
+        "iris.jpg",
+        "es.svg",
+        "iris.jpg",
+        "r22-cabin.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-briefing.webp",
+        "r22-career.webp",
+        "r22-packs.webp",
+        "opsroom-mark-256.png?v=2",
+        "opsroom-mark-256.png?v=2",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\390\\home.png",
+    "console_errors": []
+  },
+  "390/features": {
+    "url": "http://127.0.0.1:5177/features",
+    "viewport": "390",
+    "http": 200,
+    "images": {
+      "total": 18,
+      "lazy": 16,
+      "lazyLoaded": 16,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Inside each system.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Your first officer talks back.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The cabin moves with the flight.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The board is live.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Four liveries, one app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The everyday tools.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Two real pieces you can operate here.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Live boards and traffic.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Try it in the app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 5,
+      "audioCount": 1,
+      "audioSrcs": [
+        ""
+      ],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "iris.jpg",
+        "es.svg",
+        "iris.jpg",
+        "r22-crew.webp",
+        "r22-cabin.webp",
+        "r22-status-board.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-briefing.webp",
+        "r22-career.webp",
+        "es.svg",
+        "gb.svg",
+        "in.svg",
+        "us.svg",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\390\\features.png",
+    "console_errors": []
+  },
+  "390/pro": {
+    "url": "http://127.0.0.1:5177/pro",
+    "viewport": "390",
+    "http": 200,
+    "images": {
+      "total": 10,
+      "lazy": 7,
+      "lazyLoaded": 7,
+      "pending": [],
+      "broken": [],
+      "oldVersion": []
+    },
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "A crew, a cabin and a career.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "The crew, the cabin and the career.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "More of the flight in the licence.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Side by side, plain and open.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      },
+      {
+        "tag": "H2",
+        "text": "Start with the free app.",
+        "splits": 1,
+        "tone": "rgb(79, 163, 227)",
+        "color": "rgb(233, 237, 241)",
+        "hasGradientText": false
+      }
+    ],
+    "headings_missing_split": [],
+    "headings_gradient_text": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "elements": []
+    },
+    "content": {
+      "h1": 1,
+      "loupes": 0,
+      "airlineLogoStrip": 0,
+      "oldCannedChat": false,
+      "fakeCabin": false,
+      "emDashes": 0,
+      "enDashes": 0,
+      "buyWord": false,
+      "presets": 0,
+      "audioCount": 0,
+      "audioSrcs": [],
+      "images": [
+        "opsroom-mark-64.png?v=2",
+        "r22-announcer.webp",
+        "r22-crew.webp",
+        "r22-airline-no-airline.webp",
+        "r22-airline-lufthansa.webp",
+        "r22-airline-easyjet.webp",
+        "r22-airline-austrian.webp",
+        "r22-career.webp",
+        "r22-cabin.webp",
+        "opsroom-mark-64.png?v=2"
+      ]
+    },
+    "screenshot": "docs\\evidence\\round_website_r22\\390\\pro.png",
+    "console_errors": []
+  }
+}

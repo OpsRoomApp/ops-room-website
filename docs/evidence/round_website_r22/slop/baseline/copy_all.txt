@@ -1,0 +1,547 @@
+OPS ROOM: Free Cockpit Ops Suite for MSFS 2020, 2024 & X-Plane 12
+Skip to content
+Fly the
+whole flight.
+An EFB, a talking first officer and a cabin crew for MSFS 2020, MSFS 2024 and X-Plane 12.
+Download free
+See Pro
+Free on Windows 10 and 11. No account needed.
+Status board
+Airline liveries in the app
+Talking first officer on board
+Pro
+Ask. Your first officer
+answers.
+Iris, Miles, Sana and Rex answer on push to talk and remember your flights. Type a question and try the chat.
+Crew page
+Iris
+,
+Spanish first officer
+Miles
+,
+British first officer
+Sana
+,
+Indian first officer
+Rex
+,
+American first officer
+Ready when you are. Ask about weather, fuel or the landing.
+Check the weather at Munich
+How is the fuel today
+Review the landing briefly
+Message your first officer
+Send
+A cabin that moves with you
+Pro
+The cabin boards, serves
+and lands with you.
+Passengers fill the seats while cabin crew work the aisle. Tap a seat or board the cabin to watch the stage move.
+Cabin deck
+Cabin boarding stage demo
+Boarding is in progress
+Board the whole cabin
+Reset all cabin seats
+Current stage is
+Boarding is in progress
+.
+10
+of
+72
+seats are occupied. Cabin is
+14
+% full.
+Open seat
+Passenger
+Cabin crew
+Cockpit radio and cabin audio
+Real voices from
+the flight deck.
+Play a real departure call from the app, then hear a real airline cabin announcement.
+Announcer
+Iris
+,
+Spanish first officer on radio
+Miles
+,
+British first officer on radio
+Sana
+,
+Indian first officer on radio
+Rex
+,
+American first officer on radio
+Iris
+departure radio call
+0:00
+/
+0:03
+Real departure radio call from the app. Press play to hear it.
+British Airways
+BAW
+Boarding welcome
+0:45
+Lufthansa
+DLH
+Descent announcement
+0:34
+Ryanair
+RYR
+Boarding welcome
+0:42
+Emirates
+UAE
+Fasten seat belt
+0:27
+Airline themes and liveries
+One app,
+four liveries.
+Switch from Lufthansa to easyJet or Austrian and watch the accent, background and logo repaint the app. Pick a look and a screen to see the real capture change.
+Choose an airline look
+No airline, default look
+Lufthansa, airline app theme
+easyJet, airline app theme
+Austrian, airline app theme
+Choose an app screen
+Status board
+Home
+Crew
+Cabin
+Career
+Packs
+Lufthansa, airline app theme
+Status board
+The same app, repainted by the active airline. Four looks from OPS ROOM 0.99.
+Checklists, flows and procedures
+Checks that tick
+with the flight.
+Tick each item yourself or run the flow. The next step stays ready for departure.
+Briefing
+Before departure checklist items
+1 of 5 checks complete.
+Run checks
+Seat belt sign on
+Doors armed and cross checked
+Flaps set for departure
+Trim set for takeoff
+Flight plan loaded in FMS
+Career, ranks and pay
+Pro
+A career that follows
+every sector.
+Seven ranks, eight profiles and pay that grows with every landing. Move the hours slider to see the next gate.
+Career page
+Current career rank level
+Senior First Officer
+Sector count
+60
+Cadet
+0
+h gate, EUR
+60
+per block hour
+Unlocked
+Second Officer
+10
+h gate, EUR
+110
+per block hour
+Unlocked
+First Officer
+40
+h gate, EUR
+160
+per block hour
+Unlocked
+Senior First Officer
+120
+h gate, EUR
+220
+per block hour
+Unlocked
+Captain
+300
+h gate, EUR
+300
+per block hour
+180 h to go
+Training Captain
+500
+h gate, EUR
+360
+per block hour
+380 h to go
+Check Captain
+700
+h gate, EUR
+420
+per block hour
+580 h to go
+Hours flown
+120
+h
+You are viewing
+First Officer
+. Hours gate is
+40
+hours. Sector gate is
+20
+sectors. Pay is EUR
+160
+per block hour.
+Live board and FIDS
+The board is
+live.
+Search any airport for live VATSIM departures and arrivals. The FIDS and live map are free forever.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+12:53:01Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM 0.99
+MSFS 2020 · MSFS 2024 · X-Plane 12
+Ops Room Pro licence
+Free is the full EFB.
+Pro adds the crew.
+Four first officers, a working cabin, a career and 140 more airline packs. One licence, including VAT, paid once.
+One-time licence price
+€
+24.99
+Including VAT, paid once.
+Coming soon. Up to 6 PCs, works offline for 14 days.
+Email me when Pro opens
+See what Pro adds
+Theme packs
+From the maker
+Built by
+Exzonom.
+I built OPS ROOM for the flights I wanted to fly. Tell me what breaks or what you want next on Discord.
+Join the Discord
+Start with
+the free app.
+Install on Windows 10 or 11 and load a SimBrief flight. MSFS 2020, MSFS 2024 and X-Plane 12 are supported.
+Download for Windows
+Setup guide
+
+OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12
+Skip to content
+Inside the app
+See each
+feature work.
+Real OPS ROOM screens with live moments you can try in the browser before you install.
+Talking first officer on board
+Pro
+Your first officer
+talks back.
+Four voices answer on push to talk and remember your flights. Type a question below and read the reply.
+Crew page
+Iris
+,
+Spanish first officer
+Miles
+,
+British first officer
+Sana
+,
+Indian first officer
+Rex
+,
+American first officer
+Ready when you are. Ask about weather, fuel or the landing.
+Check the weather at Munich
+How is the fuel today
+Review the landing briefly
+Message your first officer
+Send
+A cabin that moves with you
+Pro
+The cabin follows
+the flight.
+Passengers fill the seats while cabin crew work the aisle. Click a seat or board the whole cabin.
+Cabin deck
+Cabin boarding stage demo
+Boarding is in progress
+Board the whole cabin
+Reset all cabin seats
+Current stage is
+Boarding is in progress
+.
+10
+of
+72
+seats are occupied. Cabin is
+14
+% full.
+Open seat
+Passenger
+Cabin crew
+Cockpit radio and cabin audio
+Real voices from
+the flight deck.
+Play a real departure call from the app, then hear a real airline cabin announcement.
+Announcer
+Iris
+,
+Spanish first officer on radio
+Miles
+,
+British first officer on radio
+Sana
+,
+Indian first officer on radio
+Rex
+,
+American first officer on radio
+Iris
+departure radio call
+0:00
+/
+0:03
+Real departure radio call from the app. Press play to hear it.
+British Airways
+BAW
+Boarding welcome
+0:45
+Lufthansa
+DLH
+Descent announcement
+0:34
+Ryanair
+RYR
+Boarding welcome
+0:42
+Emirates
+UAE
+Fasten seat belt
+0:27
+Airline themes and liveries
+One app,
+four liveries.
+Switch from Lufthansa to easyJet or Austrian and watch the accent, background and logo repaint the app. Pick a look and a screen to see the real capture change.
+Choose an airline look
+No airline, default look
+Lufthansa, airline app theme
+easyJet, airline app theme
+Austrian, airline app theme
+Choose an app screen
+Status board
+Home
+Crew
+Cabin
+Career
+Packs
+Lufthansa, airline app theme
+Status board
+The same app, repainted by the active airline. Four looks from OPS ROOM 0.99.
+Checklists, flows and procedures
+Checks that tick
+with the flight.
+Tick each item yourself or run the flow. Every check updates the progress bar.
+Briefing
+Before departure checklist items
+1 of 5 checks complete.
+Run checks
+Seat belt sign on
+Doors armed and cross checked
+Flaps set for departure
+Trim set for takeoff
+Flight plan loaded in FMS
+Career, ranks and pay
+Pro
+A career that follows
+every sector.
+Seven ranks, eight profiles and pay that grows with every landing. Move the slider to see the next gate.
+Career page
+Current career rank level
+Senior First Officer
+Sector count
+60
+Cadet
+0
+h gate, EUR
+60
+per block hour
+Unlocked
+Second Officer
+10
+h gate, EUR
+110
+per block hour
+Unlocked
+First Officer
+40
+h gate, EUR
+160
+per block hour
+Unlocked
+Senior First Officer
+120
+h gate, EUR
+220
+per block hour
+Unlocked
+Captain
+300
+h gate, EUR
+300
+per block hour
+180 h to go
+Training Captain
+500
+h gate, EUR
+360
+per block hour
+380 h to go
+Check Captain
+700
+h gate, EUR
+420
+per block hour
+580 h to go
+Hours flown
+120
+h
+You are viewing
+First Officer
+. Hours gate is
+40
+hours. Sector gate is
+20
+sectors. Pay is EUR
+160
+per block hour.
+Live board and FIDS
+The VATSIM board
+is live.
+Search any airport for departures and arrivals from the real VATSIM feed. The FIDS and live map are free forever.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+12:53:01Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM 0.99
+MSFS 2020 · MSFS 2024 · X-Plane 12
+Try it
+in the app.
+Download for Windows
+See what Pro adds
+
+OPS ROOM Pro: Coming Soon
+Skip to content
+OPS ROOM Pro
+A crew, a cabin
+and a career.
+Four first officers, a working cabin, a career and 140 more airline packs. Pro is coming soon. The free app is ready now.
+Download for Windows
+What Pro adds
+One-time licence
+€
+24.99
+Including VAT, paid once.
+Up to 6 PCs. Works offline for 14 days.
+Checking sales status.
+Crew page
+What Pro
+adds.
+Audio settings
+First officers
+Four voices for push to talk, callouts and checklists.
+Announcer
+Cabin crew and PA
+Cabin crew, passengers, a service timeline and a PA score.
+Career page
+Career
+Seven ranks, eight profiles, contracts, type ratings and pay.
+Theme packs
+Airline packs
+140 more packs, extra themes and airline backgrounds.
+Free and Pro,
+side by side.
+Free is a full EFB, not a trial.
+Feature
+Free, forever
+Pro adds
+VATSIM features
+Free
+Free forever: FIDS, Network / Comms, Live Map, Datalink, Ground Control, Runway Awareness
+Pro
+Same as Free
+First officer
+Free
+Crew preview: one sample character, no PTT commands
+Pro
+All 4 characters, PTT commands for 7 aircraft systems, callouts, Hush, favourite per airline
+Cabin
+Free
+Local announcer voices and default announcements
+Pro
+Cabin service timeline, PA score, special passengers, purser intercom, SOP packs
+Pilot career
+Free
+One profile. Cadet and Second Officer open
+Pro
+Up to 8 profiles. First Officer through Check Captain. Contracts, duty lines, type ratings
+Airline packs
+Free
+6 packs: DLH, BAW, UAE, BWA, QXE, VOZ
+Pro
+140 more packs, airline backgrounds, extra theme packs
+Ground, taxi and diversion
+Free
+Live Map, airport layout, default ground announcements
+Pro
+GSX flows with GSX Pro, X-Plane 12 turnaround, live taxi guidance, diversion reports.
+Logbook and streaming
+Free
+Local logbook. CSV, JSON and overview PDF
+Pro
+Cloud sync, A4 PDF, fleet hangar, OBS overlays and the live flight page.
+Voices and Black Box
+Free
+Local Phonon announcer. Black Box core with CSV, GPX, KML and .opsbb
+Pro
+Cloud neural voices, speech recognition training, Black Box MP4 clips up to 5 minutes
+Start with
+the free app.
+Download for Windows
+Inside the app

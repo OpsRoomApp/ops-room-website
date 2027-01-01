@@ -1,0 +1,203 @@
+OPS ROOM Modules: Free Flight Recorder, Dispatch, RAAS for MSFS & X-Plane 12
+Skip to content
+OPS ROOM / features
+Inside each
+system.
+Real screens from the current app. The first officer, cabin, status board and airline themes come first. The rest of the EFB follows.
+Download for Windows
+See what Pro adds
+01
+Talking first officer
+Pro
+Your first officer
+talks back.
+Iris, Miles, Sana and Rex answer on push to talk, run callouts and remember your flights. Pick a question below to read the real reply and hear the real voice clip.
+Iris
+Spanish first officer
+Pick one of the five questions. Iris answers in text and in her own voice.
+Welcome aboard. I'm Iris, your first officer.
+Flight
+How is the weather?
+Flight
+How is the fuel?
+Flight
+What about the landing?
+Personal
+How are you?
+Personal
+Thanks, Iris.
+Voices
+Iris, Miles, Sana and Rex, each with their own lines
+Push to talk
+Answer calls, checklists and casual questions
+Memory
+Past flights stay in the replies
+Chemistry
+Grows with hours and landings, and opens more lines
+02
+Cabin simulation
+Pro
+The cabin moves
+with the flight.
+This is the real Cabin screen. The seat plan, exits and cabin crew sit beside the passenger panel and the current cabin state.
+Seat plan
+The aircraft layout with rows, seats and exits on one deck.
+Passenger panel
+Each passenger has a state, from boarding to seated and served.
+Cabin crew
+Crew positions and counts in the same view as the cabin.
+Cabin states
+Boarding, seated, service and landing follow the flight phase.
+03
+Live status board
+The board is
+live.
+One board for the flight plan, flight phase and live telemetry. It sits in the app and on the live panel, so the state of the flight stays in view.
+Flight plan
+Callsign, route, aircraft and scheduled times
+Telemetry
+Altitude, speed, heading, fuel and vertical speed
+Phase
+Taxi, climb, cruise, descent and approach
+Network
+VATSIM traffic on the map and FIDS views
+04
+Airline themes
+Four liveries,
+one app.
+Type an airline ICAO on the Announcer page to override the airline in the flight plan. The accent, background and logo repaint across the app.
+01
+No airline
+Default
+02
+Lufthansa
+LH
+03
+easyJet
+U2
+04
+Austrian
+OS
+The four captures show the same board in the default look, Lufthansa, easyJet and Austrian. Airline packs in the library add more looks.
+05
+The rest of the EFB
+The everyday
+tools.
+Checklists, briefing, dispatch, logbook, career and flight watch are part of the same app and the same flight.
+Modules and what each one does
+Module
+What it does
+Tier
+Checklists and flows
+Challenge and response items that follow the aircraft profile and flight phase.
+Free
+Briefing
+Weather, NOTAMs, fuel and operational notes on one page.
+Free
+Dispatch
+Loadsheet and NOTOC documents built from the flight plan.
+Free
+Logbook
+Flight records, landing rate, debrief and export files.
+Free, cloud sync on Pro
+Career
+Seven ranks, contracts, type ratings and pay that follows each landing.
+Pro
+Flight Watch
+Phase, altitude, speed and fuel as the flight moves.
+Free
+Live FIDS and map
+VATSIM departures, arrivals and traffic for any airport.
+Free
+06
+Try it in the browser
+Two real pieces you can
+operate here.
+Tick a real checklist profile, then play a real radio call and a cabin announcement from the app.
+Before departure checklist items
+1 of 5 checks complete.
+Run checks
+Seat belt sign on
+Doors armed and cross checked
+Flaps set for departure
+Trim set for takeoff
+Flight plan loaded in FMS
+Iris
+,
+Spanish first officer on radio
+Miles
+,
+British first officer on radio
+Sana
+,
+Indian first officer on radio
+Rex
+,
+American first officer on radio
+Iris
+departure radio call
+0:00
+/
+0:03
+Real departure radio call from the app. Press play to hear it.
+British Airways
+BAW
+Boarding welcome
+0:45
+Lufthansa
+DLH
+Descent announcement
+0:34
+Ryanair
+RYR
+Boarding welcome
+0:42
+Emirates
+UAE
+Fasten seat belt
+0:27
+07
+Live feeds
+Live boards
+and traffic.
+Search any airport for live VATSIM departures and arrivals. Open the map for traffic, airport surface and ground route. Both stay free.
+VATSIM FIDS.
+Live departures and arrivals for any airport.
+Live Map.
+Traffic, airport surface and ground route.
+Status Board.
+Flight plan, phase and telemetry on one board.
+OPS ROOM
+/
+Live panel
+VATSIM FIDS
+Status Board
+Live Map
+OPS ROOM / VATSIM FIDS
+AGE
+0
+s
+15:30:19Z
+EGLL
+LOADING...
+ATIS
+FETCHING...
+DEP
+NO ATIS AVAILABLE
+ARR
+NO ATIS AVAILABLE
+AIRPORT
+TYPE ICAO AND PRESS ENTER TO LOAD
+FETCHING VATSIM DATA...
+LIVE VATSIM DATA
+SOURCE · VATSIM NETWORK
+SIMULATION USE ONLY
+Live feeds and recorded sample flights from OPS ROOM
+MSFS 2020 · MSFS 2024 · X-Plane 12
+08
+Get the app
+Try it
+in the app.
+Install the free app on Windows 10 or 11 and load a SimBrief flight. MSFS 2020, MSFS 2024 and X-Plane 12 are supported.
+Download for Windows
+See what Pro adds

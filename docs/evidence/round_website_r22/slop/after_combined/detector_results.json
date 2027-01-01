@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:5177",
+  "generated_utc": "2027-01-01T15:26:12+00:00",
+  "providers_requested": [
+    "scribbr"
+  ],
+  "results": [
+    {
+      "provider": "scribbr",
+      "input": "combined",
+      "url": "",
+      "text_chars": 13594,
+      "text_words": 2340,
+      "text_sha256": "26c1102fe13da14158d7e1ea556bafcdb23ec0c0e73a0e284b3e961134b2cac7",
+      "score": null,
+      "label": null,
+      "detail": "",
+      "screenshot": null,
+      "blocked": false,
+      "error": "TimeoutError: Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"textarea.ai-detector-widget__textarea\").first\n",
+      "checked_utc": "2027-01-01T15:26:12+00:00"
+    }
+  ]
+}

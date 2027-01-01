@@ -1,0 +1,281 @@
+{
+  "started_utc": "2027-01-01T14:20:01.517667+00:00",
+  "build": "0.99.20",
+  "captures": [
+    {
+      "file": "r22-status-board.webp",
+      "png": "r22-status-board.png",
+      "scenario": "no-airline",
+      "raw": "raw\\r22-status-board.png",
+      "note": "Status Board in the default no-airline graphite look, empty plan, OPS ROOM v0.99.20.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#status",
+        "active": "page-status",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:20:15.077608+00:00"
+    },
+    {
+      "file": "r22-airline-no-airline.webp",
+      "png": "r22-airline-no-airline.png",
+      "scenario": "no-airline",
+      "raw": "raw\\r22-airline-no-airline.png",
+      "note": "Airline theme: no airline (default graphite), Status Board.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#status",
+        "active": "page-status",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:20:19.310649+00:00"
+    },
+    {
+      "file": "r22-airline-lufthansa.webp",
+      "png": "r22-airline-lufthansa.png",
+      "scenario": "lufthansa",
+      "raw": "raw\\r22-airline-lufthansa.png",
+      "note": "Airline theme: Lufthansa. Status Board with DLH7AM EDDF-EDDM, OPS ROOM v0.99.20.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#status",
+        "active": "page-status",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:20:40.891510+00:00"
+    },
+    {
+      "file": "r22-crew.webp",
+      "png": "r22-crew.png",
+      "scenario": "real-profile",
+      "raw": "raw/r22-crew.png",
+      "note": "Real running installed profile (v0.99.20, Pro active, Lufthansa theme): Crew page with Iris, Miles, Sana and Rex.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "active": "page-crew",
+        "url": "/#crew",
+        "version": "OPS ROOM v0.99.20",
+        "hasProPreview": false
+      },
+      "captured_utc": "2027-01-01T14:24:53.847617+00:00"
+    },
+    {
+      "file": "r22-announcer.webp",
+      "png": "r22-announcer.png",
+      "scenario": "real-profile",
+      "raw": "raw/r22-announcer.png",
+      "note": "Real running installed profile (v0.99.20, Pro active, Lufthansa theme): Announcer page with Cabin overview and Cabin crew and passengers panel.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "active": "page-announcer",
+        "url": "/#announcer",
+        "version": "OPS ROOM v0.99.20",
+        "hasProPreview": false
+      },
+      "captured_utc": "2027-01-01T14:24:58.690585+00:00"
+    },
+    {
+      "file": "r22-career.webp",
+      "png": "r22-career.png",
+      "scenario": "real-profile",
+      "raw": "raw/r22-career.png",
+      "note": "Real running installed profile (v0.99.20, Pro active, Lufthansa theme): Career page with rank, pay, passenger experience.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "active": "page-finances",
+        "url": "/#finances",
+        "version": "OPS ROOM v0.99.20",
+        "hasProPreview": false
+      },
+      "captured_utc": "2027-01-01T14:25:03.366312+00:00"
+    },
+    {
+      "file": "r22-briefing.webp",
+      "png": "r22-briefing.png",
+      "scenario": "real-profile",
+      "raw": "raw/r22-briefing.png",
+      "note": "Real running installed profile (v0.99.20, Pro active, Lufthansa theme): Briefing page.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "active": "page-briefing",
+        "url": "/#briefing",
+        "version": "OPS ROOM v0.99.20",
+        "hasProPreview": false
+      },
+      "captured_utc": "2027-01-01T14:25:08.616271+00:00"
+    },
+    {
+      "file": "r22-packs.webp",
+      "png": "r22-packs.png",
+      "scenario": "real-profile",
+      "raw": "raw/r22-packs.png",
+      "note": "Real running installed profile (v0.99.20, Pro active, Lufthansa theme): Theme and airline packs page.",
+      "meta": {
+        "title": "Theme, airline and content packs | OPS ROOM",
+        "active": "",
+        "url": "/packs",
+        "version": "",
+        "hasProPreview": false
+      },
+      "captured_utc": "2027-01-01T14:25:12.981990+00:00"
+    },
+    {
+      "file": "r22-cabin.webp",
+      "png": "r22-cabin.png",
+      "scenario": "real-profile",
+      "raw": "raw\\r22-cabin.png",
+      "note": "Real Cabin Deck at /cabin on the running installed app profile (v0.99.20, Pro active, Lufthansa theme): A320 cabin plan, passengers panel, state, doors and crew.",
+      "meta": {
+        "title": "Cabin \u00b7 OPS ROOM",
+        "url": "/cabin",
+        "active": "",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": ""
+      },
+      "captured_utc": "2027-01-01T14:23:44.500866+00:00"
+    },
+    {
+      "file": "r22-airline-easyjet.webp",
+      "png": "r22-airline-easyjet.png",
+      "scenario": "easyjet",
+      "raw": "raw\\r22-airline-easyjet.png",
+      "note": "Airline theme: easyJet (EZY4821 EGKK-LEPA), Status Board.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#status",
+        "active": "page-status",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:21:23.034630+00:00"
+    },
+    {
+      "file": "r22-announcer-override.webp",
+      "png": "r22-announcer-override.png",
+      "scenario": "easyjet",
+      "raw": "raw\\r22-announcer-override.png",
+      "note": "Announcer page scrolled to the Airline override control, state: Using EZY.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#announcer",
+        "active": "page-announcer",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:21:29.154054+00:00"
+    },
+    {
+      "file": "r22-airline-austrian.webp",
+      "png": "r22-airline-austrian.png",
+      "scenario": "austrian",
+      "raw": "raw\\r22-airline-austrian.png",
+      "note": "Airline theme: Austrian (AUA741 LOWW-EDDF), Status Board.",
+      "meta": {
+        "title": "OPS ROOM | Operations Control Centre",
+        "url": "/#status",
+        "active": "page-status",
+        "docW": 1600,
+        "innerW": 1600,
+        "docH": 1000,
+        "versionText": "OPS ROOM v0.99.20"
+      },
+      "captured_utc": "2027-01-01T14:21:39.789275+00:00"
+    }
+  ],
+  "errors": [],
+  "scenarios": [
+    {
+      "name": "no-airline",
+      "note": "Empty plan, default graphite look, no airline override.",
+      "health_version": "0.99.20",
+      "captures": [
+        "r22-status-board.webp",
+        "r22-airline-no-airline.webp"
+      ],
+      "theme": {
+        "airline": "DEFAULT",
+        "active": false,
+        "accent": null,
+        "source": null
+      }
+    },
+    {
+      "name": "lufthansa",
+      "note": "Real SimBrief plan DLH7AM EDDF-EDDM, Lufthansa A320.",
+      "health_version": "0.99.20",
+      "captures": [
+        "r22-airline-lufthansa.webp",
+        "r22-crew.webp",
+        "r22-announcer.webp",
+        "r22-career.webp",
+        "r22-briefing.webp",
+        "r22-packs.webp",
+        "r22-cabin.webp"
+      ],
+      "theme": {
+        "airline": "DLH",
+        "active": true,
+        "accent": "#ae891c",
+        "source": "F:/MSFS Add ons/9. IDK Bro/fnx-announcements/Announcements\\DLH\\bg.jpg"
+      }
+    },
+    {
+      "name": "easyjet",
+      "note": "Sample easyJet plan EZY4821 EGKK-LEPA, A320.",
+      "health_version": "0.99.20",
+      "captures": [
+        "r22-airline-easyjet.webp",
+        "r22-announcer-override.webp"
+      ],
+      "theme": {
+        "airline": "EZY",
+        "active": true,
+        "accent": "#e16b45",
+        "source": "F:/MSFS Add ons/9. IDK Bro/fnx-announcements/Announcements\\EZY\\bg.jpg"
+      },
+      "override_state": "Using EZY"
+    },
+    {
+      "name": "austrian",
+      "note": "Sample Austrian plan AUA741 LOWW-EDDF, A320.",
+      "health_version": "0.99.20",
+      "captures": [
+        "r22-airline-austrian.webp"
+      ],
+      "theme": {
+        "airline": "AUA",
+        "active": true,
+        "accent": "#2f94dd",
+        "source": "F:/MSFS Add ons/9. IDK Bro/fnx-announcements/Announcements\\AUA\\bg.png"
+      }
+    }
+  ],
+  "profile_copy": "C:\\Users\\badgu\\AppData\\Local\\Temp\\r22\\temp_profile\\data",
+  "finished_utc": "2027-01-01T14:21:41.845404+00:00",
+  "port_closed_after_exit": true,
+  "cabin_real_profile_note": "r22-cabin captured from the running user profile at 127.0.0.1:8080 so the real Pro licence and profile data are used. All other captures use the isolated profile copy.",
+  "real_profile_pages": [
+    "r22-crew.webp",
+    "r22-announcer.webp",
+    "r22-career.webp",
+    "r22-briefing.webp",
+    "r22-packs.webp",
+    "r22-cabin.webp"
+  ],
+  "note_real_profile": "r22-cabin, r22-crew, r22-announcer, r22-career, r22-briefing and r22-packs are captured on the running installed user profile at 127.0.0.1:8080 (v0.99.20, Pro active, Lufthansa theme) so Pro-only modules and the real profile are shown. The default no-airline status board and the three airline theme comparisons use the isolated profile copy."
+}
